@@ -24,15 +24,15 @@
 <!-- @meta -->
 <title>Sharable — Build it. Share it.</title>
 <link rel="canonical" href="https://sharable.work/"/>
-<meta name="description" content="Build business apps that hold up on Monday morning—from reusable building blocks ready for Slack, native mobile, and AI agents via MCP."/>
+<meta name="description" content="Build beautiful business apps, websites, and dashboards you can share with your team, inside Slack, on mobile, and with your AI agents."/>
 <meta property="og:site_name" content="Sharable"/>
 <meta property="og:type" content="website"/>
 <meta property="og:url" content="https://sharable.work/"/>
 <meta property="og:title" content="Sharable — Build it. Share it."/>
-<meta property="og:description" content="Build business apps that hold up on Monday morning—from reusable building blocks ready for Slack, native mobile, and AI agents via MCP."/>
+<meta property="og:description" content="Build beautiful business apps, websites, and dashboards you can share with your team, inside Slack, on mobile, and with your AI agents."/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Sharable — Build it. Share it."/>
-<meta name="twitter:description" content="Build business apps that hold up on Monday morning—from reusable building blocks ready for Slack, native mobile, and AI agents via MCP."/>
+<meta name="twitter:description" content="Build beautiful business apps, websites, and dashboards you can share with your team, inside Slack, on mobile, and with your AI agents."/>
 <!-- /@meta -->
 <!-- @partial:head-common -->
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
@@ -41,7 +41,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="/css/site.css?v=014a3681"/>
+<link rel="stylesheet" href="/css/site.css?v=5e3e9ed4"/>
 <!-- /@partial:head-common -->
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"Sharable","url":"https://sharable.work/","logo":"https://sharable.work/images/sharable-icon.svg","slogan":"Your work, sharable."}
@@ -56,9 +56,9 @@
       <img class="brand-logo brand-logo-dark" src="/images/sharable-lockup-dark.svg" alt="Sharable" height="28" width="128"/>
     </a>
     <nav class="nav-links" aria-label="Primary">
-      <a href="/publish">Publish</a>
-      <a href="/architecture">Architecture</a>
-      <a href="/security">Security</a>
+      <a href="/product">Product</a>
+      <a href="/platform">Platform</a>
+      <a href="/integrations">Integrations</a>
       <a href="/pricing">Pricing</a>
       <a href="/docs">Docs</a>
     </nav>
@@ -79,9 +79,9 @@
 <div class="drawer" id="mobileDrawer" hidden>
   <div class="drawer-panel" role="dialog" aria-label="Navigation menu">
     <nav class="drawer-nav" aria-label="Mobile navigation">
-      <a href="/publish">Publish</a>
-      <a href="/architecture">Architecture</a>
-      <a href="/security">Security</a>
+      <a href="/product">Product</a>
+      <a href="/platform">Platform</a>
+      <a href="/integrations">Integrations</a>
       <a href="/pricing">Pricing</a>
       <a href="/docs">Docs</a>
     </nav>
@@ -125,161 +125,392 @@
     </div>
   </section>
 
-  <!-- Beat 1: Visual contrast — Mystery Code vs. 5-Color Building Blocks -->
+  <!-- Panel 1: What you can build — Example Apps Showcase -->
   <section class="beat" id="below-fold">
     <div class="container">
       <div class="beat-head">
-        <h2>Demos are easy.<br/>Monday morning is hard.</h2>
+        <h2>Apps your team will actually open.</h2>
         <div class="beat-sub">
-          <p>Code is great. A 40,000-line pile of mystery code for a team tracker? Less great.</p>
-          <a class="accent-link" href="/architecture">See the architecture &rarr;</a>
+          <p>Start with a plain-English idea and get a real, working app—dashboards, client portals, booking flows, and trackers ready to share.</p>
         </div>
       </div>
 
-      <div class="contrast-stage">
-        <div class="vs-card vs-bad" aria-label="Typical AI code generator output">
-          <div class="vs-top">
-            <span class="vs-title">Vibe-coded prototype</span>
-            <span class="pill pill-bad">42,810 lines</span>
-          </div>
-          <div class="code-mess mono">
-            <div class="code-line">src/components/TableFinalV3_fix.tsx</div>
-            <div class="code-line err" style="--d:0s">ERR: CORS blocked on Salesforce webhook</div>
-            <div class="code-line">src/hooks/useAuthHack.ts // TODO fix</div>
-            <div class="code-line err" style="--d:1.2s">WARN: SSN column exposed on public route</div>
-            <div class="code-line">package.json (194 packages, 11 outdated)</div>
-          </div>
-          <div class="vs-foot">
-            <span>IT blocks it</span>
-            <span>&middot;</span>
-            <span>Nobody can maintain it</span>
-          </div>
-        </div>
-
-        <div class="vs-card vs-good" aria-label="Sharable reusable building blocks">
-          <div class="vs-top">
-            <span class="vs-title">Sharable building blocks</span>
-            <span class="pill pill-good">Auto-upgraded &middot; YAML</span>
-          </div>
-          <div class="petal-blocks">
-            <div class="p-block c-marigold" style="--d:0s">
-              <strong>Connected Data</strong>
-              <span>Auto-linked tables &amp; tools</span>
+      <div class="example-grid">
+        <!-- Example 1 (Featured): Live Pipeline Dashboard -->
+        <article class="app-card featured">
+          <div class="app-win" aria-label="Example Salesforce pipeline dashboard">
+            <div class="app-chrome">
+              <span class="app-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="mono">pipeline.acmeteam.app</span>
+              <span class="pill pill-sky">Live Salesforce</span>
             </div>
-            <div class="p-block c-crimson" style="--d:1.2s">
-              <strong>Workflows</strong>
-              <span>Approvals, alerts &amp; rules</span>
-            </div>
-            <div class="p-block c-sky" style="--d:2.4s">
-              <strong>Polished UI</strong>
-              <span>Web, mobile &amp; Slack ready</span>
-            </div>
-            <div class="p-block c-mint" style="--d:3.6s">
-              <strong>Governance</strong>
-              <span>PII policies &amp; lineage</span>
-            </div>
-            <div class="p-block c-plum wide" style="--d:4.8s">
-              <div>
-                <strong>MCP &amp; Self-Documenting Spec</strong>
-                <span>Readable by humans, IT, and every AI agent</span>
+            <div class="app-body">
+              <div class="kpi-row">
+                <div class="kpi-box"><small>Open Pipeline</small><strong>$1.42M</strong></div>
+                <div class="kpi-box"><small>Closing This Month</small><strong>$384K</strong></div>
+                <div class="kpi-box"><small>Win Rate</small><strong>34%</strong></div>
               </div>
-              <span class="p-check">Ready</span>
+              <div class="mini-bars" aria-hidden="true">
+                <span style="--h:42%"></span>
+                <span style="--h:68%"></span>
+                <span style="--h:55%"></span>
+                <span style="--h:84%"></span>
+                <span style="--h:76%"></span>
+                <span style="--h:96%"></span>
+              </div>
             </div>
           </div>
-        </div>
+          <div class="app-meta">
+            <div>
+              <h3>Live Sales Pipeline Dashboard</h3>
+              <p>Real-time KPIs and deal filters on top of your CRM—built for weekly standups.</p>
+            </div>
+            <button type="button" class="try-prompt" data-use-prompt="Build an app that turns our Salesforce pipeline into a live dashboard with monthly KPIs and rep filters">Try idea &uarr;</button>
+          </div>
+        </article>
+
+        <!-- Example 2: Client Booking & Reminders -->
+        <article class="app-card">
+          <div class="app-win" aria-label="Example client booking app">
+            <div class="app-chrome">
+              <span class="app-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="mono">book.studio-north.app</span>
+            </div>
+            <div class="app-body">
+              <div class="mini-row"><strong>Onboarding Call</strong><span class="pill pill-good">30 min</span></div>
+              <div class="slot-grid" aria-hidden="true">
+                <span class="slot-chip">Tue 10:00</span>
+                <span class="slot-chip picked">Tue 2:00</span>
+                <span class="slot-chip">Wed 11:30</span>
+              </div>
+              <div class="mini-row"><span>SMS &amp; email reminders</span><strong>Auto-sent</strong></div>
+            </div>
+          </div>
+          <div class="app-meta">
+            <div>
+              <h3>Client Booking &amp; Reminders</h3>
+              <p>Let clients pick a time and receive automatic confirmations.</p>
+            </div>
+            <button type="button" class="try-prompt" data-use-prompt="Build an app that lets clients book a time slot and sends them automatic email and SMS reminders">Try idea &uarr;</button>
+          </div>
+        </article>
+
+        <!-- Example 3: Expense & Request Approvals -->
+        <article class="app-card">
+          <div class="app-win" aria-label="Example team approval hub">
+            <div class="app-chrome">
+              <span class="app-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="mono">approvals.ops.app</span>
+            </div>
+            <div class="app-body">
+              <div class="mini-list">
+                <div class="mini-row"><strong>Design Offsite</strong><span class="pill pill-gold">$2,480 &middot; Review</span></div>
+                <div class="mini-row"><strong>Figma Annual</strong><span class="pill pill-good">$1,200 &middot; Approved</span></div>
+                <div class="mini-row"><strong>Q4 Booth Ship</strong><span class="pill pill-sky">$890 &middot; Paid</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="app-meta">
+            <div>
+              <h3>Expense &amp; Request Hub</h3>
+              <p>Collect team requests and route approvals in one click.</p>
+            </div>
+            <button type="button" class="try-prompt" data-use-prompt="Build an app that routes team expenses and purchase requests to a manager for one-click approval">Try idea &uarr;</button>
+          </div>
+        </article>
+
+        <!-- Example 4: Branded Customer Portal / Website -->
+        <article class="app-card">
+          <div class="app-win" aria-label="Example branded customer portal website">
+            <div class="app-chrome">
+              <span class="app-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="mono">portal.harborco.com</span>
+            </div>
+            <div class="app-body">
+              <div class="portal-banner">
+                <strong>Harbor Partner Portal</strong>
+                <small>Track deliverables, upload files &amp; submit requests</small>
+              </div>
+              <div class="mini-row"><span>Brand Kit Refresh</span><span class="pill pill-good">Ready</span></div>
+            </div>
+          </div>
+          <div class="app-meta">
+            <div>
+              <h3>Branded Client Portal</h3>
+              <p>Publish a clean website and intake form on your own domain.</p>
+            </div>
+            <button type="button" class="try-prompt" data-use-prompt="Build a branded client portal website where customers can track project milestones and submit new requests">Try idea &uarr;</button>
+          </div>
+        </article>
+
+        <!-- Example 5: Inventory & Vendor Tracker -->
+        <article class="app-card">
+          <div class="app-win" aria-label="Example inventory and vendor tracker">
+            <div class="app-chrome">
+              <span class="app-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="mono">stock.fieldops.app</span>
+            </div>
+            <div class="app-body">
+              <div class="mini-list">
+                <div class="mini-row"><strong>Ceramic Mugs (12oz)</strong><span class="pill pill-bad">14 left</span></div>
+                <div class="mini-row"><strong>Gift Boxes (Med)</strong><span class="pill pill-good">340 in stock</span></div>
+                <div class="mini-row"><strong>Reorder PO #418</strong><span class="pill pill-sky">In transit</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="app-meta">
+            <div>
+              <h3>Inventory &amp; Vendor Tracker</h3>
+              <p>Watch stock levels and flag low items before you run out.</p>
+            </div>
+            <button type="button" class="try-prompt" data-use-prompt="Build an app that tracks inventory levels by warehouse, flags low stock, and creates vendor reorder requests">Try idea &uarr;</button>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- Beat 2: Bold Deep-Plum Showcase — Share Once, Works Everywhere -->
-  <div class="band-wrap">
-    <section class="band-plum" aria-label="Publish everywhere">
-      <div class="beat-head">
-        <h2>Share it once.<br/>It works everywhere.</h2>
-        <div class="beat-sub">
-          <p>Drop a record in Slack. Open it on a phone. Let Claude or ChatGPT update it.</p>
-          <a class="accent-link" href="/publish">See publishing &amp; App Store tiers &rarr;</a>
-        </div>
+  <!-- Panel 2: Automatically beautiful, effortlessly built -->
+  <div class="story-band">
+    <section class="story-panel t-gold" aria-label="Automatically beautiful apps">
+      <div class="story-copy">
+        <h2>Beautiful by default.<br/>Effortless to make yours.</h2>
+        <p>You shouldn&rsquo;t have to spend hours nudging spacing or prompting usability. Sharable builds proven design best practices into every screen, so your app looks sharp on the very first draft.</p>
+        <ul class="story-points">
+          <li>Clean layouts, crisp typography, and light/dark themes out of the box</li>
+          <li>Tweak colors, columns, or screens visually in seconds</li>
+          <li>Stays polished and reliable as your team grows—no upkeep in your lap</li>
+        </ul>
       </div>
 
-      <div class="omni-stage">
-        <div class="omni-card" style="--d:0s; --glow-c:#2cb573">
-          <span class="omni-tag"><span class="swatch-dot" style="background:#2cb573"></span>Slack-native</span>
-          <div class="slack-mock">
-            <div class="slack-chan mono">#ops-approvals</div>
-            <div class="slack-unfurl">
-              <strong>Q3 Vendor &middot; Acme Corp</strong>
-              <small>$14,200 &middot; Ready for sign-off</small>
-              <div class="slack-btns">
-                <span class="slack-btn go">Approve</span>
-                <span class="slack-btn">Open</span>
-              </div>
-            </div>
-          </div>
-          <p class="omni-cap">Rich unfurls, interactive actions, and Slack Lists—zero glue code.</p>
+      <div class="story-visual" aria-label="Design Mode polish preview">
+        <div class="visual-bar">
+          <span>Look &amp; feel &middot; Ready to share</span>
+          <span class="pill pill-good">Polished automatically</span>
         </div>
-
-        <div class="omni-card" style="--d:2.5s; --glow-c:#34b0d8">
-          <span class="omni-tag"><span class="swatch-dot" style="background:#34b0d8"></span>Native mobile &amp; App Store</span>
-          <div class="phone-mock">
-            <div class="phone-notch"></div>
-            <div class="phone-row"><span>Instant container</span><span class="phone-badge">Live today</span></div>
-            <div class="phone-row"><span>Managed store app</span><span class="phone-badge">Flat fee</span></div>
-            <div class="phone-row"><span>White-label app</span><span class="phone-badge">Your brand</span></div>
+        <div class="petal-blocks">
+          <div class="p-block c-marigold" style="--d:0s">
+            <strong>Clean Layouts</strong>
+            <span>Lists, boards, calendars &amp; charts</span>
           </div>
-          <p class="omni-cap">Three clear paths to iOS and Android—without learning Xcode.</p>
-        </div>
-
-        <div class="omni-card" style="--d:5s; --glow-c:#f0a536">
-          <span class="omni-tag"><span class="swatch-dot" style="background:#f0a536"></span>Built for your AI</span>
-          <div class="ai-mock">
-            <div class="ai-chips">
-              <span class="ai-chip" style="--d:0s">Claude</span>
-              <span class="ai-chip" style="--d:2s">ChatGPT</span>
-              <span class="ai-chip" style="--d:4s">Codex</span>
-              <span class="ai-chip" style="--d:6s">Gemini</span>
-            </div>
-            <div class="ai-call mono">&check; mcp.update_record(status: "approved")</div>
+          <div class="p-block c-crimson" style="--d:1.4s">
+            <strong>Your Brand</strong>
+            <span>Colors, logo &amp; custom domain</span>
           </div>
-          <p class="omni-cap">Build from your LLM. Every app ships MCP-ready out of the gate.</p>
+          <div class="p-block c-sky" style="--d:2.8s">
+            <strong>Responsive Everywhere</strong>
+            <span>Desktop, tablet &amp; phone ready</span>
+          </div>
+          <div class="p-block c-mint" style="--d:4.2s">
+            <strong>Always Maintained</strong>
+            <span>Components stay up to date</span>
+          </div>
         </div>
       </div>
     </section>
   </div>
 
-  <!-- Beat 3: Two Bold Bento Tiles — Governance + Zero Token Math -->
-  <section class="beat">
-    <div class="container bento-two">
-      <article class="bento-tile bento-sky">
-        <div>
-          <h3>Guardrails, not bottlenecks.</h3>
-          <p>IT keeps sensitive fields internal. Your team keeps shipping.</p>
+  <!-- Panel 3: Share with your teammates -->
+  <div class="story-band">
+    <section class="story-panel flip t-plum" aria-label="Share with your teammates">
+      <div class="story-copy">
+        <h2>Share it with your team<br/>and know it will hold up.</h2>
+        <p>Send a link to teammates or external guests without password headaches. People see the exact views and data meant for them, and you never inherit a fragile side project to babysit.</p>
+        <ul class="story-points">
+          <li>Invite colleagues or guests live—no messy spreadsheets to email around</li>
+          <li>Built-in roles keep private fields safe while everyone collaborates</li>
+          <li>Updates go live cleanly without breaking anyone&rsquo;s work</li>
+        </ul>
+      </div>
+
+      <div class="story-visual" aria-label="Team sharing and permissions preview">
+        <div class="visual-bar">
+          <span>Q3 Launch Tracker &middot; Live</span>
+          <div class="share-avatars" aria-hidden="true">
+            <span class="avatar a1">MK</span>
+            <span class="avatar a2">JR</span>
+            <span class="avatar a3">AL</span>
+            <span class="avatar a4">+8</span>
+          </div>
         </div>
         <div class="mask-demo">
-          <div class="mask-row"><span>Vendor</span><strong>Acme Corp</strong></div>
-          <div class="mask-row"><span>Status</span><span class="pill pill-good">Shared externally</span></div>
-          <div class="mask-row"><span>Tax ID / SSN</span><span class="mask-val secret mono">&bull;&bull;-&bull;&bull;&bull;&bull;&bull;&bull;&bull; &middot; Internal only</span></div>
+          <div class="mask-row"><span>Marketing &amp; Ops team</span><span class="pill pill-good">Can edit</span></div>
+          <div class="mask-row"><span>Agency partners (guests)</span><span class="pill pill-sky">View assigned items</span></div>
+          <div class="mask-row"><span>Budget &amp; contact notes</span><span class="pill pill-gold">Protected automatically</span></div>
         </div>
-        <a class="accent-link" href="/security" style="margin-top:0">Security &amp; IT governance &rarr;</a>
-      </article>
+      </div>
+    </section>
+  </div>
 
-      <article class="bento-tile bento-warm">
-        <div>
-          <h3>Zero token anxiety.</h3>
-          <p>No paying per prompt just to move a column. Fixed rates for the services you use.</p>
-        </div>
-        <div class="token-contrast">
-          <div class="price-stat struck">
-            <span class="big mono">$$$ / token</span>
-            <small>Unpredictable build burn</small>
+  <!-- Panel 4: Share inside Slack -->
+  <div class="story-band">
+    <section class="story-panel t-mint" aria-label="Share inside Slack">
+      <div class="story-copy">
+        <h2>Drop it in Slack.<br/>It feels built for Slack.</h2>
+        <p>An app people have to bookmark gets forgotten. Paste any Sharable link into a channel and it unfurls natively with live details and action buttons—right alongside Slack Lists and Slackbot.</p>
+        <ul class="story-points">
+          <li>Automatic rich record unfurls with live status and fields</li>
+          <li>Approve, assign, or update records without leaving the thread</li>
+          <li>Syncs cleanly with Slack Lists and works right inside Slackbot</li>
+        </ul>
+      </div>
+
+      <div class="story-visual" aria-label="Slack native unfurl and Slackbot preview">
+        <div class="slack-mock">
+          <div class="slack-chan mono">#ops-approvals</div>
+          <div class="slack-thread">
+            <div class="slack-unfurl">
+              <strong>Q3 Vendor &middot; Acme Corp</strong>
+              <small>$14,200 &middot; Submitted by Maya &middot; Ready for sign-off</small>
+              <div class="slack-btns">
+                <span class="slack-btn go">Approve</span>
+                <span class="slack-btn">Assign</span>
+                <span class="slack-btn">Open app</span>
+              </div>
+            </div>
+            <div class="slack-msg">
+              <div>
+                <strong>Slackbot</strong><span class="slack-bot-badge">APP</span>
+                <div style="color:var(--secondary);margin-top:2px">Updated in <strong>Vendor Approvals</strong> &amp; synced to Slack List.</div>
+              </div>
+            </div>
           </div>
-          <div class="price-stat win">
-            <span class="big">Fixed TCO</span>
-            <small>Payments, SMS, email &amp; store</small>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Panel 5: Share with your AI agents -->
+  <div class="story-band">
+    <section class="story-panel flip t-gold" aria-label="Share with your AI agents">
+      <div class="story-copy">
+        <h2>Share your app with<br/>your AI agents, too.</h2>
+        <p>Every Sharable app is ready for the AI tools you already use. Share it with Claude, ChatGPT, Codex, or Gemini so your agent can look up records, prep updates, and help manage your work.</p>
+        <ul class="story-points">
+          <li>Build agentic apps both humans and AI assistants can operate together</li>
+          <li>Your agent understands every screen and field out of the box</li>
+          <li>Keep a human in the loop with one-click confirmation before key changes</li>
+        </ul>
+      </div>
+
+      <div class="story-visual" aria-label="AI agent operating a Sharable app">
+        <div class="ai-chips">
+          <span class="ai-chip" style="--d:0s">Claude</span>
+          <span class="ai-chip" style="--d:2s">ChatGPT</span>
+          <span class="ai-chip" style="--d:4s">Codex</span>
+          <span class="ai-chip" style="--d:6s">Gemini</span>
+        </div>
+        <div class="agent-bubble user">&ldquo;Flag any renewals under $50K that haven&rsquo;t been touched in 14 days and draft follow-ups.&rdquo;</div>
+        <div class="proposal-card">
+          <strong>Proposed update &middot; 4 accounts matched</strong>
+          <span style="color:var(--secondary)">Assign follow-up tasks in <em>Renewals Hub</em> and notify owners in Slack.</span>
+          <div class="proposal-foot">
+            <span class="mono" style="color:var(--mint);font-weight:700">&check; Ready to apply</span>
+            <span class="slack-btn go">Confirm</span>
           </div>
         </div>
-        <a class="accent-link" href="/pricing" style="margin-top:0">See pricing &rarr;</a>
-      </article>
+      </div>
+    </section>
+  </div>
+
+  <!-- Panel 6: Works on mobile automatically & App Store -->
+  <div class="story-band">
+    <section class="story-panel t-sky" aria-label="Native mobile and App Store">
+      <div class="story-copy">
+        <h2>Works on mobile<br/>automatically.</h2>
+        <p>Open your app on a phone and it already feels native—no separate mobile build required. Use it immediately on iOS and Android, or publish directly to the App Store when you want your own icon.</p>
+        <ul class="story-points">
+          <li>Mobile-ready screens from the moment you build</li>
+          <li>Instant native access on iOS and Android inside Sharable&rsquo;s mobile app</li>
+          <li>Turnkey App Store publishing under our account or your own brand</li>
+        </ul>
+      </div>
+
+      <div class="story-visual" aria-label="Mobile and App Store distribution preview">
+        <div class="phone-frame">
+          <div class="phone-notch"></div>
+          <div class="visual-bar" style="font-size:0.74rem">
+            <span>Field Check-In</span>
+            <span class="pill pill-good">Live</span>
+          </div>
+          <div class="phone-row"><span>Instant mobile container</span><span class="phone-badge">Day one</span></div>
+          <div class="phone-row"><span>Managed App Store</span><span class="phone-badge">Flat fee</span></div>
+          <div class="phone-row"><span>White-label App Store</span><span class="phone-badge">Your brand</span></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Panel 7: Powered by your existing business data -->
+  <div class="story-band">
+    <section class="story-panel flip t-plum" aria-label="Connect your existing business data">
+      <div class="story-copy">
+        <h2>Built on the data your<br/>business already runs on.</h2>
+        <p>Turn Salesforce into a focused micro-app for your team. Build a live dashboard on top of Google Sheets, Airtable, Snowflake, Stripe, or Shopify—so your new app works with your real business data.</p>
+        <ul class="story-points">
+          <li>Live and synced connections that stay up to date automatically</li>
+          <li>Edit records in Sharable and write changes straight back when needed</li>
+          <li>Combine multiple tools into one clean home—no manual CSV exports</li>
+        </ul>
+      </div>
+
+      <div class="story-visual" aria-label="Connected business data flowing into a Sharable app">
+        <div class="data-hub">
+          <div class="source-stack">
+            <div class="source-pill"><span>Salesforce</span><span class="swatch-dot" style="background:var(--sky)"></span></div>
+            <div class="source-pill"><span>Google Sheets</span><span class="swatch-dot" style="background:var(--mint)"></span></div>
+            <div class="source-pill"><span>Airtable</span><span class="swatch-dot" style="background:var(--marigold)"></span></div>
+            <div class="source-pill"><span>Stripe &amp; Shopify</span><span class="swatch-dot" style="background:var(--crimson)"></span></div>
+          </div>
+          <div class="m-arrow" aria-hidden="true">&rarr;</div>
+          <div class="app-win">
+            <div class="app-chrome">
+              <span class="app-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="mono">live-ops.app</span>
+            </div>
+            <div class="app-body">
+              <div class="mini-row"><strong>Renewal Health</strong><span class="pill pill-good">Synced</span></div>
+              <div class="mini-row"><strong>Acme Corp</strong><span>$48K &middot; Active</span></div>
+              <div class="mini-row"><strong>Northwind</strong><span>$32K &middot; Due Fri</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Quiet Confidence Strip -->
+  <section class="beat">
+    <div class="container">
+      <div class="beat-head">
+        <h2>Built so you can share<br/>with confidence.</h2>
+        <div class="beat-sub">
+          <p>Curious how it all works under the hood—or checking which tools connect? Explore at your own pace.</p>
+          <div class="link-row">
+            <a class="accent-link" href="/product">How Sharable works &rarr;</a>
+            <a class="accent-link" href="/integrations">Browse integrations &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="confidence-strip">
+        <div class="conf-item">
+          <strong>Looks great automatically</strong>
+          <span>Best practices built in from draft one, easy to customize anytime.</span>
+        </div>
+        <div class="conf-item">
+          <strong>No maintenance headache</strong>
+          <span>Built on maintained blocks that stay sharp without babysitting.</span>
+        </div>
+        <div class="conf-item">
+          <strong>Your data stays safe</strong>
+          <span>Built-in permissions and data protection keep private info private.</span>
+        </div>
+        <div class="conf-item">
+          <strong>Clear, predictable cost</strong>
+          <span>Build freely with straightforward pricing and zero token surprises.</span>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -291,7 +522,7 @@
       <div class="cta-actions">
         <a href="https://app.sharable.work/sign-up" class="btn btn-light btn-lg auth-out">Start building free</a>
         <a href="https://app.sharable.work/" class="btn btn-light btn-lg auth-in">Open workspace &rarr;</a>
-        <a href="/architecture" class="btn btn-ghost-light btn-lg">Inspect the architecture</a>
+        <a href="/product" class="btn btn-ghost-light btn-lg">See how it works</a>
       </div>
     </div>
   </section>
@@ -310,22 +541,29 @@
     <div class="footer-cols">
       <div class="footer-col">
         <h3>Product</h3>
-        <a href="/publish">Publish everywhere</a>
-        <a href="/architecture">Architecture</a>
-        <a href="/security">Security &amp; IT</a>
+        <a href="/product">How it works</a>
+        <a href="/integrations">Integrations</a>
         <a href="/pricing">Pricing</a>
+        <a href="https://app.sharable.work/sign-up">Start free</a>
+      </div>
+      <div class="footer-col">
+        <h3>Platform &amp; IT</h3>
+        <a href="/platform">Platform &amp; Developers</a>
+        <a href="/security">Security &amp; IT</a>
+        <a href="/platform#open-source">Open-source core</a>
+      </div>
+      <div class="footer-col">
+        <h3>Compare</h3>
+        <a href="/compare/lovable">Sharable vs. Lovable</a>
+        <a href="/compare/base44">Sharable vs. Base44</a>
+        <a href="/compare/v0">Sharable vs. v0</a>
+        <a href="/compare">All comparisons</a>
       </div>
       <div class="footer-col">
         <h3>Documentation</h3>
         <a href="/docs/guides">Guides</a>
         <a href="/docs/reference">Feature Reference</a>
         <a href="/docs/api">API &amp; Developers</a>
-        <a href="/docs">All docs</a>
-      </div>
-      <div class="footer-col">
-        <h3>Get building</h3>
-        <a href="https://app.sharable.work/sign-up">Start free</a>
-        <a href="https://app.sharable.work/sign-in">Log in</a>
         <a href="/llms.txt">llms.txt</a>
       </div>
     </div>
@@ -336,6 +574,6 @@
   </div>
 </footer>
 <!-- /@partial:footer -->
-<script defer src="/js/site.js?v=bc0ca38c"></script>
+<script defer src="/js/site.js?v=55937cb4"></script>
 </body>
 </html>

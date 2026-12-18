@@ -83,6 +83,24 @@
     });
   }
 
+  // ---- Integrations category filter (/integrations)
+  var filterTabs = document.querySelectorAll('[data-int-filter]');
+  var intCards = document.querySelectorAll('[data-int-cat]');
+  if (filterTabs.length && intCards.length) {
+    filterTabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        var cat = tab.getAttribute('data-int-filter');
+        filterTabs.forEach(function (t) {
+          t.setAttribute('aria-pressed', t === tab ? 'true' : 'false');
+        });
+        intCards.forEach(function (card) {
+          var cats = (card.getAttribute('data-int-cat') || '').split(/\s+/);
+          card.hidden = cat !== 'all' && cats.indexOf(cat) === -1;
+        });
+      });
+    });
+  }
+
   // ---- Hero PromptInput (mirrors sharablework/platform packages/web/src/Landing.tsx)
   var form = document.getElementById('heroPromptForm');
   var input = document.getElementById('heroPromptInput');
@@ -206,6 +224,27 @@
       below.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
     });
   }
+
+  // Example app cards on homepage: fill hero prompt & scroll up smoothly
+  var exampleBtns = document.querySelectorAll('[data-use-prompt]');
+  exampleBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var text = btn.getAttribute('data-use-prompt');
+      if (!text) return;
+      input.value = text;
+      resize();
+      updateControls();
+      if (timer) {
+        clearTimeout(timer);
+        timer = null;
+      }
+      var hero = document.querySelector('.hero-shell');
+      if (hero) {
+        hero.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+      }
+      setTimeout(function () { input.focus(); }, reduced ? 0 : 350);
+    });
+  });
 
   resize();
   updateControls();

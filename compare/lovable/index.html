@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- @partial:head-start -->
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('sharable-theme');
+    if (t !== 'light' && t !== 'dark') {
+      t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+    if (/(?:^|;\s*)sharable_authed=1(?:;|$)/.test(document.cookie)) {
+      document.documentElement.setAttribute('data-authed', 'true');
+    }
+  } catch (e) {
+    document.documentElement.setAttribute('data-theme', 'light');
+  }
+})();
+</script>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<!-- /@partial:head-start -->
+<!-- @meta -->
+<title>Sharable vs. Lovable — Sharable</title>
+<link rel="canonical" href="https://sharable.work/compare/lovable"/>
+<meta name="description" content="Moving past vibe-coded prototypes: reusable building blocks, built-in data governance, native Slack &amp; App Store sharing, and zero token anxiety vs. Lovable."/>
+<meta property="og:site_name" content="Sharable"/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://sharable.work/compare/lovable"/>
+<meta property="og:title" content="Sharable vs. Lovable — Sharable"/>
+<meta property="og:description" content="Moving past vibe-coded prototypes: reusable building blocks, built-in data governance, native Slack &amp; App Store sharing, and zero token anxiety vs. Lovable."/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Sharable vs. Lovable — Sharable"/>
+<meta name="twitter:description" content="Moving past vibe-coded prototypes: reusable building blocks, built-in data governance, native Slack &amp; App Store sharing, and zero token anxiety vs. Lovable."/>
+<!-- /@meta -->
+<!-- @partial:head-common -->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<meta name="theme-color" content="#faf7f5" media="(prefers-color-scheme: light)"/>
+<meta name="theme-color" content="#160c1a" media="(prefers-color-scheme: dark)"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/css/site.css?v=5e3e9ed4"/>
+<!-- /@partial:head-common -->
+</head>
+<body>
+<!-- @partial:header -->
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="/" class="brand-link" aria-label="Sharable home">
+      <img class="brand-logo brand-logo-light" src="/images/sharable-lockup-light.svg" alt="Sharable" height="28" width="128"/>
+      <img class="brand-logo brand-logo-dark" src="/images/sharable-lockup-dark.svg" alt="Sharable" height="28" width="128"/>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="/product">Product</a>
+      <a href="/platform">Platform</a>
+      <a href="/integrations">Integrations</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/docs">Docs</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle light or dark mode">
+        <svg class="ic-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="ic-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M2.5 12h2.2M19.3 12h2.2M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56"/></svg>
+      </button>
+      <a href="https://app.sharable.work/sign-in" class="btn btn-default auth-out">Log in</a>
+      <a href="https://app.sharable.work/sign-up" class="btn btn-primary auth-out">Get started</a>
+      <a href="https://app.sharable.work/" class="btn btn-primary auth-in">Open workspace <span aria-hidden="true">&rarr;</span></a>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="drawer" id="mobileDrawer" hidden>
+  <div class="drawer-panel" role="dialog" aria-label="Navigation menu">
+    <nav class="drawer-nav" aria-label="Mobile navigation">
+      <a href="/product">Product</a>
+      <a href="/platform">Platform</a>
+      <a href="/integrations">Integrations</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/docs">Docs</a>
+    </nav>
+    <div class="drawer-actions">
+      <a href="https://app.sharable.work/sign-in" class="btn btn-default auth-out">Log in</a>
+      <a href="https://app.sharable.work/sign-up" class="btn btn-primary auth-out">Get started</a>
+      <a href="https://app.sharable.work/" class="btn btn-primary auth-in">Open workspace &rarr;</a>
+    </div>
+  </div>
+</div>
+<!-- /@partial:header -->
+
+<main id="main">
+  <div class="sub-hero-wrap">
+    <section class="sub-hero t-sunset">
+      <h1>Lovable builds demos.<br/>Sharable builds Monday morning.</h1>
+      <p>Lovable makes it fun to generate a quick prototype. When your team actually needs to use it every week—and IT asks where the data goes—a 40,000-line pile of generated code turns into a headache. Sharable is built for real, sharable team software.</p>
+      <div class="sub-hero-actions">
+        <a href="https://app.sharable.work/sign-up" class="btn btn-primary btn-lg auth-out">Try Sharable free</a>
+        <a href="https://app.sharable.work/" class="btn btn-primary btn-lg auth-in">Open workspace &rarr;</a>
+        <a href="/security#scanner" class="btn btn-default btn-lg">Scan an existing Lovable app &rarr;</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- Mystery code vs. Building blocks visual -->
+  <section class="beat">
+    <div class="container">
+      <div class="beat-head">
+        <h2>Code is great. Mystery code<br/>for a team tracker? Less great.</h2>
+        <div class="beat-sub">
+          <p>Instead of asking an LLM to rewrite thousands of lines every time you tweak a screen, Sharable assembles maintained, self-documenting building blocks.</p>
+        </div>
+      </div>
+
+      <div class="contrast-stage">
+        <div class="vs-card vs-bad" aria-label="Typical generated prototype output">
+          <div class="vs-top">
+            <span class="vs-title">Vibe-coded prototype</span>
+            <span class="pill pill-bad">42,810 lines</span>
+          </div>
+          <div class="code-mess mono">
+            <div class="code-line">src/components/TableFinalV3_fix.tsx</div>
+            <div class="code-line err" style="--d:0s">ERR: CORS blocked on Salesforce webhook</div>
+            <div class="code-line">src/hooks/useAuthHack.ts // TODO fix</div>
+            <div class="code-line err" style="--d:1.2s">WARN: SSN column exposed on public route</div>
+            <div class="code-line">package.json (194 packages, 11 outdated)</div>
+          </div>
+          <div class="vs-foot">
+            <span>Breaks when iterated</span>
+            <span>&middot;</span>
+            <span>IT blocks it</span>
+            <span>&middot;</span>
+            <span>Tokens burn on fixes</span>
+          </div>
+        </div>
+
+        <div class="vs-card vs-good" aria-label="Sharable reusable building blocks">
+          <div class="vs-top">
+            <span class="vs-title">Sharable building blocks</span>
+            <span class="pill pill-good">Auto-upgraded &middot; YAML</span>
+          </div>
+          <div class="petal-blocks">
+            <div class="p-block c-marigold" style="--d:0s">
+              <strong>Connected Data</strong>
+              <span>Live Salesforce, Sheets &amp; Airtable</span>
+            </div>
+            <div class="p-block c-crimson" style="--d:1.2s">
+              <strong>Workflows</strong>
+              <span>Approvals, alerts &amp; checks</span>
+            </div>
+            <div class="p-block c-sky" style="--d:2.4s">
+              <strong>Polished UI</strong>
+              <span>Web, mobile &amp; Slack ready</span>
+            </div>
+            <div class="p-block c-mint" style="--d:3.6s">
+              <strong>Governance</strong>
+              <span>Automatic PII masking &amp; lineage</span>
+            </div>
+            <div class="p-block c-plum wide" style="--d:4.8s">
+              <div>
+                <strong>MCP &amp; Self-Documenting Spec</strong>
+                <span>Readable by humans, IT, and every AI agent</span>
+              </div>
+              <span class="p-check">Ready</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Side-by-side comparison table -->
+  <section class="beat" style="padding-top:0">
+    <div class="container">
+      <div class="beat-head">
+        <h2>Side-by-side comparison.</h2>
+        <div class="beat-sub">
+          <p>Where Lovable focuses on generating code, Sharable focuses on apps your whole company can trust and share.</p>
+        </div>
+      </div>
+
+      <div class="cmp-wrap">
+        <table class="cmp-table">
+          <thead>
+            <tr>
+              <th>Dimension</th>
+              <th>Lovable</th>
+              <th class="col-sharable">Sharable</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Under the hood</td>
+              <td>Generates thousands of lines of custom React/Supabase code you have to debug when changes collide.</td>
+              <td class="col-sharable">Reusable, platform-maintained building blocks backed by clean open-standard YAML (plus custom code blocks when needed).</td>
+            </tr>
+            <tr>
+              <td>Pricing &amp; iteration</td>
+              <td>Credit / token burn every time you adjust a layout, fix a bug, or experiment with a screen.</td>
+              <td class="col-sharable">Zero token math—iterate freely inside Sharable or with your own LLM and pay fixed rates for built-in services.</td>
+            </tr>
+            <tr>
+              <td>Security &amp; IT approval</td>
+              <td>Easy to misconfigure Supabase RLS policies or expose fields; hard for IT to audit generated code.</td>
+              <td class="col-sharable">Dedicated data governance layer: encrypted credential vault, automatic PII classification &amp; masking, SSO/SCIM, and 3D Inspect.</td>
+            </tr>
+            <tr>
+              <td>Slack &amp; Mobile</td>
+              <td>Web URL by default; Slack unfurls and native App Store publishing require custom engineering.</td>
+              <td class="col-sharable">Native Slack unfurls, actions, and Slack Lists out of the box—plus 3 clear paths to native mobile &amp; App Store distribution.</td>
+            </tr>
+            <tr>
+              <td>AI Agents (MCP)</td>
+              <td>AI writes code during build; published apps aren&rsquo;t agent-operable out of the box.</td>
+              <td class="col-sharable">BYO-LLM to build + every published app ships with a governed App MCP server and human Confirmation Proposals.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pain-point callouts -->
+  <section class="beat" style="padding-top:0">
+    <div class="container bento-two">
+      <article class="bento-tile bento-warm">
+        <div>
+          <h3>Zero token anxiety when tweaking an app.</h3>
+          <p>Moving a column or polishing a view shouldn&rsquo;t drain your monthly credits. Build freely in Design Mode or from Claude, ChatGPT, Codex, or Gemini—and know your bill before it arrives.</p>
+        </div>
+        <div class="token-contrast">
+          <div class="price-stat struck">
+            <span class="big mono">Credit burn</span>
+            <small>Paying per prompt to fix regressions</small>
+          </div>
+          <div class="price-stat win">
+            <span class="big">Fixed TCO</span>
+            <small>Clear, predictable service rates</small>
+          </div>
+        </div>
+      </article>
+
+      <article class="bento-tile bento-sky">
+        <div>
+          <h3>Have Lovable apps already running at work?</h3>
+          <p>Run Sharable&rsquo;s security scanner to inspect existing Lovable prototypes for exposed routes, missing access rules, and maintenance risk—then rebuild cleanly on governed blocks.</p>
+        </div>
+        <div class="mask-demo">
+          <div class="mask-row"><span>Exposed route &amp; PII check</span><span class="pill pill-good">Automated report</span></div>
+          <div class="mask-row"><span>Governance &amp; SSO ready</span><span class="pill pill-sky">Day one on Sharable</span></div>
+        </div>
+        <a class="accent-link" href="/security#scanner" style="margin-top:0">Try the IT app scanner &rarr;</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="cta-card">
+      <h2>Keep the speed. Skip the code sprawl.</h2>
+      <p>Build your next team app on Sharable and share it in Slack five minutes later.</p>
+      <div class="cta-actions">
+        <a href="https://app.sharable.work/sign-up" class="btn btn-light btn-lg auth-out">Start building free</a>
+        <a href="https://app.sharable.work/" class="btn btn-light btn-lg auth-in">Open workspace &rarr;</a>
+        <a href="/compare" class="btn btn-ghost-light btn-lg">Other comparisons</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- @partial:footer -->
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a href="/" class="brand-link" aria-label="Sharable home">
+        <img class="brand-logo brand-logo-light" src="/images/sharable-lockup-light.svg" alt="Sharable" height="24" width="110"/>
+        <img class="brand-logo brand-logo-dark" src="/images/sharable-lockup-dark.svg" alt="Sharable" height="24" width="110"/>
+      </a>
+      <p class="footer-tagline">Your work, sharable.</p>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h3>Product</h3>
+        <a href="/product">How it works</a>
+        <a href="/integrations">Integrations</a>
+        <a href="/pricing">Pricing</a>
+        <a href="https://app.sharable.work/sign-up">Start free</a>
+      </div>
+      <div class="footer-col">
+        <h3>Platform &amp; IT</h3>
+        <a href="/platform">Platform &amp; Developers</a>
+        <a href="/security">Security &amp; IT</a>
+        <a href="/platform#open-source">Open-source core</a>
+      </div>
+      <div class="footer-col">
+        <h3>Compare</h3>
+        <a href="/compare/lovable" aria-current="page">Sharable vs. Lovable</a>
+        <a href="/compare/base44">Sharable vs. Base44</a>
+        <a href="/compare/v0">Sharable vs. v0</a>
+        <a href="/compare" aria-current="page">All comparisons</a>
+      </div>
+      <div class="footer-col">
+        <h3>Documentation</h3>
+        <a href="/docs/guides">Guides</a>
+        <a href="/docs/reference">Feature Reference</a>
+        <a href="/docs/api">API &amp; Developers</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>&copy; 2026 Sharable</span>
+    <span>sharable.work</span>
+  </div>
+</footer>
+<!-- /@partial:footer -->
+<script defer src="/js/site.js?v=55937cb4"></script>
+</body>
+</html>
