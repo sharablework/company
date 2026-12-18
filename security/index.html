@@ -24,15 +24,15 @@
 <!-- @meta -->
 <title>Security &amp; IT — Sharable</title>
 <link rel="canonical" href="https://sharable.work/security"/>
-<meta name="description" content="Guardrails without bottlenecks: policy-based sharing, enforced connectivity, full data lineage, local runtime agent, and an open-source core."/>
+<meta name="description" content="Give business teams an app builder IT can approve: shared building blocks (no mystery code), SSO &amp; SCIM, policy-based publishing, lineage &amp; 3D Inspect, self-hosting, and Lovable-app risk scanning."/>
 <meta property="og:site_name" content="Sharable"/>
 <meta property="og:type" content="website"/>
 <meta property="og:url" content="https://sharable.work/security"/>
 <meta property="og:title" content="Security &amp; IT — Sharable"/>
-<meta property="og:description" content="Guardrails without bottlenecks: policy-based sharing, enforced connectivity, full data lineage, local runtime agent, and an open-source core."/>
+<meta property="og:description" content="Give business teams an app builder IT can approve: shared building blocks (no mystery code), SSO &amp; SCIM, policy-based publishing, lineage &amp; 3D Inspect, self-hosting, and Lovable-app risk scanning."/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Security &amp; IT — Sharable"/>
-<meta name="twitter:description" content="Guardrails without bottlenecks: policy-based sharing, enforced connectivity, full data lineage, local runtime agent, and an open-source core."/>
+<meta name="twitter:description" content="Give business teams an app builder IT can approve: shared building blocks (no mystery code), SSO &amp; SCIM, policy-based publishing, lineage &amp; 3D Inspect, self-hosting, and Lovable-app risk scanning."/>
 <!-- /@meta -->
 <!-- @partial:head-common -->
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
@@ -41,7 +41,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="/css/site.css?v=014a3681"/>
+<link rel="stylesheet" href="/css/site.css?v=5e3e9ed4"/>
 <!-- /@partial:head-common -->
 </head>
 <body>
@@ -53,9 +53,9 @@
       <img class="brand-logo brand-logo-dark" src="/images/sharable-lockup-dark.svg" alt="Sharable" height="28" width="128"/>
     </a>
     <nav class="nav-links" aria-label="Primary">
-      <a href="/publish">Publish</a>
-      <a href="/architecture">Architecture</a>
-      <a href="/security" aria-current="page">Security</a>
+      <a href="/product">Product</a>
+      <a href="/platform">Platform</a>
+      <a href="/integrations">Integrations</a>
       <a href="/pricing">Pricing</a>
       <a href="/docs">Docs</a>
     </nav>
@@ -76,9 +76,9 @@
 <div class="drawer" id="mobileDrawer" hidden>
   <div class="drawer-panel" role="dialog" aria-label="Navigation menu">
     <nav class="drawer-nav" aria-label="Mobile navigation">
-      <a href="/publish">Publish</a>
-      <a href="/architecture">Architecture</a>
-      <a href="/security" aria-current="page">Security</a>
+      <a href="/product">Product</a>
+      <a href="/platform">Platform</a>
+      <a href="/integrations">Integrations</a>
       <a href="/pricing">Pricing</a>
       <a href="/docs">Docs</a>
     </nav>
@@ -95,60 +95,112 @@
   <div class="sub-hero-wrap">
     <section class="sub-hero t-sky">
       <h1>Built for business teams.<br/>Designed to make IT smile.</h1>
-      <p>Turn shadow AI tools into governed software. IT sets the guardrails once—and teams keep shipping without bottlenecks.</p>
+      <p>Give your organization an AI app builder you can actually sign off on. Business users ship on shared, governed building blocks—never mountains of unmaintainable code—while IT controls identity, policies, monitoring, and cost.</p>
+      <div class="sub-hero-actions">
+        <a href="https://app.sharable.work/sign-up" class="btn btn-primary btn-lg auth-out">Create a workspace</a>
+        <a href="https://app.sharable.work/" class="btn btn-primary btn-lg auth-in">Open workspace &rarr;</a>
+        <a href="#scanner" class="btn btn-default btn-lg">Scan existing Lovable apps &rarr;</a>
+      </div>
     </section>
   </div>
 
+  <!-- Core IT contrast: No mountains of mystery code + Policy-based sharing -->
   <section class="beat">
     <div class="container bento-two">
       <article class="bento-tile bento-sky">
         <div>
-          <h3>Policy-based sharing (never blocked).</h3>
-          <p>Mark PII or financial fields internal-only. External links automatically mask sensitive values while keeping the app live.</p>
+          <h3>Policy-based publishing—guardrails without bottlenecks.</h3>
+          <p>Restrict external publishing and classify sensitive fields once across your workspace. Sharable enforces audience caps and automatic masking so teams keep shipping safely without waiting in a ticket queue.</p>
         </div>
         <div class="mask-demo">
-          <div class="mask-row"><span>Internal view</span><span class="mono">84-2910482</span></div>
-          <div class="mask-row"><span>External share</span><span class="mask-val secret mono">&bull;&bull;-&bull;&bull;&bull;&bull;&bull;&bull;&bull;</span></div>
+          <div class="mask-row"><span>Internal workspace view</span><span class="mono">84-2910482</span></div>
+          <div class="mask-row"><span>External guest share</span><span class="mask-val secret mono">&bull;&bull;-&bull;&bull;&bull;&bull;&bull;&bull;&bull; &middot; Masked</span></div>
+          <div class="mask-row"><span>Restricted PII fields</span><span class="pill pill-good">Capped to named users</span></div>
         </div>
       </article>
 
       <article class="bento-tile bento-warm">
         <div>
-          <h3>Enforced connectivity &amp; lineage.</h3>
-          <p>No rogue direct HTTP calls hidden in AI-generated code. Every connector is declared, audited, and tracked from source to screen.</p>
+          <h3>Shared building blocks, not mountains of mystery code.</h3>
+          <p>Business teams aren&rsquo;t generating 40,000-line shadow-IT codebases with hidden HTTP calls. Every app is built from reusable, centrally maintained primitives with declared connectors and open-standard YAML.</p>
         </div>
         <div class="mask-demo">
-          <div class="mask-row"><span>Approved connectors</span><span class="pill pill-good">Enforced</span></div>
-          <div class="mask-row"><span>Data lineage</span><span class="pill pill-sky">Tracked end-to-end</span></div>
+          <div class="mask-row"><span>Approved connectors</span><span class="pill pill-good">Enforced host allowlist</span></div>
+          <div class="mask-row"><span>Shared Workspace Library</span><span class="pill pill-sky">Versioned &amp; reusable</span></div>
+          <div class="mask-row"><span>Token count surprises</span><span class="pill pill-gold">Eliminated &middot; Fixed TCO</span></div>
         </div>
       </article>
     </div>
   </section>
 
+  <!-- 3-up IT pillars -->
   <section class="beat" style="padding-top:0">
     <div class="container tier-grid">
-      <article class="tier-card" style="--bar:var(--mint)">
-        <h3>Local runtime agent</h3>
-        <p>Lightweight WebSocket agent connects behind-the-firewall files and on-prem databases without opening inbound ports.</p>
-      </article>
       <article class="tier-card" style="--bar:var(--berry)">
-        <h3>Enterprise SSO &amp; SCIM</h3>
-        <p>OIDC and SAML single sign-on, workspace domain verification, and automated SCIM provisioning built in.</p>
+        <h3>Enterprise SSO &amp; SCIM 2.0</h3>
+        <p>Enforce SAML 2.0 or OIDC single sign-on, verify company domains, and automate user provisioning and instant offboarding via SCIM 2.0.</p>
+        <a class="accent-link" href="/docs/reference#sso-scim">SSO &amp; SCIM docs &rarr;</a>
       </article>
+
+      <article class="tier-card" style="--bar:var(--mint)">
+        <h3>Monitoring, lineage &amp; 3D Inspect</h3>
+        <p>Every read, write, and AI action is logged. Trace any column back to its source, export plain-English <code>TRANSPARENCY.md</code> reports, and inspect live execution in 3D Inspect.</p>
+        <a class="accent-link" href="/docs/guides/governance-and-inspect">Governance guide &rarr;</a>
+      </article>
+
       <article class="tier-card" style="--bar:var(--sky)">
-        <h3>Open-source transparency</h3>
-        <p>Inspect the open-standard YAML definitions, run on our hosted cloud, or self-host the core engine for your company.</p>
+        <h3>Open-source &amp; behind-the-firewall</h3>
+        <p>Inspect the source code, run internal security reviews, self-host the core engine locally, or bridge on-prem databases with our outbound WebSocket Local Runtime Agent.</p>
+        <a class="accent-link" href="/platform#open-source">Inspect architecture &rarr;</a>
       </article>
     </div>
   </section>
 
+  <!-- Lovable App Risk Scanner for IT -->
+  <div class="story-band" id="scanner">
+    <section class="story-panel t-plum" aria-label="Lovable app security scanner for IT leaders">
+      <div class="story-copy">
+        <h2>Already have teams building on Lovable? Scan their apps first.</h2>
+        <p>Give IT visibility before shadow prototypes become incidents. Sharable&rsquo;s app scanner checks business-built Lovable apps for exposed data routes, hardcoded secrets, missing access controls, and maintenance risk—helping you build a clear internal business case.</p>
+        <ul class="story-points">
+          <li>Flags exposed PII columns, weak row-level policies, and unauthenticated endpoints</li>
+          <li>Quantifies code sprawl and outdated dependency risk in an executive-ready report</li>
+          <li>Maps a clean migration path onto governed Sharable building blocks</li>
+        </ul>
+        <div class="sub-hero-actions">
+          <a href="https://app.sharable.work/sign-up?intent=scanner" class="btn btn-primary btn-lg">Run an app security scan</a>
+          <a href="/compare/lovable" class="btn btn-default btn-lg">Sharable vs. Lovable &rarr;</a>
+        </div>
+      </div>
+
+      <div class="story-visual" aria-label="Sample Lovable app security scan report">
+        <div class="visual-bar">
+          <span class="mono">scan-report · team-tracker-app</span>
+          <span class="pill pill-bad">4 risks found</span>
+        </div>
+        <div class="code-mess mono">
+          <div class="code-line err" style="--d:0s">HIGH: Public route returns customer email &amp; phone rows</div>
+          <div class="code-line err" style="--d:1.2s">HIGH: Missing RLS policy on invoices table</div>
+          <div class="code-line">MED:  38,420 generated lines across 142 files (0 owners)</div>
+          <div class="code-line">MED:  Direct client fetch to unapproved third-party host</div>
+        </div>
+        <div class="mask-row">
+          <span>Recommended action</span>
+          <span class="pill pill-good">Rebuild on 4 governed blocks</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Closing CTA -->
   <section class="cta-band">
     <div class="cta-card">
       <h2>Give your teams a builder IT can actually say yes to.</h2>
-      <p>Start on our secure cloud or self-host behind your firewall.</p>
+      <p>Start on our secure cloud, review our open-source core, or run a scan on existing team prototypes.</p>
       <div class="cta-actions">
         <a href="https://app.sharable.work/sign-up" class="btn btn-light btn-lg auth-out">Create a workspace</a>
         <a href="https://app.sharable.work/" class="btn btn-light btn-lg auth-in">Open workspace &rarr;</a>
+        <a href="/platform" class="btn btn-ghost-light btn-lg">Platform &amp; APIs</a>
       </div>
     </div>
   </section>
@@ -167,22 +219,29 @@
     <div class="footer-cols">
       <div class="footer-col">
         <h3>Product</h3>
-        <a href="/publish">Publish everywhere</a>
-        <a href="/architecture">Architecture</a>
-        <a href="/security" aria-current="page">Security &amp; IT</a>
+        <a href="/product">How it works</a>
+        <a href="/integrations">Integrations</a>
         <a href="/pricing">Pricing</a>
+        <a href="https://app.sharable.work/sign-up">Start free</a>
+      </div>
+      <div class="footer-col">
+        <h3>Platform &amp; IT</h3>
+        <a href="/platform">Platform &amp; Developers</a>
+        <a href="/security" aria-current="page">Security &amp; IT</a>
+        <a href="/platform#open-source">Open-source core</a>
+      </div>
+      <div class="footer-col">
+        <h3>Compare</h3>
+        <a href="/compare/lovable">Sharable vs. Lovable</a>
+        <a href="/compare/base44">Sharable vs. Base44</a>
+        <a href="/compare/v0">Sharable vs. v0</a>
+        <a href="/compare">All comparisons</a>
       </div>
       <div class="footer-col">
         <h3>Documentation</h3>
         <a href="/docs/guides">Guides</a>
         <a href="/docs/reference">Feature Reference</a>
         <a href="/docs/api">API &amp; Developers</a>
-        <a href="/docs">All docs</a>
-      </div>
-      <div class="footer-col">
-        <h3>Get building</h3>
-        <a href="https://app.sharable.work/sign-up">Start free</a>
-        <a href="https://app.sharable.work/sign-in">Log in</a>
         <a href="/llms.txt">llms.txt</a>
       </div>
     </div>
@@ -193,6 +252,6 @@
   </div>
 </footer>
 <!-- /@partial:footer -->
-<script defer src="/js/site.js?v=bc0ca38c"></script>
+<script defer src="/js/site.js?v=55937cb4"></script>
 </body>
 </html>

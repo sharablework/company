@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://sharable.work/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://sharable.work/architecture</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://sharable.work/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://sharable.work/compare</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://sharable.work/compare/base44</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://sharable.work/compare/lovable</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://sharable.work/compare/v0</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://sharable.work/docs</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://sharable.work/docs/api</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://sharable.work/docs/guides</loc><lastmod>2026-12-17</lastmod></url>
@@ -15,7 +18,9 @@
   <url><loc>https://sharable.work/docs/guides/library-and-reuse</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://sharable.work/docs/guides/sharing-and-roles</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://sharable.work/docs/reference</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://sharable.work/pricing</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://sharable.work/publish</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://sharable.work/security</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://sharable.work/integrations</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://sharable.work/platform</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://sharable.work/pricing</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://sharable.work/product</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://sharable.work/security</loc><lastmod>2026-12-18</lastmod></url>
 </urlset>

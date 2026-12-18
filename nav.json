@@ -3,16 +3,16 @@
   "app": "https://app.sharable.work",
   "nav": [
     {
-      "label": "Publish",
-      "href": "https://sharable.work/publish"
+      "label": "Product",
+      "href": "https://sharable.work/product"
     },
     {
-      "label": "Architecture",
-      "href": "https://sharable.work/architecture"
+      "label": "Platform",
+      "href": "https://sharable.work/platform"
     },
     {
-      "label": "Security",
-      "href": "https://sharable.work/security"
+      "label": "Integrations",
+      "href": "https://sharable.work/integrations"
     },
     {
       "label": "Pricing",

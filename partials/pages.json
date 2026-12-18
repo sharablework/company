@@ -2,37 +2,72 @@
   {
     "path": "/",
     "title": "Sharable — Build it. Share it.",
-    "description": "Build business apps that hold up on Monday morning—from reusable building blocks ready for Slack, native mobile, and AI agents via MCP.",
+    "description": "Build beautiful business apps, websites, and dashboards you can share with your team, inside Slack, on mobile, and with your AI agents.",
     "sitemap": true,
-    "lastmod": "2026-12-16"
+    "lastmod": "2026-12-18"
   },
   {
-    "path": "/publish",
-    "title": "Publish Everywhere — Sharable",
-    "description": "Share once and work everywhere: interactive Slack unfurls, web links, three paths to native iOS & Android App Store distribution, and MCP for AI agents.",
+    "path": "/product",
+    "title": "Product — Sharable",
+    "description": "See how Sharable builds automatically polished, secure, maintained apps from reusable building blocks—ready for web, Slack, mobile, App Store, and AI.",
     "sitemap": true,
-    "lastmod": "2026-12-16"
+    "lastmod": "2026-12-18"
   },
   {
-    "path": "/architecture",
-    "title": "Architecture — Sharable",
-    "description": "Reusable, self-documenting building blocks backed by open-standard YAML, automatic linked data, BYO-LLM via MCP, and Surround & Replace migrations.",
+    "path": "/platform",
+    "title": "Platform & Developers — Sharable",
+    "description": "Technical overview for developers and architects: governed REST & Admin APIs, Builder & App MCP servers, Connector & Extension SDKs, local behind-the-firewall runtime, and open-source YAML core.",
     "sitemap": true,
-    "lastmod": "2026-12-16"
+    "lastmod": "2026-12-18"
   },
   {
     "path": "/security",
     "title": "Security & IT — Sharable",
-    "description": "Guardrails without bottlenecks: policy-based sharing, enforced connectivity, full data lineage, local runtime agent, and an open-source core.",
+    "description": "Give business teams an app builder IT can approve: shared building blocks (no mystery code), SSO & SCIM, policy-based publishing, lineage & 3D Inspect, self-hosting, and Lovable-app risk scanning.",
     "sitemap": true,
-    "lastmod": "2026-12-16"
+    "lastmod": "2026-12-18"
+  },
+  {
+    "path": "/integrations",
+    "title": "Integrations — Sharable",
+    "description": "Connect Salesforce, Google Sheets, Airtable, Snowflake, Slack, Stripe, Shopify, AI assistants via MCP, and on-prem systems—or request a new integration.",
+    "sitemap": true,
+    "lastmod": "2026-12-18"
   },
   {
     "path": "/pricing",
     "title": "Pricing — Sharable",
     "description": "Zero token math. Build freely and pay clear, fixed rates only for built-in services and native App Store publishing tiers.",
     "sitemap": true,
-    "lastmod": "2026-12-16"
+    "lastmod": "2026-12-18"
+  },
+  {
+    "path": "/compare",
+    "title": "Compare Sharable — Sharable",
+    "description": "See how Sharable compares with Lovable, Base44, and v0 for building real, maintainable, sharable business apps.",
+    "sitemap": true,
+    "lastmod": "2026-12-18"
+  },
+  {
+    "path": "/compare/lovable",
+    "title": "Sharable vs. Lovable — Sharable",
+    "description": "Moving past vibe-coded prototypes: reusable building blocks, built-in data governance, native Slack & App Store sharing, and zero token anxiety vs. Lovable.",
+    "sitemap": true,
+    "lastmod": "2026-12-18"
+  },
+  {
+    "path": "/compare/base44",
+    "title": "Sharable vs. Base44 — Sharable",
+    "description": "Open-standard YAML, an inspectable open-source core, enterprise data governance, behind-the-firewall connectivity, and native MCP & Slack support vs. Base44.",
+    "sitemap": true,
+    "lastmod": "2026-12-18"
+  },
+  {
+    "path": "/compare/v0",
+    "title": "Sharable vs. v0 — Sharable",
+    "description": "Complete, governed operational apps non-technical teams can build and share across web, Slack, mobile, and AI—compared with frontend UI code generation in v0.",
+    "sitemap": true,
+    "lastmod": "2026-12-18"
   },
   {
     "path": "/docs",

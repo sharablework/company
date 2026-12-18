@@ -182,55 +182,63 @@ Use this filter on every headline, landing page section, email, and ad before it
 
 ---
 
-### Level 4: Persona-Specific Messaging Matrix
+### Level 4: Persona-Specific Messaging Matrix & Page Architecture
+
+Every page on `sharable.work` speaks to **one primary persona** so visitors never feel like the site is talking past them. Competitive framing ("vibe-coded demos", "40,000 lines of mystery code", token anxiety) lives on dedicated **Comparison (`/compare/*`)**, **Security & IT (`/security`)**, and **Pricing (`/pricing`)** pages—never as the Homepage lead.
+
+| Page | Primary Persona | Core Job of the Page |
+| :--- | :--- | :--- |
+| **`/` (Homepage)** | First-time business user (assume zero prior app-builder experience) | Create desire with concrete example apps, automatic polish, and dedicated panels showing how effortlessly apps share with teammates, Slack, AI agents, mobile, and live business data. Weave reliability, safety, and zero maintenance subtly—never lead with fear or competitors. |
+| **`/product`** | Curious / evaluative business user | Answer *"How can you make those claims?"* positively: built-in design best practices, reusable building blocks (plus custom code when needed), auto-maintenance, dedicated data governance layer, BYO-LLM & MCP, publishing tiers, and Surround & Replace. |
+| **`/platform`** | Developer / technical architect (shared by business user) | Answer *"How is it architected and extended?"*: REST & Admin APIs, Builder & App MCP servers, Declarative REST & TypeScript Connector/Extension SDKs, deployable behind-the-firewall Local Runtime Agent, open-standard YAML, and inspectable open-source core. |
+| **`/security`** | IT & Security leader | Answer *"Can we say yes safely?"*: no mountains of mystery code, secure by default, SSO & SCIM 2.0, policy-based publishing without bottlenecks, predictable cost with no token surprises, 3D Inspect & lineage, open-source code review / self-hosting, and the Lovable-app risk scanner. |
+| **`/integrations`** | Business user or ops lead checking stack fit | Show connected tools across CRM, data warehouses, commerce, messaging, AI assistants, and on-prem systems—plus continuous additions and a Sharable public form to request new integrations. |
+| **`/pricing`** | Ready-to-try builder, founder, or budget owner | Clear, predictable fixed service pricing with zero token math and turnkey App Store tiers. |
+| **`/compare/*`** | Existing Lovable, Base44, or v0 users (ads, search, referrals) | Dedicated campaign & comparison pages tailored to each tool's distinct pain points. |
 
 | Persona | Core Pain | Lead Hook | Proof Points to Highlight | Primary CTA |
 | :--- | :--- | :--- | :--- | :--- |
-| **Non-Technical Business Builder** | "I know the workflow we need, but I can't code—and AI prototypes break when I share them." | **Build real team apps without writing—or babysitting—code.** | Plain-English building, reusable blocks, instant Slack unfurls, auto-maintained UI, policy-safe sharing. | *Build your first app free* |
-| **SMB Ops Leader** | "Our data is split across Shopify, Stripe, email, and spreadsheets—and legacy tools cost a fortune." | **All your business data, one sharable app—without the enterprise price tag.** | Auto-linked data (emails, transcripts, tables), Shopify/Stripe/Airtable connectors, Surround & Replace migrations, local runtime agent. | *Connect your stack* |
-| **Aspiring Entrepreneur** | "I want to launch a real web and mobile app with payments and logins—without surprise token bills." | **Go from idea to web and App Store—with predictable costs from day one.** | Built-in payments/SMS/email/auth, 3-tier App Store publishing, no token charges, clean TCO. | *Launch your app* |
-| **IT & Security Leader** | "Business teams are shipping vibe-coded apps with zero governance, leaked PII, and unreadable code." | **Give your business teams an app builder you can actually sign off on.** | Connectivity-layer enforcement, data lineage, PII/sharing policies, self-documenting YAML, open-source self-host option. | *Inspect the architecture* |
+| **Non-Technical Business Builder** | "I want a great app my team will actually use—without spending weeks building or babysitting it." | **Build it. Share it.** | Concrete example apps, automatically beautiful design, instant web & Slack sharing, native mobile, AI-agent ready, live business data. | *Start building free* |
+| **SMB Ops Leader** | "Our data is split across Salesforce, Shopify, Stripe, Airtable, and spreadsheets—and legacy tools cost a fortune." | **All your business data, one sharable app—without the enterprise price tag.** | Live/synced connectors, auto-linked data, Surround & Replace migrations, local runtime agent. | *Browse integrations* |
+| **Aspiring Entrepreneur** | "I want to launch a real web and mobile app with payments and logins—without surprise token bills." | **Go from idea to web and App Store—with predictable costs from day one.** | Built-in payments/SMS/email/auth, 3-tier App Store publishing, no token charges, clean TCO. | *Start building free* |
+| **Developer / Architect** | "Business teams want fast apps, and we need clean APIs, SDKs, open standards, and behind-the-firewall connectivity." | **Open standards, governed APIs, and an extensible runtime.** | REST Data & Admin APIs, Builder & App MCP, Connector/Extension SDKs, Local Runtime Agent, YAML spec, open-source core. | *Explore API docs* |
+| **IT & Security Leader** | "Business teams are shipping vibe-coded apps with zero governance, leaked PII, and unreadable code." | **Give your business teams an app builder you can actually sign off on.** | Shared building blocks (no mystery code), SSO/SCIM, policy-based publishing, lineage & 3D Inspect, open-source self-host, Lovable-app scanner. | *Inspect security & IT* |
 
 ---
 
 ### Level 5: Website Copy Blueprint (Homepage)
 
-Use this directly as the wireframe copy for `sharable.work`:
+The Homepage speaks directly to a **first-time business user** who heard about Sharable and wants to try it. Assume they have never built an app before and may never have used Lovable, Base44, or v0. Focus on **what makes Sharable amazing**, not what makes competitors bad.
 
 #### 1. Hero Section
-* **Eyebrow:** `SHARABLE.WORK`
-* **Headline:** **Build business apps you can actually share.**
-* **Subheadline:** Skip the fragile piles of AI code. Sharable builds secure, maintainable apps from reusable blocks—ready out of the box for Slack, mobile, and your favorite AI agents.
-* **Primary CTA:** `Start building free`
-* **Secondary CTA:** `Explore the open-source engine`
-* **Micro-trust strip:** *No coding required · MCP & Slack ready · No token fees*
+* **Headline:** **Build it. Share it.**
+* **Subheadline:** Build apps, websites, and dashboards your team will love.
+* **Interactive Prompt Box:** Immediate call to action with cycling plain-English app ideas (`Tab` to accept, `Enter` to start building on `app.sharable.work`).
 
-#### 2. Problem / Reframe Section
-* **Headline:** **Demos are easy. Monday morning is hard.**
-* **Body:** Most AI app builders hand you thousands of lines of code and step back. The moment your team starts using it—or IT asks where the data goes—it falls apart. Sharable takes the opposite path: structured, well-designed building blocks that stay documented, secure, and automatically upgraded as your business grows.
+#### 2. What You Can Build (Example Apps Showcase)
+* **Headline:** **Apps your team will actually open.**
+* **Body:** Start from a sentence and get a real working app—dashboards, client portals, booking flows, trackers, and approval hubs tailored to how your team works.
+* **Visuals:** 5–6 realistic, pure HTML/CSS/SVG app previews (Salesforce pipeline dashboard, client booking & reminders, expense & request approvals, branded customer portal, vendor & inventory tracker) with one-click prompt launch.
 
-#### 3. Core Capabilities (4-Up Grid)
-* **Slack-ready out of the gate:** Share a link and get clean record previews, interactive views, and Slack Lists support—zero extra plumbing.
-* **Agent-aware via MCP:** Build from Claude, ChatGPT, Codex, or Gemini—and let your AI agents safely operate every app you create.
-* **Web to App Store, your way:** Run natively in our pre-approved mobile container today, or let us handle App Store publishing under our name or yours for a flat fee.
-* **Governed without the bottleneck:** IT sets clear sharing policies (like keeping sensitive fields internal-only), and your team keeps shipping.
+#### 3. Automatically Beautiful, Effortlessly Yours
+* **Headline:** **Looks great from the very first draft.**
+* **Body:** Good design shouldn't take hours of tweaking. Sharable builds layout, clarity, and mobile polish right in—so your app looks sharp out of the box and stays easy to adjust whenever your workflow changes.
 
-#### 4. Data & Migrations ("Surround & Replace") Section
-* **Headline:** **Bring your business together. Retire the tools you've outgrown.**
-* **Body:** Connect Shopify, Stripe, Airtable, email, calendars, and meeting transcripts—and let Sharable link the data automatically, without schema diagrams or join tables. Ready to leave an overpriced legacy platform? Build a Sharable app around it, migrate your data and rules at your pace, and turn the old tool off when you're done.
+#### 4. Dedicated Sharability Panels (One Full Section per Superpower)
+Instead of condensing distribution into a single card grid, give each way of sharing its own specific, visual panel:
+1. **Share with your team (Live on the web):** Send a link, invite teammates or guests without password friction, and trust that it works reliably and won't turn into a maintenance headache in your lap.
+2. **Share inside Slack:** Drop a record into Slack and it unfurls natively with live fields, interactive buttons, Slack Lists, and Slackbot—feels built for Slack with zero setup.
+3. **Share with your AI agents:** Build agentic apps you can share with Claude, ChatGPT, Codex, or Gemini so your agent can look up records, update statuses, and help manage work alongside your team.
+4. **Works on mobile automatically:** Every app feels right at home on a phone from day one—open instantly in Sharable's native mobile container, or publish straight to the iOS and Android App Stores when you're ready.
+5. **Powered by your existing business data:** Turn Salesforce, Google Sheets, Airtable, Snowflake, Stripe, or Shopify into live dashboards and focused micro-apps without creating another spreadsheet silo.
 
-#### 5. Pricing Philosophy Callout
-* **Headline:** **Predictable pricing. Zero token math.**
-* **Body:** You shouldn't pay a meter every time you tweak a layout or test an idea. Build freely, then pay clear, fixed rates only for the built-in services you use—like payments, SMS, email, identity, or App Store publishing.
+#### 5. Quiet Confidence Strip (Subtle Reassurance, Never Fear-Led)
+* **Role:** Quietly answer the secondary questions in the back of a business user's mind (*Will it keep working? Will I have to maintain it? Is my data safe? Will pricing surprise me?*) with understated links to `/product` and `/integrations`.
 
-#### 6. Open-Source & IT Trust Section
-* **Headline:** **Built for business teams. Designed to make IT smile.**
-* **Body:** Every app is self-documenting in plain English and open-standard YAML, enforces secure data connections, and tracks lineage from day one. Run on our secure hosted cloud or self-host our open-source engine behind your own firewall.
-
-#### 7. Final CTA Band
-* **Headline:** **Your work deserves better than a spreadsheet—or a pile of mystery code.**
-* **Subheadline:** Turn your next workflow into a secure, sharable app in minutes.
-* **CTA:** `Make your work sharable`
+#### 6. Final CTA Band
+* **Headline:** **Your work, sharable.**
+* **Subheadline:** Tell it what your team needs. Share it five minutes later.
+* **Primary CTA:** `Start building free` · **Secondary CTA:** `See how it works` (`/product`)
 
 ---
 
