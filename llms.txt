@@ -1,0 +1,32 @@
+# Sharable
+
+> Your work, sharable. Build business apps that hold up on Monday morning—from reusable, self-documenting building blocks ready out of the box for Slack, mobile, and AI agents via MCP.
+
+## Core pages
+
+- [Home](https://sharable.work/): Build it. Share it. Start from a prompt and see why Sharable beats fragile AI code dumps.
+- [Publish](https://sharable.work/publish): Slack unfurls, web apps, 3-tier native mobile & App Store publishing, and MCP agent surfaces.
+- [Architecture](https://sharable.work/architecture): Reusable building blocks, open-standard YAML, automatic linked data, and Surround & Replace migrations.
+- [Security & IT](https://sharable.work/security): Policy-based sharing, enforced connectivity, data lineage, local runtime agent, and self-hosting.
+- [Pricing](https://sharable.work/pricing): Predictable, fixed service pricing with zero token math.
+
+## Documentation
+
+- [Documentation Overview](https://sharable.work/docs): Hub for guides, product feature reference, and developer API docs.
+- [Learning Path & Guides](https://sharable.work/docs/guides): Nine self-contained non-technical guides with progress tracking, from Getting Started to enterprise governance.
+  - [01. Getting Started](https://sharable.work/docs/guides/getting-started)
+  - [02. Shaping Your App in Design Mode](https://sharable.work/docs/guides/design-mode)
+  - [03. Organizing Data, Formulas & Rules](https://sharable.work/docs/guides/data-and-rules)
+  - [04. Dashboards, Forms & Public Pages](https://sharable.work/docs/guides/dashboards-and-forms)
+  - [05. Sharing, Roles & Team Access](https://sharable.work/docs/guides/sharing-and-roles)
+  - [06. Working with AI Assistants (MCP)](https://sharable.work/docs/guides/ai-and-mcp)
+  - [07. Connected Systems & Data Flows](https://sharable.work/docs/guides/connections-and-flows)
+  - [08. Shared Building Blocks & Scaling](https://sharable.work/docs/guides/library-and-reuse)
+  - [09. Governance, 3D Inspect & Enterprise Setup](https://sharable.work/docs/guides/governance-and-inspect)
+- [Feature Reference](https://sharable.work/docs/reference): Deep-linkable plain-English explanations for every Sharable feature and building block.
+- [API & Developer Reference](https://sharable.work/docs/api): REST Data API, Admin API, Builder and App MCP servers, Standard Webhooks, SCIM 2.0, YAML package format, CLI, and TypeScript SDKs.
+
+## App
+
+- [Start building](https://app.sharable.work/sign-up): Create a workspace and build your first app.
+- [Log in](https://app.sharable.work/sign-in): Sign in to an existing Sharable workspace.

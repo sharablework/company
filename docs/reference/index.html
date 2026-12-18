@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- @partial:head-start -->
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('sharable-theme');
+    if (t !== 'light' && t !== 'dark') {
+      t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+    if (/(?:^|;\s*)sharable_authed=1(?:;|$)/.test(document.cookie)) {
+      document.documentElement.setAttribute('data-authed', 'true');
+    }
+  } catch (e) {
+    document.documentElement.setAttribute('data-theme', 'light');
+  }
+})();
+</script>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<!-- /@partial:head-start -->
+<!-- @meta -->
+<title>Feature Reference — Sharable Documentation</title>
+<link rel="canonical" href="https://sharable.work/docs/reference"/>
+<meta name="description" content="Plain-English reference documentation for every Sharable feature, field type, view, sharing policy, Data rule, MCP surface, and 3D Inspect tool."/>
+<meta property="og:site_name" content="Sharable"/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://sharable.work/docs/reference"/>
+<meta property="og:title" content="Feature Reference — Sharable Documentation"/>
+<meta property="og:description" content="Plain-English reference documentation for every Sharable feature, field type, view, sharing policy, Data rule, MCP surface, and 3D Inspect tool."/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Feature Reference — Sharable Documentation"/>
+<meta name="twitter:description" content="Plain-English reference documentation for every Sharable feature, field type, view, sharing policy, Data rule, MCP surface, and 3D Inspect tool."/>
+<!-- /@meta -->
+<!-- @partial:head-common -->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<meta name="theme-color" content="#faf7f5" media="(prefers-color-scheme: light)"/>
+<meta name="theme-color" content="#160c1a" media="(prefers-color-scheme: dark)"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/css/site.css?v=014a3681"/>
+<!-- /@partial:head-common -->
+<link rel="stylesheet" href="/css/docs.css?v=0ae1e740"/>
+</head>
+<body>
+<!-- @partial:header -->
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="/" class="brand-link" aria-label="Sharable home">
+      <img class="brand-logo brand-logo-light" src="/images/sharable-lockup-light.svg" alt="Sharable" height="28" width="128"/>
+      <img class="brand-logo brand-logo-dark" src="/images/sharable-lockup-dark.svg" alt="Sharable" height="28" width="128"/>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="/publish">Publish</a>
+      <a href="/architecture">Architecture</a>
+      <a href="/security">Security</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/docs" aria-current="page">Docs</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle light or dark mode">
+        <svg class="ic-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="ic-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M2.5 12h2.2M19.3 12h2.2M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56"/></svg>
+      </button>
+      <a href="https://app.sharable.work/sign-in" class="btn btn-default auth-out">Log in</a>
+      <a href="https://app.sharable.work/sign-up" class="btn btn-primary auth-out">Get started</a>
+      <a href="https://app.sharable.work/" class="btn btn-primary auth-in">Open workspace <span aria-hidden="true">&rarr;</span></a>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="drawer" id="mobileDrawer" hidden>
+  <div class="drawer-panel" role="dialog" aria-label="Navigation menu">
+    <nav class="drawer-nav" aria-label="Mobile navigation">
+      <a href="/publish">Publish</a>
+      <a href="/architecture">Architecture</a>
+      <a href="/security">Security</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/docs" aria-current="page">Docs</a>
+    </nav>
+    <div class="drawer-actions">
+      <a href="https://app.sharable.work/sign-in" class="btn btn-default auth-out">Log in</a>
+      <a href="https://app.sharable.work/sign-up" class="btn btn-primary auth-out">Get started</a>
+      <a href="https://app.sharable.work/" class="btn btn-primary auth-in">Open workspace &rarr;</a>
+    </div>
+  </div>
+</div>
+<!-- /@partial:header -->
+
+<div class="docs-subbar">
+  <div class="docs-subbar-inner">
+    <nav class="docs-tracks" aria-label="Documentation sections">
+      <a href="/docs">Overview</a>
+      <a href="/docs/guides">Guides</a>
+      <a href="/docs/reference" aria-current="page">Feature Reference</a>
+      <a href="/docs/api">API &amp; Developers</a>
+    </nav>
+    <button class="docs-toc-toggle" id="docTocToggle" type="button" aria-expanded="false">On this page</button>
+  </div>
+</div>
+
+<div class="doc-shell">
+  <nav class="doc-sidenav" aria-label="Reference contents">
+    <div class="doc-nav-search">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="docNavSearch" type="search" placeholder="Search features..." aria-label="Search features"/>
+    </div>
+
+    <div class="doc-nav-group">
+      <h4>Workspace &amp; account</h4>
+      <a href="#workspaces">Workspaces &amp; appearance</a>
+      <a href="#environments-sandboxes">Environments &amp; sandboxes</a>
+      <a href="#workspace-roles">Members &amp; workspace roles</a>
+      <a href="#sso-scim">Enterprise sign-in (SSO &amp; SCIM)</a>
+      <a href="#notifications-shared">Notifications &amp; Shared with you</a>
+    </div>
+
+    <div class="doc-nav-group">
+      <h4>Building &amp; design</h4>
+      <a href="#build-with-ai">Build with AI</a>
+      <a href="#templates">Templates</a>
+      <a href="#spreadsheet-import">Spreadsheet import</a>
+      <a href="#design-mode">Design Mode (Edit)</a>
+      <a href="#look-and-feel">Look and feel &amp; motion</a>
+      <a href="#polish-app">Polish this app</a>
+      <a href="#navigation-menu">Navigation menu</a>
+    </div>
+
+    <div class="doc-nav-group">
+      <h4>Data &amp; rules</h4>
+      <a href="#tables">Tables (Native, Synced, Live)</a>
+      <a href="#data-types">Data types</a>
+      <a href="#field-types">Field types (all 18)</a>
+      <a href="#calculated-fields">Calculated fields</a>
+      <a href="#checks-before-saving">Checks before saving</a>
+      <a href="#record-history">Record history &amp; restore</a>
+    </div>
+
+    <div class="doc-nav-group">
+      <h4>Views, summaries &amp; pages</h4>
+      <a href="#list-views">List views &amp; exports</a>
+      <a href="#detail-peek">Detail views &amp; peek panel</a>
+      <a href="#form-views">Form views &amp; public forms</a>
+      <a href="#summaries">Summaries (Queries)</a>
+      <a href="#pages-dashboards">Pages &amp; dashboards</a>
+      <a href="#custom-components">Custom renderers &amp; blocks</a>
+      <a href="#app-shortcuts">Keyboard shortcuts &amp; URLs</a>
+    </div>
+
+    <div class="doc-nav-group">
+      <h4>Sharing &amp; publishing</h4>
+      <a href="#audiences">Audiences</a>
+      <a href="#sharing-people">Live Share &amp; invites</a>
+      <a href="#single-record-grants">Single-record sharing</a>
+      <a href="#request-access">Request access</a>
+      <a href="#app-roles">Who can do what &amp; Preview as</a>
+      <a href="#versions-publishing">Versions, publish &amp; rollback</a>
+      <a href="#custom-domains">Custom site domains</a>
+      <a href="#contract-versions">App contract versions</a>
+    </div>
+
+    <div class="doc-nav-group">
+      <h4>Connections &amp; automation</h4>
+      <a href="#connectors">Built-in connectors</a>
+      <a href="#custom-connectors">Custom connectors</a>
+      <a href="#rebind-data-type">Rebinding a Data type</a>
+      <a href="#data-flows">Data flows (Pipelines)</a>
+      <a href="#automations">Automations</a>
+      <a href="#webhooks">Outbound webhooks</a>
+      <a href="#secrets">Workspace secrets</a>
+    </div>
+
+    <div class="doc-nav-group">
+      <h4>AI &amp; MCP</h4>
+      <a href="#builder-mcp">Builder MCP &amp; Claude plugin</a>
+      <a href="#app-mcp">App MCP</a>
+      <a href="#ai-proposals">Confirmation proposals</a>
+      <a href="#mcp-widgets">Interactive MCP widgets</a>
+    </div>
+
+    <div class="doc-nav-group">
+      <h4>Library &amp; scaling</h4>
+      <a href="#workspace-library">Workspace Library</a>
+      <a href="#forks-change-requests">Forks &amp; change requests</a>
+      <a href="#org-library">Organisation library</a>
+      <a href="#shared-tables">Shared tables</a>
+    </div>
+
+    <div class="doc-nav-group">
+      <h4>Security &amp; transparency</h4>
+      <a href="#data-classification">Data classification</a>
+      <a href="#data-rules">Data rules &amp; audience caps</a>
+      <a href="#how-this-app-works">How this app works</a>
+      <a href="#inspect-machine">3D Inspect (The Machine)</a>
+      <a href="#record-trails">Record trails &amp; Live replay</a>
+      <a href="#data-map-activity">Data map &amp; Activity log</a>
+      <a href="#privacy-requests">Privacy requests &amp; legal holds</a>
+      <a href="#github-sync">GitHub sync &amp; YAML files</a>
+    </div>
+  </nav>
+
+  <main class="doc-main" id="main">
+    <div class="doc-hero">
+      <h1>Feature Reference</h1>
+      <p class="doc-lead">Plain-English explanations for every feature, setting, and building block in Sharable. Every entry has a stable <code>#anchor</code> link so you can bookmark it or link directly from inside your apps.</p>
+      <div class="doc-meta-strip">
+        <span class="doc-pill"><strong>Format:</strong> Feature-by-feature lookup</span>
+        <span class="doc-pill"><strong>Deep links:</strong> Click any <code>#link</code> to copy</span>
+        <span class="doc-pill"><strong>Need a walkthrough?</strong> <a href="/docs/guides">Start with Guides</a></span>
+      </div>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- 1. WORKSPACE & ACCOUNT                                             -->
+    <!-- ================================================================== -->
+    <section class="doc-sect" id="sec-workspace">
+      <div class="doc-prose">
+        <h2>Workspace &amp; account</h2>
+        <p class="sect-intro">Where your team&rsquo;s apps, tables, connections, and security settings live together.</p>
+
+        <article class="ref-entry" id="workspaces">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Workspaces &amp; appearance</h3>
+              <span class="ui-path">Workspace &rarr; Appearance</span>
+            </div>
+            <a class="anchor-btn" href="#workspaces">#workspaces</a>
+          </div>
+          <p>A <strong>Workspace</strong> is the shared home for one team or company—holding its apps, tables, Library building blocks, connections, members, and Data rules. Every user receives a personal workspace automatically on sign-up and can belong to multiple workspaces.</p>
+          <p>Under <strong>Appearance</strong>, rename your workspace, choose a workspace surround backdrop (<em>Sunset Mist</em>, <em>Plum Mist</em>, <em>Cool Slate</em>, <em>Warm Linen</em>, <em>Sky Wash</em>, or <em>Warm Paper</em>), and set a <strong>workspace brand</strong> (default accent color, font, and logo) inherited by new apps.</p>
+        </article>
+
+        <article class="ref-entry" id="environments-sandboxes">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Environments &amp; sandboxes</h3>
+              <span class="ui-path">Workspace &rarr; Environments</span>
+            </div>
+            <a class="anchor-btn" href="#environments-sandboxes">#environments-sandboxes</a>
+          </div>
+          <p>Every workspace starts with a <strong>production</strong> environment and can add a <strong>sandbox</strong> environment. App definitions and code are shared across environments, while records, connections, sync runs, and automation runs stay completely isolated.</p>
+          <p>Admins can populate a sandbox with masked sample rows copied from production (<strong>Fill sandbox</strong>) or connect vendor sandbox accounts (such as a Salesforce sandbox). Whenever a workspace has a sandbox, builder previews run against the sandbox automatically.</p>
+        </article>
+
+        <article class="ref-entry" id="workspace-roles">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Members &amp; workspace roles</h3>
+              <span class="ui-path">Workspace &rarr; Members</span>
+            </div>
+            <a class="anchor-btn" href="#workspace-roles">#workspace-roles</a>
+          </div>
+          <p>Workspace roles control what someone can build or administer across the workspace. (Individual apps can layer their own fine-grained roles on top.)</p>
+          <div class="tbl-scroll">
+            <table>
+              <thead><tr><th>Role</th><th>What they can do</th></tr></thead>
+              <tbody>
+                <tr><td>Owner</td><td>Full control over the workspace, members, billing/governance settings, and cannot be deactivated by SCIM.</td></tr>
+                <tr><td>Admin</td><td>Manage members, SSO/SCIM, Data rules, Data map, Privacy requests, Sandboxes, Secrets, and Organisation libraries, plus build apps.</td></tr>
+                <tr><td>Builder</td><td>Create, edit, preview, share, and publish apps, tables, views, Data flows, and Library building blocks.</td></tr>
+                <tr><td>Member</td><td>Open and use workspace apps they have access to; cannot enter the builder or change definitions.</td></tr>
+                <tr><td>Guest</td><td>Limited to specific apps or records explicitly shared with them; subject to stricter default masking Data rules.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="ref-entry" id="sso-scim">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Enterprise sign-in (SSO &amp; SCIM)</h3>
+              <span class="ui-path">Workspace &rarr; Sign-in</span>
+            </div>
+            <a class="anchor-btn" href="#sso-scim">#sso-scim</a>
+          </div>
+          <p>Alongside email + password, passwordless magic links (5-minute expiry), and 6-digit email codes, workspace admins can connect an <strong>OIDC</strong> or <strong>SAML 2.0</strong> identity provider after verifying domain ownership with a DNS TXT record (<code>_sharable-verify</code>). People signing in through company SSO are provisioned automatically with a chosen default role.</p>
+          <p>To sync joiners, name changes, and leavers from Okta or Entra ID, generate a <strong>SCIM 2.0</strong> bearer token on the same page and point your identity provider at <code>/api/scim/v2/Users</code>.</p>
+        </article>
+
+        <article class="ref-entry" id="notifications-shared">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Notifications &amp; Shared with you</h3>
+              <span class="ui-path">Top bar &rarr; Bell &middot; Workspace Home</span>
+            </div>
+            <a class="anchor-btn" href="#notifications-shared">#notifications-shared</a>
+          </div>
+          <p>The in-app notifications bell alerts you to four events: incoming <strong>access requests</strong>, apps or records <strong>shared with you</strong>, <strong>accepted invitations</strong>, and <strong>approved requests</strong>. On Workspace Home, the <strong>Shared with you</strong> shelf gathers every app and individual record teammates have shared with you.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- 2. BUILDING & DESIGN                                               -->
+    <!-- ================================================================== -->
+    <section class="doc-sect" id="sec-building">
+      <div class="doc-prose">
+        <h2>Building &amp; design</h2>
+        <p class="sect-intro">How apps are assembled, styled, and refined without generating fragile custom code.</p>
+
+        <article class="ref-entry" id="build-with-ai">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Build with AI</h3>
+              <span class="ui-path">Workspace Home &rarr; Start building</span>
+            </div>
+            <a class="anchor-btn" href="#build-with-ai">#build-with-ai</a>
+          </div>
+          <p>The Build screen puts a conversational assistant on the left and a live, resizable preview of your app on the right. The assistant proposes a plain-English step plan (<strong>Build it</strong>) before editing, offers ghost <code>Tab</code> autocomplete suggestions for clarifying questions, accepts attached spreadsheets or text files (<code>.csv</code>, <code>.tsv</code>, <code>.xlsx</code>, <code>.txt</code>, <code>.md</code>, <code>.json</code>), and saves past chats under <strong>Previous chats</strong> on Workspace Home. Every change made in a chat can be undone directly from the conversation.</p>
+        </article>
+
+        <article class="ref-entry" id="templates">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Templates</h3>
+              <span class="ui-path">Workspace Home &rarr; Templates</span>
+            </div>
+            <a class="anchor-btn" href="#templates">#templates</a>
+          </div>
+          <p>Seven ready-made starter apps install with realistic sample rows and full views you can customize immediately: <strong>Simple CRM</strong>, <strong>Bookings</strong>, <strong>Inventory</strong>, <strong>Project tracker</strong>, <strong>Client portal</strong>, <strong>Survey</strong>, and <strong>Sales dashboard</strong>.</p>
+        </article>
+
+        <article class="ref-entry" id="spreadsheet-import">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Spreadsheet import</h3>
+              <span class="ui-path">Build chat &rarr; Attach file</span>
+            </div>
+            <a class="anchor-btn" href="#spreadsheet-import">#spreadsheet-import</a>
+          </div>
+          <p>Upload any <code>.csv</code>, <code>.tsv</code>, or Excel <code>.xlsx</code> file up to <strong>20 MB</strong> and <strong>10,000 rows</strong>. Sharable inspects headers and values to infer column field types, choice options, and sensitive data labels (<em>Personal</em>, <em>Financial</em>, etc.), creates the table and views, and loads your real rows directly. Imported text columns are tagged <em>Written by outsiders</em> by default so AI assistants treat them safely.</p>
+        </article>
+
+        <article class="ref-entry" id="design-mode">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Design Mode (Edit)</h3>
+              <span class="ui-path">Builder bar &rarr; Edit switch</span>
+            </div>
+            <a class="anchor-btn" href="#design-mode">#design-mode</a>
+          </div>
+          <p>Toggle <strong>Edit</strong> in the top bar above your preview to edit screens directly. Click edit handles on lists, detail sections, forms, or fields; drag dashboard blocks to reorder them; drag corner handles to resize blocks across the 12-column grid; and click any block to tweak settings in an inline popover. All edits save to your unpublished draft.</p>
+        </article>
+
+        <article class="ref-entry" id="look-and-feel">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Look and feel &amp; motion</h3>
+              <span class="ui-path">App settings &rarr; Look and feel</span>
+            </div>
+            <a class="anchor-btn" href="#look-and-feel">#look-and-feel</a>
+          </div>
+          <p>Style an entire app through curated theme settings—never manual CSS:</p>
+          <ul>
+            <li><strong>Personality:</strong> <em>Calm</em>, <em>Professional</em>, <em>Playful</em>, or <em>Bold</em>.</li>
+            <li><strong>Colors:</strong> 16 built-in accent palettes or any custom <code>#rrggbb</code> hex color, paired with <em>plum</em>, <em>slate</em>, <em>stone</em>, or <em>zinc</em> neutrals. Every generated shade is verified for 4.5:1 text contrast.</li>
+            <li><strong>Typography &amp; layout:</strong> Font (<em>Inter</em>, <em>Geist</em>, <em>Rounded</em>, <em>Serif</em>, <em>Mono</em>), corner radius (<em>none</em> to <em>full</em>), density (<em>compact</em>, <em>comfortable</em>, <em>spacious</em>), light/dark/auto scheme, and custom logo upload.</li>
+            <li><strong>Built-in motion:</strong> <em>Subtle</em>, <em>Standard</em>, or <em>Lively</em> springs for gliding rows, cell save confirmations, peek panel transitions, and chart animations—automatically respecting each user&rsquo;s <em>Reduced Motion</em> OS setting.</li>
+          </ul>
+        </article>
+
+        <article class="ref-entry" id="polish-app">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Polish this app</h3>
+              <span class="ui-path">Build chat &rarr; &ldquo;Polish this app&rdquo;</span>
+            </div>
+            <a class="anchor-btn" href="#polish-app">#polish-app</a>
+          </div>
+          <p>Runs Sharable&rsquo;s automated design review across your draft app—checking table column counts, meaningful status colors (green for won/done, red for lost/overdue, amber for waiting), empty-state copy, navigation icons, and layout balance—and applies the fixes before you share.</p>
+        </article>
+
+        <article class="ref-entry" id="navigation-menu">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Navigation menu</h3>
+              <span class="ui-path">App settings &rarr; Menu</span>
+            </div>
+            <a class="anchor-btn" href="#navigation-menu">#navigation-menu</a>
+          </div>
+          <p>Configure the sidebar navigation of your published app using four item kinds: <strong>Pages</strong>, <strong>Views</strong>, collapsible <strong>Groups</strong>, and external <strong>Links</strong>—each with a custom label and icon, plus your chosen <strong>Home</strong> screen.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- 3. DATA & RULES                                                    -->
+    <!-- ================================================================== -->
+    <section class="doc-sect" id="sec-data">
+      <div class="doc-prose">
+        <h2>Data &amp; rules</h2>
+        <p class="sect-intro">The structured, governed building blocks that keep business data clean and consistent across every screen.</p>
+
+        <article class="ref-entry" id="tables">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Tables (Native, Synced, Live)</h3>
+              <span class="ui-path">Workspace &rarr; Tables</span>
+            </div>
+            <a class="anchor-btn" href="#tables">#tables</a>
+          </div>
+          <p>A <strong>Table</strong> defines the stored columns and where rows live. Sharable supports three storage modes:</p>
+          <ul>
+            <li><strong>Native:</strong> Stored directly in Sharable&rsquo;s isolated database (with optional automatic <strong>retention</strong> rules to archive rows after N days and delete archived rows after M days).</li>
+            <li><strong>Synced:</strong> Copied from a connected system (such as Salesforce, Airtable, or Google Sheets) on a schedule, with edits written back to the source system.</li>
+            <li><strong>Live:</strong> Read and written directly against the external system (such as Salesforce or read-only Snowflake) on demand.</li>
+          </ul>
+          <p>Renaming a column updates formulas and rules automatically without migrating or losing stored data. Connected tables can also be checked for <strong>schema drift</strong> when an external system changes a column.</p>
+        </article>
+
+        <article class="ref-entry" id="data-types">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Data types</h3>
+              <span class="ui-path">Workspace &rarr; Data types &middot; App settings</span>
+            </div>
+            <a class="anchor-btn" href="#data-types">#data-types</a>
+          </div>
+          <p>A <strong>Data type</strong> is an app&rsquo;s governed lens over a Table. Multiple apps can share one Table through different Data types—each setting its own allowed actions (create/read/update/delete), automatic row <strong>scope</strong> filter, visible/read-only fields, default values (fixed value, current user, today/now, formula, text template, or AI-generated default), record title template, validations, lifecycle hooks, bound actions, and AI exposure settings.</p>
+        </article>
+
+        <article class="ref-entry" id="field-types">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Field types (all 18)</h3>
+              <span class="ui-path">Table columns &middot; Design Mode</span>
+            </div>
+            <a class="anchor-btn" href="#field-types">#field-types</a>
+          </div>
+          <p>Every column uses one of 18 typed field primitives with built-in formatting, validation, and editing controls. Any field can also be marked <strong>required</strong> or case-insensitively <strong>unique</strong>.</p>
+          <div class="tbl-scroll">
+            <table>
+              <thead><tr><th>UI Label</th><th>Type Key</th><th>What it stores &amp; supports</th></tr></thead>
+              <tbody>
+                <tr><td>Short text</td><td><code>text</code></td><td>Single-line text with optional max length and regex pattern.</td></tr>
+                <tr><td>Long text</td><td><code>longText</code></td><td>Multi-line notes and descriptions.</td></tr>
+                <tr><td>Formatted text</td><td><code>richText</code></td><td>Markdown-formatted text content.</td></tr>
+                <tr><td>Email</td><td><code>email</code></td><td>Validated email address (auto-suggested as <em>Personal</em>).</td></tr>
+                <tr><td>Phone</td><td><code>phone</code></td><td>Phone number (auto-suggested as <em>Personal</em>; E.164 normalisation in Data flows).</td></tr>
+                <tr><td>Link</td><td><code>url</code></td><td>Clickable web address.</td></tr>
+                <tr><td>Number</td><td><code>number</code></td><td>Decimal or integer with min, max, and decimal precision (0&ndash;10).</td></tr>
+                <tr><td>Money</td><td><code>currency</code></td><td>Currency amount with 3-letter ISO code (e.g. USD, EUR) and precision.</td></tr>
+                <tr><td>Percent</td><td><code>percent</code></td><td>Percentage value formatted with <code>%</code>.</td></tr>
+                <tr><td>Date</td><td><code>date</code></td><td>Calendar date with date picker and calendar-view support.</td></tr>
+                <tr><td>Date and time</td><td><code>datetime</code></td><td>Timestamp with timezone awareness.</td></tr>
+                <tr><td>Time</td><td><code>time</code></td><td>Time of day.</td></tr>
+                <tr><td>Yes / no</td><td><code>boolean</code></td><td>Toggle / checkbox; can group Board columns.</td></tr>
+                <tr><td>Choice</td><td><code>select</code></td><td>Single choice with semantic colors and optional cascading dependencies on another field.</td></tr>
+                <tr><td>Multiple choice</td><td><code>multiSelect</code></td><td>Tags / multi-value option list.</td></tr>
+                <tr><td>Link to another table</td><td><code>reference</code></td><td>One or many links to another table (or to workspace people via <code>@member</code>), powering searchable pickers and reverse Related lists.</td></tr>
+                <tr><td>JSON</td><td><code>json</code></td><td>Structured data with optional JSON Schema validation.</td></tr>
+                <tr><td>File</td><td><code>file</code></td><td>Uploaded file attachment with configurable max size and allowed file types.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="ref-entry" id="calculated-fields">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Calculated fields</h3>
+              <span class="ui-path">App settings &rarr; Calculated fields</span>
+            </div>
+            <a class="anchor-btn" href="#calculated-fields">#calculated-fields</a>
+          </div>
+          <p>Columns whose values compute automatically from other fields on the same row. Build them using four guided templates (<em>Add, subtract, multiply or divide</em>, <em>Days between two dates</em>, <em>A value that depends on conditions</em>, <em>Combine text</em>) or describe the calculation in plain English and let Sharable write it.</p>
+          <p>Standard calculated fields save with the row (and recalculate retroactively if you edit the formula), so you can filter, sort, and summarize them. Formulas using <code>today()</code> or <code>now()</code> calculate on read and cannot be filtered on. Sensitivity rules automatically inspect every source column referenced inside a formula.</p>
+        </article>
+
+        <article class="ref-entry" id="checks-before-saving">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Checks before saving</h3>
+              <span class="ui-path">App settings &rarr; Checks before saving</span>
+            </div>
+            <a class="anchor-btn" href="#checks-before-saving">#checks-before-saving</a>
+          </div>
+          <p>Business rules that must hold true before a record can be created or updated—complete with your own friendly error message pointing right at the fields to fix. You can also configure <strong>conditional visibility</strong> (show a field only when another field matches) and <strong>conditional required</strong> rules. All checks run consistently across the UI, forms, Data API, and AI assistants.</p>
+        </article>
+
+        <article class="ref-entry" id="record-history">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Record history &amp; restore</h3>
+              <span class="ui-path">Record detail &rarr; History</span>
+            </div>
+            <a class="anchor-btn" href="#record-history">#record-history</a>
+          </div>
+          <p>Every record keeps a complete change log of who edited which field and when—with a <strong>See how this was saved</strong> link for builders that opens the exact execution trail in 3D Inspect. Deleting a record soft-deletes (archives) it so it can be viewed in archived lists and restored cleanly without losing history.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- 4. VIEWS, SUMMARIES & PAGES                                        -->
+    <!-- ================================================================== -->
+    <section class="doc-sect" id="sec-views">
+      <div class="doc-prose">
+        <h2>Views, summaries &amp; pages</h2>
+        <p class="sect-intro">How people browse, edit, summarize, and submit records across desktop and mobile web.</p>
+
+        <article class="ref-entry" id="list-views">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>List views &amp; exports</h3>
+              <span class="ui-path">App settings &rarr; Lists</span>
+            </div>
+            <a class="anchor-btn" href="#list-views">#list-views</a>
+          </div>
+          <p>Each list view can offer up to four switchable modes: <strong>Table</strong> (virtualized grid with pinned header and title column, inline editing, spreadsheet multi-cell paste, <code>⌘Z</code> undo, optimistic conflict resolution via <em>Apply mine</em>, column totals for <em>Total / Average / Lowest / Highest</em>, conditional row highlights, and preset view tabs), <strong>Cards</strong> (automatic phone layout), <strong>Board</strong> (drag-and-drop Kanban columns with undo), and <strong>Calendar</strong> (month/week with drag-to-reschedule, switching to agenda on phones).</p>
+          <p>Every list also includes quick search, user filters, bulk actions, and an <strong>Export</strong> button generating background <strong>CSV</strong> or <strong>Parquet</strong> files governed by your workspace&rsquo;s export Data rules (downloadable only by the requester or a workspace admin).</p>
+        </article>
+
+        <article class="ref-entry" id="detail-peek">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Detail views &amp; peek panel</h3>
+              <span class="ui-path">Click any row in a list</span>
+            </div>
+            <a class="anchor-btn" href="#detail-peek">#detail-peek</a>
+          </div>
+          <p>Clicking a row opens the slide-over <strong>Peek panel</strong> so you can read and edit inline without losing your place in the list (press <code>J</code> and <code>K</code> to step through rows). Expand to a full record page anytime. Detail views combine header badges, action buttons, collapsible 12-column <strong>field sections</strong>, reverse-linked <strong>related lists</strong>, <strong>history</strong>, and optional custom components.</p>
+        </article>
+
+        <article class="ref-entry" id="form-views">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Form views &amp; public forms</h3>
+              <span class="ui-path">App settings &rarr; Pages / Views</span>
+            </div>
+            <a class="anchor-btn" href="#form-views">#form-views</a>
+          </div>
+          <p>Dedicated create or edit forms with customizable submit labels, optional multi-step wizard sections (Next/Back), and configurable post-submit behavior (open the new record, return to the list, or start another submission with a custom message). Placed on a public page, forms act as rate-limited, write-only intake forms that never leak existing records.</p>
+        </article>
+
+        <article class="ref-entry" id="summaries">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Summaries (Queries)</h3>
+              <span class="ui-path">Dashboard blocks &middot; Build chat</span>
+            </div>
+            <a class="anchor-btn" href="#summaries">#summaries</a>
+          </div>
+          <p><strong>Summaries</strong> aggregate a Data type using <em>count</em>, <em>distinct count</em>, <em>sum</em>, <em>average</em>, <em>min</em>, or <em>max</em>, grouped by any field or time bucket (<em>day</em>, <em>week</em>, <em>month</em>, <em>quarter</em>, <em>year</em>). Summaries honor roles and Data rules, accept dashboard filter parameters, cache cleanly, and push down directly into SQL (or Snowflake <code>GROUP BY</code> on live Snowflake tables).</p>
+        </article>
+
+        <article class="ref-entry" id="pages-dashboards">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Pages &amp; dashboards</h3>
+              <span class="ui-path">App settings &rarr; Pages</span>
+            </div>
+            <a class="anchor-btn" href="#pages-dashboards">#pages-dashboards</a>
+          </div>
+          <p>Pages arrange up to eight block types on a 12-column grid: <strong>Metric tiles</strong> (KPI numbers with optional comparisons), <strong>Charts</strong> (<em>bar</em>, <em>line</em>, <em>area</em>, <em>pie</em>, <em>donut</em>, <em>scatter</em>), <strong>Summary tables</strong>, <strong>Embedded list views</strong>, <strong>Embedded forms</strong>, <strong>Markdown</strong>, <strong>Images</strong> (PNG, JPEG, GIF, WebP up to 5 MB), and <strong>Custom components</strong>.</p>
+          <p>Pages come in three kinds—<em>App</em>, <em>Dashboard</em> (with shared top filter parameters that update every block together), and <em>Site</em> (with custom SEO title/description and per-page audience).</p>
+        </article>
+
+        <article class="ref-entry" id="custom-components">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Custom renderers &amp; blocks</h3>
+              <span class="ui-path">Build chat &middot; Files &amp; GitHub</span>
+            </div>
+            <a class="anchor-btn" href="#custom-components">#custom-components</a>
+          </div>
+          <p>When a standard building block is not quite enough, builders (or developers) can add two sandboxed extension kinds: <strong>Render functions</strong> (format field values as badges, chips, avatars, or progress bars inside a network-less Web Worker) and <strong>UI components</strong> (interactive visual blocks, pages, detail sections, custom field editors, or MCP chat widgets running in a network-less iframe with only declared data/action capabilities).</p>
+        </article>
+
+        <article class="ref-entry" id="app-shortcuts">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Keyboard shortcuts &amp; shareable URLs</h3>
+              <span class="ui-path">Inside any published app</span>
+            </div>
+            <a class="anchor-btn" href="#app-shortcuts">#app-shortcuts</a>
+          </div>
+          <p>Every published app ships with a fast command palette (<code>⌘K</code> / <code>Ctrl+K</code>) to search records, jump to pages, or trigger &ldquo;New&rdquo; actions, <code>⌘Z</code> undo for edits and board moves, <code>J</code>/<code>K</code> record stepping in the peek panel, and <code>?</code> for the full shortcut list. Filters, sorts, view modes, and open records are encoded right in the browser URL so <strong>Copy link</strong> always reproduces the exact view.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- 5. SHARING & PUBLISHING                                            -->
+    <!-- ================================================================== -->
+    <section class="doc-sect" id="sec-sharing">
+      <div class="doc-prose">
+        <h2>Sharing &amp; publishing</h2>
+        <p class="sect-intro">Control exactly who can open your app, what they can do, and which version is live.</p>
+
+        <article class="ref-entry" id="audiences">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Audiences</h3>
+              <span class="ui-path">Share dialog &middot; Connect &amp; API</span>
+            </div>
+            <a class="anchor-btn" href="#audiences">#audiences</a>
+          </div>
+          <p>Five ordered access levels apply independently to your web app, individual pages, Data API, App MCP, and custom HTTP endpoints: <strong>only you</strong> &rarr; <strong>specific people</strong> &rarr; <strong>everyone in the workspace</strong> &rarr; <strong>signed-in people</strong> (supports invited guests and approved corporate email domains; free consumer domains like <code>gmail.com</code>, <code>outlook.com</code>, and <code>icloud.com</code> are blocked from domain-wide allowlists) &rarr; <strong>anyone with the link</strong>. Workspace <a href="#data-rules">Data rules</a> can cap effective audience automatically based on sensitive fields.</p>
+        </article>
+
+        <article class="ref-entry" id="sharing-people">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Live Share &amp; passwordless invites</h3>
+              <span class="ui-path">Builder bar &rarr; Share &middot; In-app Share</span>
+            </div>
+            <a class="anchor-btn" href="#sharing-people">#sharing-people</a>
+          </div>
+          <p>Add teammates or external guests by email with a chosen role/level and optional message. Changes to the access list take effect immediately—no republish required. Before sending, Sharable checks governance rules and explains if any recipient is blocked. New users receive a single-use 7-day invitation link (with a 3-day automatic reminder), enter only their name, and land straight in the app.</p>
+          <p>Builders also configure the app&rsquo;s invite policy: let users invite <em>teammates</em> (default), <em>teammates and guests</em>, or <em>nobody</em>.</p>
+        </article>
+
+        <article class="ref-entry" id="single-record-grants">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Single-record sharing</h3>
+              <span class="ui-path">Record page / Peek panel &rarr; Share</span>
+            </div>
+            <a class="anchor-btn" href="#single-record-grants">#single-record-grants</a>
+          </div>
+          <p>When someone shares a specific record that a recipient&rsquo;s row filter normally hides, Sharable creates a targeted <strong>single-record grant</strong> for just that row—allowing <em>view</em> or <em>edit</em> (never delete, and never changing ownership fields). Works on both native and live connected tables; disabled by default on restricted data types.</p>
+        </article>
+
+        <article class="ref-entry" id="request-access">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Request access</h3>
+              <span class="ui-path">Share dialog &middot; Notifications bell</span>
+            </div>
+            <a class="anchor-btn" href="#request-access">#request-access</a>
+          </div>
+          <p>If a signed-in person follows a link to an app they cannot open yet, they see a <strong>Request access</strong> button. Requests route to the person who shared the link (or the app owner) via email and the notifications bell, where they can approve with a chosen role or decline in one click.</p>
+        </article>
+
+        <article class="ref-entry" id="app-roles">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Who can do what &amp; Preview as</h3>
+              <span class="ui-path">App settings &rarr; Who can do what</span>
+            </div>
+            <a class="anchor-btn" href="#app-roles">#app-roles</a>
+          </div>
+          <p>Define app-specific roles (with one marked default) controlling per-Data-type <strong>See / Add / Change / Delete</strong> flags, <strong>row filters</strong> (such as <code>owner == currentUser</code>), <strong>hidden fields</strong>, and <strong>read-only fields</strong>. Use <strong>Preview as</strong> to test the app as any role or named member with real server-enforced filtering.</p>
+        </article>
+
+        <article class="ref-entry" id="versions-publishing">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Versions, publish &amp; rollback</h3>
+              <span class="ui-path">Builder bar &rarr; Publish &middot; App options &rarr; Versions</span>
+            </div>
+            <a class="anchor-btn" href="#versions-publishing">#versions-publishing</a>
+          </div>
+          <p>All edits happen in a private draft until you click <strong>Publish</strong>. Publishing validates the whole app, evaluates audience caps, saves an immutable numbered version with your release note, and reports any impact on other apps. Click <strong>Restore</strong> on any earlier version to roll back instantly.</p>
+        </article>
+
+        <article class="ref-entry" id="custom-domains">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Custom site domains</h3>
+              <span class="ui-path">App options &rarr; Connect &amp; API &rarr; Custom domain</span>
+            </div>
+            <a class="anchor-btn" href="#custom-domains">#custom-domains</a>
+          </div>
+          <p>Serve a public Sharable app on your own domain (e.g. <code>portal.yourcompany.com</code>). Add the domain to receive CNAME verification instructions; Sharable monitors DNS propagation and SSL provisioning automatically (<em>pending</em> &rarr; <em>active</em>).</p>
+        </article>
+
+        <article class="ref-entry" id="contract-versions">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>App contract versions</h3>
+              <span class="ui-path">App options &rarr; Connect &amp; API</span>
+            </div>
+            <a class="anchor-btn" href="#contract-versions">#contract-versions</a>
+          </div>
+          <p>Whenever a publish makes a breaking change to an app&rsquo;s Data API or MCP schema, Sharable increments the app&rsquo;s contract major version while keeping the previous contract live for <strong>90 days</strong> (extendable up to one year) for integrations requesting it—preventing sudden integration breakage.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- 6. CONNECTIONS & AUTOMATION                                        -->
+    <!-- ================================================================== -->
+    <section class="doc-sect" id="sec-connections">
+      <div class="doc-prose">
+        <h2>Connections, Data flows &amp; automations</h2>
+        <p class="sect-intro">Connect external systems safely, clean and combine data, and run background work without rogue scripts.</p>
+
+        <article class="ref-entry" id="connectors">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Built-in connectors</h3>
+              <span class="ui-path">Workspace &rarr; Connections</span>
+            </div>
+            <a class="anchor-btn" href="#connectors">#connectors</a>
+          </div>
+          <p>Built-in connectors with encrypted credential storage, automatic OAuth refresh, catalog browsing, daily read-only health monitoring (with on-demand <strong>Check now</strong>), and <strong>Admin setup requests</strong> when IT needs to authorize a system:</p>
+          <ul>
+            <li><strong>Salesforce:</strong> Live or synced objects with write-through and My Domain / sandbox support.</li>
+            <li><strong>Google Sheets:</strong> Live or synced sheets via OAuth 2.0.</li>
+            <li><strong>Airtable:</strong> Live or synced tables via OAuth 2.0.</li>
+            <li><strong>Snowflake:</strong> Live read-only tables and views via programmatic access token, with summary pushdown inside Snowflake.</li>
+          </ul>
+        </article>
+
+        <article class="ref-entry" id="custom-connectors">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Custom connectors</h3>
+              <span class="ui-path">Workspace &rarr; Connections &middot; Build chat</span>
+            </div>
+            <a class="anchor-btn" href="#custom-connectors">#custom-connectors</a>
+          </div>
+          <p>Connect any HTTPS API not in the built-in list using either a <strong>Declarative REST connector</strong> (zero code: base URL, auth via none / API key / OAuth 2.0 with PKCE, pagination, JSON field mapping, CRUD endpoints, and incremental sync) or a sandboxed TypeScript <strong>Code connector</strong> with a declared host allowlist.</p>
+        </article>
+
+        <article class="ref-entry" id="rebind-data-type">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Rebinding a Data type</h3>
+              <span class="ui-path">Build chat &middot; Builder MCP</span>
+            </div>
+            <a class="anchor-btn" href="#rebind-data-type">#rebind-data-type</a>
+          </div>
+          <p>Built an app on a native table first and later connected Salesforce or Airtable? <strong>Rebinding</strong> maps your existing Data type—and every view and dashboard summary built on it—onto the new table without rebuilding your screens.</p>
+        </article>
+
+        <article class="ref-entry" id="data-flows">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Data flows (Pipelines)</h3>
+              <span class="ui-path">Workspace &rarr; Data flows</span>
+            </div>
+            <a class="anchor-btn" href="#data-flows">#data-flows</a>
+          </div>
+          <p>Read from one or more native or synced tables and keep a clean, read-only native output table updated automatically when sources change, on a cron schedule, or on demand. Supports seven steps: <strong>Normalise</strong>, <strong>Filter</strong>, <strong>Dedupe</strong> (first / last / most complete), <strong>Combine</strong> (join by match key with per-column source precedence), <strong>Aggregate</strong>, <strong>Custom step</strong>, and <strong>Mask</strong> (full / partial / hash). Every output column preserves source lineage and inherits the highest sensitivity classification automatically.</p>
+        </article>
+
+        <article class="ref-entry" id="automations">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Automations</h3>
+              <span class="ui-path">3D Inspect &rarr; Engine Room &middot; Build chat</span>
+            </div>
+            <a class="anchor-btn" href="#automations">#automations</a>
+          </div>
+          <p>Governed TypeScript automations run in isolated sandboxes with explicitly declared capabilities (allowed Data types, allowed HTTPS hosts, workspace secrets, and optional governed AI calls). Seven trigger kinds are supported:</p>
+          <ul>
+            <li><strong>Action:</strong> Button on a record, bulk selection, or standalone (with optional input dialog and App MCP exposure).</li>
+            <li><strong>Hook:</strong> Runs before or after creating, updating, or deleting a record (can enrich values or block invalid saves).</li>
+            <li><strong>Schedule:</strong> Runs on a cron schedule in your chosen time zone.</li>
+            <li><strong>Event:</strong> Reacts to <code>record.created</code>, <code>record.updated</code>, <code>record.deleted</code>, <code>run.completed</code>, or <code>version.published</code> without self-triggering loops.</li>
+            <li><strong>Web endpoint:</strong> Custom <code>GET</code>/<code>POST</code> HTTPS endpoint with its own audience setting.</li>
+            <li><strong>Data-flow step:</strong> Custom batch transform inside a Data flow.</li>
+            <li><strong>Manual:</strong> Run on demand from Studio or Claude.</li>
+          </ul>
+          <p>Scheduled, manual, and event automations can also be configured as <strong>long-running tasks</strong> (16 minutes up to 4 hours) when enabled for your deployment.</p>
+        </article>
+
+        <article class="ref-entry" id="webhooks">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Outbound webhooks</h3>
+              <span class="ui-path">App options &rarr; Connect &amp; API &rarr; Webhooks</span>
+            </div>
+            <a class="anchor-btn" href="#webhooks">#webhooks</a>
+          </div>
+          <p>Push real-time production events (<code>record.created</code>, <code>record.updated</code>, <code>record.deleted</code>, <code>run.completed</code>, <code>version.published</code>) to external HTTPS endpoints. Payloads are signed per the <strong>Standard Webhooks</strong> specification, respect the creator&rsquo;s permissions and masking rules, include a <strong>Send a test</strong> button and delivery log, retry with backoff for up to 3 days, and auto-disable after 3 days of continuous failures.</p>
+        </article>
+
+        <article class="ref-entry" id="secrets">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Workspace secrets</h3>
+              <span class="ui-path">Workspace &rarr; Secrets</span>
+            </div>
+            <a class="anchor-btn" href="#secrets">#secrets</a>
+          </div>
+          <p>Encrypted, write-only vault for API keys and OAuth client secrets used by automations and custom connectors. Secret values can never be read back in the UI or by AI assistants—only referenced by name from automations that declare them.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- 7. AI & MCP                                                        -->
+    <!-- ================================================================== -->
+    <section class="doc-sect" id="sec-ai">
+      <div class="doc-prose">
+        <h2>AI &amp; MCP</h2>
+        <p class="sect-intro">Use your favorite AI assistant to build apps—or to operate your published apps with full governance.</p>
+
+        <article class="ref-entry" id="builder-mcp">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Builder MCP &amp; Claude plugin</h3>
+              <span class="ui-path">https://app.sharable.work/mcp/builder</span>
+            </div>
+            <a class="anchor-btn" href="#builder-mcp">#builder-mcp</a>
+          </div>
+          <p>Connect Claude (or any OAuth 2.1 Streamable HTTP MCP host) to build, inspect, polish, share, upgrade, and publish Sharable apps using the exact same 92 building-block tools the Studio assistant uses. The companion Claude plugin adds the <code>/sharable:new</code>, <code>/sharable:upgrade</code>, and <code>/sharable:explain</code> commands.</p>
+        </article>
+
+        <article class="ref-entry" id="app-mcp">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>App MCP</h3>
+              <span class="ui-path">App options &rarr; Connect &amp; API &rarr; AI assistants (MCP)</span>
+            </div>
+            <a class="anchor-btn" href="#app-mcp">#app-mcp</a>
+          </div>
+          <p>Every published app exposes its own MCP server at <code>/mcp/w/:ws/apps/:app</code> (when enabled). It exposes only Data types and actions opted in for AI, enforces the signed-in user&rsquo;s role, row filters, and AI Data rules, and supports either generic tools (<code>list_records</code>, <code>create_record</code>, etc.) or per-record-type tools (<code>list_deals</code>, <code>create_deal</code>).</p>
+        </article>
+
+        <article class="ref-entry" id="ai-proposals">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Confirmation proposals &amp; untrusted-content guard</h3>
+              <span class="ui-path">Data type &rarr; AI settings</span>
+            </div>
+            <a class="anchor-btn" href="#ai-proposals">#ai-proposals</a>
+          </div>
+          <p>When write confirmation is turned on for a Data type or action, an AI write call dry-runs all validations and returns a <strong>Proposal</strong> instead of saving immediately. Only a human clicking <strong>Confirm</strong> (in the chat widget or on the web confirm screen) executes the change using a one-time token the AI never sees.</p>
+          <p>In addition, if an AI assistant reads non-empty text from any field labeled <strong>Written by outsiders</strong> (such as public form submissions or imported spreadsheets), Sharable automatically switches all subsequent writes in that conversation to confirmation-required Proposals for one hour and blocks automated sharing.</p>
+        </article>
+
+        <article class="ref-entry" id="mcp-widgets">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Interactive MCP widgets</h3>
+              <span class="ui-path">App MCP &amp; Builder MCP</span>
+            </div>
+            <a class="anchor-btn" href="#mcp-widgets">#mcp-widgets</a>
+          </div>
+          <p>Compatible MCP hosts render live interactive Sharable views right inside the chat—including record lists, record details, full dashboard pages, Proposal review cards, and custom UI components registered for the <code>mcpWidget</code> slot.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- 8. LIBRARY & SCALING                                               -->
+    <!-- ================================================================== -->
+    <section class="doc-sect" id="sec-library">
+      <div class="doc-prose">
+        <h2>Library &amp; multi-workspace scaling</h2>
+        <p class="sect-intro">Reuse maintained building blocks cleanly across apps, teams, and workspaces.</p>
+
+        <article class="ref-entry" id="workspace-library">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Workspace Library</h3>
+              <span class="ui-path">Workspace &rarr; Library</span>
+            </div>
+            <a class="anchor-btn" href="#workspace-library">#workspace-library</a>
+          </div>
+          <p>Share any Table, Data type, or building block into the Workspace Library so multiple apps can reuse one source of truth. Every change is automatically classified as a <strong>Fix</strong> (patch), <strong>Update</strong> (minor/additive), or <strong>Breaking update</strong> (major). Consuming apps set their update policy (<em>compatible</em>, <em>patch</em>, or <em>manual</em>); breaking updates generate deterministic <strong>Upgrade notices</strong> under <strong>App options &rarr; Updates</strong> without breaking live apps.</p>
+        </article>
+
+        <article class="ref-entry" id="forks-change-requests">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Forks &amp; change requests</h3>
+              <span class="ui-path">Workspace &rarr; Library &rarr; Asset</span>
+            </div>
+            <a class="anchor-btn" href="#forks-change-requests">#forks-change-requests</a>
+          </div>
+          <p>Each Library asset has an owner and optional editors. Other builders can submit a <strong>Change request</strong> (which the owner can accept into the shared draft or decline) or <strong>Fork</strong> their own independent copy (with one-click <strong>Rebase</strong> later to pull in upstream improvements).</p>
+        </article>
+
+        <article class="ref-entry" id="org-library">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Organisation library</h3>
+              <span class="ui-path">Workspace &rarr; Library &rarr; Your organisation</span>
+            </div>
+            <a class="anchor-btn" href="#org-library">#org-library</a>
+          </div>
+          <p>Admins who manage multiple workspaces can group them into an <strong>Organisation</strong>, offer approved building blocks to the organisation library, and import another workspace&rsquo;s blocks as pinned, read-only copies that receive automatic updates from the owning workspace.</p>
+        </article>
+
+        <article class="ref-entry" id="shared-tables">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Shared tables</h3>
+              <span class="ui-path">Workspace &rarr; Shared tables</span>
+            </div>
+            <a class="anchor-btn" href="#shared-tables">#shared-tables</a>
+          </div>
+          <p>Share a live Data type directly with another workspace—read-only or read-write, and optionally restricted to named email addresses (required for restricted data). The owning workspace&rsquo;s scope and Data rules for external/cross-workspace reads stay enforced on every query, shares cannot be re-shared onward, and revoking a share stops access immediately.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- 9. SECURITY & TRANSPARENCY                                         -->
+    <!-- ================================================================== -->
+    <section class="doc-sect" id="sec-security">
+      <div class="doc-prose">
+        <h2>Security, transparency &amp; diagnostics</h2>
+        <p class="sect-intro">Built-in governance, plain-English explanations, and full observability for both business builders and IT.</p>
+
+        <article class="ref-entry" id="data-classification">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Data classification</h3>
+              <span class="ui-path">Table columns &middot; Workspace &rarr; Data map</span>
+            </div>
+            <a class="anchor-btn" href="#data-classification">#data-classification</a>
+          </div>
+          <p>Every column carries one of four sensitivity levels—<strong>Public</strong>, <strong>Internal</strong> (default), <strong>Confidential</strong>, or <strong>Restricted</strong>—plus any of six labels: <strong>Personal</strong> (<code>pii</code>), <strong>Health</strong> (<code>phi</code>), <strong>Card</strong> (<code>pci</code>), <strong>Financial</strong> (<code>financial</code>), <strong>Secret</strong> (<code>credential</code>), and <strong>Written by outsiders</strong> (<code>untrusted</code>). Sharable suggests labels automatically on creation or import, and confirmed changes take effect live across the workspace without republishing apps.</p>
+        </article>
+
+        <article class="ref-entry" id="data-rules">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Data rules &amp; audience caps</h3>
+              <span class="ui-path">Workspace &rarr; Data rules</span>
+            </div>
+            <a class="anchor-btn" href="#data-rules">#data-rules</a>
+          </div>
+          <p>Workspace-wide governance rules authored as plain-English sentences (with optional advanced CEL). <strong>Shaping rules</strong> match sensitivity level/labels across where data goes (<em>anywhere</em>, <em>app</em>, <em>AI</em>, <em>API</em>, <em>export</em>, <em>code with network</em>, <em>shared tables</em>) and who reads it (<em>everyone</em>, <em>guests</em>, <em>outside</em>) to <strong>leave it out</strong>, <strong>partly hide it</strong>, <strong>fully hide it</strong>, <strong>replace it with a code (hash)</strong>, or <strong>record every read</strong>.</p>
+          <p><strong>Audience caps</strong> automatically lower a surface&rsquo;s effective audience to a safe maximum whenever sensitive fields (or formulas referencing them) are exposed—never blocking publishing, and always explaining why with actionable fixes. Every workspace ships with a sensible <strong>Default policy pack</strong>:</p>
+          <ul>
+            <li><em>Restricted</em> fields are excluded from AI/MCP, hashed for code with network egress, audited on every read, and capped to <strong>specific people</strong>.</li>
+            <li><em>Personal / Health / Card</em> fields are partly masked for guests/external users and capped to <strong>signed-in people</strong>.</li>
+            <li><em>Confidential</em> fields are capped to <strong>everyone in the workspace</strong>; <em>Financial</em> reads are audited.</li>
+          </ul>
+        </article>
+
+        <article class="ref-entry" id="how-this-app-works">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>How this app works</h3>
+              <span class="ui-path">App options &rarr; How this app works</span>
+            </div>
+            <a class="anchor-btn" href="#how-this-app-works">#how-this-app-works</a>
+          </div>
+          <p>An auto-generated, plain-English transparency report (also exported as <code>TRANSPARENCY.md</code>) for either the <strong>Live version</strong> or <strong>Unpublished changes</strong>. Summarizes every table and sensitive column, effective audience and any narrowing reasons per surface, roles and active Data rules, what AI assistants can see and confirm, code automations, and every external third-party host contacted.</p>
+        </article>
+
+        <article class="ref-entry" id="inspect-machine">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>3D Inspect (The Machine)</h3>
+              <span class="ui-path">Builder bar &rarr; Inspect switch</span>
+            </div>
+            <a class="anchor-btn" href="#inspect-machine">#inspect-machine</a>
+          </div>
+          <p>Interactive 3D view of how every piece of your app wires together, organized across three floors: <strong>Screens &amp; Summaries</strong> (Floor 1: views, pages, dashboards, API &amp; MCP surfaces), <strong>Engine Room</strong> (Floor 2: validations, calculated fields, automations, webhooks, and privacy shields), and <strong>Data Vaults &amp; Docks</strong> (Floor 3: native, synced, and live tables plus external connections). Click any layer or block to drill in and adjust settings directly.</p>
+        </article>
+
+        <article class="ref-entry" id="record-trails">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Record trails &amp; Live replay</h3>
+              <span class="ui-path">3D Inspect &rarr; Replay / Live &middot; Record history</span>
+            </div>
+            <a class="anchor-btn" href="#record-trails">#record-trails</a>
+          </div>
+          <p>Every data operation records a step-by-step execution trail retained for 7 days (longer when covered by a legal hold). Watch records move through your app in real time with <strong>Live</strong> sparks, filter by <strong>Stopped only</strong> or <strong>From AI assistants</strong>, search by record title, click <strong>See why</strong> on a refused save in preview, or click <strong>See how this was saved</strong> in any record&rsquo;s history.</p>
+        </article>
+
+        <article class="ref-entry" id="data-map-activity">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Data map &amp; Activity log</h3>
+              <span class="ui-path">Workspace &rarr; Data map</span>
+            </div>
+            <a class="anchor-btn" href="#data-map-activity">#data-map-activity</a>
+          </div>
+          <p>The <strong>Sensitive data</strong> tab maps every sensitive column across all tables to every live app, page, and surface exposing or collecting it—including exposure through formulas—and shows how wide each surface reaches. The <strong>Activity</strong> tab provides a filterable workspace audit log (<em>Publishing</em>, <em>Data changes</em>, <em>Design changes</em>, <em>Data rules</em>, <em>Automations</em>).</p>
+        </article>
+
+        <article class="ref-entry" id="privacy-requests">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Privacy requests (DSAR) &amp; legal holds</h3>
+              <span class="ui-path">Workspace &rarr; Privacy requests</span>
+            </div>
+            <a class="anchor-btn" href="#privacy-requests">#privacy-requests</a>
+          </div>
+          <p>Admins can search for a person by email, phone, or full name across all stored tables and environments (and see any live external tables where records live elsewhere), then run <strong>Access</strong> (JSON export including record history), <strong>Anonymise</strong> (scrubs personal values across rows, history, and trails), or <strong>Delete</strong>. <strong>Legal holds</strong> block anonymisation and deletion for a subject until explicitly lifted.</p>
+        </article>
+
+        <article class="ref-entry" id="github-sync">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>GitHub sync &amp; YAML files</h3>
+              <span class="ui-path">App options &rarr; Files &amp; GitHub</span>
+            </div>
+            <a class="anchor-btn" href="#github-sync">#github-sync</a>
+          </div>
+          <p>Every Sharable app is backed by a clean, human-readable YAML package (<code>sharable.yaml</code>, <code>tables/</code>, <code>record-types/</code>, <code>views/</code>, <code>pages/</code>, <code>functions/</code>, <code>TRANSPARENCY.md</code>) downloadable anytime or synced with GitHub in either <strong>Commit</strong> mode or <strong>Pull Request per publish</strong> mode. In Commit mode, changes pushed to GitHub sync back into your app draft every 2 minutes (or via <strong>Check GitHub now</strong>) with side-by-side conflict resolution.</p>
+        </article>
+
+        <div class="next-cards">
+          <a class="next-card" href="/docs/guides">
+            <span>Prefer a walkthrough?</span>
+            <b>&larr; Step-by-step Guides</b>
+            <small>Follow the progressive path from Getting Started to enterprise rollout.</small>
+          </a>
+          <a class="next-card" href="/docs/api">
+            <span>Building integrations?</span>
+            <b>API &amp; Developer Reference &rarr;</b>
+            <small>REST endpoints, MCP tools, Standard Webhooks, SCIM 2.0, YAML schemas &amp; SDKs.</small>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- @partial:footer -->
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a href="/" class="brand-link" aria-label="Sharable home">
+        <img class="brand-logo brand-logo-light" src="/images/sharable-lockup-light.svg" alt="Sharable" height="24" width="110"/>
+        <img class="brand-logo brand-logo-dark" src="/images/sharable-lockup-dark.svg" alt="Sharable" height="24" width="110"/>
+      </a>
+      <p class="footer-tagline">Your work, sharable.</p>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h3>Product</h3>
+        <a href="/publish">Publish everywhere</a>
+        <a href="/architecture">Architecture</a>
+        <a href="/security">Security &amp; IT</a>
+        <a href="/pricing">Pricing</a>
+      </div>
+      <div class="footer-col">
+        <h3>Documentation</h3>
+        <a href="/docs/guides">Guides</a>
+        <a href="/docs/reference" aria-current="page">Feature Reference</a>
+        <a href="/docs/api">API &amp; Developers</a>
+        <a href="/docs" aria-current="page">All docs</a>
+      </div>
+      <div class="footer-col">
+        <h3>Get building</h3>
+        <a href="https://app.sharable.work/sign-up">Start free</a>
+        <a href="https://app.sharable.work/sign-in">Log in</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>&copy; 2026 Sharable</span>
+    <span>sharable.work</span>
+  </div>
+</footer>
+<!-- /@partial:footer -->
+<script src="/js/site.js?v=bc0ca38c" defer></script>
+<script src="/js/docs.js?v=e38304e5" defer></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('sharable-theme');
+    if (t !== 'light' && t !== 'dark') {
+      t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+    if (/(?:^|;\s*)sharable_authed=1(?:;|$)/.test(document.cookie)) {
+      document.documentElement.setAttribute('data-authed', 'true');
+    }
+  } catch (e) {
+    document.documentElement.setAttribute('data-theme', 'light');
+  }
+})();
+</script>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>

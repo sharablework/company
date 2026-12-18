@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- @partial:head-start -->
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('sharable-theme');
+    if (t !== 'light' && t !== 'dark') {
+      t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+    if (/(?:^|;\s*)sharable_authed=1(?:;|$)/.test(document.cookie)) {
+      document.documentElement.setAttribute('data-authed', 'true');
+    }
+  } catch (e) {
+    document.documentElement.setAttribute('data-theme', 'light');
+  }
+})();
+</script>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<!-- /@partial:head-start -->
+<!-- @meta -->
+<title>API &amp; Developer Reference — Sharable Documentation</title>
+<link rel="canonical" href="https://sharable.work/docs/api"/>
+<meta name="description" content="Developer reference for Sharable&#x27;s per-app REST Data API, Admin API, Builder and App MCP servers, Standard Webhooks, SCIM 2.0, YAML package spec, CLI, and TypeScript SDKs."/>
+<meta property="og:site_name" content="Sharable"/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://sharable.work/docs/api"/>
+<meta property="og:title" content="API &amp; Developer Reference — Sharable Documentation"/>
+<meta property="og:description" content="Developer reference for Sharable&#x27;s per-app REST Data API, Admin API, Builder and App MCP servers, Standard Webhooks, SCIM 2.0, YAML package spec, CLI, and TypeScript SDKs."/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="API &amp; Developer Reference — Sharable Documentation"/>
+<meta name="twitter:description" content="Developer reference for Sharable&#x27;s per-app REST Data API, Admin API, Builder and App MCP servers, Standard Webhooks, SCIM 2.0, YAML package spec, CLI, and TypeScript SDKs."/>
+<!-- /@meta -->
+<!-- @partial:head-common -->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<meta name="theme-color" content="#faf7f5" media="(prefers-color-scheme: light)"/>
+<meta name="theme-color" content="#160c1a" media="(prefers-color-scheme: dark)"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/css/site.css?v=014a3681"/>
+<!-- /@partial:head-common -->
+<link rel="stylesheet" href="/css/docs.css?v=0ae1e740"/>
+</head>
+<body>
+<!-- @partial:header -->
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="/" class="brand-link" aria-label="Sharable home">
+      <img class="brand-logo brand-logo-light" src="/images/sharable-lockup-light.svg" alt="Sharable" height="28" width="128"/>
+      <img class="brand-logo brand-logo-dark" src="/images/sharable-lockup-dark.svg" alt="Sharable" height="28" width="128"/>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="/publish">Publish</a>
+      <a href="/architecture">Architecture</a>
+      <a href="/security">Security</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/docs" aria-current="page">Docs</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle light or dark mode">
+        <svg class="ic-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="ic-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M2.5 12h2.2M19.3 12h2.2M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56"/></svg>
+      </button>
+      <a href="https://app.sharable.work/sign-in" class="btn btn-default auth-out">Log in</a>
+      <a href="https://app.sharable.work/sign-up" class="btn btn-primary auth-out">Get started</a>
+      <a href="https://app.sharable.work/" class="btn btn-primary auth-in">Open workspace <span aria-hidden="true">&rarr;</span></a>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="drawer" id="mobileDrawer" hidden>
+  <div class="drawer-panel" role="dialog" aria-label="Navigation menu">
+    <nav class="drawer-nav" aria-label="Mobile navigation">
+      <a href="/publish">Publish</a>
+      <a href="/architecture">Architecture</a>
+      <a href="/security">Security</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/docs" aria-current="page">Docs</a>
+    </nav>
+    <div class="drawer-actions">
+      <a href="https://app.sharable.work/sign-in" class="btn btn-default auth-out">Log in</a>
+      <a href="https://app.sharable.work/sign-up" class="btn btn-primary auth-out">Get started</a>
+      <a href="https://app.sharable.work/" class="btn btn-primary auth-in">Open workspace &rarr;</a>
+    </div>
+  </div>
+</div>
+<!-- /@partial:header -->
+
+<div class="docs-subbar">
+  <div class="docs-subbar-inner">
+    <nav class="docs-tracks" aria-label="Documentation sections">
+      <a href="/docs">Overview</a>
+      <a href="/docs/guides">Guides</a>
+      <a href="/docs/reference">Feature Reference</a>
+      <a href="/docs/api" aria-current="page">API &amp; Developers</a>
+    </nav>
+    <button class="docs-toc-toggle" id="docTocToggle" type="button" aria-expanded="false">On this page</button>
+  </div>
+</div>
+
+<div class="doc-shell doc-shell--api">
+  <nav class="doc-sidenav" aria-label="API reference">
+    <div class="doc-nav-search">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="docNavSearch" type="search" placeholder="Filter endpoints &amp; tools..." aria-label="Filter endpoints and tools"/>
+    </div>
+
+    <div class="doc-nav-group">
+      <h4>Conventions</h4>
+      <a href="#overview">Overview &amp; base URLs</a>
+      <a href="#authentication">Authentication</a>
+      <a href="#headers-contracts">Headers, ETags &amp; contracts</a>
+      <a href="#errors-limits">Errors, rate limits &amp; pagination</a>
+    </div>
+
+    <div class="doc-nav-group">
+      <h4>App Data API</h4>
+      <a href="#data-api">Overview &amp; OpenAPI</a>
+      <a class="opn" href="#op-list-records"><span>list records</span><span class="nav-method get">GET</span></a>
+      <a class="opn" href="#op-create-record"><span>create record</span><span class="nav-method post">POST</span></a>
+      <a class="opn" href="#op-get-record"><span>get / history</span><span class="nav-method get">GET</span></a>
+      <a class="opn" href="#op-update-record"><span>update record</span><span class="nav-method patch">PATCH</span></a>
+      <a class="opn" href="#op-delete-record"><span>delete / restore</span><span class="nav-method del">DEL</span></a>
+      <a class="opn" href="#op-run-query"><span>run summary query</span><span class="nav-method get">GET</span></a>
+      <a class="opn" href="#op-invoke-action"><span>invoke action</span><span class="nav-method post">POST</span></a>
+      <a class="opn" href="#op-http-function"><span>HTTP function</span><span class="nav-method post">POST</span></a>
+      <a class="opn" href="#op-public-form"><span>public form</span><span class="nav-method post">POST</span></a>
+      <a class="opn" href="#op-exports"><span>CSV / Parquet export</span><span class="nav-method post">POST</span></a>
+      <a class="opn" href="#op-preview-api"><span>draft preview API</span><span class="nav-method get">GET</span></a>
+    </div>
+
+    <div class="doc-nav-group">
+      <h4>Admin API</h4>
+      <a href="#admin-api">Overview &amp; route index</a>
+      <a class="opn" href="#op-admin-definitions"><span>definitions CRUD</span><span class="nav-method put">PUT</span></a>
+      <a class="opn" href="#op-admin-publish"><span>publish &amp; rollback</span><span class="nav-method post">POST</span></a>
+      <a class="opn" href="#op-admin-package"><span>package export/import</span><span class="nav-method get">GET</span></a>
+      <a class="opn" href="#op-admin-keys"><span>API keys &amp; people</span><span class="nav-method post">POST</span></a>
+      <a class="opn" href="#op-admin-assistant"><span>assistant SSE stream</span><span class="nav-method post">POST</span></a>
+    </div>
+
+    <div class="doc-nav-group">
+      <h4>MCP Servers</h4>
+      <a href="#mcp-overview">Transport &amp; OAuth 2.1</a>
+      <a class="opn" href="#mcp-app-tools"><span>App MCP tools</span><span class="nav-method mcp">MCP</span></a>
+      <a class="opn" href="#mcp-builder-tools"><span>Builder MCP (92)</span><span class="nav-method mcp">MCP</span></a>
+    </div>
+
+    <div class="doc-nav-group">
+      <h4>Webhooks &amp; SCIM</h4>
+      <a href="#webhooks-api">Standard Webhooks</a>
+      <a href="#scim-api">SCIM 2.0 provisioning</a>
+    </div>
+
+    <div class="doc-nav-group">
+      <h4>Spec, CLI &amp; SDKs</h4>
+      <a href="#yaml-spec">YAML package &amp; Filter AST</a>
+      <a href="#cli-ref">Sharable CLI</a>
+      <a href="#extension-sdk">Extension &amp; Connector SDKs</a>
+    </div>
+
+    <div class="doc-nav-group">
+      <h4>Other docs</h4>
+      <a href="/docs/guides">Guides &rarr;</a>
+      <a href="/docs/reference">Feature Reference &rarr;</a>
+    </div>
+  </nav>
+
+  <main class="doc-main" id="main">
+    <div class="doc-hero">
+      <h1>Sharable API &amp; Developer Reference</h1>
+      <p class="doc-lead">Complete reference for the per-app REST Data API, Admin API, Builder and App MCP servers, Standard Webhooks, SCIM 2.0 provisioning, open-standard YAML packages, CLI, and TypeScript SDKs.</p>
+      <div class="doc-meta-strip">
+        <span class="doc-pill"><strong>Base URL:</strong> <code>https://app.sharable.work</code></span>
+        <span class="doc-pill"><strong>Errors:</strong> RFC 9457 <code>problem+json</code></span>
+        <span class="doc-pill"><strong>MCP:</strong> Streamable HTTP + OAuth 2.1</span>
+      </div>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- SECTION 1: OVERVIEW & CONVENTIONS                                  -->
+    <!-- ================================================================== -->
+    <section class="doc-sect" id="overview">
+      <div class="duo">
+        <div class="prose">
+          <h2>Overview &amp; base URLs</h2>
+          <p class="sect-intro">Every Sharable app is governed by a single data plane. Whether a call arrives from the web runtime, a REST client, a webhook, or an AI assistant via MCP, the exact same role permissions, row filters, validations, and workspace Data rules apply.</p>
+          <div class="tbl-scroll">
+            <table class="api-tbl">
+              <thead><tr><th>Surface</th><th>Base Path</th></tr></thead>
+              <tbody>
+                <tr><td>Per-App Data API</td><td><code>/api/w/:ws/apps/:app/v1/*</code></td></tr>
+                <tr><td>Draft Preview API</td><td><code>/api/w/:ws/apps/:app/preview/v1/*</code></td></tr>
+                <tr><td>Workspace Admin API</td><td><code>/api/admin/v1/w/:ws/*</code></td></tr>
+                <tr><td>Builder MCP</td><td><code>/mcp/builder</code> or <code>/mcp/w/:ws/builder</code></td></tr>
+                <tr><td>App MCP</td><td><code>/mcp/w/:ws/apps/:app</code></td></tr>
+                <tr><td>SCIM 2.0</td><td><code>/api/scim/v2/*</code></td></tr>
+                <tr><td>Health check</td><td><code>GET /api/health</code> (unauthenticated, no rate limit)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Replace <code>:ws</code> with your workspace slug and <code>:app</code> with your app slug. Every published app also serves a live, caller-scoped <strong>OpenAPI 3.1.0</strong> document at <code>/api/w/:ws/apps/:app/v1/openapi.json</code>.</p>
+        </div>
+        <div class="op-code">
+          <div class="code">
+            <div class="code-bar"><div class="code-bar-left"><span class="c-label">Quick test</span><span class="c-hint">curl</span></div></div>
+            <pre><code class="lang-bash">curl -s https://app.sharable.work/api/w/acme/apps/crm/v1/openapi.json \
+  -H "Authorization: Bearer ulk_0123456789abcdef_..."</code></pre>
+          </div>
+          <div class="code">
+            <div class="code-bar"><div class="code-bar-left"><span class="c-label">Health check</span><span class="c-hint">200 OK</span></div></div>
+            <pre><code class="lang-json">{
+  "ok": true
+}</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- AUTHENTICATION                                                     -->
+    <!-- ================================================================== -->
+    <section class="doc-sect" id="authentication">
+      <div class="duo">
+        <div class="prose">
+          <h2>Authentication</h2>
+          <p class="sect-intro">Sharable issues scoped credentials per surface so integrations only ever hold the minimum access they need.</p>
+          <div class="tbl-scroll">
+            <table class="api-tbl">
+              <thead><tr><th>Credential</th><th>Header / Format</th><th>Accepted On &amp; Scope</th></tr></thead>
+              <tbody>
+                <tr><td>Data API Key</td><td><code>Authorization: Bearer ulk_&lt;16hex&gt;_&lt;48hex&gt;</code></td><td>Single app&rsquo;s <code>/api/w/:ws/apps/:app/v1/*</code> in production only. Acts as creator, always runs on channel <code>api</code>, optional <code>readOnly: true</code>. Rejected on Admin API &amp; MCP.</td></tr>
+                <tr><td>Session / Bearer</td><td><code>Authorization: Bearer &lt;token&gt;</code> or session cookie</td><td>Better Auth token (returned in <code>set-auth-token</code> on <code>POST /api/auth/sign-in/email</code>). Accepted on Admin API, Data API, CLI, and MCP.</td></tr>
+                <tr><td>MCP OAuth 2.1 JWT</td><td><code>Authorization: Bearer &lt;jwt&gt;</code></td><td>Issued via Dynamic Client Registration (RFC 7591) &amp; PKCE, resource-bound to <code>&lt;origin&gt;/mcp</code>. Scopes: <code>openid profile email offline_access sharable</code>.</td></tr>
+                <tr><td>SCIM 2.0 Token</td><td><code>Authorization: Bearer ulscim_&lt;16hex&gt;_&lt;48hex&gt;</code></td><td>Workspace-scoped admin token accepted exclusively on <code>/api/scim/v2/*</code>.</td></tr>
+                <tr><td>Function Token</td><td><code>Authorization: Bearer ufn.&lt;claims&gt;.&lt;sig&gt;</code></td><td>Short-lived per-run HMAC token injected into sandboxed functions for <code>/api/fn/v1/{records,fetch,ai}</code>.</td></tr>
+                <tr><td>Anonymous / Visitor</td><td>No header</td><td>Evaluated against the app&rsquo;s or page&rsquo;s effective <code>audience</code> (<code>public</code> read-only or write-only public forms).</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout">
+            <p><strong>OAuth 2.1 discovery endpoints:</strong> <code>/.well-known/oauth-protected-resource</code> (RFC 9728), <code>/.well-known/oauth-authorization-server</code> (RFC 8414), and <code>/.well-known/openid-configuration</code> are served unauthenticated for automatic MCP client configuration.</p>
+          </div>
+        </div>
+        <div class="op-code">
+          <div class="code">
+            <div class="code-bar"><div class="code-bar-left"><span class="c-label">Bearer sign-in</span><span class="c-hint">Better Auth</span></div></div>
+            <pre><code class="lang-bash">curl -i -X POST https://app.sharable.work/api/auth/sign-in/email \
+  -H "Content-Type: application/json" \
+  -d '{"email":"dev@acme.com","password":"••••••••"}'
+
+# Read bearer token from response header:
+# set-auth-token: &lt;session-bearer-token&gt;</code></pre>
+          </div>
+          <div class="code">
+            <div class="code-bar"><div class="code-bar-left"><span class="c-label">App Data API key</span><span class="c-hint">recommended for servers</span></div></div>
+            <pre><code class="lang-bash">curl https://app.sharable.work/api/w/acme/apps/crm/v1/deal \
+  -H "Authorization: Bearer ulk_9f2a4c8b1d3e5f70_..."</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- HEADERS, ETAGS & CONTRACT VERSIONING                               -->
+    <!-- ================================================================== -->
+    <section class="doc-sect" id="headers-contracts">
+      <div class="duo">
+        <div class="prose">
+          <h2>Headers, concurrency &amp; contract versions</h2>
+          <p class="sect-intro">Standard HTTP headers control optimistic concurrency, environment routing, and backward-compatible API contracts.</p>
+          <div class="tbl-scroll">
+            <table class="api-tbl">
+              <thead><tr><th>Header</th><th>Direction</th><th>Behavior</th></tr></thead>
+              <tbody>
+                <tr><td>ETag / If-Match</td><td>Resp / Req</td><td>Optimistic concurrency on record <code>PATCH</code> (<code>"&lt;version&gt;"</code>) and definition <code>PUT</code> (<code>"&lt;revision&gt;"</code>). Mismatch returns <code>409 Conflict</code>.</td></tr>
+                <tr><td>Sharable-Contract</td><td>Req &amp; Resp</td><td>Pin an app Data API contract major (e.g. <code>Sharable-Contract: 1</code>). Previous major stays live 90 days (extendable to 1 year); server emits <code>Deprecation: @&lt;unix&gt;</code> and <code>Sunset: &lt;HTTP-date&gt;</code> headers when deprecated.</td></tr>
+                <tr><td>sharable-environment</td><td>Request</td><td>Select workspace environment (<code>production</code> or <code>sandbox</code>); can also be passed as <code>?env=sandbox</code>. Preview routes default to <code>sandbox</code> when one exists.</td></tr>
+                <tr><td>sharable-preview-as</td><td>Request</td><td>On <code>/preview/v1/*</code> only: impersonate an app role name or member id for server-enforced permission testing.</td></tr>
+                <tr><td>sharable-origin</td><td>Request</td><td>Audit provenance on definition writes: <code>studio</code>, <code>builder-mcp</code>, <code>assistant</code>, <code>cli</code>, or <code>github</code>.</td></tr>
+                <tr><td>sharable-trail</td><td>Response</td><td>Returned on non-GET record calls by builders (<code>trl_…</code>) for inspecting the exact data-plane trace via <code>GET /api/admin/v1/w/:ws/trails/:id</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="op-code">
+          <div class="code">
+            <div class="code-bar"><div class="code-bar-left"><span class="c-label">Contract &amp; ETag headers</span><span class="c-hint">HTTP response</span></div></div>
+            <pre><code class="lang-bash">HTTP/1.1 200 OK
+Content-Type: application/json
+ETag: "4"
+Sharable-Contract: 1
+Deprecation: @1797379200
+Sunset: Wed, 16 Dec 2026 00:00:00 GMT
+sharable-trail: trl_01jf8x3k9m2p7q4r</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- ERRORS, RATE LIMITS & PAGINATION                                   -->
+    <!-- ================================================================== -->
+    <section class="doc-sect" id="errors-limits">
+      <div class="duo">
+        <div class="prose">
+          <h2>Errors, rate limits &amp; pagination</h2>
+          <p class="sect-intro">All REST errors return <code>application/problem+json</code> (RFC 9457) with stable problem URIs and field-level validation arrays.</p>
+
+          <div class="tbl-scroll">
+            <table class="api-tbl">
+              <thead><tr><th>Status</th><th>Problem URI</th><th>Meaning</th></tr></thead>
+              <tbody>
+                <tr><td>400</td><td><code>…/problems/bad-request</code></td><td>Malformed JSON, invalid query filter, or unsupported parameter.</td></tr>
+                <tr><td>401</td><td><code>…/problems/unauthorized</code></td><td>Missing, expired, or invalid credentials.</td></tr>
+                <tr><td>403</td><td><code>…/problems/forbidden</code></td><td>Role, audience cap, read-only key, or Data rule denies access.</td></tr>
+                <tr><td>404</td><td><code>…/problems/not-found</code></td><td>Unknown workspace, app, record type, or record (or hidden by row filter).</td></tr>
+                <tr><td>409</td><td><code>…/problems/conflict</code></td><td><code>If-Match</code> version/revision mismatch or unique field violation.</td></tr>
+                <tr><td>410</td><td><code>…/problems/gone</code></td><td>Expired invitation or retired contract version.</td></tr>
+                <tr><td>422</td><td><code>…/problems/validation</code></td><td>Field constraint or CEL validation rule failed; inspect <code>errors[]</code>.</td></tr>
+                <tr><td>422</td><td><code>…/problems/invalid-definition</code></td><td>Invalid YAML/JSON definition schema on Admin API.</td></tr>
+                <tr><td>429</td><td><code>…/problems/too-many-requests</code></td><td>Rate limit exceeded; honor the <code>Retry-After</code> header (seconds).</td></tr>
+                <tr><td>500 / 503</td><td><code>…/problems/internal</code> / <code>unavailable</code></td><td>Server error or unconfigured host capability.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Rate limits</h3>
+          <ul>
+            <li><strong>Authenticated callers:</strong> <strong>600 requests / minute</strong> (1-minute fixed window per token/session hash).</li>
+            <li><strong>Anonymous callers:</strong> <strong>60 requests / minute</strong> per client IP.</li>
+            <li><strong>Public form submissions:</strong> <strong>10 requests / minute</strong> per workspace, app, and IP.</li>
+          </ul>
+
+          <h3>Cursor pagination</h3>
+          <p>List endpoints accept <code>limit</code> (<code>1</code>&ndash;<code>500</code>, default <code>50</code>) and <code>cursor</code> (opaque base64url token). Pass <code>nextCursor</code> from the previous response until it returns <code>null</code>.</p>
+        </div>
+        <div class="op-code">
+          <div class="code">
+            <div class="code-bar"><div class="code-bar-left"><span class="c-label">Validation error</span><span class="c-hint">422 application/problem+json</span></div></div>
+            <pre><code class="lang-json">{
+  "type": "https://sharable.work/problems/validation",
+  "title": "Validation failed",
+  "status": 422,
+  "detail": "One or more checks before saving failed.",
+  "errors": [
+    {
+      "path": "lost_reason",
+      "code": "validation_rule",
+      "message": "A deal marked Lost needs a reason."
+    }
+  ]
+}</code></pre>
+          </div>
+          <div class="code">
+            <div class="code-bar"><div class="code-bar-left"><span class="c-label">Rate limited</span><span class="c-hint">429 Too Many Requests</span></div></div>
+            <pre><code class="lang-json">{
+  "type": "https://sharable.work/problems/too-many-requests",
+  "title": "Too many requests",
+  "status": 429,
+  "detail": "Rate limit exceeded. Try again in 18 seconds."
+}</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SECTION 2: PER-APP DATA API                                        -->
+    <!-- ================================================================== -->
+    <section class="doc-sect" id="data-api">
+      <div class="duo">
+        <div class="prose">
+          <h2>Per-App Data API</h2>
+          <p class="sect-intro">Every published app with <code>api.enabled: true</code> exposes a REST API under <code>/api/w/:ws/apps/:app/v1</code>. Field names use authored <code>lower_snake_case</code> API names, and responses respect caller roles, row filters, and Data rules.</p>
+          <p>Bootstrap any client dynamically using two metadata endpoints:</p>
+          <ul>
+            <li><code>GET /api/w/:ws/apps/:app/v1/_runtime</code> — Full resolved runtime model (record types, fields, views, pages, actions, theme).</li>
+            <li><code>GET /api/w/:ws/apps/:app/v1/openapi.json</code> — Dynamically generated <strong>OpenAPI 3.1.0</strong> schema for this app and caller.</li>
+          </ul>
+        </div>
+        <div class="op-code">
+          <div class="code">
+            <div class="code-bar"><div class="code-bar-left"><span class="c-label">Record shape</span><span class="c-hint">RecordOutput</span></div></div>
+            <pre><code class="lang-json">{
+  "id": "rec_01jf9a2b3c4d5e6f",
+  "recordType": "deal",
+  "version": 3,
+  "createdAt": "2026-12-10T14:22:00.000Z",
+  "updatedAt": "2026-12-16T09:15:30.000Z",
+  "values": {
+    "title": "Acme annual renewal",
+    "stage": "proposal",
+    "amount": 48000,
+    "net_amount": 43200,
+    "owner": "mem_01j8..."
+  }
+}</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- OP: List records -->
+      <article class="op" id="op-list-records">
+        <div class="duo">
+          <div class="prose">
+            <div class="op-head">
+              <h3 class="op-name">List records</h3>
+              <span class="chip get">GET</span>
+              <span class="route">/api/w/:ws/apps/:app/v1/:recordType</span>
+            </div>
+            <p>Returns paginated records for a Data type with optional Filter AST expressions, sorting, full-text search, total count, and column aggregates.</p>
+            <div class="params">
+              <p class="params-title">Query parameters</p>
+              <div class="param">
+                <div class="p-head"><code>filter</code><span class="p-type">JSON Filter</span></div>
+                <p>URL-encoded JSON <a href="#yaml-spec">Filter AST</a> (<code>and</code>, <code>or</code>, <code>not</code>, or <code>{ field, op, value }</code>).</p>
+              </div>
+              <div class="param">
+                <div class="p-head"><code>sort</code><span class="p-type">string</span></div>
+                <p>Comma-separated field names; prefix with <code>-</code> for descending (e.g. <code>-amount,title</code>).</p>
+              </div>
+              <div class="param">
+                <div class="p-head"><code>q</code> / <code>search</code><span class="p-type">string</span></div>
+                <p>Quick text search across searchable fields.</p>
+              </div>
+              <div class="param">
+                <div class="p-head"><code>limit</code><span class="p-type">integer (1–500)</span></div>
+                <p>Page size. Defaults to <code>50</code>.</p>
+              </div>
+              <div class="param">
+                <div class="p-head"><code>cursor</code><span class="p-type">string</span></div>
+                <p>Opaque pagination cursor from the previous response&rsquo;s <code>nextCursor</code>.</p>
+              </div>
+              <div class="param">
+                <div class="p-head"><code>count</code><span class="p-type">boolean</span></div>
+                <p>Set <code>count=true</code> to include matching <code>total</code> count.</p>
+              </div>
+              <div class="param">
+                <div class="p-head"><code>totals</code><span class="p-type">string</span></div>
+                <p>Comma-separated column aggregates: <code>sum:amount,avg:discount</code> (<code>sum</code>, <code>avg</code>, <code>min</code>, <code>max</code>).</p>
+              </div>
+              <div class="param">
+                <div class="p-head"><code>archived</code><span class="p-type">boolean</span></div>
+                <p>Set <code>archived=true</code> to list soft-deleted records instead of active records.</p>
+              </div>
+            </div>
+            <div class="returns">
+              <p class="params-title">Returns</p>
+              <p><code>200 OK</code> — <code>{ items, nextCursor, total?, totals? }</code>.</p>
+            </div>
+          </div>
+          <div class="op-code">
+            <div class="code">
+              <div class="code-bar"><div class="code-bar-left"><span class="c-label">Request</span><span class="c-hint">curl</span></div></div>
+              <pre><code class="lang-bash">curl -G "https://app.sharable.work/api/w/acme/apps/crm/v1/deal" \
+  -H "Authorization: Bearer ulk_..." \
+  --data-urlencode 'filter={"field":"stage","op":"eq","value":"proposal"}' \
+  --data-urlencode 'sort=-amount' \
+  --data-urlencode 'count=true' \
+  --data-urlencode 'totals=sum:amount' \
+  --data-urlencode 'limit=25'</code></pre>
+            </div>
+            <div class="code">
+              <div class="code-bar"><div class="code-bar-left"><span class="c-label">Response</span><span class="c-hint">200 OK</span></div></div>
+              <pre><code class="lang-json">{
+  "items": [
+    {
+      "id": "rec_01jf9a2b3c4d5e6f",
+      "recordType": "deal",
+      "version": 3,
+      "values": {
+        "title": "Acme annual renewal",
+        "stage": "proposal",
+        "amount": 48000
+      }
+    }
+  ],
+  "nextCursor": "eyJvIjoyNX0",
+  "total": 42,
+  "totals": {
+    "sum:amount": 612500
+  }
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- OP: Create record -->
+      <article class="op" id="op-create-record">
+        <div class="duo">
+          <div class="prose">
+            <div class="op-head">
+              <h3 class="op-name">Create record</h3>
+              <span class="chip post">POST</span>
+              <span class="route">/api/w/:ws/apps/:app/v1/:recordType</span>
+            </div>
+            <p>Creates a new record, applying Data type defaults, automatic scope equality conditions, calculated fields, <code>beforeCreate</code> hooks, CEL validations, and async <code>afterCreate</code> hooks / webhooks.</p>
+            <div class="params">
+              <p class="params-title">Body (JSON object)</p>
+              <div class="param">
+                <div class="p-head"><code>&lt;field_name&gt;</code><span class="p-type">any</span><span class="p-req">per schema</span></div>
+                <p>Flat JSON object keyed by field API names. Reference fields take a target record id (or array of ids for <code>many</code>).</p>
+              </div>
+            </div>
+            <div class="returns">
+              <p class="params-title">Returns</p>
+              <p><code>201 Created</code> with <code>RecordOutput</code>, <code>Location</code>, and <code>ETag: "1"</code>. Returns <code>422</code> if a validation rule or hook fails.</p>
+            </div>
+          </div>
+          <div class="op-code">
+            <div class="code">
+              <div class="code-bar"><div class="code-bar-left"><span class="c-label">Request</span><span class="c-hint">curl</span></div></div>
+              <pre><code class="lang-bash">curl -X POST "https://app.sharable.work/api/w/acme/apps/crm/v1/deal" \
+  -H "Authorization: Bearer ulk_..." \
+  -H "Content-Type: application/json" \
+  -d '{
+    "title": "Northwind expansion",
+    "stage": "qualified",
+    "amount": 32000,
+    "company": "rec_01jf8001..."
+  }'</code></pre>
+            </div>
+            <div class="code">
+              <div class="code-bar"><div class="code-bar-left"><span class="c-label">Response</span><span class="c-hint">201 Created</span></div></div>
+              <pre><code class="lang-json">{
+  "id": "rec_01jf9b7c8d9e0f1a",
+  "recordType": "deal",
+  "version": 1,
+  "createdAt": "2026-12-16T12:00:00.000Z",
+  "updatedAt": "2026-12-16T12:00:00.000Z",
+  "values": {
+    "title": "Northwind expansion",
+    "stage": "qualified",
+    "amount": 32000,
+    "company": "rec_01jf8001..."
+  }
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- OP: Get record & history -->
+      <article class="op" id="op-get-record">
+        <div class="duo">
+          <div class="prose">
+            <div class="op-head">
+              <h3 class="op-name">Get record &amp; change history</h3>
+              <span class="chip get">GET</span>
+              <span class="route">/api/w/:ws/apps/:app/v1/:recordType/:id</span>
+            </div>
+            <p>Reads a single record by ID (pass <code>?archived=true</code> to fetch a soft-deleted record). Also append <code>/history</code> to retrieve the record&rsquo;s field-level audit history: <code>GET …/:recordType/:id/history</code>.</p>
+            <div class="returns">
+              <p class="params-title">Returns</p>
+              <p><code>200 OK</code> with <code>RecordOutput</code> and <code>ETag: "&lt;version&gt;"</code> (or <code>{ items: HistoryEntry[] }</code> on <code>/history</code>). Returns <code>404</code> if not found or outside caller&rsquo;s row filter.</p>
+            </div>
+          </div>
+          <div class="op-code">
+            <div class="code">
+              <div class="code-bar"><div class="code-bar-left"><span class="c-label">Request</span><span class="c-hint">Record + History</span></div></div>
+              <pre><code class="lang-bash">curl "https://app.sharable.work/api/w/acme/apps/crm/v1/deal/rec_01jf9a2b3c4d5e6f" \
+  -H "Authorization: Bearer ulk_..."
+
+curl "https://app.sharable.work/api/w/acme/apps/crm/v1/deal/rec_01jf9a2b3c4d5e6f/history" \
+  -H "Authorization: Bearer ulk_..."</code></pre>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- OP: Update record -->
+      <article class="op" id="op-update-record">
+        <div class="duo">
+          <div class="prose">
+            <div class="op-head">
+              <h3 class="op-name">Update record</h3>
+              <span class="chip patch">PATCH</span>
+              <span class="route">/api/w/:ws/apps/:app/v1/:recordType/:id</span>
+            </div>
+            <p>Partially updates specified fields on an existing record. Send <code>If-Match: "&lt;version&gt;"</code> to prevent lost updates; if another writer changed the record first, Sharable returns <code>409 Conflict</code>.</p>
+            <div class="params">
+              <p class="params-title">Headers &amp; Body</p>
+              <div class="param">
+                <div class="p-head"><code>If-Match</code><span class="p-type">header</span></div>
+                <p>Expected record version from prior <code>ETag</code> (e.g. <code>"3"</code>).</p>
+              </div>
+              <div class="param">
+                <div class="p-head"><code>&lt;field_name&gt;</code><span class="p-type">any | null</span></div>
+                <p>Only fields included in the JSON body are modified. Send <code>null</code> to clear optional fields.</p>
+              </div>
+            </div>
+            <div class="returns">
+              <p class="params-title">Returns</p>
+              <p><code>200 OK</code> with updated <code>RecordOutput</code> and incremented <code>ETag</code>.</p>
+            </div>
+          </div>
+          <div class="op-code">
+            <div class="code">
+              <div class="code-bar"><div class="code-bar-left"><span class="c-label">Request</span><span class="c-hint">optimistic concurrency</span></div></div>
+              <pre><code class="lang-bash">curl -X PATCH "https://app.sharable.work/api/w/acme/apps/crm/v1/deal/rec_01jf9a2b3c4d5e6f" \
+  -H "Authorization: Bearer ulk_..." \
+  -H "If-Match: \"3\"" \
+  -H "Content-Type: application/json" \
+  -d '{"stage": "won", "closed_on": "2026-12-16"}'</code></pre>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- OP: Delete & Restore -->
+      <article class="op" id="op-delete-record">
+        <div class="duo">
+          <div class="prose">
+            <div class="op-head">
+              <h3 class="op-name">Delete &amp; restore record</h3>
+              <span class="chip del">DELETE</span>
+              <span class="route">/api/w/:ws/apps/:app/v1/:recordType/:id</span>
+            </div>
+            <p><code>DELETE</code> soft-deletes (archives) the record and returns <code>204 No Content</code>. To restore a soft-deleted record, call <code>POST /api/w/:ws/apps/:app/v1/:recordType/:id/restore</code>, which returns <code>200 OK</code> with the restored <code>RecordOutput</code> and emits <code>record.updated</code>.</p>
+          </div>
+          <div class="op-code">
+            <div class="code">
+              <div class="code-bar"><div class="code-bar-left"><span class="c-label">Delete &amp; restore</span><span class="c-hint">curl</span></div></div>
+              <pre><code class="lang-bash"># Soft-delete (returns 204)
+curl -X DELETE "https://app.sharable.work/api/w/acme/apps/crm/v1/deal/rec_01jf9a2b" \
+  -H "Authorization: Bearer ulk_..."
+
+# Restore (returns 200)
+curl -X POST "https://app.sharable.work/api/w/acme/apps/crm/v1/deal/rec_01jf9a2b/restore" \
+  -H "Authorization: Bearer ulk_..."</code></pre>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- OP: Run Summary Query -->
+      <article class="op" id="op-run-query">
+        <div class="duo">
+          <div class="prose">
+            <div class="op-head">
+              <h3 class="op-name">Run summary query</h3>
+              <span class="chip get">GET</span>
+              <span class="route">/api/w/:ws/apps/:app/v1/_queries/:query</span>
+            </div>
+            <p>Executes a published <code>QueryDef</code> aggregation (<code>count</code>, <code>countDistinct</code>, <code>sum</code>, <code>avg</code>, <code>min</code>, <code>max</code>) with optional grouping, date bucketing, and dashboard filter parameters.</p>
+            <div class="params">
+              <p class="params-title">Query parameters</p>
+              <div class="param">
+                <div class="p-head"><code>params</code><span class="p-type">JSON object</span></div>
+                <p>Named query parameter values (e.g. <code>{"region":"EMEA"}</code>).</p>
+              </div>
+              <div class="param">
+                <div class="p-head"><code>pageFilter</code><span class="p-type">JSON Condition[]</span></div>
+                <p>Up to 20 additional filter conditions applied from a dashboard filter bar.</p>
+              </div>
+            </div>
+            <div class="returns">
+              <p class="params-title">Returns</p>
+              <p><code>200 OK</code> — <code>{ recordType, columns, rows, labels }</code>.</p>
+            </div>
+          </div>
+          <div class="op-code">
+            <div class="code">
+              <div class="code-bar"><div class="code-bar-left"><span class="c-label">Response</span><span class="c-hint">200 OK</span></div></div>
+              <pre><code class="lang-json">{
+  "recordType": "deal",
+  "columns": ["stage", "deal_count", "total_amount"],
+  "rows": [
+    { "stage": "qualified", "deal_count": 14, "total_amount": 310000 },
+    { "stage": "proposal",  "deal_count": 9,  "total_amount": 425000 },
+    { "stage": "won",       "deal_count": 6,  "total_amount": 288000 }
+  ],
+  "labels": { "stage": "Stage", "total_amount": "Pipeline" }
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- OP: Invoke Action -->
+      <article class="op" id="op-invoke-action">
+        <div class="duo">
+          <div class="prose">
+            <div class="op-head">
+              <h3 class="op-name">Invoke action</h3>
+              <span class="chip post">POST</span>
+              <span class="route">/api/w/:ws/apps/:app/v1/_actions/:name</span>
+            </div>
+            <p>Runs a published action automation (record-bound, bulk, or standalone) with typed user inputs.</p>
+            <div class="params">
+              <p class="params-title">Body</p>
+              <div class="param">
+                <div class="p-head"><code>recordId</code> / <code>recordIds</code><span class="p-type">string | string[]</span></div>
+                <p>Target record ID (or array of IDs for <code>bulk: true</code> actions).</p>
+              </div>
+              <div class="param">
+                <div class="p-head"><code>input</code><span class="p-type">object</span></div>
+                <p>Values matching the action&rsquo;s declared <code>inputs</code> schema.</p>
+              </div>
+            </div>
+            <div class="returns">
+              <p class="params-title">Returns</p>
+              <p><code>200 OK</code> if succeeded, or <code>422</code> with <code>{ status, output?, error?, run }</code>.</p>
+            </div>
+          </div>
+          <div class="op-code">
+            <div class="code">
+              <div class="code-bar"><div class="code-bar-left"><span class="c-label">Request</span><span class="c-hint">curl</span></div></div>
+              <pre><code class="lang-bash">curl -X POST "https://app.sharable.work/api/w/acme/apps/crm/v1/_actions/approve_expense" \
+  -H "Authorization: Bearer ulk_..." \
+  -H "Content-Type: application/json" \
+  -d '{"recordId":"rec_01jf9...","input":{"note":"Approved for Q4"}}'</code></pre>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- OP: HTTP Function -->
+      <article class="op" id="op-http-function">
+        <div class="duo">
+          <div class="prose">
+            <div class="op-head">
+              <h3 class="op-name">Call HTTP function endpoint</h3>
+              <span class="chip post">GET / POST</span>
+              <span class="route">/api/w/:ws/apps/:app/v1/fn/:name</span>
+            </div>
+            <p>Invokes a function whose trigger is <code>kind: 'http'</code>. Governed by the function&rsquo;s own <code>trigger.audience</code> (defaults to app audience). POST bodies are capped at <strong>1 MB</strong>; sensitive headers (<code>cookie</code>, <code>authorization</code>, <code>x-api-key</code>, <code>proxy-authorization</code>) are stripped before reaching customer code.</p>
+            <div class="returns">
+              <p class="params-title">Returns</p>
+              <p>Custom HTTP status (<code>200</code>&ndash;<code>599</code>), <code>Content-Type</code>, and <code>Cache-Control</code> via <code>respond()</code>, or JSON output. Returns <code>502</code> on unhandled function failure.</p>
+            </div>
+          </div>
+          <div class="op-code">
+            <div class="code">
+              <div class="code-bar"><div class="code-bar-left"><span class="c-label">Request</span><span class="c-hint">curl</span></div></div>
+              <pre><code class="lang-bash">curl -X POST "https://app.sharable.work/api/w/acme/apps/ops/v1/fn/sync_order" \
+  -H "Content-Type: application/json" \
+  -d '{"orderId":"ord_4421","status":"shipped"}'</code></pre>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- OP: Public Form -->
+      <article class="op" id="op-public-form">
+        <div class="duo">
+          <div class="prose">
+            <div class="op-head">
+              <h3 class="op-name">Submit public form</h3>
+              <span class="chip post">POST</span>
+              <span class="route">/api/w/:ws/apps/:app/v1/_forms/:page/:form</span>
+            </div>
+            <p>Write-only submission endpoint for a Form block placed on a page whose audience allows the caller (including anonymous <code>public</code> pages). Rate-limited to <strong>10 submissions/min</strong> per IP and never returns existing records.</p>
+            <div class="params">
+              <p class="params-title">Body</p>
+              <div class="param">
+                <div class="p-head"><code>values</code><span class="p-type">object</span><span class="p-req">required</span></div>
+                <p>Field values for the form&rsquo;s target Data type.</p>
+              </div>
+            </div>
+            <div class="returns">
+              <p class="params-title">Returns</p>
+              <p><code>201 Created</code> acknowledgement (no record payload returned).</p>
+            </div>
+          </div>
+          <div class="op-code">
+            <div class="code">
+              <div class="code-bar"><div class="code-bar-left"><span class="c-label">Request</span><span class="c-hint">anonymous public form</span></div></div>
+              <pre><code class="lang-bash">curl -X POST "https://app.sharable.work/api/w/acme/apps/intake/v1/_forms/submit/request_form" \
+  -H "Content-Type: application/json" \
+  -d '{"values":{"name":"Jordan Lee","email":"jordan@example.com","topic":"Partnership"}}'</code></pre>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- OP: Exports -->
+      <article class="op" id="op-exports">
+        <div class="duo">
+          <div class="prose">
+            <div class="op-head">
+              <h3 class="op-name">CSV &amp; Parquet exports</h3>
+              <span class="chip post">POST</span>
+              <span class="route">/api/w/:ws/apps/:app/v1/_exports</span>
+            </div>
+            <p>Queues a background export of a Data type or summary query in <code>csv</code> or <code>parquet</code> format, evaluated under export Data rules and recorded in the audit log. Poll status with <code>GET …/_exports/:id</code> and download with <code>GET …/_exports/:id/file</code> (restricted to the requester or a workspace admin).</p>
+            <div class="params">
+              <p class="params-title">Body</p>
+              <div class="param">
+                <div class="p-head"><code>format</code><span class="p-type">'csv' | 'parquet'</span></div>
+                <p>Output file format (default <code>csv</code>).</p>
+              </div>
+              <div class="param">
+                <div class="p-head"><code>recordType</code> / <code>query</code><span class="p-type">string</span><span class="p-req">one required</span></div>
+                <p>Target Data type or Summary name; optionally include <code>filter</code>, <code>sort</code>, <code>search</code>, or <code>params</code>.</p>
+              </div>
+            </div>
+            <div class="returns">
+              <p class="params-title">Returns</p>
+              <p><code>202 Accepted</code> with export job ID and status.</p>
+            </div>
+          </div>
+          <div class="op-code">
+            <div class="code">
+              <div class="code-bar"><div class="code-bar-left"><span class="c-label">Queue &amp; download</span><span class="c-hint">curl</span></div></div>
+              <pre><code class="lang-bash">curl -X POST "https://app.sharable.work/api/w/acme/apps/crm/v1/_exports" \
+  -H "Authorization: Bearer ulk_..." \
+  -H "Content-Type: application/json" \
+  -d '{"format":"parquet","recordType":"deal","sort":"-amount"}'
+
+# Download once status === "ready":
+curl -o deals.parquet \
+  "https://app.sharable.work/api/w/acme/apps/crm/v1/_exports/exp_01jf.../file" \
+  -H "Authorization: Bearer ulk_..."</code></pre>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- OP: Preview API + Share/Proposals -->
+      <article class="op" id="op-preview-api">
+        <div class="duo">
+          <div class="prose">
+            <div class="op-head">
+              <h3 class="op-name">Draft Preview API, Sharing &amp; Proposals</h3>
+              <span class="chip get">GET / POST</span>
+              <span class="route">/api/w/:ws/apps/:app/preview/v1/*</span>
+            </div>
+            <p>App builders can exercise unpublished drafts at <code>/api/w/:ws/apps/:app/preview/v1/*</code> (exposes <code>_runtime</code>, <code>_actions</code>, <code>fn</code>, <code>_exports</code>, <code>_queries</code>, and full <code>/:recordType</code> CRUD). Preview routes automatically target the workspace&rsquo;s <code>sandbox</code> environment when one exists and support <code>sharable-preview-as: &lt;role-or-member&gt;</code>.</p>
+            <p>Live human-session endpoints on <code>/v1</code> also include:</p>
+            <ul>
+              <li><code>GET / POST …/v1/_share</code> — Inspect share policy or invite named emails / grant single-record access.</li>
+              <li><code>GET …/v1/_proposals/:id</code> and <code>POST …/v1/_proposals/:id/{confirm,dismiss}</code> — Human-only confirmation of MCP write proposals (API keys rejected).</li>
+            </ul>
+          </div>
+          <div class="op-code">
+            <div class="code">
+              <div class="code-bar"><div class="code-bar-left"><span class="c-label">Preview as role</span><span class="c-hint">builder session</span></div></div>
+              <pre><code class="lang-bash">curl "https://app.sharable.work/api/w/acme/apps/crm/preview/v1/deal" \
+  -H "Authorization: Bearer &lt;session-token&gt;" \
+  -H "sharable-preview-as: sales_rep"</code></pre>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SECTION 3: ADMIN API                                               -->
+    <!-- ================================================================== -->
+    <section class="doc-sect" id="admin-api">
+      <div class="duo">
+        <div class="prose">
+          <h2>Workspace Admin API</h2>
+          <p class="sect-intro">Programmatically manage definitions, publishing, packages, connections, Data flows, governance rules, members, SSO/SCIM, webhooks, and API keys under <code>/api/admin/v1/w/:ws</code>. Requires a Better Auth user session or bearer token (App Data API keys are rejected).</p>
+
+          <div class="tbl-scroll">
+            <table class="api-tbl">
+              <thead><tr><th>Area</th><th>Endpoints (under <code>/api/admin/v1/w/:ws</code>)</th></tr></thead>
+              <tbody>
+                <tr><td>Definitions</td><td><code>GET|PUT|DELETE /:kind/:name</code>, <code>GET /:kind/:name/history</code>, <code>POST /changes/:id/undo</code></td></tr>
+                <tr><td>Apps &amp; Versions</td><td><code>POST /apps/:app/{publish,validate,rollback}</code>, <code>GET /apps/:app/versions</code>, <code>GET|POST /apps/:app/package</code>, <code>GET /apps/:app/explain</code></td></tr>
+                <tr><td>Contracts &amp; Types</td><td><code>GET /apps/:app/contracts</code>, <code>POST /apps/:app/contracts/extend</code>, <code>GET /apps/:app/types</code></td></tr>
+                <tr><td>Access &amp; Keys</td><td><code>GET|POST /apps/:app/people</code>, <code>PATCH|DELETE /apps/:app/people/:id</code>, <code>GET|POST /apps/:app/api-keys</code>, <code>DELETE /apps/:app/api-keys/:id</code></td></tr>
+                <tr><td>Webhooks &amp; Domains</td><td><code>GET|POST /apps/:app/webhooks</code>, <code>POST …/webhooks/:id/{test,enable}</code>, <code>GET|POST|DELETE /apps/:app/domains</code></td></tr>
+                <tr><td>Connections</td><td><code>GET /connections</code>, <code>POST /connections/start</code>, <code>GET /connections/:id/catalog</code>, <code>POST /connections/:id/{install,check}</code>, <code>POST /tables/:name/{sync,refresh}</code></td></tr>
+                <tr><td>Data Flows</td><td><code>GET /pipelines</code>, <code>PUT /pipelines/:name</code>, <code>POST /pipelines/:name/run</code>, <code>GET /pipelines/:name/runs</code></td></tr>
+                <tr><td>Environments</td><td><code>GET|POST /environments</code>, <code>DELETE /environments/:name</code>, <code>POST /environments/:name/fill</code></td></tr>
+                <tr><td>Governance</td><td><code>GET|PUT /data-rules</code>, <code>POST /data-rules/reset</code>, <code>GET /data-map</code>, <code>GET /activity</code>, <code>PUT|DELETE /secrets/:name</code></td></tr>
+                <tr><td>Trails &amp; Machine</td><td><code>GET /apps/:app/machine</code>, <code>GET /apps/:app/trails</code>, <code>GET /apps/:app/activity</code>, <code>GET /trails/:id</code></td></tr>
+                <tr><td>Privacy (DSAR)</td><td><code>POST /privacy/{search,access,anonymise,delete}</code>, <code>GET /privacy/requests/:id/file</code>, <code>GET|POST|DELETE /privacy/holds</code></td></tr>
+                <tr><td>Members &amp; SSO</td><td><code>GET|POST /members</code>, <code>GET|PUT|DELETE /sso</code>, <code>POST /sso/verify</code>, <code>POST|DELETE /scim-tokens</code></td></tr>
+                <tr><td>Library &amp; Orgs</td><td><code>GET /assets</code>, <code>POST /assets/:asset/{share,publish,fork,rebase,deprecate}</code>, <code>GET /upgrades</code>, <code>POST /upgrades/:id/apply</code>, <code>GET|POST /organisations</code>, <code>GET|POST /shares</code></td></tr>
+                <tr><td>GitHub Sync</td><td><code>GET|PUT|DELETE /apps/:app/github</code>, <code>POST /apps/:app/github/{import,resolve,sync}</code></td></tr>
+                <tr><td>Imports &amp; Templates</td><td><code>POST /imports</code> (multipart), <code>GET /templates</code>, <code>POST /templates/:template/use</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="op-code">
+          <div class="code">
+            <div class="code-bar"><div class="code-bar-left"><span class="c-label">Definition kinds</span><span class="c-hint">:kind values</span></div></div>
+            <pre><code class="lang-json">[
+  "tables",
+  "record-types",
+  "views",
+  "queries",
+  "pages",
+  "functions",
+  "pipelines",
+  "components",
+  "connectors",
+  "apps"
+]</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- OP: Definitions CRUD -->
+      <article class="op" id="op-admin-definitions">
+        <div class="duo">
+          <div class="prose">
+            <div class="op-head">
+              <h3 class="op-name">Upsert definition</h3>
+              <span class="chip put">PUT</span>
+              <span class="route">/api/admin/v1/w/:ws/:kind/:name</span>
+            </div>
+            <p>Creates or patches a draft definition in authored form (using field API names). Pass <code>If-Match</code> with the current revision ETag for optimistic concurrency, and send <code>null</code> on a property to clear it.</p>
+            <div class="params">
+              <p class="params-title">Headers</p>
+              <div class="param">
+                <div class="p-head"><code>If-Match</code><span class="p-type">string</span></div>
+                <p>Revision ETag returned by <code>GET /:kind/:name</code>.</p>
+              </div>
+              <div class="param">
+                <div class="p-head"><code>sharable-summary</code><span class="p-type">string</span></div>
+                <p>Human-readable summary saved in the definition&rsquo;s change log.</p>
+              </div>
+            </div>
+            <div class="returns">
+              <p class="params-title">Returns</p>
+              <p><code>201 Created</code> or <code>200 OK</code> with <code>DefinitionEnvelope</code> and new <code>ETag</code>.</p>
+            </div>
+          </div>
+          <div class="op-code">
+            <div class="code">
+              <div class="code-bar"><div class="code-bar-left"><span class="c-label">Request</span><span class="c-hint">add validation rule</span></div></div>
+              <pre><code class="lang-bash">curl -X PUT "https://app.sharable.work/api/admin/v1/w/acme/record-types/deal" \
+  -H "Authorization: Bearer &lt;session-token&gt;" \
+  -H "sharable-origin: cli" \
+  -H "sharable-summary: Require lost reason" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "validations": [
+      {
+        "rule": "stage != \"lost\" || (lost_reason != null && lost_reason != \"\")",
+        "message": "A deal marked Lost needs a reason.",
+        "fields": ["lost_reason"]
+      }
+    ]
+  }'</code></pre>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- OP: Publish & Rollback -->
+      <article class="op" id="op-admin-publish">
+        <div class="duo">
+          <div class="prose">
+            <div class="op-head">
+              <h3 class="op-name">Publish or roll back an app</h3>
+              <span class="chip post">POST</span>
+              <span class="route">/api/admin/v1/w/:ws/apps/:app/publish</span>
+            </div>
+            <p>Validates the entire draft, evaluates audience caps, snapshots an immutable numbered version, and returns any cross-app impact. Roll back instantly via <code>POST …/apps/:app/rollback</code> with <code>{ "number": 2 }</code>.</p>
+            <div class="params">
+              <p class="params-title">Body</p>
+              <div class="param">
+                <div class="p-head"><code>note</code><span class="p-type">string</span></div>
+                <p>Optional one-line release note stored on the version and sent in <code>version.published</code> webhooks.</p>
+              </div>
+            </div>
+            <div class="returns">
+              <p class="params-title">Returns</p>
+              <p><code>201 Created</code> with <code>{ version, assetVersions, impact }</code>.</p>
+            </div>
+          </div>
+          <div class="op-code">
+            <div class="code">
+              <div class="code-bar"><div class="code-bar-left"><span class="c-label">Publish</span><span class="c-hint">curl</span></div></div>
+              <pre><code class="lang-bash">curl -X POST "https://app.sharable.work/api/admin/v1/w/acme/apps/crm/publish" \
+  -H "Authorization: Bearer &lt;session-token&gt;" \
+  -H "Content-Type: application/json" \
+  -d '{"note":"Added lost reason validation"}'</code></pre>
+            </div>
+            <div class="code">
+              <div class="code-bar"><div class="code-bar-left"><span class="c-label">Rollback</span><span class="c-hint">instant restore</span></div></div>
+              <pre><code class="lang-bash">curl -X POST "https://app.sharable.work/api/admin/v1/w/acme/apps/crm/rollback" \
+  -H "Authorization: Bearer &lt;session-token&gt;" \
+  -H "Content-Type: application/json" \
+  -d '{"number": 1}'</code></pre>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- OP: Package Export & Import -->
+      <article class="op" id="op-admin-package">
+        <div class="duo">
+          <div class="prose">
+            <div class="op-head">
+              <h3 class="op-name">Export or import YAML package</h3>
+              <span class="chip get">GET / POST</span>
+              <span class="route">/api/admin/v1/w/:ws/apps/:app/package</span>
+            </div>
+            <p><code>GET</code> exports the full app as a map of file paths to YAML/TypeScript/Markdown strings (pass <code>?version=3</code> for a historical version, or omit for draft). <code>POST</code> imports updated files into the draft and returns <code>{ app, changed, errors }</code>.</p>
+          </div>
+          <div class="op-code">
+            <div class="code">
+              <div class="code-bar"><div class="code-bar-left"><span class="c-label">Response</span><span class="c-hint">200 OK</span></div></div>
+              <pre><code class="lang-json">{
+  "version": 4,
+  "files": {
+    "sharable.yaml": "$schema: https://schemas.sharable.work/v1/app.json\n...",
+    "sharable.lock.yaml": "app: crm\nappVersion: 4\n...",
+    "tables/deal.yaml": "...",
+    "record-types/deal.yaml": "...",
+    "TRANSPARENCY.md": "# How CRM works\n..."
+  }
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- OP: API Keys & Live Access -->
+      <article class="op" id="op-admin-keys">
+        <div class="duo">
+          <div class="prose">
+            <div class="op-head">
+              <h3 class="op-name">Create App Data API key</h3>
+              <span class="chip post">POST</span>
+              <span class="route">/api/admin/v1/w/:ws/apps/:app/api-keys</span>
+            </div>
+            <p>Generates a per-app bearer key (<code>ulk_…</code>). The raw secret is returned once and stored SHA-256 hashed. Set <code>readOnly: true</code> to reject all non-GET/HEAD requests with <code>403</code>.</p>
+            <p>To manage named app access live (no publish needed), call <code>GET|POST /apps/:app/people</code> with <code>{ people: ["alex@acme.com"], level: "editor" }</code>.</p>
+          </div>
+          <div class="op-code">
+            <div class="code">
+              <div class="code-bar"><div class="code-bar-left"><span class="c-label">Request</span><span class="c-hint">curl</span></div></div>
+              <pre><code class="lang-bash">curl -X POST "https://app.sharable.work/api/admin/v1/w/acme/apps/crm/api-keys" \
+  -H "Authorization: Bearer &lt;session-token&gt;" \
+  -H "Content-Type: application/json" \
+  -d '{"label":"BI warehouse sync","readOnly":true}'</code></pre>
+            </div>
+            <div class="code">
+              <div class="code-bar"><div class="code-bar-left"><span class="c-label">Response</span><span class="c-hint">201 Created (shown once)</span></div></div>
+              <pre><code class="lang-json">{
+  "id": "key_01jf9c...",
+  "label": "BI warehouse sync",
+  "readOnly": true,
+  "prefix": "ulk_9f2a4c8b1d3e5f70",
+  "key": "ulk_9f2a4c8b1d3e5f70_8b4e2f..."
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- OP: Assistant SSE -->
+      <article class="op" id="op-admin-assistant">
+        <div class="duo">
+          <div class="prose">
+            <div class="op-head">
+              <h3 class="op-name">Studio Assistant stream (SSE)</h3>
+              <span class="chip post">POST</span>
+              <span class="route">/api/admin/v1/w/:ws/assistant/turn</span>
+            </div>
+            <p>Streams a builder assistant turn as <code>text/event-stream</code> (with <code>: ping</code> heartbeats every 15 seconds). Requires builder role. Emits typed SSE events: <code>conversation</code>, <code>text</code>, <code>tool</code>, <code>app</code>, <code>plan</code>, <code>suggestion</code>, <code>done</code>, and <code>error</code>.</p>
+          </div>
+          <div class="op-code">
+            <div class="code">
+              <div class="code-bar"><div class="code-bar-left"><span class="c-label">SSE stream</span><span class="c-hint">text/event-stream</span></div></div>
+              <pre><code class="lang-bash">event: conversation
+data: {"type":"conversation","id":"cnv_01jf...","title":"Expense tracker"}
+
+event: plan
+data: {"type":"plan","steps":["Create Expenses table","Add >$500 approval check"]}
+
+event: tool
+data: {"type":"tool","id":"t1","name":"create_table","title":"Created Expenses","status":"done"}
+
+event: done
+data: {"type":"done","stopReason":"end_turn"}</code></pre>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SECTION 4: MCP SERVERS                                             -->
+    <!-- ================================================================== -->
+    <section class="doc-sect" id="mcp-overview">
+      <div class="duo">
+        <div class="prose">
+          <h2>MCP Servers (Builder &amp; App)</h2>
+          <p class="sect-intro">Sharable runs two <strong>stateless Streamable HTTP</strong> Model Context Protocol servers (no stdio or legacy SSE transport), secured with OAuth 2.1 (RFC 7591 Dynamic Client Registration + PKCE) or Better Auth bearer tokens.</p>
+          <ul>
+            <li><strong>Builder MCP:</strong> <code>POST /mcp/builder</code> (defaults to user&rsquo;s first workspace) or <code>POST /mcp/w/:ws/builder</code>. Exposes <strong>92 tools</strong> for creating, inspecting, testing, sharing, upgrading, and publishing apps.</li>
+            <li><strong>App MCP:</strong> <code>POST /mcp/w/:ws/apps/:app</code> (optional <code>?contract=&lt;major&gt;</code>). Dynamically built from the app&rsquo;s live version and caller permissions; exposes only Data types and actions opted in with <code>ai.expose: true</code>.</li>
+          </ul>
+          <div class="callout warn">
+            <p><strong>Untrusted-Content Guard (D24):</strong> App MCP issues a synthetic <code>mcp-session-id</code> on <code>initialize</code>. If any read tool returns non-empty text from a field labeled <code>untrusted</code> (or writable via a public form), all subsequent writes in that conversation automatically become human-confirmed Proposals for 1 hour, and the <code>share</code> tool is blocked.</p>
+          </div>
+        </div>
+        <div class="op-code">
+          <div class="code">
+            <div class="code-bar"><div class="code-bar-left"><span class="c-label">Connect Claude Code</span><span class="c-hint">Builder &amp; App MCP</span></div></div>
+            <pre><code class="lang-bash"># Add the Builder MCP server
+claude mcp add --transport http sharable \
+  https://app.sharable.work/mcp/builder
+
+# Add a specific published app's MCP server
+claude mcp add --transport http acme-crm \
+  https://app.sharable.work/mcp/w/acme/apps/crm</code></pre>
+          </div>
+          <div class="code">
+            <div class="code-bar"><div class="code-bar-left"><span class="c-label">MCP App widget resources</span><span class="c-hint">text/html;profile=mcp-app</span></div></div>
+            <pre><code class="lang-bash">ui://sharable/record-list.&lt;hash&gt;.html
+ui://sharable/record-detail.&lt;hash&gt;.html
+ui://sharable/proposal-review.&lt;hash&gt;.html
+ui://sharable/page.&lt;hash&gt;.html
+ui://sharable/component-&lt;name&gt;.&lt;hash&gt;.html</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- App MCP Tools -->
+      <article class="op" id="mcp-app-tools">
+        <div class="doc-prose">
+          <div class="op-head">
+            <h3 class="op-name">App MCP tools</h3>
+            <span class="chip mcp">MCP</span>
+            <span class="route">POST /mcp/w/:ws/apps/:app</span>
+          </div>
+          <p>Core tools available on every MCP-enabled app. When <code>app.mcp.toolStyle</code> is <code>perRecordType</code>, Sharable additionally registers typed <code>list_&lt;rt&gt;</code>, <code>get_&lt;rt&gt;</code>, <code>create_&lt;rt&gt;</code>, <code>update_&lt;rt&gt;</code>, and <code>delete_&lt;rt&gt;</code> tools, plus exposed action tools (<code>&lt;action&gt;</code>) and widget component tools (<code>show_&lt;component&gt;</code>).</p>
+          <div class="tbl-scroll">
+            <table class="api-tbl">
+              <thead><tr><th>Tool</th><th>Mode</th><th>Parameters &amp; Behavior</th></tr></thead>
+              <tbody>
+                <tr><td>describe_app</td><td>Read-only</td><td><code>{}</code> — Returns app metadata, exposed Data types (fields, options, JSON Schema, <code>confirmWrites</code>), views, pages, and summaries.</td></tr>
+                <tr><td>list_records</td><td>Read-only</td><td><code>{ recordType, filter?, sort?, limit?: 1..100, cursor? }</code> — Lists records with <code>count: true</code>. Arms untrusted guard if untrusted fields returned.</td></tr>
+                <tr><td>search_records</td><td>Read-only</td><td><code>{ recordType, query, limit?: 1..50 }</code> — Full-text search across a Data type.</td></tr>
+                <tr><td>get_record</td><td>Widget</td><td><code>{ recordType, id }</code> — Returns one record and renders the <code>record-detail</code> widget.</td></tr>
+                <tr><td>show_view</td><td>Widget</td><td><code>{ view?, recordType?, filter?, sort?, limit?: 1..50 }</code> — Displays an interactive <code>record-list</code> table widget.</td></tr>
+                <tr><td>run_query</td><td>Read-only</td><td><code>{ query, params? }</code> — Runs a published Summary query.</td></tr>
+                <tr><td>show_page</td><td>Widget</td><td><code>{ page }</code> — Computes and renders a full dashboard page widget.</td></tr>
+                <tr><td>explain_app</td><td>Read-only</td><td><code>{}</code> — Returns the app&rsquo;s markdown transparency report.</td></tr>
+                <tr><td>create_record</td><td>Write / Proposal</td><td><code>{ recordType, values }</code> — Creates record, or dry-runs and returns a <code>proposal-review</code> widget if <code>confirmWrites.create</code> or conversation is tainted.</td></tr>
+                <tr><td>update_record</td><td>Write / Proposal</td><td><code>{ recordType, id, values }</code> — Updates record or returns a Proposal.</td></tr>
+                <tr><td>delete_record</td><td>Destructive</td><td><code>{ recordType, id }</code> — Soft-deletes record or returns a Proposal.</td></tr>
+                <tr><td>share</td><td>Write</td><td><code>{ people: string[], recordType?, id?, view?, note?, canChange? }</code> — Shares app, view, or single record (blocked when tainted).</td></tr>
+                <tr><td>confirm_proposal / dismiss_proposal</td><td>Widget-only</td><td><code>{ proposal, token }</code> — Hidden from the LLM (<code>ui.visibility: ['app']</code>); called only by the widget UI using a one-time <code>_meta['sharable/confirmToken']</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+
+      <!-- Builder MCP Tools -->
+      <article class="op" id="mcp-builder-tools">
+        <div class="doc-prose">
+          <div class="op-head">
+            <h3 class="op-name">Builder MCP tools (92 tools)</h3>
+            <span class="chip mcp">MCP</span>
+            <span class="route">POST /mcp/builder</span>
+          </div>
+          <p>The Builder MCP server powers both the Studio Assistant and external AI hosts like Claude. Call <code>get_builder_guide</code> first (or pass <code>reference</code> for topic guides such as <code>cel</code>, <code>views</code>, <code>automations</code>, <code>sensitive-data</code>, <code>custom-connectors</code>).</p>
+          <div class="tbl-scroll">
+            <table class="api-tbl">
+              <thead><tr><th>Category</th><th>Tool Names</th></tr></thead>
+              <tbody>
+                <tr><td>Workspace &amp; Guides (5)</td><td><code>get_workspace</code>, <code>get_app</code>, <code>get_definition</code>, <code>get_history</code>, <code>get_builder_guide</code></td></tr>
+                <tr><td>Connections &amp; Sync (12)</td><td><code>list_connections</code>, <code>connect</code>, <code>upsert_connector</code>, <code>test_connector</code>, <code>request_admin_setup</code>, <code>get_admin_request</code>, <code>get_connection</code>, <code>browse_catalog</code>, <code>install_table</code>, <code>sync_status</code>, <code>check_table</code>, <code>run_stream</code></td></tr>
+                <tr><td>Data Flows &amp; Sandboxes (7)</td><td><code>create_pipeline</code>, <code>list_pipelines</code>, <code>run_pipeline</code>, <code>list_runs</code>, <code>list_environments</code>, <code>create_sandbox</code>, <code>fill_sandbox</code></td></tr>
+                <tr><td>Tables &amp; Imports (8)</td><td><code>create_table</code>, <code>upsert_fields</code>, <code>rebind_record_type</code>, <code>preview_import</code>, <code>import_file</code>, <code>add_sample_rows</code>, <code>clear_sample_rows</code>, <code>browse_records</code></td></tr>
+                <tr><td>Views, Code &amp; Theme (16)</td><td><code>upsert_record_type</code>, <code>upsert_view</code>, <code>upsert_query</code>, <code>upsert_page</code>, <code>get_generated_types</code>, <code>write_files</code>, <code>run_checks</code>, <code>upsert_function</code>, <code>upsert_component</code>, <code>list_secrets</code>, <code>run_function</code>, <code>list_function_runs</code>, <code>set_navigation</code>, <code>set_theme</code>, <code>review_design</code>, <code>set_workspace_brand</code></td></tr>
+                <tr><td>Record Trails (2)</td><td><code>list_record_trails</code>, <code>get_record_trail</code></td></tr>
+                <tr><td>Orgs &amp; Table Shares (7)</td><td><code>list_org_library</code>, <code>bring_in_org_asset</code>, <code>offer_to_org</code>, <code>share_table</code>, <code>list_table_shares</code>, <code>use_shared_table</code>, <code>stop_sharing_table</code></td></tr>
+                <tr><td>Apps, Sharing &amp; Publish (16)</td><td><code>list_templates</code>, <code>use_template</code>, <code>create_app</code>, <code>validate_app</code>, <code>preview_url</code>, <code>show_preview</code>, <code>set_audience</code>, <code>share_app</code>, <code>list_app_people</code>, <code>evaluate_audience</code>, <code>explain_app</code>, <code>set_classification</code>, <code>publish</code>, <code>rollback</code>, <code>diff_draft</code>, <code>export_package</code></td></tr>
+                <tr><td>Library &amp; Upgrades (19)</td><td><code>list_assets</code>, <code>get_asset</code>, <code>get_dependents</code>, <code>share_asset</code>, <code>use_asset</code>, <code>preview_asset_change</code>, <code>publish_asset</code>, <code>fork_asset</code>, <code>rebase_fork</code>, <code>set_asset_editors</code>, <code>request_change</code>, <code>list_change_requests</code>, <code>accept_change_request</code>, <code>decline_change_request</code>, <code>deprecate_asset</code>, <code>list_upgrades</code>, <code>plan_upgrade</code>, <code>apply_upgrade</code>, <code>set_update_policy</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SECTION 5: WEBHOOKS & SCIM                                         -->
+    <!-- ================================================================== -->
+    <section class="doc-sect" id="webhooks-api">
+      <div class="duo">
+        <div class="prose">
+          <h2>Standard Webhooks</h2>
+          <p class="sect-intro">Production app events are delivered over HTTPS (raw IPs and private networks rejected) and signed per the <strong>Standard Webhooks</strong> specification.</p>
+          <ul>
+            <li><strong>Events:</strong> <code>record.created</code>, <code>record.updated</code> (includes restores), <code>record.deleted</code>, <code>run.completed</code>, <code>version.published</code>, and <code>webhook.test</code>.</li>
+            <li><strong>Governance:</strong> Record payloads are evaluated as the webhook creator on channel <code>api</code> (applying row filters and masking; records the creator cannot see emit nothing).</li>
+            <li><strong>Headers:</strong> <code>User-Agent: Sharable-Webhooks/1</code>, <code>webhook-id</code> (<code>msg_…</code>), <code>webhook-timestamp</code> (Unix seconds), and <code>webhook-signature</code> (<code>v1,&lt;base64&gt;</code>).</li>
+            <li><strong>Retries &amp; auto-disable:</strong> Retried 9 times across ~3 days (<code>5s, 5m, 30m, 2h, 5h, 10h, 10h, 24h, 20h</code>). After 72 hours of continuous failure, the webhook is automatically disabled until re-enabled via <code>POST …/webhooks/:id/enable</code>.</li>
+          </ul>
+        </div>
+        <div class="op-code">
+          <div class="code">
+            <div class="code-bar"><div class="code-bar-left"><span class="c-label">Payload</span><span class="c-hint">record.updated</span></div></div>
+            <pre><code class="lang-json">{
+  "type": "record.updated",
+  "timestamp": "2026-12-16T12:04:11.000Z",
+  "data": {
+    "app": "crm",
+    "recordType": "deal",
+    "id": "rec_01jf9a2b3c4d5e6f",
+    "changed": ["stage", "closed_on"],
+    "origin": "ui",
+    "record": {
+      "title": "Acme annual renewal",
+      "stage": "won",
+      "amount": 48000
+    }
+  }
+}</code></pre>
+          </div>
+          <div class="code">
+            <div class="code-bar"><div class="code-bar-left"><span class="c-label">Verify signature</span><span class="c-hint">TypeScript (Node crypto)</span></div></div>
+            <pre><code class="lang-ts">import crypto from 'node:crypto';
+
+export function verifyWebhook(rawBody: string, headers: Headers, secret: string) {
+  const id = headers.get('webhook-id') ?? '';
+  const ts = headers.get('webhook-timestamp') ?? '';
+  const sig = headers.get('webhook-signature') ?? '';
+  const key = Buffer.from(secret.replace(/^whsec_/, ''), 'base64');
+  const expected = 'v1,' + crypto
+    .createHmac('sha256', key)
+    .update(`${id}.${ts}.${rawBody}`)
+    .digest('base64');
+  return crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(expected));
+}</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="doc-sect" id="scim-api">
+      <div class="duo">
+        <div class="prose">
+          <h2>SCIM 2.0 Provisioning</h2>
+          <p class="sect-intro">Automate workspace member lifecycle from Okta, Microsoft Entra ID, or any RFC 7644 client. Authenticate with a workspace SCIM token (<code>Authorization: Bearer ulscim_…</code>); responses use <code>application/scim+json</code>.</p>
+          <div class="tbl-scroll">
+            <table class="api-tbl">
+              <thead><tr><th>Endpoint</th><th>Behavior</th></tr></thead>
+              <tbody>
+                <tr><td>GET /api/scim/v2/ServiceProviderConfig</td><td>Reports capabilities (<code>patch: true</code>, <code>filter: true</code> max 200, <code>bulk: false</code>).</td></tr>
+                <tr><td>GET /api/scim/v2/ResourceTypes</td><td>Lists the supported <code>User</code> resource type.</td></tr>
+                <tr><td>GET /api/scim/v2/Users</td><td>Supports <code>filter</code> (<code>userName eq "…"</code>, <code>externalId eq "…"</code>, <code>emails.value eq "…"</code>), <code>startIndex</code> (1-based), and <code>count</code> (max 200).</td></tr>
+                <tr><td>POST /api/scim/v2/Users</td><td>Provisions a workspace member (<code>userName</code> or <code>emails[].value</code> required). Returns <code>201</code> or <code>409</code> on duplicate.</td></tr>
+                <tr><td>GET / PUT / PATCH / DELETE …/Users/:id</td><td>Reads, replaces, patches (<code>active</code>, <code>displayName</code>, <code>name.formatted</code>, <code>externalId</code>, <code>userName</code>), or removes a member. Refuses deactivating the workspace owner (<code>400</code>).</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="op-code">
+          <div class="code">
+            <div class="code-bar"><div class="code-bar-left"><span class="c-label">Deactivate user</span><span class="c-hint">SCIM PATCH</span></div></div>
+            <pre><code class="lang-bash">curl -X PATCH "https://app.sharable.work/api/scim/v2/Users/mem_01j8..." \
+  -H "Authorization: Bearer ulscim_..." \
+  -H "Content-Type: application/scim+json" \
+  -d '{
+    "schemas": ["urn:ietf:params:scim:api:messages:2.0:PatchOp"],
+    "Operations": [
+      { "op": "replace", "path": "active", "value": false }
+    ]
+  }'</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SECTION 6: YAML SPEC, CLI & SDKS                                   -->
+    <!-- ================================================================== -->
+    <section class="doc-sect" id="yaml-spec">
+      <div class="duo">
+        <div class="prose">
+          <h2>YAML package format &amp; Filter AST</h2>
+          <p class="sect-intro">Every Sharable app exports as a canonical, open-standard YAML package—clean enough for GitHub pull requests, CI checks, and Dev/IT handoff. Every YAML file carries <code>$schema: https://schemas.sharable.work/v1/&lt;kind&gt;.json</code>.</p>
+
+          <h3>Directory structure</h3>
+          <ul>
+            <li><code>sharable.yaml</code> — <code>AppDef</code> (theme, navigation, roles, audience, MCP/API config, <code>uses</code>, <code>updates</code>).</li>
+            <li><code>sharable.lock.yaml</code> — Pinned versions &amp; content hashes of shared Library assets.</li>
+            <li><code>tables/*.yaml</code>, <code>record-types/*.yaml</code>, <code>views/*.{list,detail,form}.yaml</code>, <code>queries/*.yaml</code>, <code>pages/*.{app,dashboard,site}.yaml</code>, <code>pipelines/*.yaml</code>, <code>connectors/*.yaml</code>.</li>
+            <li><code>functions/*.{yaml,ts,test.ts}</code> &amp; <code>components/*.{yaml,ts,tsx,test.ts}</code>.</li>
+            <li><code>shared/&lt;kind&gt;/&lt;name&gt;@&lt;semver&gt;.yaml</code>, <code>README.md</code>, and <code>TRANSPARENCY.md</code> (generated, read-only).</li>
+          </ul>
+
+          <h3>Filter AST operators</h3>
+          <p>Used identically across Data API <code>?filter=</code>, row filters, scopes, view filters, and Data flows: boolean combinators <code>and</code>, <code>or</code>, <code>not</code>, plus leaf conditions <code>{ field, op, value? }</code> where <code>op</code> is one of <code>eq</code>, <code>neq</code>, <code>contains</code>, <code>startsWith</code>, <code>gt</code>, <code>gte</code>, <code>lt</code>, <code>lte</code>, <code>between</code>, <code>in</code>, <code>notIn</code>, <code>isEmpty</code>, <code>isNotEmpty</code>, <code>lastDays</code>, <code>nextDays</code>. Dynamic values accept <code>{ "context": "currentUser" | "today" | "now" }</code> or <code>{ "param": "name" }</code>.</p>
+        </div>
+        <div class="op-code">
+          <div class="code">
+            <div class="code-bar"><div class="code-bar-left"><span class="c-label">sharable.yaml</span><span class="c-hint">AppDef example</span></div></div>
+            <pre><code class="lang-yaml">$schema: https://schemas.sharable.work/v1/app.json
+slug: crm
+name: Sales CRM
+home: pipeline_dashboard
+updates: compatible
+audience:
+  kind: workspace
+api:
+  enabled: true
+mcp:
+  enabled: true
+  toolStyle: generic
+sharing:
+  invite: teammates
+theme:
+  personality: professional
+  accent: sharable
+  density: comfortable
+roles:
+  - name: rep
+    label: Sales Rep
+    default: true
+    permissions:
+      - recordType: deal
+        operations: { create: true, read: true, update: true, delete: false }
+        rowFilter:
+          field: owner
+          op: eq
+          value: { context: currentUser }</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="doc-sect" id="cli-ref">
+      <div class="duo">
+        <div class="prose">
+          <h2>Sharable CLI</h2>
+          <p class="sect-intro">Pull an app&rsquo;s YAML package to disk, edit in your IDE, push changes back to draft, and publish from your terminal or CI pipeline.</p>
+          <div class="tbl-scroll">
+            <table class="api-tbl">
+              <thead><tr><th>Command</th><th>Description</th></tr></thead>
+              <tbody>
+                <tr><td>sharable login [--url] [--email]</td><td>Authenticates and stores bearer token in <code>~/.config/sharable/credentials.json</code> (mode <code>0600</code>). Also reads <code>SHARABLE_TOKEN</code>.</td></tr>
+                <tr><td>sharable apps</td><td>Lists apps in your workspace.</td></tr>
+                <tr><td>sharable pull &lt;app&gt; [--dir] [--version N]</td><td>Downloads YAML definitions and writes <code>.sharable/app.json</code>.</td></tr>
+                <tr><td>sharable push [--dir]</td><td>Pushes local YAML definition changes (<code>sharable.yaml</code>, <code>tables/</code>, <code>record-types/</code>, <code>views/</code>, <code>queries/</code>, <code>pages/</code>) to the draft.</td></tr>
+                <tr><td>sharable publish &lt;app&gt; [--note TEXT]</td><td>Validates and publishes the draft as a new version.</td></tr>
+                <tr><td>sharable mcp</td><td>Prints the ready-to-run <code>claude mcp add --transport http …</code> command.</td></tr>
+                <tr><td>sharable token</td><td>Prints the stored bearer token for scripting.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="op-code">
+          <div class="code">
+            <div class="code-bar"><div class="code-bar-left"><span class="c-label">CLI workflow</span><span class="c-hint">bash</span></div></div>
+            <pre><code class="lang-bash">sharable login --url https://app.sharable.work
+sharable pull crm --dir ./crm-app
+# edit ./crm-app/record-types/deal.yaml
+sharable push --dir ./crm-app
+sharable publish crm --note "Tighten discount validation"</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="doc-sect" id="extension-sdk">
+      <div class="duo">
+        <div class="prose">
+          <h2>Extension SDK &amp; Connector SDK</h2>
+          <p class="sect-intro">Write typed, capability-sandboxed automations, renderers, UI components, and connectors in TypeScript using <code>@sharable/extension-sdk</code> and <code>@sharable/connector-sdk</code>.</p>
+          <ul>
+            <li><code>@sharable/extension-sdk</code> — <code>defineFunction</code>, <code>respond</code>, <code>ValidationError</code>, and Zod (<code>z</code>). Sandboxed code has zero host <code>process.env</code>; <code>ctx.fetch</code> only allows declared HTTPS hosts, <code>ctx.data</code> uses generated <code>@generated/app</code> types, <code>ctx.secrets</code> reads declared secrets, and <code>ctx.ai.generate()</code> runs governed model calls.</li>
+            <li><code>@sharable/extension-sdk/ui</code> — <code>defineRenderer</code> (Web Worker field formatters returning <code>DisplaySegment[]</code>) and <code>defineComponent</code> (sandboxed TSX React blocks receiving a capability-scoped <code>Bridge</code>).</li>
+            <li><code>@sharable/extension-sdk/connector</code> — <code>defineConnector</code> and <code>ConnectorError</code> for custom code connectors.</li>
+            <li><code>@sharable/extension-sdk/testing</code> — <code>createTestHost</code> for fast unit tests in Vitest (run automatically on save &amp; publish via <code>run_checks</code>).</li>
+            <li><code>@sharable/connector-sdk</code> — Build out-of-process stateless HTTP connectors using <code>connectorRoutes(connector, { authorize })</code> serving <code>GET /v1/hello</code>, <code>POST /v1/catalog</code>, <code>POST /v1/records/{query,aggregate,changes,get,create,update,delete}</code>, and <code>POST /v1/auth/{check,refresh}</code>.</li>
+          </ul>
+        </div>
+        <div class="op-code">
+          <div class="code">
+            <div class="code-bar"><div class="code-bar-left"><span class="c-label">Automation function</span><span class="c-hint">functions/approve-expense.ts</span></div></div>
+            <pre><code class="lang-ts">import { defineFunction, ValidationError } from '@sharable/extension-sdk';
+import type { AppData } from '@generated/app';
+
+export default defineFunction&lt;AppData&gt;({
+  async run({ recordId, input, data }) {
+    const expense = await data.expense.get(recordId!);
+    if (expense.values.amount &gt; 500 &amp;&amp; !input?.note) {
+      throw new ValidationError('Manager note required above $500', 'note');
+    }
+    return data.expense.update(recordId!, {
+      status: 'approved',
+      approval_note: input?.note ?? 'Auto-approved',
+    });
+  },
+});</code></pre>
+          </div>
+          <div class="code">
+            <div class="code-bar"><div class="code-bar-left"><span class="c-label">HTTP endpoint response</span><span class="c-hint">functions/health-ping.ts</span></div></div>
+            <pre><code class="lang-ts">import { defineFunction, respond } from '@sharable/extension-sdk';
+
+export default defineFunction({
+  async run({ request }) {
+    return respond(200, { ok: true, method: request?.method }, {
+      'cache-control': 'no-store',
+    });
+  },
+});</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- @partial:footer -->
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a href="/" class="brand-link" aria-label="Sharable home">
+        <img class="brand-logo brand-logo-light" src="/images/sharable-lockup-light.svg" alt="Sharable" height="24" width="110"/>
+        <img class="brand-logo brand-logo-dark" src="/images/sharable-lockup-dark.svg" alt="Sharable" height="24" width="110"/>
+      </a>
+      <p class="footer-tagline">Your work, sharable.</p>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h3>Product</h3>
+        <a href="/publish">Publish everywhere</a>
+        <a href="/architecture">Architecture</a>
+        <a href="/security">Security &amp; IT</a>
+        <a href="/pricing">Pricing</a>
+      </div>
+      <div class="footer-col">
+        <h3>Documentation</h3>
+        <a href="/docs/guides">Guides</a>
+        <a href="/docs/reference">Feature Reference</a>
+        <a href="/docs/api" aria-current="page">API &amp; Developers</a>
+        <a href="/docs" aria-current="page">All docs</a>
+      </div>
+      <div class="footer-col">
+        <h3>Get building</h3>
+        <a href="https://app.sharable.work/sign-up">Start free</a>
+        <a href="https://app.sharable.work/sign-in">Log in</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>&copy; 2026 Sharable</span>
+    <span>sharable.work</span>
+  </div>
+</footer>
+<!-- /@partial:footer -->
+<script src="/js/site.js?v=bc0ca38c" defer></script>
+<script src="/js/docs.js?v=e38304e5" defer></script>
+</body>
+</html>

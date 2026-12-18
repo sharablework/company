@@ -1,0 +1,26 @@
+[
+  {
+    "source": "https://www.sharable.work",
+    "target": "https://sharable.work",
+    "status": "301",
+    "condition": null
+  },
+  {
+    "source": "https://shareable.work",
+    "target": "https://sharable.work",
+    "status": "301",
+    "condition": null
+  },
+  {
+    "source": "https://www.shareable.work",
+    "target": "https://sharable.work",
+    "status": "301",
+    "condition": null
+  },
+  {
+    "source": "/how-it-works",
+    "target": "/architecture",
+    "status": "301",
+    "condition": null
+  }
+]

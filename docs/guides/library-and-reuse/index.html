@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- @partial:head-start -->
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('sharable-theme');
+    if (t !== 'light' && t !== 'dark') {
+      t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+    if (/(?:^|;\s*)sharable_authed=1(?:;|$)/.test(document.cookie)) {
+      document.documentElement.setAttribute('data-authed', 'true');
+    }
+  } catch (e) {
+    document.documentElement.setAttribute('data-theme', 'light');
+  }
+})();
+</script>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<!-- /@partial:head-start -->
+<!-- @meta -->
+<title>08. Shared Building Blocks &amp; Scaling — Sharable Guides</title>
+<link rel="canonical" href="https://sharable.work/docs/guides/library-and-reuse"/>
+<meta name="description" content="Share data types in the Workspace Library, handle Upgrade notices cleanly, collaborate via forks and change requests, and scale across workspaces."/>
+<meta property="og:site_name" content="Sharable"/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://sharable.work/docs/guides/library-and-reuse"/>
+<meta property="og:title" content="08. Shared Building Blocks &amp; Scaling — Sharable Guides"/>
+<meta property="og:description" content="Share data types in the Workspace Library, handle Upgrade notices cleanly, collaborate via forks and change requests, and scale across workspaces."/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="08. Shared Building Blocks &amp; Scaling — Sharable Guides"/>
+<meta name="twitter:description" content="Share data types in the Workspace Library, handle Upgrade notices cleanly, collaborate via forks and change requests, and scale across workspaces."/>
+<!-- /@meta -->
+<!-- @partial:head-common -->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<meta name="theme-color" content="#faf7f5" media="(prefers-color-scheme: light)"/>
+<meta name="theme-color" content="#160c1a" media="(prefers-color-scheme: dark)"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/css/site.css?v=014a3681"/>
+<!-- /@partial:head-common -->
+<link rel="stylesheet" href="/css/docs.css?v=0ae1e740"/>
+</head>
+<body>
+<!-- @partial:header -->
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="/" class="brand-link" aria-label="Sharable home">
+      <img class="brand-logo brand-logo-light" src="/images/sharable-lockup-light.svg" alt="Sharable" height="28" width="128"/>
+      <img class="brand-logo brand-logo-dark" src="/images/sharable-lockup-dark.svg" alt="Sharable" height="28" width="128"/>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="/publish">Publish</a>
+      <a href="/architecture">Architecture</a>
+      <a href="/security">Security</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/docs" aria-current="page">Docs</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle light or dark mode">
+        <svg class="ic-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="ic-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M2.5 12h2.2M19.3 12h2.2M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56"/></svg>
+      </button>
+      <a href="https://app.sharable.work/sign-in" class="btn btn-default auth-out">Log in</a>
+      <a href="https://app.sharable.work/sign-up" class="btn btn-primary auth-out">Get started</a>
+      <a href="https://app.sharable.work/" class="btn btn-primary auth-in">Open workspace <span aria-hidden="true">&rarr;</span></a>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="drawer" id="mobileDrawer" hidden>
+  <div class="drawer-panel" role="dialog" aria-label="Navigation menu">
+    <nav class="drawer-nav" aria-label="Mobile navigation">
+      <a href="/publish">Publish</a>
+      <a href="/architecture">Architecture</a>
+      <a href="/security">Security</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/docs" aria-current="page">Docs</a>
+    </nav>
+    <div class="drawer-actions">
+      <a href="https://app.sharable.work/sign-in" class="btn btn-default auth-out">Log in</a>
+      <a href="https://app.sharable.work/sign-up" class="btn btn-primary auth-out">Get started</a>
+      <a href="https://app.sharable.work/" class="btn btn-primary auth-in">Open workspace &rarr;</a>
+    </div>
+  </div>
+</div>
+<!-- /@partial:header -->
+
+<div class="docs-subbar">
+  <div class="docs-subbar-inner">
+    <nav class="docs-tracks" aria-label="Documentation sections">
+      <a href="/docs">Overview</a>
+      <a href="/docs/guides" aria-current="page">Guides</a>
+      <a href="/docs/reference">Feature Reference</a>
+      <a href="/docs/api">API &amp; Developers</a>
+    </nav>
+    <button class="docs-toc-toggle" id="docTocToggle" type="button" aria-expanded="false">Course menu</button>
+  </div>
+</div>
+
+<div class="doc-shell">
+  <nav class="doc-sidenav" aria-label="Learning path">
+    <div class="sidenav-progress">
+      <div class="sidenav-progress-head">
+        <a href="/docs/guides">Learning path</a>
+        <span class="sidenav-progress-count" id="sidenavProgressCount">0 / 9</span>
+      </div>
+      <div class="sidenav-progress-bar">
+        <div class="sidenav-progress-fill" id="sidenavProgressFill"></div>
+      </div>
+    </div>
+
+    <div class="doc-nav-group">
+      <h4>Track 1 &middot; Start here</h4>
+      <a href="/docs/guides/getting-started" data-guide-nav="getting-started" data-guide-num="01"><span class="nav-step-num">01</span> Getting started</a>
+      <a href="/docs/guides/design-mode" data-guide-nav="design-mode" data-guide-num="02"><span class="nav-step-num">02</span> Shaping your app in Design Mode</a>
+      <a href="/docs/guides/data-and-rules" data-guide-nav="data-and-rules" data-guide-num="03"><span class="nav-step-num">03</span> Organizing data, formulas &amp; rules</a>
+    </div>
+
+    <div class="doc-nav-group">
+      <h4>Track 2 &middot; Share &amp; collaborate</h4>
+      <a href="/docs/guides/dashboards-and-forms" data-guide-nav="dashboards-and-forms" data-guide-num="04"><span class="nav-step-num">04</span> Dashboards, forms &amp; public pages</a>
+      <a href="/docs/guides/sharing-and-roles" data-guide-nav="sharing-and-roles" data-guide-num="05"><span class="nav-step-num">05</span> Sharing, roles &amp; team access</a>
+      <a href="/docs/guides/ai-and-mcp" data-guide-nav="ai-and-mcp" data-guide-num="06"><span class="nav-step-num">06</span> Working with AI assistants (MCP)</a>
+    </div>
+
+    <div class="doc-nav-group">
+      <h4>Track 3 &middot; Scale &amp; govern</h4>
+      <a href="/docs/guides/connections-and-flows" data-guide-nav="connections-and-flows" data-guide-num="07"><span class="nav-step-num">07</span> Connected systems &amp; Data flows</a>
+      <a href="/docs/guides/library-and-reuse" aria-current="page" data-guide-nav="library-and-reuse" data-guide-num="08"><span class="nav-step-num">08</span> Shared building blocks &amp; scaling</a>
+      <a href="/docs/guides/governance-and-inspect" data-guide-nav="governance-and-inspect" data-guide-num="09"><span class="nav-step-num">09</span> Governance, 3D Inspect &amp; enterprise setup</a>
+    </div>
+
+    <div class="doc-nav-group">
+      <h4>Other docs</h4>
+      <a href="/docs/reference">Feature Reference &rarr;</a>
+      <a href="/docs/api">API &amp; Developers &rarr;</a>
+    </div>
+  </nav>
+
+  <main class="doc-main" id="main">
+    <div class="doc-prose">
+      <div class="doc-hero">
+        <div class="guide-crumb">
+          <a href="/docs/guides">All guides</a>
+          <span aria-hidden="true">/</span>
+          <span>Guide 08 of 09</span>
+        </div>
+        <h1>Shared building blocks &amp; scaling</h1>
+        <p class="doc-lead">Once your team builds more than one app, stop recreating the same Customers table or Approval rules from scratch. Put them in the Library so every app stays in sync without breaking.</p>
+        <div class="doc-meta-strip">
+          <span class="doc-pill"><strong>Time:</strong> ~5 min</span>
+          <span class="doc-pill"><strong>Level:</strong> Advanced</span>
+          <span class="doc-pill is-done-pill" id="guideDonePill" hidden>Completed &check;</span>
+        </div>
+      </div>
+
+      <div class="guide-outcomes">
+        <h2>What you&rsquo;ll cover</h2>
+        <ul>
+          <li>Promoting a Data type to the <strong>Workspace Library</strong> for reuse</li>
+          <li>How <strong>Fix</strong>, <strong>Update</strong>, and <strong>Breaking update</strong> protect live apps</li>
+          <li>Collaborating safely with <strong>Change requests</strong> and <strong>Forks</strong></li>
+          <li>Scaling across multiple workspaces with <strong>Organisation libraries</strong> and <strong>Shared tables</strong></li>
+        </ul>
+      </div>
+
+      <div class="guide-body">
+        <h2>1. Sharing a building block to the Library</h2>
+        <p>Any builder can promote a Data type (and the table it relies on) into <strong>Workspace &rarr; Library</strong>. Two things are worth remembering:</p>
+        <ul>
+          <li><strong>Sharing in the Library is about reuse, not data access:</strong> It lets other builders add that building block to their apps. It never grants anyone access to records—each app keeps its own audience and roles.</li>
+          <li><strong>Apps never break silently:</strong> Every update to a shared block is classified automatically as a <strong>Fix</strong> (bug or label tweak), an <strong>Update</strong> (additive change like a new column), or a <strong>Breaking update</strong> (removing or changing a column another app relies on).</li>
+        </ul>
+
+        <h2>2. Automatic updates vs. Upgrade notices</h2>
+        <p>Each app chooses an update policy: <em>Compatible updates</em> (auto-receives Fixes and additive Updates), <em>Fixes only</em>, or <em>Manual</em>. When a shared block ships a <strong>Breaking update</strong>, consuming apps keep running safely on their pinned version and receive an <strong>Upgrade notice</strong>.</p>
+        <p>Open <strong>App options (&hellip;) &rarr; Updates</strong> (or run <code>/sharable:upgrade</code> in Claude) to review the plain-English upgrade plan and apply it in one click. See <a href="/docs/reference#workspace-library">Workspace Library</a> in the Reference.</p>
+
+        <h2>3. Collaborating without stepping on toes</h2>
+        <p>If another team owns a shared building block you rely on, you have two clean paths:</p>
+        <div class="doc-card-grid">
+          <div class="doc-mini-card">
+            <h4>Suggest a change (Change request)</h4>
+            <p>Propose an edit to the owner. When they accept, every app using the shared building block benefits together.</p>
+          </div>
+          <div class="doc-mini-card">
+            <h4>Make your own copy (Fork)</h4>
+            <p>Branch off your own editable copy when your team truly needs to diverge—and click <strong>Rebase</strong> later whenever you want to pull in upstream improvements.</p>
+          </div>
+        </div>
+
+        <h2>4. Scaling across multiple workspaces</h2>
+        <ul>
+          <li><strong>Organisation Library (<code>Library &rarr; Your organisation</code>):</strong> Admins who manage multiple workspaces can group them into an <a href="/docs/reference#org-library">Organisation</a>, publish approved building blocks, and import them into other workspaces as read-only copies that stay up to date automatically.</li>
+          <li><strong>Shared tables (<code>Workspace &rarr; Shared tables</code>):</strong> Share a live Data type directly with another workspace (read-only or read-write, optionally limited to named people). The owning workspace&rsquo;s Data rules continue to apply on every read, and revoking the share stops access instantly. See <a href="/docs/reference#shared-tables">Shared tables</a>.</li>
+        </ul>
+      </div>
+
+      <section class="guide-complete-card" id="guideCompleteCard"
+        data-guide-slug="library-and-reuse"
+        data-guide-num="08"
+        data-next-url="/docs/guides/governance-and-inspect"
+        data-next-label="Guide 09: Governance &amp; 3D Inspect">
+        <div>
+          <span class="gc-status" id="gcStatus">Guide 08 of 09</span>
+          <h2 id="gcHeading">Ready to mark Guide 08 complete?</h2>
+          <p id="gcBody">Mark this guide done to keep track of where you are in the learning path.</p>
+        </div>
+        <div class="gc-actions">
+          <a class="btn btn-primary" id="gcNextBtn" href="/docs/guides/governance-and-inspect">Complete &amp; continue to Guide 09: Governance &amp; 3D Inspect <span aria-hidden="true">&rarr;</span></a>
+          <button class="btn btn-default" id="gcToggleBtn" type="button" aria-pressed="false">Mark complete</button>
+        </div>
+      </section>
+
+      <div class="next-cards">
+        <a class="next-card" href="/docs/guides/connections-and-flows">
+          <span>Previous guide &middot; 07</span>
+          <b>&larr; Connected systems &amp; Data flows</b>
+          <small>Built-in &amp; custom connectors, Sandboxes, and automated Data flows.</small>
+        </a>
+        <a class="next-card" href="/docs/guides/governance-and-inspect">
+          <span>Final guide &middot; 09</span>
+          <b>Governance, 3D Inspect &amp; enterprise setup &rarr;</b>
+          <small>Data rules, audience caps, 3D Inspect, Privacy requests, SSO &amp; GitHub.</small>
+        </a>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- @partial:footer -->
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a href="/" class="brand-link" aria-label="Sharable home">
+        <img class="brand-logo brand-logo-light" src="/images/sharable-lockup-light.svg" alt="Sharable" height="24" width="110"/>
+        <img class="brand-logo brand-logo-dark" src="/images/sharable-lockup-dark.svg" alt="Sharable" height="24" width="110"/>
+      </a>
+      <p class="footer-tagline">Your work, sharable.</p>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h3>Product</h3>
+        <a href="/publish">Publish everywhere</a>
+        <a href="/architecture">Architecture</a>
+        <a href="/security">Security &amp; IT</a>
+        <a href="/pricing">Pricing</a>
+      </div>
+      <div class="footer-col">
+        <h3>Documentation</h3>
+        <a href="/docs/guides" aria-current="page">Guides</a>
+        <a href="/docs/reference">Feature Reference</a>
+        <a href="/docs/api">API &amp; Developers</a>
+        <a href="/docs" aria-current="page">All docs</a>
+      </div>
+      <div class="footer-col">
+        <h3>Get building</h3>
+        <a href="https://app.sharable.work/sign-up">Start free</a>
+        <a href="https://app.sharable.work/sign-in">Log in</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>&copy; 2026 Sharable</span>
+    <span>sharable.work</span>
+  </div>
+</footer>
+<!-- /@partial:footer -->
+<script src="/js/site.js?v=bc0ca38c" defer></script>
+<script src="/js/docs.js?v=e38304e5" defer></script>
+</body>
+</html>

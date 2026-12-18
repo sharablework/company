@@ -1,0 +1,15 @@
+Copyright (c) 2026 Sharable. All rights reserved.
+
+The website pages, marketing copy, stylesheets, client scripts, graphics,
+brand assets, and business documents designated under this notice in LICENSE.md
+are made publicly viewable on GitHub for transparency and to allow community
+bug reports and pull requests.
+
+Except as permitted by applicable copyright law (such as fair use) or through
+GitHub's standard Terms of Service (such as viewing and forking this
+repository to submit pull requests), no part of these materials may be copied,
+reproduced, modified, republished, uploaded, posted, transmitted, or
+distributed in any form or by any means—whether for commercial or
+non-commercial purposes—without prior written permission from Sharable.
+
+For licensing or permission inquiries, contact legal@sharable.work.

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- @partial:head-start -->
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('sharable-theme');
+    if (t !== 'light' && t !== 'dark') {
+      t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+    if (/(?:^|;\s*)sharable_authed=1(?:;|$)/.test(document.cookie)) {
+      document.documentElement.setAttribute('data-authed', 'true');
+    }
+  } catch (e) {
+    document.documentElement.setAttribute('data-theme', 'light');
+  }
+})();
+</script>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<!-- /@partial:head-start -->
+<!-- @meta -->
+<title>03. Organizing Data, Formulas &amp; Rules — Sharable Guides</title>
+<link rel="canonical" href="https://sharable.work/docs/guides/data-and-rules"/>
+<meta name="description" content="Understand Tables vs. Data types, link records together, build Calculated fields without formula syntax, and add Checks before saving."/>
+<meta property="og:site_name" content="Sharable"/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://sharable.work/docs/guides/data-and-rules"/>
+<meta property="og:title" content="03. Organizing Data, Formulas &amp; Rules — Sharable Guides"/>
+<meta property="og:description" content="Understand Tables vs. Data types, link records together, build Calculated fields without formula syntax, and add Checks before saving."/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="03. Organizing Data, Formulas &amp; Rules — Sharable Guides"/>
+<meta name="twitter:description" content="Understand Tables vs. Data types, link records together, build Calculated fields without formula syntax, and add Checks before saving."/>
+<!-- /@meta -->
+<!-- @partial:head-common -->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<meta name="theme-color" content="#faf7f5" media="(prefers-color-scheme: light)"/>
+<meta name="theme-color" content="#160c1a" media="(prefers-color-scheme: dark)"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/css/site.css?v=014a3681"/>
+<!-- /@partial:head-common -->
+<link rel="stylesheet" href="/css/docs.css?v=0ae1e740"/>
+</head>
+<body>
+<!-- @partial:header -->
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="/" class="brand-link" aria-label="Sharable home">
+      <img class="brand-logo brand-logo-light" src="/images/sharable-lockup-light.svg" alt="Sharable" height="28" width="128"/>
+      <img class="brand-logo brand-logo-dark" src="/images/sharable-lockup-dark.svg" alt="Sharable" height="28" width="128"/>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="/publish">Publish</a>
+      <a href="/architecture">Architecture</a>
+      <a href="/security">Security</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/docs" aria-current="page">Docs</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle light or dark mode">
+        <svg class="ic-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="ic-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M2.5 12h2.2M19.3 12h2.2M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56"/></svg>
+      </button>
+      <a href="https://app.sharable.work/sign-in" class="btn btn-default auth-out">Log in</a>
+      <a href="https://app.sharable.work/sign-up" class="btn btn-primary auth-out">Get started</a>
+      <a href="https://app.sharable.work/" class="btn btn-primary auth-in">Open workspace <span aria-hidden="true">&rarr;</span></a>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="drawer" id="mobileDrawer" hidden>
+  <div class="drawer-panel" role="dialog" aria-label="Navigation menu">
+    <nav class="drawer-nav" aria-label="Mobile navigation">
+      <a href="/publish">Publish</a>
+      <a href="/architecture">Architecture</a>
+      <a href="/security">Security</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/docs" aria-current="page">Docs</a>
+    </nav>
+    <div class="drawer-actions">
+      <a href="https://app.sharable.work/sign-in" class="btn btn-default auth-out">Log in</a>
+      <a href="https://app.sharable.work/sign-up" class="btn btn-primary auth-out">Get started</a>
+      <a href="https://app.sharable.work/" class="btn btn-primary auth-in">Open workspace &rarr;</a>
+    </div>
+  </div>
+</div>
+<!-- /@partial:header -->
+
+<div class="docs-subbar">
+  <div class="docs-subbar-inner">
+    <nav class="docs-tracks" aria-label="Documentation sections">
+      <a href="/docs">Overview</a>
+      <a href="/docs/guides" aria-current="page">Guides</a>
+      <a href="/docs/reference">Feature Reference</a>
+      <a href="/docs/api">API &amp; Developers</a>
+    </nav>
+    <button class="docs-toc-toggle" id="docTocToggle" type="button" aria-expanded="false">Course menu</button>
+  </div>
+</div>
+
+<div class="doc-shell">
+  <nav class="doc-sidenav" aria-label="Learning path">
+    <div class="sidenav-progress">
+      <div class="sidenav-progress-head">
+        <a href="/docs/guides">Learning path</a>
+        <span class="sidenav-progress-count" id="sidenavProgressCount">0 / 9</span>
+      </div>
+      <div class="sidenav-progress-bar">
+        <div class="sidenav-progress-fill" id="sidenavProgressFill"></div>
+      </div>
+    </div>
+
+    <div class="doc-nav-group">
+      <h4>Track 1 &middot; Start here</h4>
+      <a href="/docs/guides/getting-started" data-guide-nav="getting-started" data-guide-num="01"><span class="nav-step-num">01</span> Getting started</a>
+      <a href="/docs/guides/design-mode" data-guide-nav="design-mode" data-guide-num="02"><span class="nav-step-num">02</span> Shaping your app in Design Mode</a>
+      <a href="/docs/guides/data-and-rules" aria-current="page" data-guide-nav="data-and-rules" data-guide-num="03"><span class="nav-step-num">03</span> Organizing data, formulas &amp; rules</a>
+    </div>
+
+    <div class="doc-nav-group">
+      <h4>Track 2 &middot; Share &amp; collaborate</h4>
+      <a href="/docs/guides/dashboards-and-forms" data-guide-nav="dashboards-and-forms" data-guide-num="04"><span class="nav-step-num">04</span> Dashboards, forms &amp; public pages</a>
+      <a href="/docs/guides/sharing-and-roles" data-guide-nav="sharing-and-roles" data-guide-num="05"><span class="nav-step-num">05</span> Sharing, roles &amp; team access</a>
+      <a href="/docs/guides/ai-and-mcp" data-guide-nav="ai-and-mcp" data-guide-num="06"><span class="nav-step-num">06</span> Working with AI assistants (MCP)</a>
+    </div>
+
+    <div class="doc-nav-group">
+      <h4>Track 3 &middot; Scale &amp; govern</h4>
+      <a href="/docs/guides/connections-and-flows" data-guide-nav="connections-and-flows" data-guide-num="07"><span class="nav-step-num">07</span> Connected systems &amp; Data flows</a>
+      <a href="/docs/guides/library-and-reuse" data-guide-nav="library-and-reuse" data-guide-num="08"><span class="nav-step-num">08</span> Shared building blocks &amp; scaling</a>
+      <a href="/docs/guides/governance-and-inspect" data-guide-nav="governance-and-inspect" data-guide-num="09"><span class="nav-step-num">09</span> Governance, 3D Inspect &amp; enterprise setup</a>
+    </div>
+
+    <div class="doc-nav-group">
+      <h4>Other docs</h4>
+      <a href="/docs/reference">Feature Reference &rarr;</a>
+      <a href="/docs/api">API &amp; Developers &rarr;</a>
+    </div>
+  </nav>
+
+  <main class="doc-main" id="main">
+    <div class="doc-prose">
+      <div class="doc-hero">
+        <div class="guide-crumb">
+          <a href="/docs/guides">All guides</a>
+          <span aria-hidden="true">/</span>
+          <span>Guide 03 of 09</span>
+        </div>
+        <h1>Organizing data, formulas &amp; rules</h1>
+        <p class="doc-lead">Understanding two simple concepts—Tables and Data types—unlocks the real power of Sharable&rsquo;s building blocks, keeping your records clean across every screen.</p>
+        <div class="doc-meta-strip">
+          <span class="doc-pill"><strong>Time:</strong> ~6 min</span>
+          <span class="doc-pill"><strong>Level:</strong> Core</span>
+          <span class="doc-pill is-done-pill" id="guideDonePill" hidden>Completed &check;</span>
+        </div>
+      </div>
+
+      <div class="guide-outcomes">
+        <h2>What you&rsquo;ll cover</h2>
+        <ul>
+          <li>Why Sharable separates <strong>Tables</strong> from <strong>Data types</strong></li>
+          <li>Linking tables together and assigning records to workspace teammates</li>
+          <li>Creating <strong>Calculated fields</strong> from guided templates or plain English</li>
+          <li>Enforcing business logic with <strong>Checks before saving</strong> and conditional fields</li>
+        </ul>
+      </div>
+
+      <div class="guide-body">
+        <h2>1. Tables vs. Data types</h2>
+        <p>A <strong>Table</strong> is where rows actually live (inside Sharable, synced from another system, or read live from Salesforce or Snowflake). A <strong>Data type</strong> is how an app sees and governs that table—which columns are visible, which checks run before saving, how each record&rsquo;s title reads, and what AI assistants are allowed to do with it.</p>
+        <p>Why separate them? Because your Sales app and your Finance app can both work on the same <em>Accounts</em> table while showing different columns, applying different rules, and hiding fields that do not belong on the other team&rsquo;s screen. Even better: renaming a column updates formulas and rules automatically without migrating or losing stored values.</p>
+
+        <h2>2. Choosing field types and linking tables</h2>
+        <p>Sharable gives you <a href="/docs/reference#field-types">18 typed field primitives</a>—including Short text, Long text, Formatted text, Email, Phone, Link, Number, Money, Percent, Date, Date and time, Time, Yes / no, Choice (with cascading options), Multiple choice, File attachments, JSON, and <strong>Link to another table</strong>.</p>
+        <p>To relate two tables—say, linking every <em>Deal</em> to a <em>Company</em>, or assigning every <em>Task</em> to a teammate—add a <strong>Link to another table</strong> field (or point it at workspace people). Sharable automatically renders searchable pickers on forms, clickable badges in tables, and reverse <strong>Related</strong> lists inside each record&rsquo;s detail view.</p>
+
+        <h2>3. Adding Calculated fields (no formula syntax required)</h2>
+        <p>Open <strong>App settings &rarr; Calculated fields</strong> (or ask the assistant) to add columns that compute themselves whenever a row changes—like <em>Net total</em> after discount, <em>Days until renewal</em>, or a <em>Priority tier</em> label. You have two effortless ways to build them:</p>
+        <ul>
+          <li><strong>Guided templates:</strong> Pick from <em>Add, subtract, multiply or divide</em>, <em>Days between two dates</em>, <em>A value that depends on conditions</em>, or <em>Combine text</em>.</li>
+          <li><strong>Plain-English AI formula:</strong> Describe what you want (&ldquo;10% commission if the deal is over $25,000, otherwise 5%&rdquo;) and Sharable generates and checks the formula for you.</li>
+        </ul>
+        <p>Standard calculated fields save with the row (and recalculate retroactively if you tweak the formula), so you can sort, filter, and chart them just like normal columns. Date-relative formulas using &ldquo;today&rdquo; recalculate on the fly every time you open the screen.</p>
+
+        <div class="callout tip">
+          <p><strong>Governance follows your formulas:</strong> If a calculated field references a sensitive column, Sharable&rsquo;s Data rules automatically treat the calculated output with the same care. See <a href="/docs/reference#calculated-fields">Calculated fields</a> in the Reference.</p>
+        </div>
+
+        <h2>4. Adding Checks before saving</h2>
+        <p>Spreadsheets let anyone type anything anywhere. Sharable lets you enforce business rules right at the moment someone hits Save. Under <strong>App settings &rarr; Checks before saving</strong>, add plain-English rules like:</p>
+        <ul>
+          <li>&ldquo;A deal marked <em>Lost</em> must include a <em>Lost reason</em>.&rdquo;</li>
+          <li>&ldquo;End date cannot be earlier than start date.&rdquo;</li>
+          <li>&ldquo;Discount cannot exceed 30% unless approved.&rdquo;</li>
+        </ul>
+        <p>You can also show or require fields conditionally—for example, only showing the <em>Reason</em> field once <em>Status</em> changes to <em>Rejected</em>. And because checks live on the Data type, they are enforced everywhere: in the web app, in public forms, in the Data API, and when an AI assistant tries to save a record.</p>
+      </div>
+
+      <section class="guide-complete-card" id="guideCompleteCard"
+        data-guide-slug="data-and-rules"
+        data-guide-num="03"
+        data-next-url="/docs/guides/dashboards-and-forms"
+        data-next-label="Guide 04: Dashboards &amp; forms">
+        <div>
+          <span class="gc-status" id="gcStatus">Guide 03 of 09</span>
+          <h2 id="gcHeading">Ready to mark Guide 03 complete?</h2>
+          <p id="gcBody">Mark this guide done to keep track of where you are in the learning path.</p>
+        </div>
+        <div class="gc-actions">
+          <a class="btn btn-primary" id="gcNextBtn" href="/docs/guides/dashboards-and-forms">Complete &amp; continue to Guide 04: Dashboards &amp; forms <span aria-hidden="true">&rarr;</span></a>
+          <button class="btn btn-default" id="gcToggleBtn" type="button" aria-pressed="false">Mark complete</button>
+        </div>
+      </section>
+
+      <div class="next-cards">
+        <a class="next-card" href="/docs/guides/design-mode">
+          <span>Previous guide &middot; 02</span>
+          <b>&larr; Shaping your app in Design Mode</b>
+          <small>Direct editing, Look and feel themes, list modes, and Polish this app.</small>
+        </a>
+        <a class="next-card" href="/docs/guides/dashboards-and-forms">
+          <span>Next guide &middot; 04</span>
+          <b>Dashboards, forms &amp; public pages &rarr;</b>
+          <small>Summaries, charts, shared filter bars, public forms, and custom domains.</small>
+        </a>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- @partial:footer -->
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a href="/" class="brand-link" aria-label="Sharable home">
+        <img class="brand-logo brand-logo-light" src="/images/sharable-lockup-light.svg" alt="Sharable" height="24" width="110"/>
+        <img class="brand-logo brand-logo-dark" src="/images/sharable-lockup-dark.svg" alt="Sharable" height="24" width="110"/>
+      </a>
+      <p class="footer-tagline">Your work, sharable.</p>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h3>Product</h3>
+        <a href="/publish">Publish everywhere</a>
+        <a href="/architecture">Architecture</a>
+        <a href="/security">Security &amp; IT</a>
+        <a href="/pricing">Pricing</a>
+      </div>
+      <div class="footer-col">
+        <h3>Documentation</h3>
+        <a href="/docs/guides" aria-current="page">Guides</a>
+        <a href="/docs/reference">Feature Reference</a>
+        <a href="/docs/api">API &amp; Developers</a>
+        <a href="/docs" aria-current="page">All docs</a>
+      </div>
+      <div class="footer-col">
+        <h3>Get building</h3>
+        <a href="https://app.sharable.work/sign-up">Start free</a>
+        <a href="https://app.sharable.work/sign-in">Log in</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>&copy; 2026 Sharable</span>
+    <span>sharable.work</span>
+  </div>
+</footer>
+<!-- /@partial:footer -->
+<script src="/js/site.js?v=bc0ca38c" defer></script>
+<script src="/js/docs.js?v=e38304e5" defer></script>
+</body>
+</html>

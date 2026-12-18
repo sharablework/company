@@ -1,0 +1,26 @@
+{
+  "site": "https://sharable.work",
+  "app": "https://app.sharable.work",
+  "nav": [
+    {
+      "label": "Publish",
+      "href": "https://sharable.work/publish"
+    },
+    {
+      "label": "Architecture",
+      "href": "https://sharable.work/architecture"
+    },
+    {
+      "label": "Security",
+      "href": "https://sharable.work/security"
+    },
+    {
+      "label": "Pricing",
+      "href": "https://sharable.work/pricing"
+    },
+    {
+      "label": "Docs",
+      "href": "https://sharable.work/docs"
+    }
+  ]
+}

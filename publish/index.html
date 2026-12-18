@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- @partial:head-start -->
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('sharable-theme');
+    if (t !== 'light' && t !== 'dark') {
+      t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+    if (/(?:^|;\s*)sharable_authed=1(?:;|$)/.test(document.cookie)) {
+      document.documentElement.setAttribute('data-authed', 'true');
+    }
+  } catch (e) {
+    document.documentElement.setAttribute('data-theme', 'light');
+  }
+})();
+</script>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<!-- /@partial:head-start -->
+<!-- @meta -->
+<title>Publish Everywhere — Sharable</title>
+<link rel="canonical" href="https://sharable.work/publish"/>
+<meta name="description" content="Share once and work everywhere: interactive Slack unfurls, web links, three paths to native iOS &amp; Android App Store distribution, and MCP for AI agents."/>
+<meta property="og:site_name" content="Sharable"/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://sharable.work/publish"/>
+<meta property="og:title" content="Publish Everywhere — Sharable"/>
+<meta property="og:description" content="Share once and work everywhere: interactive Slack unfurls, web links, three paths to native iOS &amp; Android App Store distribution, and MCP for AI agents."/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Publish Everywhere — Sharable"/>
+<meta name="twitter:description" content="Share once and work everywhere: interactive Slack unfurls, web links, three paths to native iOS &amp; Android App Store distribution, and MCP for AI agents."/>
+<!-- /@meta -->
+<!-- @partial:head-common -->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<meta name="theme-color" content="#faf7f5" media="(prefers-color-scheme: light)"/>
+<meta name="theme-color" content="#160c1a" media="(prefers-color-scheme: dark)"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/css/site.css?v=014a3681"/>
+<!-- /@partial:head-common -->
+</head>
+<body>
+<!-- @partial:header -->
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="/" class="brand-link" aria-label="Sharable home">
+      <img class="brand-logo brand-logo-light" src="/images/sharable-lockup-light.svg" alt="Sharable" height="28" width="128"/>
+      <img class="brand-logo brand-logo-dark" src="/images/sharable-lockup-dark.svg" alt="Sharable" height="28" width="128"/>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="/publish" aria-current="page">Publish</a>
+      <a href="/architecture">Architecture</a>
+      <a href="/security">Security</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/docs">Docs</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle light or dark mode">
+        <svg class="ic-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="ic-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M2.5 12h2.2M19.3 12h2.2M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56"/></svg>
+      </button>
+      <a href="https://app.sharable.work/sign-in" class="btn btn-default auth-out">Log in</a>
+      <a href="https://app.sharable.work/sign-up" class="btn btn-primary auth-out">Get started</a>
+      <a href="https://app.sharable.work/" class="btn btn-primary auth-in">Open workspace <span aria-hidden="true">&rarr;</span></a>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="drawer" id="mobileDrawer" hidden>
+  <div class="drawer-panel" role="dialog" aria-label="Navigation menu">
+    <nav class="drawer-nav" aria-label="Mobile navigation">
+      <a href="/publish" aria-current="page">Publish</a>
+      <a href="/architecture">Architecture</a>
+      <a href="/security">Security</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/docs">Docs</a>
+    </nav>
+    <div class="drawer-actions">
+      <a href="https://app.sharable.work/sign-in" class="btn btn-default auth-out">Log in</a>
+      <a href="https://app.sharable.work/sign-up" class="btn btn-primary auth-out">Get started</a>
+      <a href="https://app.sharable.work/" class="btn btn-primary auth-in">Open workspace &rarr;</a>
+    </div>
+  </div>
+</div>
+<!-- /@partial:header -->
+
+<main id="main">
+  <div class="sub-hero-wrap">
+    <section class="sub-hero t-sunset">
+      <h1>Build once.<br/>Publish everywhere.</h1>
+      <p>An app people have to bookmark dies in a week. Sharable ships to Slack, web, iOS, Android, and your AI agents from the exact same app.</p>
+    </section>
+  </div>
+
+  <section class="beat">
+    <div class="container">
+      <div class="beat-head">
+        <h2>Three paths to native mobile &amp; the App Store.</h2>
+        <div class="beat-sub">
+          <p>Start in our native container today, or hand us App Store approval when you&rsquo;re ready.</p>
+        </div>
+      </div>
+
+      <div class="tier-grid">
+        <article class="tier-card" style="--bar:var(--sky)">
+          <span class="pill pill-sky" style="align-self:flex-start">Tier 1 &middot; Instant</span>
+          <h3>Instant Native</h3>
+          <p>Open on iOS and Android immediately inside Sharable&rsquo;s pre-approved container.</p>
+          <ul class="tier-list">
+            <li>Zero App Store wait</li>
+            <li>Feels native on phones from day one</li>
+            <li>Updates ship instantly</li>
+          </ul>
+        </article>
+
+        <article class="tier-card" style="--bar:var(--crimson)">
+          <span class="pill pill-bad" style="align-self:flex-start">Tier 2 &middot; Turnkey</span>
+          <h3>Managed Store App</h3>
+          <p>We handle packaging, submission, and App Store approval for a flat fee.</p>
+          <ul class="tier-list">
+            <li>Published under Sharable&rsquo;s store account</li>
+            <li>Predictable fixed fee</li>
+            <li>No Xcode or build pipelines</li>
+          </ul>
+        </article>
+
+        <article class="tier-card" style="--bar:var(--marigold)">
+          <span class="pill pill-gold" style="align-self:flex-start">Tier 3 &middot; Your Brand</span>
+          <h3>White-Label Store App</h3>
+          <p>Your icon, your listing, published under your company&rsquo;s own developer account.</p>
+          <ul class="tier-list">
+            <li>100% your brand on iOS &amp; Android</li>
+            <li>Built-in payments, SMS, email &amp; login</li>
+            <li>Flat-fee submission &amp; upkeep</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="band-wrap">
+    <section class="band-plum">
+      <div class="beat-head">
+        <h2>Slack, Web, and MCP—out of the box.</h2>
+        <div class="beat-sub">
+          <p>No webhook glue. No custom unfurl servers. Every surface stays in sync.</p>
+        </div>
+      </div>
+
+      <div class="omni-stage">
+        <div class="omni-card" style="--d:0s; --glow-c:#2cb573">
+          <span class="omni-tag"><span class="swatch-dot" style="background:#2cb573"></span>Slack unfurls &amp; Lists</span>
+          <p class="omni-cap">Paste any record link into Slack and it unfurls with live fields and buttons—plus Slack Lists sync.</p>
+        </div>
+        <div class="omni-card" style="--d:2.5s; --glow-c:#34b0d8">
+          <span class="omni-tag"><span class="swatch-dot" style="background:#34b0d8"></span>Web &amp; custom domains</span>
+          <p class="omni-cap">Share internally with SSO or publish public portals and forms on your own domain.</p>
+        </div>
+        <div class="omni-card" style="--d:5s; --glow-c:#f0a536">
+          <span class="omni-tag"><span class="swatch-dot" style="background:#f0a536"></span>Headless MCP</span>
+          <p class="omni-cap">Every app exposes a governed MCP endpoint so Claude, ChatGPT, and agents can run workflows safely.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="cta-band">
+    <div class="cta-card">
+      <h2>Ship to your team in minutes.</h2>
+      <p>Start on the web and Slack today. Add the App Store whenever you&rsquo;re ready.</p>
+      <div class="cta-actions">
+        <a href="https://app.sharable.work/sign-up" class="btn btn-light btn-lg auth-out">Start building free</a>
+        <a href="https://app.sharable.work/" class="btn btn-light btn-lg auth-in">Open workspace &rarr;</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- @partial:footer -->
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a href="/" class="brand-link" aria-label="Sharable home">
+        <img class="brand-logo brand-logo-light" src="/images/sharable-lockup-light.svg" alt="Sharable" height="24" width="110"/>
+        <img class="brand-logo brand-logo-dark" src="/images/sharable-lockup-dark.svg" alt="Sharable" height="24" width="110"/>
+      </a>
+      <p class="footer-tagline">Your work, sharable.</p>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h3>Product</h3>
+        <a href="/publish" aria-current="page">Publish everywhere</a>
+        <a href="/architecture">Architecture</a>
+        <a href="/security">Security &amp; IT</a>
+        <a href="/pricing">Pricing</a>
+      </div>
+      <div class="footer-col">
+        <h3>Documentation</h3>
+        <a href="/docs/guides">Guides</a>
+        <a href="/docs/reference">Feature Reference</a>
+        <a href="/docs/api">API &amp; Developers</a>
+        <a href="/docs">All docs</a>
+      </div>
+      <div class="footer-col">
+        <h3>Get building</h3>
+        <a href="https://app.sharable.work/sign-up">Start free</a>
+        <a href="https://app.sharable.work/sign-in">Log in</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>&copy; 2026 Sharable</span>
+    <span>sharable.work</span>
+  </div>
+</footer>
+<!-- /@partial:footer -->
+<script defer src="/js/site.js?v=bc0ca38c"></script>
+</body>
+</html>

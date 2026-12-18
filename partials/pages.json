@@ -1,0 +1,128 @@
+[
+  {
+    "path": "/",
+    "title": "Sharable — Build it. Share it.",
+    "description": "Build business apps that hold up on Monday morning—from reusable building blocks ready for Slack, native mobile, and AI agents via MCP.",
+    "sitemap": true,
+    "lastmod": "2026-12-16"
+  },
+  {
+    "path": "/publish",
+    "title": "Publish Everywhere — Sharable",
+    "description": "Share once and work everywhere: interactive Slack unfurls, web links, three paths to native iOS & Android App Store distribution, and MCP for AI agents.",
+    "sitemap": true,
+    "lastmod": "2026-12-16"
+  },
+  {
+    "path": "/architecture",
+    "title": "Architecture — Sharable",
+    "description": "Reusable, self-documenting building blocks backed by open-standard YAML, automatic linked data, BYO-LLM via MCP, and Surround & Replace migrations.",
+    "sitemap": true,
+    "lastmod": "2026-12-16"
+  },
+  {
+    "path": "/security",
+    "title": "Security & IT — Sharable",
+    "description": "Guardrails without bottlenecks: policy-based sharing, enforced connectivity, full data lineage, local runtime agent, and an open-source core.",
+    "sitemap": true,
+    "lastmod": "2026-12-16"
+  },
+  {
+    "path": "/pricing",
+    "title": "Pricing — Sharable",
+    "description": "Zero token math. Build freely and pay clear, fixed rates only for built-in services and native App Store publishing tiers.",
+    "sitemap": true,
+    "lastmod": "2026-12-16"
+  },
+  {
+    "path": "/docs",
+    "title": "Documentation — Sharable",
+    "description": "Step-by-step guides, feature reference, and developer API documentation for building, governing, and sharing apps on Sharable.",
+    "sitemap": true,
+    "lastmod": "2026-12-16"
+  },
+  {
+    "path": "/docs/guides",
+    "title": "Learning Path & Guides — Sharable Documentation",
+    "description": "Nine self-contained, non-technical guides with progress tracking—from Getting Started to connected systems, shared libraries, and enterprise governance.",
+    "sitemap": true,
+    "lastmod": "2026-12-17"
+  },
+  {
+    "path": "/docs/guides/getting-started",
+    "title": "01. Getting Started — Sharable Guides",
+    "description": "Set up your Sharable workspace, build your first app from a prompt, template, or spreadsheet, test in live preview, and publish Version 1.",
+    "sitemap": true,
+    "lastmod": "2026-12-17"
+  },
+  {
+    "path": "/docs/guides/design-mode",
+    "title": "02. Shaping Your App in Design Mode — Sharable Guides",
+    "description": "Edit screens directly with Design Mode, style your app with Look and feel themes and motion, choose list modes, and run Polish this app.",
+    "sitemap": true,
+    "lastmod": "2026-12-17"
+  },
+  {
+    "path": "/docs/guides/data-and-rules",
+    "title": "03. Organizing Data, Formulas & Rules — Sharable Guides",
+    "description": "Understand Tables vs. Data types, link records together, build Calculated fields without formula syntax, and add Checks before saving.",
+    "sitemap": true,
+    "lastmod": "2026-12-17"
+  },
+  {
+    "path": "/docs/guides/dashboards-and-forms",
+    "title": "04. Dashboards, Forms & Public Pages — Sharable Guides",
+    "description": "Turn lists into live KPI dashboards with shared filter bars, collect submissions with write-only public forms, and publish on a custom domain.",
+    "sitemap": true,
+    "lastmod": "2026-12-17"
+  },
+  {
+    "path": "/docs/guides/sharing-and-roles",
+    "title": "05. Sharing, Roles & Team Access — Sharable Guides",
+    "description": "Invite teammates and guests live without passwords, understand audiences, configure Who can do what with Preview as, and share single records.",
+    "sitemap": true,
+    "lastmod": "2026-12-17"
+  },
+  {
+    "path": "/docs/guides/ai-and-mcp",
+    "title": "06. Working with AI Assistants (MCP) — Sharable Guides",
+    "description": "Connect Claude to Sharable's Builder MCP and per-app App MCP, use slash commands, and keep AI writes safe with Confirmation Proposals.",
+    "sitemap": true,
+    "lastmod": "2026-12-17"
+  },
+  {
+    "path": "/docs/guides/connections-and-flows",
+    "title": "07. Connected Systems & Data Flows — Sharable Guides",
+    "description": "Connect Salesforce, Google Sheets, Airtable, Snowflake, or REST APIs, test safely in a Sandbox, and automate Data flows.",
+    "sitemap": true,
+    "lastmod": "2026-12-17"
+  },
+  {
+    "path": "/docs/guides/library-and-reuse",
+    "title": "08. Shared Building Blocks & Scaling — Sharable Guides",
+    "description": "Share data types in the Workspace Library, handle Upgrade notices cleanly, collaborate via forks and change requests, and scale across workspaces.",
+    "sitemap": true,
+    "lastmod": "2026-12-17"
+  },
+  {
+    "path": "/docs/guides/governance-and-inspect",
+    "title": "09. Governance, 3D Inspect & Enterprise Setup — Sharable Guides",
+    "description": "Set plain-English Data rules and audience caps, trace saves in 3D Inspect, handle Privacy requests, and configure SSO, SCIM, and GitHub sync.",
+    "sitemap": true,
+    "lastmod": "2026-12-17"
+  },
+  {
+    "path": "/docs/reference",
+    "title": "Feature Reference — Sharable Documentation",
+    "description": "Plain-English reference documentation for every Sharable feature, field type, view, sharing policy, Data rule, MCP surface, and 3D Inspect tool.",
+    "sitemap": true,
+    "lastmod": "2026-12-16"
+  },
+  {
+    "path": "/docs/api",
+    "title": "API & Developer Reference — Sharable Documentation",
+    "description": "Developer reference for Sharable's per-app REST Data API, Admin API, Builder and App MCP servers, Standard Webhooks, SCIM 2.0, YAML package spec, CLI, and TypeScript SDKs.",
+    "sitemap": true,
+    "lastmod": "2026-12-16"
+  }
+]
