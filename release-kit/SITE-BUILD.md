@@ -35,6 +35,7 @@ python3 release-kit/build.py --release /how-it-works
 - Submitting the hero prompt box redirects to:
   - Signed out: `https://app.sharable.work/sign-up?prompt=<encoded>`
   - Signed in (`sharable_authed=1` cookie on `.sharable.work`): `https://app.sharable.work/?prompt=<encoded>`
+- The homepage example cards' **Build this** links use the same handoff with the card's prompt (`data-use-prompt`); the link `href` is the signed-out URL and `js/site.js` reroutes signed-in visitors.
 - `app.sharable.work` captures `?prompt=` into `localStorage` (`packages/web/src/pending-prompt.ts`) on first render and strips it from the URL.
 - `app.sharable.work` sets/clears the non-sensitive `sharable_authed=1` hint cookie on `.sharable.work` when `/api/me` resolves or on sign-out. Better Auth's real `HttpOnly` session cookie stays strictly host-only on `app.sharable.work`.
 - To enable Lovable-style auto-redirect of returning signed-in visitors from `/` straight to `app.sharable.work`, flip `AUTO_REDIRECT_AUTHED = true` at the top of `js/site.js` (bypassable with `/?home=1`).

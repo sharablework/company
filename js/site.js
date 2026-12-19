@@ -111,16 +111,18 @@
   var LEAD = 'Ask Sharable to build an app that ';
   var TAKEN = 'Build an app that ';
   var IDEAS = [
-    'routes expenses to a manager for approval',
-    'lets clients book a time and sends them reminders',
+    'replaces the expenses spreadsheet nobody wants to open',
+    'lets clients book a time, then reminds them so they show up',
     'turns our Salesforce pipeline into a live dashboard',
-    'collects requests through a form and assigns them to the team',
-    'tracks candidates and interview feedback',
-    'keeps stock levels and flags what is running low',
-    'plans projects on a board with owners and due dates'
+    'collects team requests so they stop arriving by DM',
+    'tracks candidates and who still owes interview feedback',
+    'warns me before we run out of the 12oz mugs',
+    'keeps the launch plan in one place, with owners and dates'
   ];
 
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Phones and tablets have no Tab key, so the hint offers a tappable "Use this idea" instead.
+  var coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
   var idx = 0;
   var shown = 0;
   var erasing = false;
@@ -139,13 +141,29 @@
     var hasText = input.value.trim().length > 0;
     if (submitBtn) submitBtn.disabled = !hasText;
     if (hint) {
-      if (hasText) {
+      if (hasText && coarse) {
+        hint.innerHTML = isAuthed()
+          ? 'Tap the arrow to start building in your workspace.'
+          : 'Tap the arrow to start. We&rsquo;ll keep your idea while you sign up.';
+      } else if (hasText) {
         hint.innerHTML = isAuthed()
           ? 'Press <kbd class="sharable-kbd">Enter</kbd> to start building in your workspace.'
           : 'Press <kbd class="sharable-kbd">Enter</kbd> to start. We&rsquo;ll keep your idea while you sign up.';
+      } else if (coarse) {
+        hint.innerHTML = '<button type="button" class="hint-use" data-accept-idea>Use this idea</button> or type your own.';
       } else {
         hint.innerHTML = 'Press <kbd class="sharable-kbd">Tab</kbd> to use this idea, or type your own.';
       }
+    }
+  }
+
+  function acceptIdea() {
+    input.value = TAKEN + currentIdea();
+    resize();
+    updateControls();
+    if (timer) {
+      clearTimeout(timer);
+      timer = null;
     }
   }
 
@@ -198,13 +216,7 @@
   input.addEventListener('keydown', function (e) {
     if (e.key === 'Tab' && !e.shiftKey && input.value.length === 0) {
       e.preventDefault();
-      input.value = TAKEN + currentIdea();
-      resize();
-      updateControls();
-      if (timer) {
-        clearTimeout(timer);
-        timer = null;
-      }
+      acceptIdea();
     } else if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault();
       if (input.value.trim()) goToApp(input.value);
@@ -216,6 +228,16 @@
     if (input.value.trim()) goToApp(input.value);
   });
 
+  // Touch: tapping "Use this idea" in the hint accepts the idea on screen. The textarea is not
+  // focused, so the keyboard stays down and the submit arrow stays in view.
+  if (hint) {
+    hint.addEventListener('click', function (e) {
+      var use = e.target.closest ? e.target.closest('[data-accept-idea]') : null;
+      if (!use || input.value.length > 0) return;
+      acceptIdea();
+    });
+  }
+
   // Smooth scroll cue inside the bottom of the hero card
   var cue = document.getElementById('scrollCue');
   var below = document.getElementById('below-fold');
@@ -225,24 +247,16 @@
     });
   }
 
-  // Example app cards on homepage: fill hero prompt & scroll up smoothly
-  var exampleBtns = document.querySelectorAll('[data-use-prompt]');
-  exampleBtns.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var text = btn.getAttribute('data-use-prompt');
+  // Example app cards on homepage: "Build this" hands the card's prompt straight to the app.
+  // The link's href is the signed-out handoff; signed-in visitors skip sign-up here.
+  var exampleLinks = document.querySelectorAll('[data-use-prompt]');
+  exampleLinks.forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      var text = link.getAttribute('data-use-prompt');
       if (!text) return;
-      input.value = text;
-      resize();
-      updateControls();
-      if (timer) {
-        clearTimeout(timer);
-        timer = null;
-      }
-      var hero = document.querySelector('.hero-shell');
-      if (hero) {
-        hero.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
-      }
-      setTimeout(function () { input.focus(); }, reduced ? 0 : 350);
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button === 1) return;
+      e.preventDefault();
+      goToApp(text);
     });
   });
 
