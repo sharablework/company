@@ -158,14 +158,11 @@ html {
 }
 
 .docs-hub-banner {
-  border-radius: 24px;
+  border-radius: 28px;
   padding: clamp(40px, 6vw, 68px) clamp(24px, 5vw, 56px);
-  border: 1px solid var(--border);
-  background:
-    radial-gradient(65% 100% at 92% 10%, rgb(240 165 54 / 0.24), transparent 62%),
-    radial-gradient(55% 95% at 10% 95%, rgb(52 176 216 / 0.2), transparent 60%),
-    radial-gradient(50% 80% at 55% 100%, rgb(165 93 191 / 0.14), transparent 60%),
-    var(--surface);
+  border: 1px solid rgb(40 15 50 / 0.08);
+  box-shadow: var(--shadow-soft);
+  background: linear-gradient(135deg, #ffe8b0 0%, #ffd8e8 52%, #dcefff 100%);
   color: var(--fg);
 }
 
@@ -188,10 +185,8 @@ html {
 }
 
 :root[data-theme="dark"] .docs-hub-banner {
-  background:
-    radial-gradient(60% 100% at 92% 10%, rgb(138 90 34 / 0.55), transparent 62%),
-    radial-gradient(50% 90% at 10% 95%, rgb(31 74 94 / 0.5), transparent 60%),
-    var(--plum);
+  border-color: rgb(255 255 255 / 0.1);
+  background: linear-gradient(135deg, #472e13 0%, #521d38 52%, #19364a 100%);
   color: var(--fg);
 }
 
@@ -207,17 +202,18 @@ html {
   flex-direction: column;
   justify-content: space-between;
   gap: 20px;
-  background: var(--surface);
+  background: linear-gradient(155deg, var(--surface) 0%, var(--subtle) 100%);
   border: 1px solid var(--border);
-  border-top: 4px solid var(--card-bar, var(--berry));
-  border-radius: 18px;
+  border-top: 5px solid var(--card-bar, var(--berry));
+  border-radius: 22px;
   padding: 26px 24px 24px;
-  transition: transform 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+  box-shadow: var(--shadow-card);
+  transition: transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1), border-color 150ms ease, box-shadow 200ms ease;
 }
 .docs-track-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--border-strong);
-  box-shadow: 0 14px 36px -22px rgb(56 21 64 / 0.25);
+  transform: translateY(-3px);
+  border-color: rgb(168 50 155 / 0.28);
+  box-shadow: var(--shadow-card-hover);
 }
 
 .docs-track-card .card-aud {

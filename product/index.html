@@ -41,7 +41,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="/css/site.css?v=bf05ded1"/>
+<link rel="stylesheet" href="/css/site.css?v=07275298"/>
 <!-- /@partial:head-common -->
 </head>
 <body>
@@ -94,8 +94,8 @@
 <main id="main">
   <div class="sub-hero-wrap">
     <section class="sub-hero t-sunset">
-      <h1>How Sharable keeps<br/>every app fast, polished, and safe.</h1>
-      <p>You saw what you can build and where you can share it. Here is how Sharable delivers on those promises—without handing you boilerplate or a maintenance project.</p>
+      <h1>How every app stays <span class="hl-keep"><span class="hl-pill">fast, sharp &amp; safe</span>.</span></h1>
+      <p>No mystery code to babysit. Here&rsquo;s how Sharable delivers apps that look great on day one and still run smoothly in month twelve.</p>
       <div class="sub-hero-actions">
         <a href="https://app.sharable.work/sign-up" class="btn btn-primary btn-lg auth-out">Start building free</a>
         <a href="https://app.sharable.work/" class="btn btn-primary btn-lg auth-in">Open workspace &rarr;</a>
@@ -104,158 +104,172 @@
     </section>
   </div>
 
-  <!-- Why apps are fast & automatically beautiful -->
-  <div class="story-band">
-    <section class="story-panel t-gold" aria-label="Reusable building blocks and built-in best practices">
-      <div class="story-copy">
-        <h2>Built from proven building blocks,<br/>not boilerplate.</h2>
-        <p>Every Sharable app is assembled from well-architected, reusable building blocks—tables, forms, approvals, charts, payment fields, and dashboards—with clean UX best practices built in from day one.</p>
-        <ul class="story-points">
-          <li>Skip hours of layout prompting—usability and responsive design come standard</li>
-          <li>Customize visually anytime in Design Mode with themes, layouts, and branding</li>
-          <li>Need something completely unique? Add custom code blocks right alongside standard blocks</li>
-        </ul>
+  <!-- Stage 1 (Marigold Gradient): Reusable Building Blocks Auto-Upgrade Mini-Movie -->
+  <div class="stage-band">
+    <section class="stage-card stage-marigold" aria-label="Reusable building blocks and automatic upgrades">
+      <div class="stage-copy">
+        <h2>Reusable blocks, not mystery code.</h2>
+        <p>Every app snaps together from maintained tables, forms, approvals and payment fields. When we upgrade a block, your app gets sharper automatically.</p>
+        <span class="stage-cue">Click Run upgrade to watch</span>
       </div>
 
-      <div class="story-visual" aria-label="Sharable reusable building blocks">
-        <div class="visual-bar">
-          <span>Well-architected from draft one</span>
-          <span class="pill pill-good">Customizable</span>
-        </div>
-        <div class="petal-blocks">
-          <div class="p-block c-marigold" style="--d:0s">
-            <strong>Connected Data</strong>
-            <span>Linked tables, formulas &amp; checks</span>
+      <div class="stage-movie">
+        <div class="movie-win mm-blocks" id="movieBlocks" data-step="2">
+          <div class="movie-bar">
+            <span class="movie-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="mono">Workspace Library</span>
+            <button type="button" class="movie-replay" id="blockUpgradeBtn">&#8635; Run upgrade</button>
           </div>
-          <div class="p-block c-crimson" style="--d:1.2s">
-            <strong>Workflows</strong>
-            <span>Approvals, notifications &amp; rules</span>
-          </div>
-          <div class="p-block c-sky" style="--d:2.4s">
-            <strong>Built-In Polish</strong>
-            <span>Design Mode &amp; Look and feel</span>
-          </div>
-          <div class="p-block c-mint" style="--d:3.6s">
-            <strong>Custom Blocks</strong>
-            <span>Run custom code when needed</span>
-          </div>
-          <div class="p-block c-plum wide" style="--d:4.8s">
-            <div>
-              <strong>Workspace Library</strong>
-              <span>Reuse shared blocks across apps with clean upgrades</span>
+          <div class="movie-body">
+            <div class="mm-block-list">
+              <div class="mm-block-row">
+                <span class="mm-block-left">
+                  <span class="mm-block-badge" style="background:linear-gradient(135deg,#2ccdf5,#22d98a)">DT</span>
+                  <strong>Connected Data Table</strong>
+                </span>
+                <span class="pill pill-good" data-block-ver="v2.3">&check; v2.4 &middot; Live</span>
+              </div>
+              <div class="mm-block-row">
+                <span class="mm-block-left">
+                  <span class="mm-block-badge" style="background:linear-gradient(135deg,#ff5c8a,#ffc45e)">AF</span>
+                  <strong>Approval Workflow</strong>
+                </span>
+                <span class="pill pill-good" data-block-ver="v2.3">&check; v2.4 &middot; Live</span>
+              </div>
+              <div class="mm-block-row">
+                <span class="mm-block-left">
+                  <span class="mm-block-badge" style="background:linear-gradient(135deg,#a8329b,#ff5c8a)">PF</span>
+                  <strong>Payment &amp; Custom Blocks</strong>
+                </span>
+                <span class="pill pill-good" data-block-ver="v2.3">&check; v2.4 &middot; Live</span>
+              </div>
             </div>
-            <span class="p-check">Auto-maintained</span>
+            <div class="mm-block-foot">
+              <span id="blockNote">All 3 blocks upgraded &middot; Zero downtime</span>
+              <span class="pill pill-sky">Auto-maintained</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
   </div>
 
-  <!-- Why your data stays safe -->
-  <div class="story-band">
-    <section class="story-panel flip t-sky" aria-label="Dedicated data governance layer">
-      <div class="story-copy">
-        <h2>Why you can trust<br/>your data is safe.</h2>
-        <p>Security isn&rsquo;t an afterthought bolted onto an app after it&rsquo;s built. Sharable runs every screen, share link, and AI action through one dedicated data governance layer.</p>
-        <ul class="story-points">
-          <li>Connection credentials live in an encrypted vault—never exposed to outside users</li>
-          <li>Sensitive fields are classified automatically and masked on external shares</li>
-          <li>Test changes safely in a Sandbox with masked sample data before going live</li>
-        </ul>
+  <!-- Stage 2 (Sky Gradient): Dedicated Data Governance Vault Mini-Movie -->
+  <div class="stage-band">
+    <section class="stage-card stage-sky flip" aria-label="Dedicated data governance layer">
+      <div class="stage-copy">
+        <h2>Safe to share, by default.</h2>
+        <p>Every screen, guest link and AI call runs through one governance layer. Credentials stay in a vault, and private fields mask themselves automatically.</p>
       </div>
 
-      <div class="story-visual" aria-label="Data governance layer preview">
-        <div class="visual-bar">
-          <span>Dedicated Data Governance Layer</span>
-          <span class="pill pill-sky">Always on</span>
-        </div>
-        <div class="mask-demo">
-          <div class="mask-row"><span>API keys &amp; OAuth credentials</span><span class="pill pill-good">Write-only encrypted vault</span></div>
-          <div class="mask-row"><span>Personal &amp; financial fields</span><span class="mask-val secret mono">&bull;&bull;-&bull;&bull;&bull;&bull; &middot; Auto-masked externally</span></div>
-          <div class="mask-row"><span>App transparency report</span><span class="pill pill-sky">Plain-English summary</span></div>
+      <div class="stage-movie">
+        <div class="movie-win mm-vault" id="movieVault" data-step="2">
+          <div class="movie-bar">
+            <span class="movie-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="mono">Data Governance Layer</span>
+            <button type="button" class="movie-replay" data-replay="vault">&#8635; Replay</button>
+          </div>
+          <div class="movie-body">
+            <div class="mm-vault-row">
+              <strong>API keys &amp; OAuth tokens</strong>
+              <span class="pill pill-good">Write-only Vault</span>
+            </div>
+            <div class="mm-vault-row v-pii">
+              <strong>Vendor Tax ID (PII)</strong>
+              <span class="pill pill-good mono" id="vaultPiiVal">&#128274; &bull;&bull;-&bull;&bull;&bull;&bull;&bull;&bull;&bull; Masked</span>
+            </div>
+            <div class="mm-vault-row">
+              <strong>Sandbox preview</strong>
+              <span class="pill pill-sky">Masked sample data</span>
+            </div>
+            <div class="mm-block-foot">
+              <span id="vaultNote">Guest share safe &middot; PII masked automatically</span>
+              <span class="pill pill-good">Always on</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
   </div>
 
-  <!-- Why it won't become a maintenance headache + How it works with LLMs -->
+  <!-- Why it stays sharp + BYO-LLM -->
   <section class="beat">
     <div class="container">
       <div class="beat-head">
-        <h2>Designed to stay sharp<br/>and work with your AI.</h2>
+        <h2>Clear to your team.<br/>Ready for your AI.</h2>
         <div class="beat-sub">
-          <p>Apps stay understandable to teammates months later—and work seamlessly with the AI assistants you already trust.</p>
+          <p>Self-documenting apps nobody has to reverse-engineer six months later.</p>
         </div>
       </div>
 
       <div class="tier-grid">
-        <article class="tier-card" style="--bar:var(--mint)">
-          <h3>Auto-upgraded components</h3>
-          <p>When Sharable improves a table, chart, or field type, every app using it gets the upgrade cleanly—without breaking live workflows.</p>
+        <article class="tier-card" style="--bar:linear-gradient(90deg,#22d98a,#2ccdf5)">
+          <h3>Auto-upgraded blocks</h3>
+          <p>Tables, charts and fields improve cleanly under the hood without breaking live workflows.</p>
           <ul class="tier-list">
-            <li>No brittle dependency upkeep</li>
-            <li>Deterministic upgrade notices for shared blocks</li>
-            <li>One-click version publish &amp; rollback</li>
+            <li>Zero dependency babysitting</li>
+            <li>Clear upgrade notices for shared blocks</li>
+            <li>One-click publish &amp; rollback</li>
           </ul>
         </article>
 
-        <article class="tier-card" style="--bar:var(--marigold)">
-          <h3>Self-documenting in plain English</h3>
-          <p>Every app automatically generates a plain-English <em>How this app works</em> overview—explaining every table, role, rule, and connection.</p>
+        <article class="tier-card" style="--bar:linear-gradient(90deg,#ffc45e,#ff5c8a)">
+          <h3>Self-documenting apps</h3>
+          <p>Every app writes its own plain-English <em>How this app works</em> guide—explaining every table, role and rule.</p>
           <ul class="tier-list">
-            <li>Anyone on your team can understand it in minutes</li>
-            <li>No tribal knowledge trapped in one builder&rsquo;s head</li>
-            <li>Backed by clean open-standard YAML</li>
+            <li>Teammates understand it in minutes</li>
+            <li>No tribal knowledge in one person&rsquo;s head</li>
+            <li>Backed by open-standard YAML</li>
           </ul>
         </article>
 
-        <article class="tier-card" style="--bar:var(--berry)">
-          <h3>Bring your own LLM &amp; agents</h3>
-          <p>Build inside Sharable&rsquo;s Studio or orchestrate directly from Claude, ChatGPT, Codex, or Gemini—and let agents operate published apps safely via MCP.</p>
+        <article class="tier-card" style="--bar:linear-gradient(90deg,#a8329b,#ff5c8a)">
+          <h3>Bring your own AI</h3>
+          <p>Build right from Claude, ChatGPT, Codex or Gemini—and let agents operate published apps via MCP.</p>
           <ul class="tier-list">
-            <li>Zero vendor lock-in on your AI model</li>
-            <li>Live interactive views inside MCP-compatible chats</li>
-            <li>Human confirmation proposals for sensitive writes</li>
+            <li>Zero lock-in to one AI vendor</li>
+            <li>Live interactive views in MCP chats</li>
+            <li>Human Confirm before sensitive writes</li>
           </ul>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- Publishing everywhere & 3-tier Mobile / App Store -->
+  <!-- 3-Tier Mobile & App Store -->
   <section class="beat" id="publish" style="padding-top:0">
     <div class="container">
       <div class="beat-head">
-        <h2>Publish everywhere from<br/>one app—including the App Store.</h2>
+        <h2>Web today. App Store next week.</h2>
         <div class="beat-sub">
-          <p>Web, Slack, and AI agents work out of the box. When you want native mobile, pick the path that fits your timeline.</p>
+          <p>Slack and web work out of the box. Pick the mobile path that fits your timeline.</p>
         </div>
       </div>
 
       <div class="tier-grid">
-        <article class="tier-card" style="--bar:var(--sky)">
+        <article class="tier-card" style="--bar:linear-gradient(90deg,#2ccdf5,#22d98a)">
           <span class="pill pill-sky" style="align-self:flex-start">Tier 1 &middot; Instant</span>
           <h3>Instant Native</h3>
-          <p>Open on iOS and Android immediately inside Sharable&rsquo;s pre-approved mobile container.</p>
+          <p>Open on iPhone and Android day one inside Sharable&rsquo;s pre-approved mobile app.</p>
           <ul class="tier-list">
             <li>Zero App Store review wait</li>
-            <li>Feels native on phones from day one</li>
+            <li>Feels native from minute one</li>
             <li>Updates ship instantly</li>
           </ul>
         </article>
 
-        <article class="tier-card" style="--bar:var(--crimson)">
+        <article class="tier-card" style="--bar:linear-gradient(90deg,#ff5c8a,#a8329b)">
           <span class="pill pill-bad" style="align-self:flex-start">Tier 2 &middot; Turnkey</span>
           <h3>Managed Store App</h3>
-          <p>We handle packaging, submission, and App Store approval for a clear flat fee.</p>
+          <p>We handle packaging, submission and App Store approval for one flat fee.</p>
           <ul class="tier-list">
             <li>Published under Sharable&rsquo;s store account</li>
             <li>Predictable fixed fee</li>
-            <li>No Xcode or build pipelines</li>
+            <li>Zero Xcode or build pipelines</li>
           </ul>
         </article>
 
-        <article class="tier-card" style="--bar:var(--marigold)">
+        <article class="tier-card" style="--bar:linear-gradient(90deg,#ffc45e,#ff5c8a)">
           <span class="pill pill-gold" style="align-self:flex-start">Tier 3 &middot; Your Brand</span>
           <h3>White-Label Store App</h3>
           <p>Your icon, your listing, published under your company&rsquo;s own developer account.</p>
@@ -269,44 +283,41 @@
     </div>
   </section>
 
-  <!-- Surround & Replace -->
-  <section class="beat" style="padding-top:0">
-    <div class="container">
-      <div class="beat-head">
-        <h2>Outgrowing a legacy tool?<br/>Surround &amp; Replace it calmly.</h2>
-        <div class="beat-sub">
-          <p>Connect your existing system first, move workflows at your own pace, and retire the bloated contract when you&rsquo;re ready.</p>
-          <a class="accent-link" href="/integrations">Explore integrations &rarr;</a>
-        </div>
+  <!-- Stage 3 (Glowing Sunset Anchor): Surround & Replace Animated Flow -->
+  <div class="stage-band">
+    <section class="stage-card stage-plum stage-centered" id="movieMigrate" aria-label="Surround and replace legacy tools">
+      <div class="stage-copy">
+        <h2>Outgrowing a bloated tool?<br/><span class="hl-pill p-mint">Surround &amp; Replace</span> it calmly.</h2>
+        <p>Connect your existing system first, move workflows at your pace, and cancel the old contract when you&rsquo;re ready.</p>
       </div>
 
-      <div class="migrate-flow">
-        <div class="m-step">
-          <span class="m-num mono">01 &middot; SURROUND</span>
-          <strong>Connect the existing tool</strong>
-          <span>Build a clean Sharable app on top of live data in Salesforce, Airtable, or your database.</span>
-        </div>
-        <div class="m-arrow" aria-hidden="true">&rarr;</div>
-        <div class="m-step active">
-          <span class="m-num mono">02 &middot; MOVE THE WORK</span>
-          <strong>Bring over rules &amp; team</strong>
-          <span>Your team works in Slack, web, and mobile while data stays cleanly in sync.</span>
-        </div>
-        <div class="m-arrow" aria-hidden="true">&rarr;</div>
-        <div class="m-step">
-          <span class="m-num mono">03 &middot; REPLACE</span>
-          <strong>Turn off the old tool</strong>
-          <span>Rebind to native tables and cancel the legacy subscription on your timeline.</span>
+      <div class="stage-movie" style="max-width:980px">
+        <div class="mm-mig-steps">
+          <div class="mm-mig-card" data-mig-step="0" tabindex="0">
+            <small class="mono">01 &middot; SURROUND</small>
+            <strong>Connect the existing tool</strong>
+            <span>Put a fast Sharable app on top of live data in Salesforce, Airtable or your database.</span>
+          </div>
+          <div class="mm-mig-card" data-mig-step="1" tabindex="0">
+            <small class="mono">02 &middot; MOVE THE WORK</small>
+            <strong>Bring over team &amp; rules</strong>
+            <span>Everyone works in Slack, web and mobile while your old system stays cleanly in sync.</span>
+          </div>
+          <div class="mm-mig-card is-lit" data-mig-step="2" tabindex="0">
+            <small class="mono">03 &middot; REPLACE</small>
+            <strong>Turn off the old bill &check;</strong>
+            <span>Switch to native tables and cancel the legacy subscription on your own timeline.</span>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
 
   <!-- Closing CTA -->
   <section class="cta-band">
     <div class="cta-card">
-      <h2>Ready to try it—or share it with IT?</h2>
-      <p>Start building your first app free, or send our Platform overview to your developer or architect.</p>
+      <h2>Ready to try it&mdash;or loop in IT?</h2>
+      <p>Start building free, or send our Platform overview straight to your developer.</p>
       <div class="cta-actions">
         <a href="https://app.sharable.work/sign-up" class="btn btn-light btn-lg auth-out">Start building free</a>
         <a href="https://app.sharable.work/" class="btn btn-light btn-lg auth-in">Open workspace &rarr;</a>
@@ -364,6 +375,6 @@
   </div>
 </footer>
 <!-- /@partial:footer -->
-<script defer src="/js/site.js?v=442a2112"></script>
+<script defer src="/js/site.js?v=8aa78e43"></script>
 </body>
 </html>

@@ -41,7 +41,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="/css/site.css?v=bf05ded1"/>
+<link rel="stylesheet" href="/css/site.css?v=07275298"/>
 <!-- /@partial:head-common -->
 </head>
 <body>
@@ -94,8 +94,8 @@
 <main id="main">
   <div class="sub-hero-wrap">
     <section class="sub-hero t-plum">
-      <h1>Open standards, governed APIs,<br/>and an extensible runtime.</h1>
-      <p>The page to share with your developer, architect, or IT lead. Every Sharable app runs on a single governed data plane—with REST APIs, MCP servers, Connector SDKs, behind-the-firewall deployment, and an inspectable open-source core.</p>
+      <h1>Open standards, <span class="hl-keep"><span class="hl-pill p-sky">governed APIs</span>,</span> and an extensible runtime.</h1>
+      <p>Built for developers and architects. One governed data plane powering REST APIs, MCP servers, TypeScript SDKs, behind-the-firewall runtimes, and an inspectable open-source core.</p>
       <div class="sub-hero-actions">
         <a href="/docs/api" class="btn btn-primary btn-lg">Read API &amp; SDK docs</a>
         <a href="/security" class="btn btn-default btn-lg">Security &amp; IT overview &rarr;</a>
@@ -107,27 +107,27 @@
   <section class="beat">
     <div class="container">
       <div class="beat-head">
-        <h2>Everything developers want<br/>underneath business-built apps.</h2>
+        <h2>Real engineering underneath business-built apps.</h2>
         <div class="beat-sub">
-          <p>Whether a request comes from the web UI, a REST client, a webhook, or an AI agent via MCP, the exact same permissions, validations, and Data rules execute.</p>
+          <p>Web UI, REST client, webhook or AI agent—every call hits the exact same permissions, validations and Data rules.</p>
         </div>
       </div>
 
       <div class="tier-grid">
-        <article class="tier-card" style="--bar:var(--sky)">
+        <article class="tier-card" style="--bar:linear-gradient(90deg,#2ccdf5,#22d98a)">
           <h3>Governed Data &amp; Admin APIs</h3>
-          <p>Every published app automatically exposes a typed REST Data API with OpenAPI, ETags, RFC 9457 errors, and Standard Webhooks.</p>
+          <p>Every published app ships with a typed REST Data API—OpenAPI, ETags, RFC 9457 errors and Standard Webhooks included.</p>
           <ul class="tier-list">
             <li>Per-app Data API (<code>/api/w/:ws/apps/:app/v1/*</code>)</li>
             <li>Draft Preview API &amp; Workspace Admin API</li>
-            <li>CSV / Parquet exports &amp; signed Standard Webhooks</li>
+            <li>CSV / Parquet exports &amp; signed webhooks</li>
           </ul>
           <a class="accent-link" href="/docs/api#data-api">Explore REST APIs &rarr;</a>
         </article>
 
-        <article class="tier-card" style="--bar:var(--marigold)">
+        <article class="tier-card" style="--bar:linear-gradient(90deg,#ffc45e,#ff5c8a)">
           <h3>Builder MCP &amp; App MCP</h3>
-          <p>First-class Model Context Protocol over Streamable HTTP with OAuth 2.1—for both building apps and operating them headlessly.</p>
+          <p>First-class Model Context Protocol over Streamable HTTP with OAuth 2.1—for building apps and running them headlessly.</p>
           <ul class="tier-list">
             <li>92 Builder MCP tools for Claude, Codex &amp; MCP hosts</li>
             <li>Per-app governed MCP server with role &amp; row filters</li>
@@ -136,13 +136,13 @@
           <a class="accent-link" href="/docs/api#mcp-overview">Inspect MCP spec &rarr;</a>
         </article>
 
-        <article class="tier-card" style="--bar:var(--crimson)">
+        <article class="tier-card" style="--bar:linear-gradient(90deg,#ff5c8a,#a8329b)">
           <h3>Connector &amp; Extension SDKs</h3>
-          <p>Connect unique internal systems or build custom UI blocks and background automations on top of Sharable apps.</p>
+          <p>Bridge bespoke internal systems or ship custom UI blocks and background automations right inside Sharable.</p>
           <ul class="tier-list">
-            <li>Declarative REST &amp; sandboxed TypeScript Code Connectors</li>
+            <li>Declarative REST &amp; sandboxed TypeScript Connectors</li>
             <li>Extension SDK for custom renderers &amp; blocks</li>
-            <li>Governed TypeScript Automations (7 trigger kinds) &amp; CLI</li>
+            <li>Governed TypeScript Automations (7 triggers) &amp; CLI</li>
           </ul>
           <a class="accent-link" href="/docs/api#extension-sdk">View SDK reference &rarr;</a>
         </article>
@@ -150,38 +150,34 @@
     </div>
   </section>
 
-  <!-- Deployable behind-the-firewall runtime & Open-source YAML core -->
-  <div class="story-band" id="open-source">
-    <section class="story-panel t-sky" aria-label="Open-source core and YAML package spec">
-      <div class="story-copy">
-        <h2>Open-standard YAML.<br/>Open-source core you can inspect.</h2>
-        <p>Apps aren&rsquo;t trapped in an opaque proprietary database or 40,000 lines of generated spaghetti. Every app exports to clean, deterministic YAML packages that sync with GitHub—and run on an open-source core you can inspect, contribute to, or run locally.</p>
-        <ul class="story-points">
-          <li>Audit the engine, run security reviews, or contribute upstream</li>
-          <li>GitHub sync &amp; CLI for versioned review and clean Dev/IT handoff</li>
-          <li>Self-host behind your own firewall or run on Sharable&rsquo;s managed cloud</li>
-        </ul>
+  <!-- Stage (Sky Gradient): Live Open-Standard YAML -> Surfaces Mini-Movie -->
+  <div class="stage-band" id="open-source">
+    <section class="stage-card stage-sky" aria-label="Open-source core and YAML package spec">
+      <div class="stage-copy">
+        <h2>Open-standard YAML.<br/>Open-source core.</h2>
+        <p>Every app exports to deterministic YAML synced with GitHub—and runs on an open-source engine you can audit, contribute to, or self-host.</p>
         <div class="link-row">
-          <a class="accent-link" href="/docs/api#yaml-spec">YAML package spec &rarr;</a>
-          <a class="accent-link" href="/docs/api#cli-ref">Sharable CLI &rarr;</a>
+          <a class="stage-cta" href="/docs/api#yaml-spec">YAML spec &rarr;</a>
+          <a class="accent-link" href="/docs/api#cli-ref" style="align-self:center;color:#280f32">Sharable CLI &rarr;</a>
         </div>
       </div>
 
-      <div class="story-visual" aria-label="Open-standard YAML app definition example">
-        <div class="visual-bar">
-          <span class="mono">app.sharable.yaml</span>
-          <span class="pill pill-good">Open Standard</span>
+      <div class="stage-movie">
+        <div class="movie-win" id="movieYaml">
+          <div class="movie-bar">
+            <span class="movie-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="mono">app.sharable.yaml</span>
+            <span style="opacity:0.8">Open Standard</span>
+          </div>
+          <div class="movie-body">
+            <pre class="spec-code mono"><span class="yaml-line"><span class="k">app:</span> <span class="s">vendor-approvals</span></span><span class="yaml-line"><span class="k">dataTypes:</span></span><span class="yaml-line">  <span class="k">VendorRequest:</span></span><span class="yaml-line">    <span class="k">source:</span> <span class="s">salesforce.Vendor__c</span></span><span class="yaml-line" data-yaml-group="pii">    <span class="k">taxId:</span>  { <span class="k">labels:</span> [<span class="s">pii</span>], <span class="k">external:</span> <span class="s">mask</span> }</span><span class="yaml-line"><span class="k">surfaces:</span></span><span class="yaml-line" data-yaml-group="slack">  <span class="k">slack:</span> { <span class="k">unfurl:</span> <span class="s">true</span>, <span class="k">actions:</span> [<span class="s">approve</span>] }</span><span class="yaml-line is-hl" data-yaml-group="mcp">  <span class="k">mcp:</span>   { <span class="k">enabled:</span> <span class="s">true</span>, <span class="k">confirmWrites:</span> <span class="s">true</span> }</span></pre>
+            <div class="yaml-chips" role="group" aria-label="Highlight YAML surface">
+              <button type="button" class="yaml-chip" data-yaml-chip="pii">&#128274; PII auto-masked</button>
+              <button type="button" class="yaml-chip" data-yaml-chip="slack">&#128172; Slack unfurl live</button>
+              <button type="button" class="yaml-chip is-on" data-yaml-chip="mcp">&#129302; MCP confirm on</button>
+            </div>
+          </div>
         </div>
-        <pre class="spec-code mono"><span class="k">app:</span> <span class="s">vendor-approvals</span>
-<span class="k">dataTypes:</span>
-  <span class="k">VendorRequest:</span>
-    <span class="k">source:</span> <span class="s">salesforce.Vendor__c</span>
-    <span class="k">fields:</span>
-      <span class="k">amount:</span> { <span class="k">type:</span> <span class="s">currency</span>, <span class="k">sensitivity:</span> <span class="s">financial</span> }
-      <span class="k">taxId:</span>  { <span class="k">type:</span> <span class="s">text</span>, <span class="k">labels:</span> [<span class="s">pii</span>], <span class="k">external:</span> <span class="s">mask</span> }
-<span class="k">surfaces:</span>
-  <span class="k">slack:</span> { <span class="k">unfurl:</span> <span class="s">true</span>, <span class="k">actions:</span> [<span class="s">approve</span>] }
-  <span class="k">mcp:</span>   { <span class="k">enabled:</span> <span class="s">true</span>, <span class="k">confirmWrites:</span> <span class="s">true</span> }</pre>
       </div>
     </section>
   </div>
@@ -191,20 +187,23 @@
     <div class="container bento-two">
       <article class="bento-tile bento-sky">
         <div>
-          <h3>Deployable behind-the-firewall runtime.</h3>
-          <p>Need apps to reach on-prem databases, internal APIs, or local files without exposing them to the public internet? Deploy Sharable&rsquo;s lightweight Local Runtime Agent inside your VPC.</p>
+          <h3>Behind-the-firewall runtime.</h3>
+          <p>Reach on-prem databases, internal APIs and local files without opening a single inbound port—deploy our lightweight Local Runtime Agent inside your VPC.</p>
         </div>
         <div class="mask-demo">
-          <div class="mask-row"><span>Transport</span><span class="pill pill-good">Outbound WebSocket (TLS)</span></div>
-          <div class="mask-row"><span>Inbound firewall ports</span><span class="mono" style="font-weight:700">0 required</span></div>
+          <div class="vpc-tunnel">
+            <span class="mono">Your VPC DB</span>
+            <span class="vpc-wire" aria-hidden="true"><i></i></span>
+            <span class="pill pill-good">Outbound TLS &middot; 0 ports</span>
+          </div>
           <div class="mask-row"><span>Host allowlist &amp; credentials</span><span class="pill pill-sky">Enforced locally</span></div>
         </div>
       </article>
 
       <article class="bento-tile bento-warm">
         <div>
-          <h3>Enterprise identity, SCIM &amp; IT governance.</h3>
-          <p>Built for real enterprise directories and security teams—SAML/OIDC SSO, automated SCIM 2.0 provisioning, workspace Data rules, and 3D Inspect observability.</p>
+          <h3>Enterprise identity, SCIM &amp; 3D Inspect.</h3>
+          <p>Built for real directories and security reviews: SAML/OIDC SSO, SCIM 2.0 provisioning, workspace Data rules, and live execution tracing.</p>
         </div>
         <div class="mask-demo">
           <div class="mask-row"><span>SSO (SAML 2.0 &amp; OIDC)</span><a class="accent-link" href="/docs/reference#sso-scim" style="margin-top:0">Docs &rarr;</a></div>
@@ -219,8 +218,8 @@
   <!-- Closing CTA -->
   <section class="cta-band">
     <div class="cta-card">
-      <h2>Inspect the docs—or spin up a workspace.</h2>
-      <p>Dive straight into the API reference, review our IT governance model, or try building in minutes.</p>
+      <h2>Inspect the docs&mdash;or spin up a workspace.</h2>
+      <p>Dive straight into the API reference, review our governance model, or build in minutes.</p>
       <div class="cta-actions">
         <a href="/docs/api" class="btn btn-light btn-lg">API &amp; Developer Docs</a>
         <a href="/security" class="btn btn-ghost-light btn-lg">Security &amp; IT</a>
@@ -277,6 +276,6 @@
   </div>
 </footer>
 <!-- /@partial:footer -->
-<script defer src="/js/site.js?v=442a2112"></script>
+<script defer src="/js/site.js?v=8aa78e43"></script>
 </body>
 </html>

@@ -41,7 +41,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="/css/site.css?v=bf05ded1"/>
+<link rel="stylesheet" href="/css/site.css?v=07275298"/>
 <!-- /@partial:head-common -->
 </head>
 <body>
@@ -94,8 +94,8 @@
 <main id="main">
   <div class="sub-hero-wrap">
     <section class="sub-hero t-sky">
-      <h1>Built for business teams.<br/>Designed to make IT smile.</h1>
-      <p>Give your organization an AI app builder you can actually sign off on. Business users ship on shared, governed building blocks—never mountains of unmaintainable code—while IT controls identity, policies, monitoring, and cost.</p>
+      <h1>Built for teams.<br/>Designed to make <span class="hl-keep"><span class="hl-pill p-mint">IT smile</span>.</span></h1>
+      <p>Give business teams an AI app builder you can actually sign off on—governed building blocks instead of shadow codebases, with identity, policies and predictable cost built in.</p>
       <div class="sub-hero-actions">
         <a href="https://app.sharable.work/sign-up" class="btn btn-primary btn-lg auth-out">Create a workspace</a>
         <a href="https://app.sharable.work/" class="btn btn-primary btn-lg auth-in">Open workspace &rarr;</a>
@@ -104,30 +104,30 @@
     </section>
   </div>
 
-  <!-- Core IT contrast: No mountains of mystery code + Policy-based sharing -->
+  <!-- Core IT contrast -->
   <section class="beat">
     <div class="container bento-two">
       <article class="bento-tile bento-sky">
         <div>
-          <h3>Policy-based publishing—guardrails without bottlenecks.</h3>
-          <p>Restrict external publishing and classify sensitive fields once across your workspace. Sharable enforces audience caps and automatic masking so teams keep shipping safely without waiting in a ticket queue.</p>
+          <h3>Guardrails without bottlenecks.</h3>
+          <p>Classify sensitive fields once across your workspace. Sharable enforces audience caps and automatic masking so teams keep shipping safely—without a ticket queue.</p>
         </div>
         <div class="mask-demo">
-          <div class="mask-row"><span>Internal workspace view</span><span class="mono">84-2910482</span></div>
-          <div class="mask-row"><span>External guest share</span><span class="mask-val secret mono">&bull;&bull;-&bull;&bull;&bull;&bull;&bull;&bull;&bull; &middot; Masked</span></div>
+          <div class="mask-row"><span>Internal workspace view</span><span class="mono" style="font-weight:700">84-2910482</span></div>
+          <div class="mask-row"><span>External guest share</span><span class="mask-val secret mono">&#128274; &bull;&bull;-&bull;&bull;&bull;&bull;&bull;&bull;&bull; &middot; Masked</span></div>
           <div class="mask-row"><span>Restricted PII fields</span><span class="pill pill-good">Capped to named users</span></div>
         </div>
       </article>
 
       <article class="bento-tile bento-warm">
         <div>
-          <h3>Shared building blocks, not mountains of mystery code.</h3>
-          <p>Business teams aren&rsquo;t generating 40,000-line shadow-IT codebases with hidden HTTP calls. Every app is built from reusable, centrally maintained primitives with declared connectors and open-standard YAML.</p>
+          <h3>Shared blocks, zero mystery code.</h3>
+          <p>No 40,000-line shadow repos with hidden HTTP calls. Every app runs on centrally maintained primitives with declared connectors and open-standard YAML.</p>
         </div>
         <div class="mask-demo">
           <div class="mask-row"><span>Approved connectors</span><span class="pill pill-good">Enforced host allowlist</span></div>
-          <div class="mask-row"><span>Shared Workspace Library</span><span class="pill pill-sky">Versioned &amp; reusable</span></div>
-          <div class="mask-row"><span>Token count surprises</span><span class="pill pill-gold">Eliminated &middot; Fixed TCO</span></div>
+          <div class="mask-row"><span>Workspace Library</span><span class="pill pill-sky">Versioned &amp; reusable</span></div>
+          <div class="mask-row"><span>Token bill surprises</span><span class="pill pill-gold">Eliminated &middot; Fixed TCO</span></div>
         </div>
       </article>
     </div>
@@ -136,57 +136,62 @@
   <!-- 3-up IT pillars -->
   <section class="beat" style="padding-top:0">
     <div class="container tier-grid">
-      <article class="tier-card" style="--bar:var(--berry)">
+      <article class="tier-card" style="--bar:linear-gradient(90deg,#a8329b,#ff5c8a)">
         <h3>Enterprise SSO &amp; SCIM 2.0</h3>
-        <p>Enforce SAML 2.0 or OIDC single sign-on, verify company domains, and automate user provisioning and instant offboarding via SCIM 2.0.</p>
+        <p>Enforce SAML 2.0 or OIDC sign-in, verify company domains, and automate provisioning and instant offboarding.</p>
         <a class="accent-link" href="/docs/reference#sso-scim">SSO &amp; SCIM docs &rarr;</a>
       </article>
 
-      <article class="tier-card" style="--bar:var(--mint)">
-        <h3>Monitoring, lineage &amp; 3D Inspect</h3>
-        <p>Every read, write, and AI action is logged. Trace any column back to its source, export plain-English <code>TRANSPARENCY.md</code> reports, and inspect live execution in 3D Inspect.</p>
+      <article class="tier-card" style="--bar:linear-gradient(90deg,#22d98a,#2ccdf5)">
+        <h3>Lineage &amp; 3D Inspect</h3>
+        <p>Every read, write and AI action is logged. Trace any field back to its source and export plain-English <code>TRANSPARENCY.md</code> reports.</p>
         <a class="accent-link" href="/docs/guides/governance-and-inspect">Governance guide &rarr;</a>
       </article>
 
-      <article class="tier-card" style="--bar:var(--sky)">
-        <h3>Open-source &amp; behind-the-firewall</h3>
-        <p>Inspect the source code, run internal security reviews, self-host the core engine locally, or bridge on-prem databases with our outbound WebSocket Local Runtime Agent.</p>
+      <article class="tier-card" style="--bar:linear-gradient(90deg,#2ccdf5,#a8329b)">
+        <h3>Open-source &amp; behind the firewall</h3>
+        <p>Audit the source code, self-host locally, or bridge on-prem databases with our zero-inbound-port Local Runtime Agent.</p>
         <a class="accent-link" href="/platform#open-source">Inspect architecture &rarr;</a>
       </article>
     </div>
   </section>
 
-  <!-- Lovable App Risk Scanner for IT -->
-  <div class="story-band" id="scanner">
-    <section class="story-panel t-plum" aria-label="Lovable app security scanner for IT leaders">
-      <div class="story-copy">
-        <h2>Already have teams building on Lovable? Scan their apps first.</h2>
-        <p>Give IT visibility before shadow prototypes become incidents. Sharable&rsquo;s app scanner checks business-built Lovable apps for exposed data routes, hardcoded secrets, missing access controls, and maintenance risk—helping you build a clear internal business case.</p>
-        <ul class="story-points">
-          <li>Flags exposed PII columns, weak row-level policies, and unauthenticated endpoints</li>
-          <li>Quantifies code sprawl and outdated dependency risk in an executive-ready report</li>
-          <li>Maps a clean migration path onto governed Sharable building blocks</li>
-        </ul>
+  <!-- Stage (Glowing Sunset Anchor): Animated Lovable App Risk Scanner -->
+  <div class="stage-band" id="scanner">
+    <section class="stage-card stage-plum" aria-label="Lovable app security scanner for IT leaders">
+      <div class="stage-copy">
+        <h2>Teams already using Lovable? <span class="hl-keep"><span class="hl-pill">Scan first</span>.</span></h2>
+        <p>Spot exposed routes, missing access rules and orphan code before shadow prototypes become incidents—and map a clean move onto governed blocks.</p>
         <div class="sub-hero-actions">
-          <a href="https://app.sharable.work/sign-up?intent=scanner" class="btn btn-primary btn-lg">Run an app security scan</a>
-          <a href="/compare/lovable" class="btn btn-default btn-lg">Sharable vs. Lovable &rarr;</a>
+          <a href="https://app.sharable.work/sign-up?intent=scanner" class="btn btn-light btn-lg">Run an app security scan</a>
+          <a href="/compare/lovable" class="btn btn-ghost-light btn-lg">Sharable vs. Lovable &rarr;</a>
         </div>
       </div>
 
-      <div class="story-visual" aria-label="Sample Lovable app security scan report">
-        <div class="visual-bar">
-          <span class="mono">scan-report · team-tracker-app</span>
-          <span class="pill pill-bad">4 risks found</span>
-        </div>
-        <div class="code-mess mono">
-          <div class="code-line err" style="--d:0s">HIGH: Public route returns customer email &amp; phone rows</div>
-          <div class="code-line err" style="--d:1.2s">HIGH: Missing RLS policy on invoices table</div>
-          <div class="code-line">MED:  38,420 generated lines across 142 files (0 owners)</div>
-          <div class="code-line">MED:  Direct client fetch to unapproved third-party host</div>
-        </div>
-        <div class="mask-row">
-          <span>Recommended action</span>
-          <span class="pill pill-good">Rebuild on 4 governed blocks</span>
+      <div class="stage-movie">
+        <div class="movie-win mm-scan" id="movieScan" data-step="2">
+          <div class="movie-bar">
+            <span class="movie-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="mono">scan-report &middot; team-tracker</span>
+            <button type="button" class="movie-replay" data-replay="scan">&#8635; Rescan</button>
+          </div>
+          <div class="movie-body">
+            <div class="visual-bar">
+              <span>Security &amp; maintainability check</span>
+              <span class="pill pill-good" id="scanStatus">Migration ready</span>
+            </div>
+            <div class="scan-bar" aria-hidden="true"><i></i></div>
+            <div class="code-mess mono">
+              <div class="code-line err scan-line" style="transition-delay:0ms">HIGH: Public route exposes customer email &amp; phone</div>
+              <div class="code-line err scan-line" style="transition-delay:120ms">HIGH: Missing RLS policy on invoices table</div>
+              <div class="code-line scan-line" style="transition-delay:240ms">MED:  38,420 generated lines across 142 files (0 owners)</div>
+              <div class="code-line scan-line" style="transition-delay:360ms">MED:  Direct client fetch to unapproved third-party host</div>
+            </div>
+            <div class="mask-row scan-fix">
+              <strong>Recommended fix</strong>
+              <span class="pill pill-good">&check; Rebuild on 4 governed blocks</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -195,8 +200,8 @@
   <!-- Closing CTA -->
   <section class="cta-band">
     <div class="cta-card">
-      <h2>Give your teams a builder IT can actually say yes to.</h2>
-      <p>Start on our secure cloud, review our open-source core, or run a scan on existing team prototypes.</p>
+      <h2>A builder IT can actually say yes to.</h2>
+      <p>Start on our cloud, audit our open-source core, or scan an existing team prototype.</p>
       <div class="cta-actions">
         <a href="https://app.sharable.work/sign-up" class="btn btn-light btn-lg auth-out">Create a workspace</a>
         <a href="https://app.sharable.work/" class="btn btn-light btn-lg auth-in">Open workspace &rarr;</a>
@@ -254,6 +259,6 @@
   </div>
 </footer>
 <!-- /@partial:footer -->
-<script defer src="/js/site.js?v=442a2112"></script>
+<script defer src="/js/site.js?v=8aa78e43"></script>
 </body>
 </html>
