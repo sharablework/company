@@ -222,43 +222,15 @@
     location.assign(target);
   }
 
-  var typingPulseTimer = null;
-  function pulsePetals() {
-    form.classList.add('is-typing');
-    if (typingPulseTimer) clearTimeout(typingPulseTimer);
-    typingPulseTimer = setTimeout(function () {
-      form.classList.remove('is-typing');
-    }, 340);
-  }
-
   input.addEventListener('input', function () {
     resize();
     updateControls();
-    pulsePetals();
     if (input.value.length > 0 && timer) {
       clearTimeout(timer);
       timer = null;
     } else if (input.value.length === 0 && !timer) {
       tick();
     }
-  });
-
-  // Colorful "steal an idea" hero chips
-  var fillChips = document.querySelectorAll('[data-fill-prompt]');
-  fillChips.forEach(function (chip) {
-    chip.addEventListener('click', function () {
-      var text = chip.getAttribute('data-fill-prompt');
-      if (!text) return;
-      input.value = text;
-      resize();
-      updateControls();
-      pulsePetals();
-      if (timer) {
-        clearTimeout(timer);
-        timer = null;
-      }
-      if (!coarse) input.focus();
-    });
   });
 
   input.addEventListener('keydown', function (e) {

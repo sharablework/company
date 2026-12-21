@@ -224,7 +224,7 @@ The Homepage speaks directly to a **first-time business user** who heard about S
 #### 1. Hero Section
 * **Headline:** **Build it. Share it.**
 * **Subheadline:** Describe what your team needs. Drop a real app into Slack, onto phones, and into your AI.
-* **Interactive Prompt Box + Prompt Chips:** Immediate call to action with cycling plain-English app ideas (`Tab` to accept, `Enter` to start building on `app.sharable.work`), reactive 4-petal typing indicator, and 4 colorful clickable idea chips (*Kill the expense sheet*, *Live Salesforce board*, *Client booking*, *Warn me at 14 mugs*).
+* **Interactive Prompt Box:** Single focused call to action with cycling plain-English app ideas (`Tab` to accept, `Enter` to start building on `app.sharable.work`).
 
 #### 2. What You Can Build (Animated Example Apps Showcase)
 * **Headline:** **Apps your team will actually open.**

@@ -41,7 +41,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="/css/site.css?v=34e08ebe"/>
+<link rel="stylesheet" href="/css/site.css?v=526690d3"/>
 <!-- /@partial:head-common -->
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"Sharable","url":"https://sharable.work/","logo":"https://sharable.work/images/sharable-icon.svg","slogan":"Your work, sharable."}
@@ -99,7 +99,7 @@
   <section class="hero-shell" aria-label="Start building with Sharable">
     <div class="sharable-hero-card">
       <div class="hero-copy">
-        <h1>Build it. Share it.</h1>
+        <h1>Build it. <span class="hl-pill p-paper">Share it.</span></h1>
         <p>Describe what your team needs. Drop a real app into Slack, onto phones, and into your AI.</p>
       </div>
 
@@ -112,35 +112,12 @@
           autofocus
         ></textarea>
         <div class="prompt-bar">
-          <div class="prompt-bar-left">
-            <span class="petal-pulse" aria-hidden="true">
-              <i style="background:var(--crimson)"></i>
-              <i style="background:var(--marigold)"></i>
-              <i style="background:var(--sky)"></i>
-              <i style="background:var(--mint)"></i>
-            </span>
-            <span class="prompt-hint" id="heroPromptHint">Press <kbd class="sharable-kbd">Tab</kbd> to use this idea, or type your own.</span>
-          </div>
+          <span class="prompt-hint" id="heroPromptHint">Press <kbd class="sharable-kbd">Tab</kbd> to use this idea, or type your own.</span>
           <button class="prompt-submit" id="heroPromptSubmit" type="submit" aria-label="Start building" disabled>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
           </button>
         </div>
       </form>
-
-      <div class="hero-chips" aria-label="Try an example idea">
-        <button type="button" class="hero-chip" data-fill-prompt="Build an app that replaces the expenses spreadsheet nobody wants to open">
-          <i style="background:var(--crimson)" aria-hidden="true"></i>Kill the expense sheet
-        </button>
-        <button type="button" class="hero-chip" data-fill-prompt="Build an app that turns our Salesforce pipeline into a live dashboard with monthly KPIs">
-          <i style="background:var(--sky)" aria-hidden="true"></i>Live Salesforce board
-        </button>
-        <button type="button" class="hero-chip" data-fill-prompt="Build an app that lets clients book a time slot and sends automatic SMS and email reminders">
-          <i style="background:var(--marigold)" aria-hidden="true"></i>Client booking
-        </button>
-        <button type="button" class="hero-chip" data-fill-prompt="Build an app that warns me before we run out of 12oz mugs and creates a vendor reorder">
-          <i style="background:var(--mint)" aria-hidden="true"></i>Warn me at 14 mugs
-        </button>
-      </div>
 
       <button type="button" class="hero-scroll-btn" id="scrollCue" aria-label="Scroll down to explore Sharable">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
@@ -735,6 +712,6 @@
   </div>
 </footer>
 <!-- /@partial:footer -->
-<script defer src="/js/site.js?v=8aa78e43"></script>
+<script defer src="/js/site.js?v=bdb082ec"></script>
 </body>
 </html>
