@@ -223,7 +223,7 @@ The Homepage speaks directly to a **first-time business user** who heard about S
 
 #### 1. Hero Section
 * **Headline:** **Build it. Share it.**
-* **Subheadline:** Create remarkable apps for your favorite humans and agent friends.
+* **Subheadline:** Create remarkable apps for your favorite humans and friendly agents.
 * **Interactive Prompt Box:** Single focused call to action with cycling plain-English app ideas (`Tab` to accept, `Enter` to start building on `app.sharable.work`).
 
 #### 2. What You Can Build (Animated Example Apps Showcase)
