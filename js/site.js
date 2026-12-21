@@ -571,6 +571,412 @@
     );
   }
 
+  // ---- Interactive Studio: View / Edit / Inspect (4-Floor Living Machine)
+  var studios = document.querySelectorAll('[data-studio-movie]');
+  studios.forEach(function (studio) {
+    var modeBtns = studio.querySelectorAll('[data-studio-mode]');
+    var panels = studio.querySelectorAll('[data-studio-panel]');
+    var chatLabel = studio.querySelector('[data-studio-chat-label]');
+    var chatUser = studio.querySelector('[data-studio-chat-user]');
+    var chatAi = studio.querySelector('[data-studio-chat-ai]');
+    var appShells = studio.querySelectorAll('[data-studio-app]');
+    var appMarks = studio.querySelectorAll('[data-studio-mark]');
+    var appTitles = studio.querySelectorAll('[data-studio-title]');
+    var topAppName = studio.querySelector('[data-studio-app-name]');
+    var swatches = studio.querySelectorAll('[data-studio-swatch]');
+    var swapBtn = studio.querySelector('[data-studio-swap]');
+    var editList = studio.querySelector('[data-studio-edit-list]');
+    var editBlocks = studio.querySelectorAll('[data-studio-edit-block]');
+    var stack = studio.querySelector('[data-studio-stack]');
+    var wireSvg = studio.querySelector('[data-studio-wire]');
+    var okPath = studio.querySelector('[data-wire-ok]');
+    var okBranch = studio.querySelector('[data-wire-branch]');
+    var stuckPath = studio.querySelector('[data-wire-stuck]');
+    var okSpark = studio.querySelector('[data-spark-ok]');
+    var stuckSpark = studio.querySelector('[data-spark-stuck]');
+    var stopGroup = studio.querySelector('[data-wire-stop]');
+    var floors = studio.querySelectorAll('[data-studio-floor]');
+    var trailBtns = studio.querySelectorAll('[data-trail-pick]');
+    var readout = studio.querySelector('[data-studio-readout]');
+
+    var curMode = studio.getAttribute('data-default-mode') || 'inspect';
+    var curTrail = 'ok';
+    var manual = false;
+    var visible = false;
+    var cycleTimer = null;
+    var rafId = null;
+    var sparkStart = 0;
+
+    var brandMeta = {
+      berry: { mark: 'P', title: 'Pipeline Dashboard', top: 'Sales Pipeline Dashboard' },
+      sky:   { mark: 'H', title: 'Harbor Sales · Live', top: 'Harbor Sales Pipeline' },
+      mint:  { mark: 'F', title: 'FieldOps · Deals', top: 'FieldOps Deal Board' },
+      gold:  { mark: 'S', title: 'Sunny Co. · Revenue', top: 'Sunny Co. Revenue' }
+    };
+
+    var chatCopy = {
+      view: {
+        label: 'Build with AI',
+        user: '“Turn our Salesforce pipeline into a live dashboard with a stage chart.”',
+        ai: 'Built <span class="studio-block-ref"><i style="background:#a8329b"></i>Pipeline Dashboard</span> on live <span class="studio-block-ref"><i style="background:#1890c4"></i>Salesforce</span> data. Try it right here.'
+      },
+      edit: {
+        label: 'Shared block language',
+        user: '“Put the Deals by Stage chart on top and switch to Harbor Blue.”',
+        ai: 'Or skip the prompt - tap a color swatch, click <span class="studio-block-ref"><i style="background:#a8329b"></i>Deals by Stage</span>, or reorder blocks directly.'
+      },
+      inspectOk: {
+        label: 'Inspect the machine',
+        user: '“When an Opportunity hits Closed Won, send the order to Shopify.”',
+        ai: 'Wired <span class="studio-block-ref"><i style="background:#a8329b"></i>Pipeline Dashboard</span> to <span class="studio-block-ref"><i style="background:#1890c4"></i>Send order to Shopify</span> on Floor 2, syncing straight to vaults &amp; Shopify.'
+      },
+      inspectStuck: {
+        label: 'Inspect the machine',
+        user: '“Why did the Northwind deal get stuck?”',
+        ai: 'Stopped right at <span class="studio-block-ref"><i style="background:#e03760"></i>Floor 2 · Opportunities</span> because <strong>Close Date</strong> was empty. Data Vaults and Shopify stayed clean.'
+      }
+    };
+
+    var floorCopy = {
+      '1': '<strong>Floor 1 · Screens &amp; Summaries:</strong> Interactive dashboard, views &amp; forms people open.',
+      '2': '<strong>Floor 2 · Engine Room:</strong> Validation rules, privacy shields &amp; automated workflows like <strong>Send order to Shopify</strong>.',
+      '3': '<strong>Floor 3 · Data Vaults:</strong> 105 Opportunities &amp; 28 Accounts stored and synced live.',
+      '4': '<strong>Floor 4 · External Systems:</strong> Two-way live sync with Salesforce and order fulfillment in Shopify.'
+    };
+
+    var trailCopy = {
+      ok: '<strong>Live blue flow:</strong> Closed Won ran <strong>Send order to Shopify</strong> and synced through all 4 floors.',
+      stuck: '<strong>Stopped at Floor 2 · Opportunities:</strong> Missing Close Date paused the save before reaching Data Vaults.'
+    };
+
+    function localBox(el, root) {
+      var x = 0;
+      var y = 0;
+      var cur = el;
+      while (cur && cur !== root) {
+        x += cur.offsetLeft || 0;
+        y += cur.offsetTop || 0;
+        cur = cur.offsetParent;
+      }
+      var w = el.offsetWidth || 0;
+      var h = el.offsetHeight || 0;
+      return { cx: x + w / 2, top: y, bottom: y + h, cy: y + h / 2, w: w, h: h };
+    }
+
+    function updateWires() {
+      if (!stack || !wireSvg || !stack.offsetWidth) return;
+      var W = stack.offsetWidth;
+      var H = stack.offsetHeight;
+      wireSvg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+
+      var n1 = stack.querySelector('[data-node="f1-dash"]');
+      var n2Opp = stack.querySelector('[data-node="f2-opp"]');
+      var n2Shop = stack.querySelector('[data-node="f2-shopify"]');
+      var n3Opp = stack.querySelector('[data-node="f3-opp"]');
+      var n4Sf = stack.querySelector('[data-node="f4-sf"]');
+      var n4Shop = stack.querySelector('[data-node="f4-shopify"]');
+      if (!n1 || !n2Opp || !n2Shop || !n3Opp || !n4Sf || !n4Shop) return;
+
+      var b1 = localBox(n1, stack);
+      var b2o = localBox(n2Opp, stack);
+      var b2s = localBox(n2Shop, stack);
+      var b3 = localBox(n3Opp, stack);
+      var b4sf = localBox(n4Sf, stack);
+      var b4sh = localBox(n4Shop, stack);
+
+      if (okPath) {
+        var dOk = [
+          'M', b1.cx.toFixed(1), (b1.bottom + 1).toFixed(1),
+          'C', b1.cx.toFixed(1), (b1.bottom + 16).toFixed(1),
+               b2s.cx.toFixed(1), (b2s.top - 16).toFixed(1),
+               b2s.cx.toFixed(1), (b2s.top - 1).toFixed(1),
+          'M', b2s.cx.toFixed(1), (b2s.bottom + 1).toFixed(1),
+          'C', b2s.cx.toFixed(1), (b2s.bottom + 16).toFixed(1),
+               b3.cx.toFixed(1), (b3.top - 16).toFixed(1),
+               b3.cx.toFixed(1), (b3.top - 1).toFixed(1),
+          'M', b3.cx.toFixed(1), (b3.bottom + 1).toFixed(1),
+          'C', b3.cx.toFixed(1), (b3.bottom + 16).toFixed(1),
+               b4sh.cx.toFixed(1), (b4sh.top - 16).toFixed(1),
+               b4sh.cx.toFixed(1), (b4sh.top - 1).toFixed(1)
+        ].join(' ');
+        okPath.setAttribute('d', dOk);
+      }
+
+      if (okBranch) {
+        var dBr = [
+          'M', b3.cx.toFixed(1), (b3.bottom + 1).toFixed(1),
+          'C', b3.cx.toFixed(1), (b3.bottom + 16).toFixed(1),
+               b4sf.cx.toFixed(1), (b4sf.top - 16).toFixed(1),
+               b4sf.cx.toFixed(1), (b4sf.top - 1).toFixed(1)
+        ].join(' ');
+        okBranch.setAttribute('d', dBr);
+      }
+
+      if (stuckPath) {
+        var stopX = b2o.cx;
+        var stopY = b2o.top;
+        var dStuck = [
+          'M', b1.cx.toFixed(1), (b1.bottom + 1).toFixed(1),
+          'C', b1.cx.toFixed(1), (b1.bottom + 16).toFixed(1),
+               stopX.toFixed(1), (stopY - 18).toFixed(1),
+               stopX.toFixed(1), (stopY - 1).toFixed(1)
+        ].join(' ');
+        stuckPath.setAttribute('d', dStuck);
+        if (stopGroup) {
+          stopGroup.setAttribute('transform', 'translate(' + stopX.toFixed(1) + ',' + stopY.toFixed(1) + ')');
+        }
+      }
+
+      placeStaticSparks();
+    }
+
+    function placeStaticSparks() {
+      try {
+        if (okPath && okSpark && okPath.getTotalLength) {
+          var l1 = okPath.getTotalLength();
+          var p1 = okPath.getPointAtLength(l1 * 0.56);
+          okSpark.setAttribute('cx', p1.x.toFixed(1));
+          okSpark.setAttribute('cy', p1.y.toFixed(1));
+        }
+        if (stuckPath && stuckSpark && stuckPath.getTotalLength) {
+          var l2 = stuckPath.getTotalLength();
+          var p2 = stuckPath.getPointAtLength(l2 * 0.86);
+          stuckSpark.setAttribute('cx', p2.x.toFixed(1));
+          stuckSpark.setAttribute('cy', p2.y.toFixed(1));
+        }
+      } catch (e) {}
+    }
+
+    function stopSparkLoop() {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    }
+
+    function tickSpark(now) {
+      if (!visible || curMode !== 'inspect' || reduced) {
+        rafId = null;
+        return;
+      }
+      if (!sparkStart) sparkStart = now;
+      var elapsed = now - sparkStart;
+      try {
+        if (curTrail === 'ok' && okPath && okSpark && okPath.getTotalLength) {
+          var len = okPath.getTotalLength();
+          if (len > 0) {
+            var t = (elapsed % 2400) / 2400;
+            var pt = okPath.getPointAtLength(t * len);
+            okSpark.setAttribute('cx', pt.x.toFixed(1));
+            okSpark.setAttribute('cy', pt.y.toFixed(1));
+          }
+        } else if (curTrail === 'stuck' && stuckPath && stuckSpark && stuckPath.getTotalLength) {
+          var sLen = stuckPath.getTotalLength();
+          if (sLen > 0) {
+            var phase = (elapsed % 1800) / 1800;
+            var st = Math.min(phase / 0.62, 1);
+            var spt = stuckPath.getPointAtLength(st * sLen);
+            stuckSpark.setAttribute('cx', spt.x.toFixed(1));
+            stuckSpark.setAttribute('cy', spt.y.toFixed(1));
+          }
+        }
+      } catch (e) {}
+      rafId = requestAnimationFrame(tickSpark);
+    }
+
+    function startSparkLoop() {
+      if (reduced || !visible || curMode !== 'inspect') return;
+      if (!rafId) {
+        sparkStart = 0;
+        rafId = requestAnimationFrame(tickSpark);
+      }
+    }
+
+    function setChat(key) {
+      var c = chatCopy[key];
+      if (!c) return;
+      if (chatLabel) chatLabel.textContent = c.label;
+      if (chatUser) chatUser.textContent = c.user;
+      if (chatAi) chatAi.innerHTML = c.ai;
+    }
+
+    function highlightFlowNodes(trail) {
+      if (!stack) return;
+      var nodes = stack.querySelectorAll('[data-node]');
+      nodes.forEach(function (n) { n.classList.remove('is-flow-hit'); });
+      if (trail === 'ok') {
+        ['f1-dash', 'f2-shopify', 'f3-opp', 'f4-sf', 'f4-shopify'].forEach(function (id) {
+          var el = stack.querySelector('[data-node="' + id + '"]');
+          if (el) el.classList.add('is-flow-hit');
+        });
+      }
+    }
+
+    function setTrail(trail) {
+      curTrail = trail;
+      if (stack) stack.setAttribute('data-trail', trail);
+      trailBtns.forEach(function (b) {
+        b.setAttribute('aria-pressed', b.getAttribute('data-trail-pick') === trail ? 'true' : 'false');
+      });
+      floors.forEach(function (f) {
+        var num = f.getAttribute('data-studio-floor');
+        f.classList.toggle('is-lit', trail === 'stuck' ? num === '2' : false);
+      });
+      highlightFlowNodes(trail);
+      if (readout && trailCopy[trail]) readout.innerHTML = trailCopy[trail];
+      if (curMode === 'inspect') {
+        setChat(trail === 'stuck' ? 'inspectStuck' : 'inspectOk');
+      }
+      sparkStart = 0;
+      startSparkLoop();
+    }
+
+    function setMode(mode) {
+      curMode = mode;
+      modeBtns.forEach(function (b) {
+        b.setAttribute('aria-pressed', b.getAttribute('data-studio-mode') === mode ? 'true' : 'false');
+      });
+      panels.forEach(function (p) {
+        p.classList.toggle('is-active', p.getAttribute('data-studio-panel') === mode);
+      });
+      if (mode === 'inspect') {
+        setChat(curTrail === 'stuck' ? 'inspectStuck' : 'inspectOk');
+        requestAnimationFrame(function () {
+          updateWires();
+          startSparkLoop();
+        });
+      } else {
+        stopSparkLoop();
+        setChat(mode);
+      }
+    }
+
+    function stopAuto() {
+      manual = true;
+      if (cycleTimer) {
+        clearInterval(cycleTimer);
+        cycleTimer = null;
+      }
+    }
+
+    modeBtns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        stopAuto();
+        setMode(b.getAttribute('data-studio-mode'));
+      });
+    });
+
+    swatches.forEach(function (s) {
+      s.addEventListener('click', function () {
+        stopAuto();
+        var val = s.getAttribute('data-studio-swatch');
+        var meta = brandMeta[val] || brandMeta.berry;
+        swatches.forEach(function (x) {
+          x.setAttribute('aria-pressed', x === s ? 'true' : 'false');
+        });
+        appShells.forEach(function (sh) {
+          sh.setAttribute('data-accent', val);
+          sh.classList.add('is-pop');
+          setTimeout(function () { sh.classList.remove('is-pop'); }, 260);
+        });
+        appMarks.forEach(function (m) { m.textContent = meta.mark; });
+        appTitles.forEach(function (t) { t.textContent = meta.title; });
+        if (topAppName) topAppName.textContent = meta.top;
+      });
+    });
+
+    if (swapBtn && editList) {
+      swapBtn.addEventListener('click', function () {
+        stopAuto();
+        var first = editList.firstElementChild;
+        if (first) editList.appendChild(first);
+      });
+    }
+
+    editBlocks.forEach(function (blk) {
+      blk.addEventListener('click', function () {
+        stopAuto();
+        editBlocks.forEach(function (x) { x.classList.remove('is-selected'); });
+        blk.classList.add('is-selected');
+        var name = blk.getAttribute('data-studio-edit-block');
+        if (chatAi) {
+          chatAi.innerHTML = 'Selected <span class="studio-block-ref"><i style="background:#a8329b"></i>' + name + '</span>. Tweak it directly, or ask AI to change just this block.';
+        }
+      });
+    });
+
+    trailBtns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        stopAuto();
+        setTrail(b.getAttribute('data-trail-pick'));
+      });
+    });
+
+    floors.forEach(function (f) {
+      f.addEventListener('click', function (e) {
+        stopAuto();
+        var pickBtn = e.target.closest ? e.target.closest('[data-trail-trigger]') : null;
+        if (pickBtn) {
+          setTrail(pickBtn.getAttribute('data-trail-trigger'));
+          return;
+        }
+        var num = f.getAttribute('data-studio-floor');
+        floors.forEach(function (x) { x.classList.toggle('is-lit', x === f); });
+        if (readout && floorCopy[num]) readout.innerHTML = floorCopy[num];
+      });
+    });
+
+    // Initial layout & responsive wire recalculation
+    setTrail('ok');
+    setMode(curMode);
+    if ('ResizeObserver' in window && stack) {
+      var ro = new ResizeObserver(function () {
+        if (curMode === 'inspect') updateWires();
+      });
+      ro.observe(stack);
+    } else {
+      window.addEventListener('resize', function () {
+        if (curMode === 'inspect') updateWires();
+      });
+    }
+
+    // Calm scroll-triggered auto-cycle (pauses on any click)
+    var seq = [
+      { mode: 'inspect', trail: 'ok' },
+      { mode: 'inspect', trail: 'stuck' },
+      { mode: 'view',    trail: 'ok' },
+      { mode: 'edit',    trail: 'ok' }
+    ];
+    var seqIdx = 0;
+
+    observeMovie(
+      studio,
+      function () {
+        visible = true;
+        if (curMode === 'inspect') {
+          updateWires();
+          startSparkLoop();
+        }
+        if (manual) return;
+        cycleTimer = setInterval(function () {
+          if (manual) return;
+          seqIdx = (seqIdx + 1) % seq.length;
+          var step = seq[seqIdx];
+          setTrail(step.trail);
+          setMode(step.mode);
+        }, 4200);
+      },
+      function () {
+        visible = false;
+        stopSparkLoop();
+        if (cycleTimer) {
+          clearInterval(cycleTimer);
+          cycleTimer = null;
+        }
+      }
+    );
+  });
+
   // ---- Mini-Movie 2: One Link, Two Views
   var movieViews = document.getElementById('movieViews');
   if (movieViews) {
