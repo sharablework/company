@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- @partial:head-start -->
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('sharable-theme');
+    if (t !== 'light' && t !== 'dark') {
+      t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+    if (/(?:^|;\s*)sharable_authed=1(?:;|$)/.test(document.cookie)) {
+      document.documentElement.setAttribute('data-authed', 'true');
+    }
+  } catch (e) {
+    document.documentElement.setAttribute('data-theme', 'light');
+  }
+})();
+</script>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<!-- /@partial:head-start -->
+<!-- @meta -->
+<title>Sharable vs. Replit — Sharable</title>
+<link rel="canonical" href="https://sharable.work/compare/replit"/>
+<meta name="description" content="Replit builds almost any software and hands you the code and a usage-based bill. Sharable builds governed business apps your team shares in Slack and on mobile."/>
+<meta property="og:site_name" content="Sharable"/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://sharable.work/compare/replit"/>
+<meta property="og:title" content="Sharable vs. Replit — Sharable"/>
+<meta property="og:description" content="Replit builds almost any software and hands you the code and a usage-based bill. Sharable builds governed business apps your team shares in Slack and on mobile."/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Sharable vs. Replit — Sharable"/>
+<meta name="twitter:description" content="Replit builds almost any software and hands you the code and a usage-based bill. Sharable builds governed business apps your team shares in Slack and on mobile."/>
+<!-- /@meta -->
+<!-- @partial:head-common -->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<meta name="theme-color" content="#faf7f5" media="(prefers-color-scheme: light)"/>
+<meta name="theme-color" content="#160c1a" media="(prefers-color-scheme: dark)"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/css/site.css?v=1dfd224f"/>
+<!-- /@partial:head-common -->
+</head>
+<body>
+<!-- @partial:header -->
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="/" class="brand-link" aria-label="Sharable home">
+      <img class="brand-logo brand-logo-light" src="/images/sharable-lockup-light.svg" alt="Sharable" height="28" width="128"/>
+      <img class="brand-logo brand-logo-dark" src="/images/sharable-lockup-dark.svg" alt="Sharable" height="28" width="128"/>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="/product">Product</a>
+      <a href="/platform">Platform</a>
+      <a href="/integrations">Integrations</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/docs">Docs</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle light or dark mode">
+        <svg class="ic-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="ic-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M2.5 12h2.2M19.3 12h2.2M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56"/></svg>
+      </button>
+      <a href="https://app.sharable.work/sign-in" class="btn btn-default auth-out">Log in</a>
+      <a href="https://app.sharable.work/sign-up" class="btn btn-primary auth-out">Get started</a>
+      <a href="https://app.sharable.work/" class="btn btn-primary auth-in">Open workspace <span aria-hidden="true">&rarr;</span></a>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="drawer" id="mobileDrawer" hidden>
+  <div class="drawer-panel" role="dialog" aria-label="Navigation menu">
+    <nav class="drawer-nav" aria-label="Mobile navigation">
+      <a href="/product">Product</a>
+      <a href="/platform">Platform</a>
+      <a href="/integrations">Integrations</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/docs">Docs</a>
+    </nav>
+    <div class="drawer-actions">
+      <a href="https://app.sharable.work/sign-in" class="btn btn-default auth-out">Log in</a>
+      <a href="https://app.sharable.work/sign-up" class="btn btn-primary auth-out">Get started</a>
+      <a href="https://app.sharable.work/" class="btn btn-primary auth-in">Open workspace &rarr;</a>
+    </div>
+  </div>
+</div>
+<!-- /@partial:header -->
+
+<main id="main">
+  <div class="sub-hero-wrap">
+    <section class="sub-hero t-sunset">
+      <h1 style="max-width:24ch">Replit builds software.<br/>Sharable builds apps to share.</h1>
+      <p>Replit&rsquo;s Agent can build almost anything, from a mobile app to a product you sell, and gives you the code, the hosting and a usage-based bill to go with it. Sharable does one job: business apps your team uses in Slack, on phones, and through AI agents, with no code to maintain and zero token math.</p>
+      <div class="sub-hero-actions">
+        <a href="https://app.sharable.work/sign-up" class="btn btn-primary btn-lg auth-out">Start building free</a>
+        <a href="https://app.sharable.work/" class="btn btn-primary btn-lg auth-in">Open workspace &rarr;</a>
+        <a href="/product" class="btn btn-default btn-lg">See how Sharable works &rarr;</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- Which one fits -->
+  <section class="beat">
+    <div class="container">
+      <div class="beat-head">
+        <h2>The honest version.</h2>
+        <div class="beat-sub">
+          <p>Replit is a remarkable tool. Which one fits depends on what you are building and who has to live with it.</p>
+        </div>
+      </div>
+
+      <div class="bento-two">
+        <article class="bento-tile bento-sky" style="justify-content:flex-start">
+          <h3>Pick Replit if&hellip;</h3>
+          <ul class="story-points">
+            <li>You are building a product for customers, or anything that is not a business app.</li>
+            <li>You want the code itself, with a full cloud workspace around it.</li>
+            <li>You want a native mobile app in the App Store under your own Apple Developer account.</li>
+          </ul>
+        </article>
+
+        <article class="bento-tile bento-warm" style="justify-content:flex-start">
+          <h3>Pick Sharable if&hellip;</h3>
+          <ul class="story-points">
+            <li>It is a tracker, portal, dashboard or approval flow for people you work with.</li>
+            <li>Roles and masking for sensitive data have to hold everywhere, without anyone writing them.</li>
+            <li>You want fixed rates instead of a meter.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Side-by-side comparison table -->
+  <section class="beat" style="padding-top:0">
+    <div class="container">
+      <div class="beat-head">
+        <h2>Side by side.</h2>
+        <div class="beat-sub">
+          <p>Seven differences that come from what each tool is for, not from this month&rsquo;s feature list.</p>
+        </div>
+      </div>
+
+      <div class="cmp-wrap">
+        <table class="cmp-table">
+          <thead>
+            <tr>
+              <th>Dimension</th>
+              <th>Replit</th>
+              <th class="col-sharable">Sharable</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>What you get</td>
+              <td>A full codebase in a cloud workspace, with a database, sign-in and hosting that Agent sets up for you.</td>
+              <td class="col-sharable">An app assembled from reusable building blocks and described in open-standard YAML, plus sandboxed custom blocks when you need them.</td>
+            </tr>
+            <tr>
+              <td>Who looks after it</td>
+              <td>You do, with Agent&rsquo;s help. Fixes and changes are new Agent work on your code.</td>
+              <td class="col-sharable">We maintain and upgrade the blocks. Publish a new version when you are ready and roll back in one click.</td>
+            </tr>
+            <tr>
+              <td>Pricing model</td>
+              <td>A monthly plan with credits included. Agent work is billed by effort, and publishing, database and storage are billed by usage.</td>
+              <td class="col-sharable">Fixed rates for the services you turn on, such as payments, text messages and App Store publishing. Zero token math.</td>
+            </tr>
+            <tr>
+              <td>Roles and sensitive data</td>
+              <td>Sign-in is built in. Who can see what inside an app is part of the code Agent writes, and a security scan runs before you publish.</td>
+              <td class="col-sharable">Roles, row filters and workspace Data rules are enforced by the platform across every app, API, export and AI assistant.</td>
+            </tr>
+            <tr>
+              <td>Company sign-in</td>
+              <td>SSO, SCIM and audit logs come with the Enterprise plan.</td>
+              <td class="col-sharable">SAML or OIDC sign-in and SCIM 2.0 are built in, with a workspace activity log.</td>
+            </tr>
+            <tr>
+              <td>Business data</td>
+              <td>Connectors for services such as Salesforce, Slack, Notion and BigQuery, which Agent wires into your code.</td>
+              <td class="col-sharable">Live or synced tables on Salesforce, Google Sheets, Airtable and Snowflake, checked daily, with edits written back where the source allows.</td>
+            </tr>
+            <tr>
+              <td>Where people use it</td>
+              <td>A published web app, or a native mobile app you submit to the App Store from your own Apple Developer account.</td>
+              <td class="col-sharable">On the web, in Slack with unfurls and action buttons, and in the Sharable mobile app from day one. App Store publishing is a flat-fee service.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cmp-note">Replit details checked against Replit&rsquo;s pricing page and documentation on December 20, 2026.</p>
+    </div>
+  </section>
+
+  <!-- Fair questions -->
+  <section class="beat" style="padding-top:0">
+    <div class="container tier-grid">
+      <article class="tier-card" style="--bar:var(--sky)">
+        <h3>Can we use both?</h3>
+        <p>Yes. They suit different jobs: Replit for the product you sell, Sharable for the apps your team runs on.</p>
+      </article>
+      <article class="tier-card" style="--bar:var(--marigold)">
+        <h3>Is there anything Sharable can&rsquo;t build?</h3>
+        <p>Plenty. Games, consumer apps, anything that needs a fully custom stack. That is Replit&rsquo;s territory, and it is good at it.</p>
+      </article>
+      <article class="tier-card" style="--bar:var(--mint)">
+        <h3>Can our developers extend a Sharable app?</h3>
+        <p>Yes. Every published app has a REST API, and developers can add TypeScript automations, custom connectors and custom blocks, all reviewable in GitHub.</p>
+        <a class="accent-link" href="/platform">Platform for developers &rarr;</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="cta-card">
+      <h2>Build the one your team is waiting for.</h2>
+      <p>Describe a workflow your team runs every week. Share a working app today.</p>
+      <div class="cta-actions">
+        <a href="https://app.sharable.work/sign-up" class="btn btn-light btn-lg auth-out">Start building free</a>
+        <a href="https://app.sharable.work/" class="btn btn-light btn-lg auth-in">Open workspace &rarr;</a>
+        <a href="/compare" class="btn btn-ghost-light btn-lg">Other comparisons</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- @partial:footer -->
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a href="/" class="brand-link" aria-label="Sharable home">
+        <img class="brand-logo brand-logo-light" src="/images/sharable-lockup-light.svg" alt="Sharable" height="24" width="110"/>
+        <img class="brand-logo brand-logo-dark" src="/images/sharable-lockup-dark.svg" alt="Sharable" height="24" width="110"/>
+      </a>
+      <p class="footer-tagline">Your work, sharable.</p>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h3>Product</h3>
+        <a href="/product">How it works</a>
+        <a href="/integrations">Integrations</a>
+        <a href="/pricing">Pricing</a>
+        <a href="https://app.sharable.work/sign-up">Start free</a>
+      </div>
+      <div class="footer-col">
+        <h3>Platform &amp; IT</h3>
+        <a href="/platform">Platform &amp; Developers</a>
+        <a href="/security">Security &amp; IT</a>
+        <a href="/platform#open-source">Open-source core</a>
+      </div>
+      <div class="footer-col">
+        <h3>Compare</h3>
+        <a href="/compare/lovable">Sharable vs. Lovable</a>
+        <a href="/compare/base44">Sharable vs. Base44</a>
+        <a href="/compare/v0">Sharable vs. v0</a>
+        <a href="/compare/retool">Sharable vs. Retool</a>
+        <a href="/compare/replit" aria-current="page">Sharable vs. Replit</a>
+        <a href="/compare" aria-current="page">All comparisons</a>
+      </div>
+      <div class="footer-col">
+        <h3>Documentation</h3>
+        <a href="/docs/guides">Guides</a>
+        <a href="/docs/reference">Feature Reference</a>
+        <a href="/docs/api">API &amp; Developers</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>&copy; 2026 Sharable</span>
+    <span>sharable.work</span>
+  </div>
+</footer>
+<!-- /@partial:footer -->
+<script defer src="/js/site.js?v=c4a8b2d8"></script>
+</body>
+</html>

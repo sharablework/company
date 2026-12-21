@@ -1741,6 +1741,7 @@ html[data-authed="true"] .auth-in { display: inline-flex !important; }
 .cmp-table td:first-child { font-weight: 750; color: var(--fg); width: 24%; }
 .cmp-table td:nth-child(2) { color: var(--secondary); width: 38%; }
 .cmp-table td:nth-child(3) { width: 38%; }
+.cmp-note { margin: 12px 4px 0; font-size: 0.8rem; color: var(--muted); }
 
 .spec-code {
   margin: 0;

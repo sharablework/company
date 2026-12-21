@@ -24,15 +24,15 @@
 <!-- @meta -->
 <title>Sharable vs. Base44 — Sharable</title>
 <link rel="canonical" href="https://sharable.work/compare/base44"/>
-<meta name="description" content="Open-standard YAML, an inspectable open-source core, enterprise data governance, behind-the-firewall connectivity, and native MCP &amp; Slack support vs. Base44."/>
+<meta name="description" content="Base44 puts screens, database, sign-in and hosting in one place, billed by credits. Sharable works on the data and tools your team already has, at fixed rates."/>
 <meta property="og:site_name" content="Sharable"/>
 <meta property="og:type" content="website"/>
 <meta property="og:url" content="https://sharable.work/compare/base44"/>
 <meta property="og:title" content="Sharable vs. Base44 — Sharable"/>
-<meta property="og:description" content="Open-standard YAML, an inspectable open-source core, enterprise data governance, behind-the-firewall connectivity, and native MCP &amp; Slack support vs. Base44."/>
+<meta property="og:description" content="Base44 puts screens, database, sign-in and hosting in one place, billed by credits. Sharable works on the data and tools your team already has, at fixed rates."/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Sharable vs. Base44 — Sharable"/>
-<meta name="twitter:description" content="Open-standard YAML, an inspectable open-source core, enterprise data governance, behind-the-firewall connectivity, and native MCP &amp; Slack support vs. Base44."/>
+<meta name="twitter:description" content="Base44 puts screens, database, sign-in and hosting in one place, billed by credits. Sharable works on the data and tools your team already has, at fixed rates."/>
 <!-- /@meta -->
 <!-- @partial:head-common -->
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
@@ -41,7 +41,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="/css/site.css?v=47efdd6e"/>
+<link rel="stylesheet" href="/css/site.css?v=1dfd224f"/>
 <!-- /@partial:head-common -->
 </head>
 <body>
@@ -94,23 +94,55 @@
 <main id="main">
   <div class="sub-hero-wrap">
     <section class="sub-hero t-sky">
-      <h1>Outgrowing a closed builder?<br/>Meet open, governed building blocks.</h1>
-      <p>Base44 gets solo prototypes off the ground quickly—until your team needs open standards, real data governance, behind-the-firewall connections, or native Slack and App Store distribution. Sharable scales from first draft to company-wide software without lock-in.</p>
+      <h1 style="max-width:24ch">Base44 is all in one.<br/>Sharable goes everywhere.</h1>
+      <p>Base44 puts the screens, the database, the sign-in and the hosting in one place, and bills by credits: one meter for building, another for what your live app does. Sharable works on the data and tools you already have, shows up in Slack, on phones and for AI agents, and charges fixed rates.</p>
       <div class="sub-hero-actions">
-        <a href="https://app.sharable.work/sign-up" class="btn btn-primary btn-lg auth-out">Try Sharable free</a>
+        <a href="https://app.sharable.work/sign-up" class="btn btn-primary btn-lg auth-out">Start building free</a>
         <a href="https://app.sharable.work/" class="btn btn-primary btn-lg auth-in">Open workspace &rarr;</a>
-        <a href="/platform" class="btn btn-default btn-lg">Inspect open platform &rarr;</a>
+        <a href="/integrations" class="btn btn-default btn-lg">Browse integrations &rarr;</a>
       </div>
     </section>
   </div>
 
-  <!-- Side-by-side comparison table -->
+  <!-- Which one fits -->
   <section class="beat">
     <div class="container">
       <div class="beat-head">
-        <h2>Sharable vs. Base44 at a glance.</h2>
+        <h2>The honest version.</h2>
         <div class="beat-sub">
-          <p>Fast for business users on day one—and built on open standards and enterprise governance from the start.</p>
+          <p>Base44 is a quick way to a complete app. Which one fits depends on where your data lives and where your team works.</p>
+        </div>
+      </div>
+
+      <div class="bento-two">
+        <article class="bento-tile bento-sky" style="justify-content:flex-start">
+          <h3>Pick Base44 if&hellip;</h3>
+          <ul class="story-points">
+            <li>You want the screens, database, sign-in and hosting handled in one place, with nothing else to set up.</li>
+            <li>You are building your own product, alone or with a few collaborators.</li>
+            <li>You want the generated source code in your own GitHub repo.</li>
+          </ul>
+        </article>
+
+        <article class="bento-tile bento-warm" style="justify-content:flex-start">
+          <h3>Pick Sharable if&hellip;</h3>
+          <ul class="story-points">
+            <li>The data already lives in Salesforce, a Google Sheet or Airtable, and should stay there.</li>
+            <li>It has to show up in Slack, on phones and for AI agents without extra projects.</li>
+            <li>You want one set of data rules for the whole workspace, not one per table.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Side-by-side comparison table -->
+  <section class="beat" style="padding-top:0">
+    <div class="container">
+      <div class="beat-head">
+        <h2>Side by side.</h2>
+        <div class="beat-sub">
+          <p>Seven differences that come from where each tool keeps your app and your data.</p>
         </div>
       </div>
 
@@ -125,58 +157,71 @@
           </thead>
           <tbody>
             <tr>
-              <td>Portability &amp; Open Core</td>
-              <td>Closed hosted environment; limited visibility into how apps are structured or hosted.</td>
-              <td class="col-sharable">Open-standard YAML package spec, GitHub sync, and an inspectable open-source core you can self-host locally.</td>
+              <td>What you get</td>
+              <td>An all-in-one hosted app: screens, database, sign-in and hosting in one place. Source code is available through GitHub sync on higher plans.</td>
+              <td class="col-sharable">An app assembled from reusable building blocks and described in open-standard YAML, plus sandboxed custom blocks when you need them.</td>
             </tr>
             <tr>
-              <td>Data Governance &amp; Lineage</td>
-              <td>Basic app-level permissions without workspace-wide data classification or masking rules.</td>
-              <td class="col-sharable">Automatic PII/financial classification, plain-English Data rules, external masking, audience caps, and end-to-end lineage.</td>
+              <td>Who looks after it</td>
+              <td>You do, by messaging the AI or editing the code. Each message spends message credits.</td>
+              <td class="col-sharable">We maintain and upgrade the blocks. Every app also writes its own plain-English report of how it works.</td>
             </tr>
             <tr>
-              <td>Existing Business &amp; On-Prem Data</td>
-              <td>Centered on built-in cloud tables; connecting internal/on-prem databases takes workarounds.</td>
-              <td class="col-sharable">Native Salesforce (write-through), Sheets, Airtable, Snowflake, Custom REST SDK, and a behind-the-firewall Local Runtime Agent.</td>
+              <td>Pricing model</td>
+              <td>Two meters. Message credits pay for building, and integration credits are spent each time your live app uses a built-in service such as AI or email.</td>
+              <td class="col-sharable">Fixed rates for the services you turn on, such as payments, text messages and App Store publishing. Zero token math.</td>
             </tr>
             <tr>
-              <td>Shared Reuse Across Teams</td>
-              <td>Apps live largely as separate copies with manual upkeep across projects.</td>
-              <td class="col-sharable">Workspace &amp; Organisation Library with semantic updates, Upgrade notices, forks, and change requests.</td>
+              <td>Roles and sensitive data</td>
+              <td>Row-level and field-level rules are set table by table in each app, with a built-in scanner to check them.</td>
+              <td class="col-sharable">Roles, row filters and workspace Data rules are enforced by the platform across every app, API, export and AI assistant.</td>
             </tr>
             <tr>
-              <td>Slack, Mobile &amp; AI Agents</td>
-              <td>Primarily web apps with built-in proprietary chat building.</td>
-              <td class="col-sharable">Native Slack unfurls &amp; Lists, 3-tier native mobile &amp; App Store publishing, BYO-LLM, and governed App MCP servers.</td>
+              <td>Company sign-in</td>
+              <td>SSO comes with the Business and Enterprise tiers.</td>
+              <td class="col-sharable">SAML or OIDC sign-in and SCIM 2.0 are built in, with a workspace activity log.</td>
+            </tr>
+            <tr>
+              <td>Business data</td>
+              <td>Data lives in each app&rsquo;s built-in database. Managed connectors and custom API connections bring in outside services.</td>
+              <td class="col-sharable">Live or synced tables on Salesforce, Google Sheets, Airtable and Snowflake, checked daily, with edits written back where the source allows.</td>
+            </tr>
+            <tr>
+              <td>Where people use it</td>
+              <td>A hosted web app, plus store files for the App Store and Google Play that you submit yourself.</td>
+              <td class="col-sharable">On the web, in Slack with unfurls and action buttons, and in the Sharable mobile app from day one. App Store publishing is a flat-fee service.</td>
             </tr>
           </tbody>
         </table>
       </div>
+      <p class="cmp-note">Base44 details checked against Base44&rsquo;s pricing page and documentation in December 2026.</p>
     </div>
   </section>
 
-  <!-- 3-up differentiation cards -->
+  <!-- Fair questions -->
   <section class="beat" style="padding-top:0">
     <div class="container tier-grid">
       <article class="tier-card" style="--bar:var(--sky)">
-        <h3>Zero black-box lock-in</h3>
-        <p>Export any app to human-readable YAML, sync with GitHub, inspect the open-source engine, or self-host behind your own firewall whenever your company requires it.</p>
+        <h3>Can we use both?</h3>
+        <p>Yes. They suit different jobs: Base44 for a self-contained product of your own, Sharable for apps that sit on your team&rsquo;s existing data and tools.</p>
       </article>
       <article class="tier-card" style="--bar:var(--mint)">
-        <h3>Governance that scales with you</h3>
-        <p>Set a workspace Data rule once—like masking personal fields for guests—and every app, API call, export, and AI assistant enforces it automatically.</p>
+        <h3>Can our developers extend a Sharable app?</h3>
+        <p>Yes. Every published app has a REST API, and developers can add TypeScript automations, custom connectors and custom blocks, all reviewable in GitHub.</p>
+        <a class="accent-link" href="/platform">Platform for developers &rarr;</a>
       </article>
       <article class="tier-card" style="--bar:var(--marigold)">
-        <h3>Connect everything you already run</h3>
-        <p>Build live apps on top of Salesforce, Snowflake, Airtable, Sheets, Stripe, Shopify, or internal VPC databases using our Connector SDK and Local Runtime Agent.</p>
+        <h3>Do we have to move everything at once?</h3>
+        <p>No. Start with one workflow. Connect the data it already uses, build the app around it, and move the team when they&rsquo;re ready.</p>
+        <a class="accent-link" href="/product">How it works &rarr;</a>
       </article>
     </div>
   </section>
 
   <section class="cta-band">
     <div class="cta-card">
-      <h2>Build fast without getting boxed in.</h2>
-      <p>Start on Sharable&rsquo;s cloud free, or explore our open-standard YAML and APIs.</p>
+      <h2>Start with the data you already have.</h2>
+      <p>Connect a sheet or a Salesforce object, describe the app, and share it today.</p>
       <div class="cta-actions">
         <a href="https://app.sharable.work/sign-up" class="btn btn-light btn-lg auth-out">Start building free</a>
         <a href="https://app.sharable.work/" class="btn btn-light btn-lg auth-in">Open workspace &rarr;</a>
@@ -215,6 +260,8 @@
         <a href="/compare/lovable">Sharable vs. Lovable</a>
         <a href="/compare/base44" aria-current="page">Sharable vs. Base44</a>
         <a href="/compare/v0">Sharable vs. v0</a>
+        <a href="/compare/retool">Sharable vs. Retool</a>
+        <a href="/compare/replit">Sharable vs. Replit</a>
         <a href="/compare" aria-current="page">All comparisons</a>
       </div>
       <div class="footer-col">

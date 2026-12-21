@@ -14,9 +14,11 @@
 ## Compare
 
 - [Compare Overview](https://sharable.work/compare): See how Sharable compares with AI code generators and app builders.
-- [Sharable vs. Lovable](https://sharable.work/compare/lovable): Reusable building blocks, governed data, Slack/mobile/MCP sharing, and fixed pricing vs. raw generated code and token burn.
-- [Sharable vs. Base44](https://sharable.work/compare/base44): Open-standard YAML, self-hostable open-source core, enterprise data governance, and behind-the-firewall connectivity vs. closed lock-in.
-- [Sharable vs. v0](https://sharable.work/compare/v0): Complete, governed business apps ready to share across web, Slack, mobile, and AI vs. frontend UI code snippets that still need engineering plumbing.
+- [Sharable vs. Lovable](https://sharable.work/compare/lovable): Maintained building blocks, platform-enforced roles and fixed service pricing vs. an app codebase you own and prompt, billed by build and run credits.
+- [Sharable vs. Base44](https://sharable.work/compare/base44): Apps on the data and tools a team already has, shared in Slack, mobile and AI, vs. an all-in-one hosted builder billed by message and integration credits.
+- [Sharable vs. v0](https://sharable.work/compare/v0): Governed business apps assembled from building blocks for non-developers vs. a full Next.js codebase deployed to Vercel and billed per user and per token.
+- [Sharable vs. Retool](https://sharable.work/compare/retool): Reusable building blocks a business team runs itself vs. React and TypeScript apps for engineers to own, priced per builder, per user, and by AI credit.
+- [Sharable vs. Replit](https://sharable.work/compare/replit): Governed business apps with platform-enforced roles and fixed service pricing vs. general-purpose software builds that come with a codebase and usage-based billing.
 
 ## Documentation
 

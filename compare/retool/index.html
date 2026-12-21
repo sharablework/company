@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- @partial:head-start -->
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('sharable-theme');
+    if (t !== 'light' && t !== 'dark') {
+      t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+    if (/(?:^|;\s*)sharable_authed=1(?:;|$)/.test(document.cookie)) {
+      document.documentElement.setAttribute('data-authed', 'true');
+    }
+  } catch (e) {
+    document.documentElement.setAttribute('data-theme', 'light');
+  }
+})();
+</script>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<!-- /@partial:head-start -->
+<!-- @meta -->
+<title>Sharable vs. Retool — Sharable</title>
+<link rel="canonical" href="https://sharable.work/compare/retool"/>
+<meta name="description" content="Retool&#x27;s AI builder writes React and TypeScript for engineers to own. Sharable assembles reusable building blocks a business team runs in Slack, mobile, and AI."/>
+<meta property="og:site_name" content="Sharable"/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://sharable.work/compare/retool"/>
+<meta property="og:title" content="Sharable vs. Retool — Sharable"/>
+<meta property="og:description" content="Retool&#x27;s AI builder writes React and TypeScript for engineers to own. Sharable assembles reusable building blocks a business team runs in Slack, mobile, and AI."/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Sharable vs. Retool — Sharable"/>
+<meta name="twitter:description" content="Retool&#x27;s AI builder writes React and TypeScript for engineers to own. Sharable assembles reusable building blocks a business team runs in Slack, mobile, and AI."/>
+<!-- /@meta -->
+<!-- @partial:head-common -->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<meta name="theme-color" content="#faf7f5" media="(prefers-color-scheme: light)"/>
+<meta name="theme-color" content="#160c1a" media="(prefers-color-scheme: dark)"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/css/site.css?v=1dfd224f"/>
+<!-- /@partial:head-common -->
+</head>
+<body>
+<!-- @partial:header -->
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="/" class="brand-link" aria-label="Sharable home">
+      <img class="brand-logo brand-logo-light" src="/images/sharable-lockup-light.svg" alt="Sharable" height="28" width="128"/>
+      <img class="brand-logo brand-logo-dark" src="/images/sharable-lockup-dark.svg" alt="Sharable" height="28" width="128"/>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="/product">Product</a>
+      <a href="/platform">Platform</a>
+      <a href="/integrations">Integrations</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/docs">Docs</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle light or dark mode">
+        <svg class="ic-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="ic-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M2.5 12h2.2M19.3 12h2.2M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56"/></svg>
+      </button>
+      <a href="https://app.sharable.work/sign-in" class="btn btn-default auth-out">Log in</a>
+      <a href="https://app.sharable.work/sign-up" class="btn btn-primary auth-out">Get started</a>
+      <a href="https://app.sharable.work/" class="btn btn-primary auth-in">Open workspace <span aria-hidden="true">&rarr;</span></a>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="drawer" id="mobileDrawer" hidden>
+  <div class="drawer-panel" role="dialog" aria-label="Navigation menu">
+    <nav class="drawer-nav" aria-label="Mobile navigation">
+      <a href="/product">Product</a>
+      <a href="/platform">Platform</a>
+      <a href="/integrations">Integrations</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/docs">Docs</a>
+    </nav>
+    <div class="drawer-actions">
+      <a href="https://app.sharable.work/sign-in" class="btn btn-default auth-out">Log in</a>
+      <a href="https://app.sharable.work/sign-up" class="btn btn-primary auth-out">Get started</a>
+      <a href="https://app.sharable.work/" class="btn btn-primary auth-in">Open workspace &rarr;</a>
+    </div>
+  </div>
+</div>
+<!-- /@partial:header -->
+
+<main id="main">
+  <div class="sub-hero-wrap">
+    <section class="sub-hero t-plum">
+      <h1 style="max-width:24ch">Retool gives you React.<br/>Sharable gives you the app.</h1>
+      <p>Both start from a prompt, and both take governance seriously. Retool&rsquo;s AI builder writes React and TypeScript for your engineers to own, priced per builder and per user. Sharable assembles reusable building blocks that a business team can run on its own: in Slack, on phones, and through AI agents.</p>
+      <div class="sub-hero-actions">
+        <a href="https://app.sharable.work/sign-up" class="btn btn-primary btn-lg auth-out">Start building free</a>
+        <a href="https://app.sharable.work/" class="btn btn-primary btn-lg auth-in">Open workspace &rarr;</a>
+        <a href="/platform" class="btn btn-default btn-lg">Platform for developers &rarr;</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- Which one fits -->
+  <section class="beat">
+    <div class="container">
+      <div class="beat-head">
+        <h2>The honest version.</h2>
+        <div class="beat-sub">
+          <p>Retool is a strong platform. Which one fits depends on who builds the app and who looks after it.</p>
+        </div>
+      </div>
+
+      <div class="bento-two">
+        <article class="bento-tile bento-sky" style="justify-content:flex-start">
+          <h3>Pick Retool if&hellip;</h3>
+          <ul class="story-points">
+            <li>Your engineers want to read, edit and review every line of each app.</li>
+            <li>Your tools sit directly on your own databases and internal APIs.</li>
+            <li>You are building AI agents that need their own evaluations and monitoring.</li>
+          </ul>
+        </article>
+
+        <article class="bento-tile bento-warm" style="justify-content:flex-start">
+          <h3>Pick Sharable if&hellip;</h3>
+          <ul class="story-points">
+            <li>The people who need the app are the ones building it.</li>
+            <li>It has to show up in Slack, on phones and for AI agents without extra projects.</li>
+            <li>You would rather not own a codebase for every tracker and approval flow.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Side-by-side comparison table -->
+  <section class="beat" style="padding-top:0">
+    <div class="container">
+      <div class="beat-head">
+        <h2>Side by side.</h2>
+        <div class="beat-sub">
+          <p>Seven differences that will still matter after the next release from either of us.</p>
+        </div>
+      </div>
+
+      <div class="cmp-wrap">
+        <table class="cmp-table">
+          <thead>
+            <tr>
+              <th>Dimension</th>
+              <th>Retool</th>
+              <th class="col-sharable">Sharable</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>What the AI builds</td>
+              <td>React and TypeScript source code for each app. Classic drag-and-drop apps are still supported.</td>
+              <td class="col-sharable">Reusable building blocks described in open-standard YAML, plus sandboxed custom blocks when you need something unusual.</td>
+            </tr>
+            <tr>
+              <td>Who looks after it</td>
+              <td>Your team. Apps change by prompting or editing code, and engineers review them like any React project.</td>
+              <td class="col-sharable">We maintain and upgrade the blocks. Every app also writes its own plain-English report of how it works.</td>
+            </tr>
+            <tr>
+              <td>Pricing model</td>
+              <td>Per builder and per internal user each month. Prompting draws on pooled AI credits, and agents are billed by the hour after a free allowance.</td>
+              <td class="col-sharable">Fixed rates for the services you turn on, such as payments, text messages and App Store publishing. Zero token math.</td>
+            </tr>
+            <tr>
+              <td>Sign-in, Git and hosting</td>
+              <td>SSO, SCIM, Git source control and self-hosting come with the Enterprise plan.</td>
+              <td class="col-sharable">SAML or OIDC sign-in and SCIM 2.0 are built in. Every app can sync to GitHub as YAML, and you can self-host the core.</td>
+            </tr>
+            <tr>
+              <td>Data and rules</td>
+              <td>Connects to databases, third-party services, and any REST or GraphQL API. Permission groups and environments apply to every app.</td>
+              <td class="col-sharable">Live or synced tables on Salesforce, Google Sheets, Airtable and Snowflake, or any HTTPS API. Workspace Data rules mask sensitive fields across apps, APIs, exports and AI.</td>
+            </tr>
+            <tr>
+              <td>Where people use it</td>
+              <td>In the browser. Retool Mobile builds native apps in the classic editor; apps from the new AI builder are responsive web apps.</td>
+              <td class="col-sharable">On the web, in Slack with unfurls and action buttons, and in the Sharable mobile app from day one. App Store publishing is a flat-fee service.</td>
+            </tr>
+            <tr>
+              <td>AI agents</td>
+              <td>One MCP server for the workspace: Claude, ChatGPT, Codex or Cursor can build apps, explore resources and manage users. Retool Agents can call outside MCP servers.</td>
+              <td class="col-sharable">Build from Claude, ChatGPT, Codex or Gemini. Every published app also comes with its own MCP server, with role checks and a human Confirm step for the writes you choose.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cmp-note">Retool details checked against Retool&rsquo;s pricing and product pages on December 20, 2026.</p>
+    </div>
+  </section>
+
+  <!-- Fair questions -->
+  <section class="beat" style="padding-top:0">
+    <div class="container tier-grid">
+      <article class="tier-card" style="--bar:var(--sky)">
+        <h3>Can we use both?</h3>
+        <p>Yes. They suit different jobs: Retool for the tools your engineers own, Sharable for the apps the business builds and runs itself.</p>
+      </article>
+      <article class="tier-card" style="--bar:var(--mint)">
+        <h3>Can our developers extend a Sharable app?</h3>
+        <p>Yes. Every published app has a REST API, and developers can add TypeScript automations, custom connectors and custom blocks, all reviewable in GitHub.</p>
+        <a class="accent-link" href="/platform">Platform for developers &rarr;</a>
+      </article>
+      <article class="tier-card" style="--bar:var(--marigold)">
+        <h3>Do we have to move everything at once?</h3>
+        <p>No. Start with one workflow. Connect the data it already uses, build the app around it, and move the team when they&rsquo;re ready.</p>
+        <a class="accent-link" href="/product">How it works &rarr;</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="cta-card">
+      <h2>Bring one request from the backlog.</h2>
+      <p>Describe a tool your team has been waiting on. Share a working version today.</p>
+      <div class="cta-actions">
+        <a href="https://app.sharable.work/sign-up" class="btn btn-light btn-lg auth-out">Start building free</a>
+        <a href="https://app.sharable.work/" class="btn btn-light btn-lg auth-in">Open workspace &rarr;</a>
+        <a href="/compare" class="btn btn-ghost-light btn-lg">Other comparisons</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- @partial:footer -->
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a href="/" class="brand-link" aria-label="Sharable home">
+        <img class="brand-logo brand-logo-light" src="/images/sharable-lockup-light.svg" alt="Sharable" height="24" width="110"/>
+        <img class="brand-logo brand-logo-dark" src="/images/sharable-lockup-dark.svg" alt="Sharable" height="24" width="110"/>
+      </a>
+      <p class="footer-tagline">Your work, sharable.</p>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h3>Product</h3>
+        <a href="/product">How it works</a>
+        <a href="/integrations">Integrations</a>
+        <a href="/pricing">Pricing</a>
+        <a href="https://app.sharable.work/sign-up">Start free</a>
+      </div>
+      <div class="footer-col">
+        <h3>Platform &amp; IT</h3>
+        <a href="/platform">Platform &amp; Developers</a>
+        <a href="/security">Security &amp; IT</a>
+        <a href="/platform#open-source">Open-source core</a>
+      </div>
+      <div class="footer-col">
+        <h3>Compare</h3>
+        <a href="/compare/lovable">Sharable vs. Lovable</a>
+        <a href="/compare/base44">Sharable vs. Base44</a>
+        <a href="/compare/v0">Sharable vs. v0</a>
+        <a href="/compare/retool" aria-current="page">Sharable vs. Retool</a>
+        <a href="/compare/replit">Sharable vs. Replit</a>
+        <a href="/compare" aria-current="page">All comparisons</a>
+      </div>
+      <div class="footer-col">
+        <h3>Documentation</h3>
+        <a href="/docs/guides">Guides</a>
+        <a href="/docs/reference">Feature Reference</a>
+        <a href="/docs/api">API &amp; Developers</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>&copy; 2026 Sharable</span>
+    <span>sharable.work</span>
+  </div>
+</footer>
+<!-- /@partial:footer -->
+<script defer src="/js/site.js?v=c4a8b2d8"></script>
+</body>
+</html>
