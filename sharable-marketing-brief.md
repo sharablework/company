@@ -223,7 +223,7 @@ The Homepage speaks directly to a **first-time business user** who heard about S
 
 #### 1. Hero Section
 * **Headline:** **Build it. Share it.**
-* **Subheadline:** Describe what your team needs. Drop a real app into Slack, onto phones, and into your AI.
+* **Subheadline:** Create remarkable apps for your favorite humans and agent friends.
 * **Interactive Prompt Box:** Single focused call to action with cycling plain-English app ideas (`Tab` to accept, `Enter` to start building on `app.sharable.work`).
 
 #### 2. What You Can Build (Animated Example Apps Showcase)
