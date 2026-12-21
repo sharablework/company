@@ -1,11 +1,11 @@
 # Sharable
 
-> Your work, sharable. Build beautiful business apps, websites, and dashboards you can actually share—with your team, inside Slack, on mobile, with your AI agents, and powered by your existing business data.
+> Your work, sharable. Build beautiful business apps, websites, and dashboards you can actually share - with your team, inside Slack, on mobile, with your AI agents, and powered by your existing business data.
 
 ## Core pages
 
 - [Home](https://sharable.work/): Build it. Share it. See example apps and how effortlessly Sharable apps work with your team, Slack, AI agents, mobile, and live business data.
-- [Product](https://sharable.work/product): How Sharable delivers automatically polished, maintained, governed apps from reusable building blocks—plus publishing tiers and Surround & Replace migrations.
+- [Product](https://sharable.work/product): How Sharable delivers automatically polished, maintained, governed apps from reusable building blocks - plus publishing tiers and Surround & Replace migrations.
 - [Platform](https://sharable.work/platform): Technical overview for developers and architects: REST Data & Admin APIs, Builder & App MCP servers, Connector & Extension SDKs, behind-the-firewall runtime, YAML specs, and open-source core.
 - [Security & IT](https://sharable.work/security): Built for IT leaders: reusable building blocks (no mystery code), SSO & SCIM, policy-based publishing, data lineage & 3D Inspect, predictable cost, self-hosting, and Lovable-app risk scanner.
 - [Integrations](https://sharable.work/integrations): Browse built-in and API-ready connectors (Salesforce, Google Sheets, Airtable, Snowflake, Slack, Stripe, Shopify, MCP AI assistants, and on-prem systems) or request a new integration.

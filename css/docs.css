@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Sharable Documentation — Guides, Feature Reference & API Reference
+   Sharable Documentation - Guides, Feature Reference & API Reference
    Explicit Light and Dark mode palettes mirroring /css/site.css and
    sharablework/platform (packages/ui/src/theme/tokens.ts).
    ========================================================================== */
@@ -826,7 +826,7 @@ section.doc-sect > article.ref-entry:first-of-type {
 }
 
 /* ==========================================================================
-   API Reference — 3-Column Stripe-Style Layout (.duo + .op + .code)
+   API Reference - 3-Column Stripe-Style Layout (.duo + .op + .code)
    Mirrors website/developers/graph-api & provider-sdk patterns in Sharable skin
    ========================================================================== */
 .duo {
@@ -1137,7 +1137,7 @@ h3.op-name {
 }
 
 /* ==========================================================================
-   Course-Style Guides — Curriculum Hub, Lesson Header, Sidebar Progress &
+   Course-Style Guides - Curriculum Hub, Lesson Header, Sidebar Progress &
    Completion Footer
    ========================================================================== */
 

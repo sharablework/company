@@ -22,16 +22,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <!-- /@partial:head-start -->
 <!-- @meta -->
-<title>05. Sharing, Roles &amp; Team Access — Sharable Guides</title>
+<title>05. Sharing, Roles &amp; Team Access - Sharable Guides</title>
 <link rel="canonical" href="https://sharable.work/docs/guides/sharing-and-roles"/>
 <meta name="description" content="Invite teammates and guests live without passwords, understand audiences, configure Who can do what with Preview as, and share single records."/>
 <meta property="og:site_name" content="Sharable"/>
 <meta property="og:type" content="website"/>
 <meta property="og:url" content="https://sharable.work/docs/guides/sharing-and-roles"/>
-<meta property="og:title" content="05. Sharing, Roles &amp; Team Access — Sharable Guides"/>
+<meta property="og:title" content="05. Sharing, Roles &amp; Team Access - Sharable Guides"/>
 <meta property="og:description" content="Invite teammates and guests live without passwords, understand audiences, configure Who can do what with Preview as, and share single records."/>
 <meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:title" content="05. Sharing, Roles &amp; Team Access — Sharable Guides"/>
+<meta name="twitter:title" content="05. Sharing, Roles &amp; Team Access - Sharable Guides"/>
 <meta name="twitter:description" content="Invite teammates and guests live without passwords, understand audiences, configure Who can do what with Preview as, and share single records."/>
 <!-- /@meta -->
 <!-- @partial:head-common -->
@@ -41,9 +41,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="/css/site.css?v=07275298"/>
+<link rel="stylesheet" href="/css/site.css?v=526690d3"/>
 <!-- /@partial:head-common -->
-<link rel="stylesheet" href="/css/docs.css?v=647e1506"/>
+<link rel="stylesheet" href="/css/docs.css?v=0d2eebf4"/>
 </head>
 <body>
 <!-- @partial:header -->
@@ -153,7 +153,7 @@
           <span>Guide 05 of 09</span>
         </div>
         <h1>Sharing, roles &amp; team access</h1>
-        <p class="doc-lead">Your app starts private to you. When it is ready for Monday morning, sharing takes seconds—and you never have to choose between locking everyone out and exposing everything.</p>
+        <p class="doc-lead">Your app starts private to you. When it is ready for Monday morning, sharing takes seconds - and you never have to choose between locking everyone out and exposing everything.</p>
         <div class="doc-meta-strip">
           <span class="doc-pill"><strong>Time:</strong> ~6 min</span>
           <span class="doc-pill"><strong>Level:</strong> Intermediate</span>
@@ -173,7 +173,7 @@
 
       <div class="guide-body">
         <h2>1. Invite people with the live Share dialog</h2>
-        <p>Click <strong>Share</strong> in the top bar (or inside any published screen) and enter teammate or external guest email addresses, pick their access level, and add an optional note. <strong>Access changes take effect immediately</strong>—you do not need to republish your app just to add a person.</p>
+        <p>Click <strong>Share</strong> in the top bar (or inside any published screen) and enter teammate or external guest email addresses, pick their access level, and add an optional note. <strong>Access changes take effect immediately</strong> - you do not need to republish your app just to add a person.</p>
         <p>If someone you invite does not have a Sharable account yet, they receive a passwordless email link (valid for 7 days, with an automatic reminder after 3 days). They enter their name once and land straight on the exact screen you shared.</p>
 
         <div class="callout">
@@ -181,7 +181,7 @@
         </div>
 
         <h2>2. Understand the 5 audience levels</h2>
-        <p>Beyond named invitations, every app—and each individual page, Data API, or AI surface—has an <a href="/docs/reference#audiences">audience setting</a>:</p>
+        <p>Beyond named invitations, every app - and each individual page, Data API, or AI surface - has an <a href="/docs/reference#audiences">audience setting</a>:</p>
         <div class="tbl-scroll">
           <table>
             <thead>
@@ -192,7 +192,7 @@
               <tr><td>Specific people</td><td>People you add in the Share dialog</td><td>Executive dashboards, HR/finance trackers</td></tr>
               <tr><td>Everyone in the workspace</td><td>All members of your workspace</td><td>Company-wide internal ops apps</td></tr>
               <tr><td>Signed-in people</td><td>Workspace members plus invited external guests or approved company email domains</td><td>Client portals, partner hubs (free consumer mail domains like gmail.com cannot be domain-whitelisted)</td></tr>
-              <tr><td>Anyone with the link</td><td>Anonymous visitors—no sign-in required</td><td>Public intake forms, catalogs, status pages</td></tr>
+              <tr><td>Anyone with the link</td><td>Anonymous visitors - no sign-in required</td><td>Public intake forms, catalogs, status pages</td></tr>
             </tbody>
           </table>
         </div>
@@ -201,14 +201,14 @@
         <p>Open <strong>App settings &rarr; Who can do what</strong> to give different teams different permissions inside the same app. Start from a built-in preset (<em>Viewer / Editor</em> or <em>Member / Manager</em>) and customize per Data type:</p>
         <ul>
           <li><strong>Actions:</strong> Toggle <strong>See</strong>, <strong>Add</strong>, <strong>Change</strong>, and <strong>Delete</strong>.</li>
-          <li><strong>Row filters:</strong> Restrict a role to specific rows—for example, <code>Owner is current user</code> so reps only see their own accounts while managers see all accounts.</li>
+          <li><strong>Row filters:</strong> Restrict a role to specific rows - for example, <code>Owner is current user</code> so reps only see their own accounts while managers see all accounts.</li>
           <li><strong>Field controls:</strong> Mark sensitive columns hidden or read-only for specific roles.</li>
         </ul>
         <p>Before publishing, use <strong>Preview as</strong> in the roles panel to view the app as any role or specific teammate. The server enforces the exact same narrowing during preview so you know for certain what they will see.</p>
 
         <h2>4. Single-record sharing and Request access</h2>
         <ul>
-          <li><strong>Share one record:</strong> Need a colleague to weigh in on one specific deal that their row filter normally hides? Share that single record from its peek panel or detail page with <em>view</em> or <em>edit</em> access—never delete, and off by default for restricted data types. See <a href="/docs/reference#single-record-grants">Single-record sharing</a>.</li>
+          <li><strong>Share one record:</strong> Need a colleague to weigh in on one specific deal that their row filter normally hides? Share that single record from its peek panel or detail page with <em>view</em> or <em>edit</em> access - never delete, and off by default for restricted data types. See <a href="/docs/reference#single-record-grants">Single-record sharing</a>.</li>
           <li><strong>Control who can invite:</strong> Choose whether app users can invite <em>teammates</em> (default), <em>teammates and guests</em>, or <em>nobody</em>.</li>
           <li><strong>Request access:</strong> If a signed-in teammate opens a link they do not have access to yet, they see a <strong>Request access</strong> button. Their request routes straight to you (via email and the notifications bell) so you can approve or decline in one click.</li>
         </ul>
@@ -294,7 +294,7 @@
   </div>
 </footer>
 <!-- /@partial:footer -->
-<script src="/js/site.js?v=8aa78e43" defer></script>
-<script src="/js/docs.js?v=e38304e5" defer></script>
+<script src="/js/site.js?v=bdb082ec" defer></script>
+<script src="/js/docs.js?v=5e60338d" defer></script>
 </body>
 </html>

@@ -22,16 +22,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <!-- /@partial:head-start -->
 <!-- @meta -->
-<title>03. Organizing Data, Formulas &amp; Rules — Sharable Guides</title>
+<title>03. Organizing Data, Formulas &amp; Rules - Sharable Guides</title>
 <link rel="canonical" href="https://sharable.work/docs/guides/data-and-rules"/>
 <meta name="description" content="Understand Tables vs. Data types, link records together, build Calculated fields without formula syntax, and add Checks before saving."/>
 <meta property="og:site_name" content="Sharable"/>
 <meta property="og:type" content="website"/>
 <meta property="og:url" content="https://sharable.work/docs/guides/data-and-rules"/>
-<meta property="og:title" content="03. Organizing Data, Formulas &amp; Rules — Sharable Guides"/>
+<meta property="og:title" content="03. Organizing Data, Formulas &amp; Rules - Sharable Guides"/>
 <meta property="og:description" content="Understand Tables vs. Data types, link records together, build Calculated fields without formula syntax, and add Checks before saving."/>
 <meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:title" content="03. Organizing Data, Formulas &amp; Rules — Sharable Guides"/>
+<meta name="twitter:title" content="03. Organizing Data, Formulas &amp; Rules - Sharable Guides"/>
 <meta name="twitter:description" content="Understand Tables vs. Data types, link records together, build Calculated fields without formula syntax, and add Checks before saving."/>
 <!-- /@meta -->
 <!-- @partial:head-common -->
@@ -41,9 +41,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="/css/site.css?v=07275298"/>
+<link rel="stylesheet" href="/css/site.css?v=526690d3"/>
 <!-- /@partial:head-common -->
-<link rel="stylesheet" href="/css/docs.css?v=647e1506"/>
+<link rel="stylesheet" href="/css/docs.css?v=0d2eebf4"/>
 </head>
 <body>
 <!-- @partial:header -->
@@ -153,7 +153,7 @@
           <span>Guide 03 of 09</span>
         </div>
         <h1>Organizing data, formulas &amp; rules</h1>
-        <p class="doc-lead">Understanding two simple concepts—Tables and Data types—unlocks the real power of Sharable&rsquo;s building blocks, keeping your records clean across every screen.</p>
+        <p class="doc-lead">Understanding two simple concepts - Tables and Data types - unlocks the real power of Sharable&rsquo;s building blocks, keeping your records clean across every screen.</p>
         <div class="doc-meta-strip">
           <span class="doc-pill"><strong>Time:</strong> ~6 min</span>
           <span class="doc-pill"><strong>Level:</strong> Core</span>
@@ -173,15 +173,15 @@
 
       <div class="guide-body">
         <h2>1. Tables vs. Data types</h2>
-        <p>A <strong>Table</strong> is where rows actually live (inside Sharable, synced from another system, or read live from Salesforce or Snowflake). A <strong>Data type</strong> is how an app sees and governs that table—which columns are visible, which checks run before saving, how each record&rsquo;s title reads, and what AI assistants are allowed to do with it.</p>
+        <p>A <strong>Table</strong> is where rows actually live (inside Sharable, synced from another system, or read live from Salesforce or Snowflake). A <strong>Data type</strong> is how an app sees and governs that table - which columns are visible, which checks run before saving, how each record&rsquo;s title reads, and what AI assistants are allowed to do with it.</p>
         <p>Why separate them? Because your Sales app and your Finance app can both work on the same <em>Accounts</em> table while showing different columns, applying different rules, and hiding fields that do not belong on the other team&rsquo;s screen. Even better: renaming a column updates formulas and rules automatically without migrating or losing stored values.</p>
 
         <h2>2. Choosing field types and linking tables</h2>
-        <p>Sharable gives you <a href="/docs/reference#field-types">18 typed field primitives</a>—including Short text, Long text, Formatted text, Email, Phone, Link, Number, Money, Percent, Date, Date and time, Time, Yes / no, Choice (with cascading options), Multiple choice, File attachments, JSON, and <strong>Link to another table</strong>.</p>
-        <p>To relate two tables—say, linking every <em>Deal</em> to a <em>Company</em>, or assigning every <em>Task</em> to a teammate—add a <strong>Link to another table</strong> field (or point it at workspace people). Sharable automatically renders searchable pickers on forms, clickable badges in tables, and reverse <strong>Related</strong> lists inside each record&rsquo;s detail view.</p>
+        <p>Sharable gives you <a href="/docs/reference#field-types">18 typed field primitives</a> - including Short text, Long text, Formatted text, Email, Phone, Link, Number, Money, Percent, Date, Date and time, Time, Yes / no, Choice (with cascading options), Multiple choice, File attachments, JSON, and <strong>Link to another table</strong>.</p>
+        <p>To relate two tables - say, linking every <em>Deal</em> to a <em>Company</em>, or assigning every <em>Task</em> to a teammate - add a <strong>Link to another table</strong> field (or point it at workspace people). Sharable automatically renders searchable pickers on forms, clickable badges in tables, and reverse <strong>Related</strong> lists inside each record&rsquo;s detail view.</p>
 
         <h2>3. Adding Calculated fields (no formula syntax required)</h2>
-        <p>Open <strong>App settings &rarr; Calculated fields</strong> (or ask the assistant) to add columns that compute themselves whenever a row changes—like <em>Net total</em> after discount, <em>Days until renewal</em>, or a <em>Priority tier</em> label. You have two effortless ways to build them:</p>
+        <p>Open <strong>App settings &rarr; Calculated fields</strong> (or ask the assistant) to add columns that compute themselves whenever a row changes - like <em>Net total</em> after discount, <em>Days until renewal</em>, or a <em>Priority tier</em> label. You have two effortless ways to build them:</p>
         <ul>
           <li><strong>Guided templates:</strong> Pick from <em>Add, subtract, multiply or divide</em>, <em>Days between two dates</em>, <em>A value that depends on conditions</em>, or <em>Combine text</em>.</li>
           <li><strong>Plain-English AI formula:</strong> Describe what you want (&ldquo;10% commission if the deal is over $25,000, otherwise 5%&rdquo;) and Sharable generates and checks the formula for you.</li>
@@ -199,7 +199,7 @@
           <li>&ldquo;End date cannot be earlier than start date.&rdquo;</li>
           <li>&ldquo;Discount cannot exceed 30% unless approved.&rdquo;</li>
         </ul>
-        <p>You can also show or require fields conditionally—for example, only showing the <em>Reason</em> field once <em>Status</em> changes to <em>Rejected</em>. And because checks live on the Data type, they are enforced everywhere: in the web app, in public forms, in the Data API, and when an AI assistant tries to save a record.</p>
+        <p>You can also show or require fields conditionally - for example, only showing the <em>Reason</em> field once <em>Status</em> changes to <em>Rejected</em>. And because checks live on the Data type, they are enforced everywhere: in the web app, in public forms, in the Data API, and when an AI assistant tries to save a record.</p>
       </div>
 
       <section class="guide-complete-card" id="guideCompleteCard"
@@ -282,7 +282,7 @@
   </div>
 </footer>
 <!-- /@partial:footer -->
-<script src="/js/site.js?v=8aa78e43" defer></script>
-<script src="/js/docs.js?v=e38304e5" defer></script>
+<script src="/js/site.js?v=bdb082ec" defer></script>
+<script src="/js/docs.js?v=5e60338d" defer></script>
 </body>
 </html>
