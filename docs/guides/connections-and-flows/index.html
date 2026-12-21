@@ -22,16 +22,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <!-- /@partial:head-start -->
 <!-- @meta -->
-<title>07. Connected Systems &amp; Data Flows — Sharable Guides</title>
+<title>07. Connected Systems &amp; Data Flows - Sharable Guides</title>
 <link rel="canonical" href="https://sharable.work/docs/guides/connections-and-flows"/>
 <meta name="description" content="Connect Salesforce, Google Sheets, Airtable, Snowflake, or REST APIs, test safely in a Sandbox, and automate Data flows."/>
 <meta property="og:site_name" content="Sharable"/>
 <meta property="og:type" content="website"/>
 <meta property="og:url" content="https://sharable.work/docs/guides/connections-and-flows"/>
-<meta property="og:title" content="07. Connected Systems &amp; Data Flows — Sharable Guides"/>
+<meta property="og:title" content="07. Connected Systems &amp; Data Flows - Sharable Guides"/>
 <meta property="og:description" content="Connect Salesforce, Google Sheets, Airtable, Snowflake, or REST APIs, test safely in a Sandbox, and automate Data flows."/>
 <meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:title" content="07. Connected Systems &amp; Data Flows — Sharable Guides"/>
+<meta name="twitter:title" content="07. Connected Systems &amp; Data Flows - Sharable Guides"/>
 <meta name="twitter:description" content="Connect Salesforce, Google Sheets, Airtable, Snowflake, or REST APIs, test safely in a Sandbox, and automate Data flows."/>
 <!-- /@meta -->
 <!-- @partial:head-common -->
@@ -41,9 +41,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="/css/site.css?v=07275298"/>
+<link rel="stylesheet" href="/css/site.css?v=34e08ebe"/>
 <!-- /@partial:head-common -->
-<link rel="stylesheet" href="/css/docs.css?v=647e1506"/>
+<link rel="stylesheet" href="/css/docs.css?v=0d2eebf4"/>
 </head>
 <body>
 <!-- @partial:header -->
@@ -175,7 +175,7 @@
         <h2>1. Connect your existing systems</h2>
         <p>Open <strong>Workspace &rarr; Connections</strong> to link Sharable&rsquo;s <a href="/docs/reference#connectors">built-in connectors</a>:</p>
         <ul>
-          <li><strong>Salesforce:</strong> Live or synced objects (supports My Domain and Salesforce sandboxes) with write-through—so edits in Sharable update Salesforce directly and surface Salesforce validation errors right on the field.</li>
+          <li><strong>Salesforce:</strong> Live or synced objects (supports My Domain and Salesforce sandboxes) with write-through - so edits in Sharable update Salesforce directly and surface Salesforce validation errors right on the field.</li>
           <li><strong>Google Sheets &amp; Airtable:</strong> Connect bases or sheets as live or synced tables via OAuth 2.0.</li>
           <li><strong>Snowflake:</strong> Connect with a programmatic access token for live read-only tables and views, with dashboard summaries pushed down to execute inside Snowflake.</li>
           <li><strong>Any HTTPS REST API:</strong> Need to connect Stripe, Shopify, HubSpot, or an internal tool? Describe it as a <a href="/docs/reference#custom-connectors">Custom REST connector</a> (or TypeScript code connector) and Sharable enforces the host allowlist and auth automatically.</li>
@@ -187,10 +187,10 @@
 
         <h2>2. Live tables vs. Synced tables</h2>
         <ul>
-          <li><strong>Live tables</strong> query the source system directly when someone opens a view—ideal for up-to-the-second data or Snowflake warehouses where data should stay put.</li>
+          <li><strong>Live tables</strong> query the source system directly when someone opens a view - ideal for up-to-the-second data or Snowflake warehouses where data should stay put.</li>
           <li><strong>Synced tables</strong> keep a fast, scheduled copy inside Sharable (with write-through on edits) so you can search, filter, and feed downstream Data flows effortlessly.</li>
         </ul>
-        <p>Sharable checks every active connection daily with read-only health probes (you can also click <strong>Check now</strong> anytime) and detects <strong>schema drift</strong> if an admin renames or removes a column in Salesforce—flagging the affected field gracefully instead of crashing your app. Already built an app on a native table? You can <a href="/docs/reference#rebind-data-type">rebind your Data type</a> onto a connected table without rebuilding your screens.</p>
+        <p>Sharable checks every active connection daily with read-only health probes (you can also click <strong>Check now</strong> anytime) and detects <strong>schema drift</strong> if an admin renames or removes a column in Salesforce - flagging the affected field gracefully instead of crashing your app. Already built an app on a native table? You can <a href="/docs/reference#rebind-data-type">rebind your Data type</a> onto a connected table without rebuilding your screens.</p>
 
         <h2>3. Test safely with a Sandbox</h2>
         <p>When working against an important connected system, create a <a href="/docs/reference#environments-sandboxes">Sandbox</a> environment. Your app definitions stay shared, while records and connections stay isolated. Use <strong>Fill sandbox</strong> to copy masked sample records from production into your sandbox so you can test new workflows without touching real customer data. Builder previews automatically use your sandbox when one exists.</p>
@@ -200,10 +200,10 @@
         <ul>
           <li><strong>Normalise:</strong> Trim whitespace, standardize casing, lowercase email domains, and format phone numbers.</li>
           <li><strong>Filter &amp; Dedupe:</strong> Keep only relevant rows and collapse duplicates (keeping the first, last, or most complete row).</li>
-          <li><strong>Combine:</strong> Join multiple tables by a match key—picking which source owns each column when two systems disagree.</li>
+          <li><strong>Combine:</strong> Join multiple tables by a match key - picking which source owns each column when two systems disagree.</li>
           <li><strong>Aggregate &amp; Mask:</strong> Roll up summaries or mask sensitive columns (full, partial, or hashed) before sharing with wider teams.</li>
         </ul>
-        <p>Every output column automatically tracks its <strong>lineage</strong> back to the source tables and inherits the highest sensitivity classification—so governance follows your data automatically.</p>
+        <p>Every output column automatically tracks its <strong>lineage</strong> back to the source tables and inherits the highest sensitivity classification - so governance follows your data automatically.</p>
       </div>
 
       <section class="guide-complete-card" id="guideCompleteCard"
@@ -287,6 +287,6 @@
 </footer>
 <!-- /@partial:footer -->
 <script src="/js/site.js?v=8aa78e43" defer></script>
-<script src="/js/docs.js?v=e38304e5" defer></script>
+<script src="/js/docs.js?v=5e60338d" defer></script>
 </body>
 </html>

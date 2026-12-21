@@ -303,7 +303,7 @@
         } else if (done === total) {
           hubSub.textContent = 'You have finished the full Sharable learning path. Your workspace is ready for Monday morning.';
         } else {
-          hubSub.textContent = 'Up next: Guide ' + nextGuide.num + ' — ' + nextGuide.title + '.';
+          hubSub.textContent = 'Up next: Guide ' + nextGuide.num + ' - ' + nextGuide.title + '.';
         }
       }
       if (hubCta) {
@@ -328,7 +328,7 @@
         var numEl = card.querySelector('.cc-num');
         var stateEl = card.querySelector('.cc-state');
         if (numEl) numEl.textContent = isDone ? '✓' : num;
-        if (stateEl) stateEl.textContent = isDone ? 'Completed — review guide' : 'Start guide';
+        if (stateEl) stateEl.textContent = isDone ? 'Completed - review guide' : 'Start guide';
       });
     }
 
@@ -367,7 +367,7 @@
       }
       if (bodyEl) {
         if (done === total && isDone) {
-          bodyEl.textContent = 'You now have the full playbook—from first prompt to enterprise governance. Keep the Feature Reference handy whenever you need a quick lookup.';
+          bodyEl.textContent = 'You now have the full playbook - from first prompt to enterprise governance. Keep the Feature Reference handy whenever you need a quick lookup.';
         } else if (isDone) {
           bodyEl.textContent = nextLabel
             ? 'Nice work. Continue to ' + nextLabel + ' whenever you are ready.'

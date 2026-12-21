@@ -8,13 +8,15 @@
 
 ## Brand & visuals
 
-- **Palette ("Golden Hour" modern-70s gradient system — full spec in `BRAND-PALETTE.md`):** warm paper `#fffbf8` (light) / `#160c1a` (dark), ink `#280f32`, berry action `#a8329b` (`#b844ab` dark), bright 5-petal accents (`#ff5c8a`, `#ffc45e`, `#2ccdf5`, `#22d98a`, `#5d2182`), animated 70s sunset hero, and luminous pastel-to-pastel gradient stages (75% airy light stages + 25% glowing magenta-sunset anchors on Slack & Closing CTA) with soft plum-tinted shadows rather than heavy black borders. Prefer subtle gradients over flat solid blocks.
+- **Palette ("Golden Hour" modern-70s gradient system - full spec in `BRAND-PALETTE.md`):** warm paper `#fffbf8` (light) / `#160c1a` (dark), ink `#280f32`, berry action `#a8329b` (`#b844ab` dark), bright 5-petal accents (`#ff5c8a`, `#ffc45e`, `#2ccdf5`, `#22d98a`, `#5d2182`), animated 70s sunset hero, and luminous pastel-to-pastel gradient stages (75% airy light stages + 25% glowing magenta-sunset anchors on Slack & Closing CTA) with soft plum-tinted shadows rather than heavy black borders. Prefer subtle gradients over flat solid blocks.
 - **Typography:** `Plus Jakarta Sans` (700/800) for display headings (`h1, h2, h3`), `Inter` for body copy, `JetBrains Mono` for URLs and code.
-- **Visuals are pure HTML/CSS/SVG—no PNG screenshots.** Every animated visual must make one clear point, stay flat and crisp, and respect `@media (prefers-reduced-motion: reduce)` with a clear static frame.
+- **Visuals are pure HTML/CSS/SVG - no PNG screenshots.** Every animated visual must make one clear point, stay flat and crisp, and respect `@media (prefers-reduced-motion: reduce)` with a clear static frame.
 - Use `sharable-marketing-brief.md` as the source of truth for positioning, voice, and page-by-persona guardrails:
   - **One primary persona per page:** Homepage (`/`) speaks to first-time business users with upside-first value (example apps, automatic polish, expanded sharability); `/product` explains *how* Sharable makes those claims positively; `/platform` speaks to developers/architects; `/security` speaks to IT leaders; `/integrations` lists connected tools; `/compare/*` houses competitive framing (Lovable, Base44, v0).
   - Say **reusable building blocks** and **self-documenting apps** (avoid "no-code magic" or "AI writes all your code").
   - Say **agent-aware** and **MCP-ready** (avoid "autonomous AI employees").
   - Say **guardrails without bottlenecks** / **policy-based sharing**.
   - Say **transparent, fixed service pricing** with **zero token math**.
-  - Keep sections uncluttered: no small eyebrow headers above headings, one job per section, short sentences that help the reader decide.
+  - **Brand mark:** **4B Outward Share Petals** (`images/sharable-icon.svg`, `favicon.svg`, `images/sharable-lockup-light.svg`, `images/sharable-lockup-dark.svg`) - four pure-vector teardrop petals with a transparent negative-space center spark.
+- **No em dashes:** Never use long em dashes (`—` or `&mdash;`) anywhere on pages, metadata, or copy - use a normal dash (` - `) instead. Enforced automatically by `npm run check`.
+- Keep sections uncluttered: no small eyebrow headers above headings, one job per section, short sentences that help the reader decide.

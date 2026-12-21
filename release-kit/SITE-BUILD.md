@@ -1,6 +1,6 @@
 # Sharable Website Build System
 
-Plain static HTML hosted on **AWS Amplify**—no framework, no dev server, and every page opens directly from disk. Shared chrome, mobile navigation, and SEO meta live in `partials/` and are stamped idempotently into every page by `release-kit/build.py`.
+Plain static HTML hosted on **AWS Amplify** - no framework, no dev server, and every page opens directly from disk. Shared chrome, mobile navigation, and SEO meta live in `partials/` and are stamped idempotently into every page by `release-kit/build.py`.
 
 ## Files
 

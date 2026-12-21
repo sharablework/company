@@ -22,16 +22,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <!-- /@partial:head-start -->
 <!-- @meta -->
-<title>API &amp; Developer Reference — Sharable Documentation</title>
+<title>API &amp; Developer Reference - Sharable Documentation</title>
 <link rel="canonical" href="https://sharable.work/docs/api"/>
 <meta name="description" content="Developer reference for Sharable&#x27;s per-app REST Data API, Admin API, Builder and App MCP servers, Standard Webhooks, SCIM 2.0, YAML package spec, CLI, and TypeScript SDKs."/>
 <meta property="og:site_name" content="Sharable"/>
 <meta property="og:type" content="website"/>
 <meta property="og:url" content="https://sharable.work/docs/api"/>
-<meta property="og:title" content="API &amp; Developer Reference — Sharable Documentation"/>
+<meta property="og:title" content="API &amp; Developer Reference - Sharable Documentation"/>
 <meta property="og:description" content="Developer reference for Sharable&#x27;s per-app REST Data API, Admin API, Builder and App MCP servers, Standard Webhooks, SCIM 2.0, YAML package spec, CLI, and TypeScript SDKs."/>
 <meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:title" content="API &amp; Developer Reference — Sharable Documentation"/>
+<meta name="twitter:title" content="API &amp; Developer Reference - Sharable Documentation"/>
 <meta name="twitter:description" content="Developer reference for Sharable&#x27;s per-app REST Data API, Admin API, Builder and App MCP servers, Standard Webhooks, SCIM 2.0, YAML package spec, CLI, and TypeScript SDKs."/>
 <!-- /@meta -->
 <!-- @partial:head-common -->
@@ -41,9 +41,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="/css/site.css?v=07275298"/>
+<link rel="stylesheet" href="/css/site.css?v=34e08ebe"/>
 <!-- /@partial:head-common -->
-<link rel="stylesheet" href="/css/docs.css?v=647e1506"/>
+<link rel="stylesheet" href="/css/docs.css?v=0d2eebf4"/>
 </head>
 <body>
 <!-- @partial:header -->
@@ -381,8 +381,8 @@ sharable-trail: trl_01jf8x3k9m2p7q4r</code></pre>
           <p class="sect-intro">Every published app with <code>api.enabled: true</code> exposes a REST API under <code>/api/w/:ws/apps/:app/v1</code>. Field names use authored <code>lower_snake_case</code> API names, and responses respect caller roles, row filters, and Data rules.</p>
           <p>Bootstrap any client dynamically using two metadata endpoints:</p>
           <ul>
-            <li><code>GET /api/w/:ws/apps/:app/v1/_runtime</code> — Full resolved runtime model (record types, fields, views, pages, actions, theme).</li>
-            <li><code>GET /api/w/:ws/apps/:app/v1/openapi.json</code> — Dynamically generated <strong>OpenAPI 3.1.0</strong> schema for this app and caller.</li>
+            <li><code>GET /api/w/:ws/apps/:app/v1/_runtime</code> - Full resolved runtime model (record types, fields, views, pages, actions, theme).</li>
+            <li><code>GET /api/w/:ws/apps/:app/v1/openapi.json</code> - Dynamically generated <strong>OpenAPI 3.1.0</strong> schema for this app and caller.</li>
           </ul>
         </div>
         <div class="op-code">
@@ -453,7 +453,7 @@ sharable-trail: trl_01jf8x3k9m2p7q4r</code></pre>
             </div>
             <div class="returns">
               <p class="params-title">Returns</p>
-              <p><code>200 OK</code> — <code>{ items, nextCursor, total?, totals? }</code>.</p>
+              <p><code>200 OK</code> - <code>{ items, nextCursor, total?, totals? }</code>.</p>
             </div>
           </div>
           <div class="op-code">
@@ -664,7 +664,7 @@ curl -X POST "https://app.sharable.work/api/w/acme/apps/crm/v1/deal/rec_01jf9a2b
             </div>
             <div class="returns">
               <p class="params-title">Returns</p>
-              <p><code>200 OK</code> — <code>{ recordType, columns, rows, labels }</code>.</p>
+              <p><code>200 OK</code> - <code>{ recordType, columns, rows, labels }</code>.</p>
             </div>
           </div>
           <div class="op-code">
@@ -837,8 +837,8 @@ curl -o deals.parquet \
             <p>App builders can exercise unpublished drafts at <code>/api/w/:ws/apps/:app/preview/v1/*</code> (exposes <code>_runtime</code>, <code>_actions</code>, <code>fn</code>, <code>_exports</code>, <code>_queries</code>, and full <code>/:recordType</code> CRUD). Preview routes automatically target the workspace&rsquo;s <code>sandbox</code> environment when one exists and support <code>sharable-preview-as: &lt;role-or-member&gt;</code>.</p>
             <p>Live human-session endpoints on <code>/v1</code> also include:</p>
             <ul>
-              <li><code>GET / POST …/v1/_share</code> — Inspect share policy or invite named emails / grant single-record access.</li>
-              <li><code>GET …/v1/_proposals/:id</code> and <code>POST …/v1/_proposals/:id/{confirm,dismiss}</code> — Human-only confirmation of MCP write proposals (API keys rejected).</li>
+              <li><code>GET / POST …/v1/_share</code> - Inspect share policy or invite named emails / grant single-record access.</li>
+              <li><code>GET …/v1/_proposals/:id</code> and <code>POST …/v1/_proposals/:id/{confirm,dismiss}</code> - Human-only confirmation of MCP write proposals (API keys rejected).</li>
             </ul>
           </div>
           <div class="op-code">
@@ -1138,19 +1138,19 @@ ui://sharable/component-&lt;name&gt;.&lt;hash&gt;.html</code></pre>
             <table class="api-tbl">
               <thead><tr><th>Tool</th><th>Mode</th><th>Parameters &amp; Behavior</th></tr></thead>
               <tbody>
-                <tr><td>describe_app</td><td>Read-only</td><td><code>{}</code> — Returns app metadata, exposed Data types (fields, options, JSON Schema, <code>confirmWrites</code>), views, pages, and summaries.</td></tr>
-                <tr><td>list_records</td><td>Read-only</td><td><code>{ recordType, filter?, sort?, limit?: 1..100, cursor? }</code> — Lists records with <code>count: true</code>. Arms untrusted guard if untrusted fields returned.</td></tr>
-                <tr><td>search_records</td><td>Read-only</td><td><code>{ recordType, query, limit?: 1..50 }</code> — Full-text search across a Data type.</td></tr>
-                <tr><td>get_record</td><td>Widget</td><td><code>{ recordType, id }</code> — Returns one record and renders the <code>record-detail</code> widget.</td></tr>
-                <tr><td>show_view</td><td>Widget</td><td><code>{ view?, recordType?, filter?, sort?, limit?: 1..50 }</code> — Displays an interactive <code>record-list</code> table widget.</td></tr>
-                <tr><td>run_query</td><td>Read-only</td><td><code>{ query, params? }</code> — Runs a published Summary query.</td></tr>
-                <tr><td>show_page</td><td>Widget</td><td><code>{ page }</code> — Computes and renders a full dashboard page widget.</td></tr>
-                <tr><td>explain_app</td><td>Read-only</td><td><code>{}</code> — Returns the app&rsquo;s markdown transparency report.</td></tr>
-                <tr><td>create_record</td><td>Write / Proposal</td><td><code>{ recordType, values }</code> — Creates record, or dry-runs and returns a <code>proposal-review</code> widget if <code>confirmWrites.create</code> or conversation is tainted.</td></tr>
-                <tr><td>update_record</td><td>Write / Proposal</td><td><code>{ recordType, id, values }</code> — Updates record or returns a Proposal.</td></tr>
-                <tr><td>delete_record</td><td>Destructive</td><td><code>{ recordType, id }</code> — Soft-deletes record or returns a Proposal.</td></tr>
-                <tr><td>share</td><td>Write</td><td><code>{ people: string[], recordType?, id?, view?, note?, canChange? }</code> — Shares app, view, or single record (blocked when tainted).</td></tr>
-                <tr><td>confirm_proposal / dismiss_proposal</td><td>Widget-only</td><td><code>{ proposal, token }</code> — Hidden from the LLM (<code>ui.visibility: ['app']</code>); called only by the widget UI using a one-time <code>_meta['sharable/confirmToken']</code>.</td></tr>
+                <tr><td>describe_app</td><td>Read-only</td><td><code>{}</code> - Returns app metadata, exposed Data types (fields, options, JSON Schema, <code>confirmWrites</code>), views, pages, and summaries.</td></tr>
+                <tr><td>list_records</td><td>Read-only</td><td><code>{ recordType, filter?, sort?, limit?: 1..100, cursor? }</code> - Lists records with <code>count: true</code>. Arms untrusted guard if untrusted fields returned.</td></tr>
+                <tr><td>search_records</td><td>Read-only</td><td><code>{ recordType, query, limit?: 1..50 }</code> - Full-text search across a Data type.</td></tr>
+                <tr><td>get_record</td><td>Widget</td><td><code>{ recordType, id }</code> - Returns one record and renders the <code>record-detail</code> widget.</td></tr>
+                <tr><td>show_view</td><td>Widget</td><td><code>{ view?, recordType?, filter?, sort?, limit?: 1..50 }</code> - Displays an interactive <code>record-list</code> table widget.</td></tr>
+                <tr><td>run_query</td><td>Read-only</td><td><code>{ query, params? }</code> - Runs a published Summary query.</td></tr>
+                <tr><td>show_page</td><td>Widget</td><td><code>{ page }</code> - Computes and renders a full dashboard page widget.</td></tr>
+                <tr><td>explain_app</td><td>Read-only</td><td><code>{}</code> - Returns the app&rsquo;s markdown transparency report.</td></tr>
+                <tr><td>create_record</td><td>Write / Proposal</td><td><code>{ recordType, values }</code> - Creates record, or dry-runs and returns a <code>proposal-review</code> widget if <code>confirmWrites.create</code> or conversation is tainted.</td></tr>
+                <tr><td>update_record</td><td>Write / Proposal</td><td><code>{ recordType, id, values }</code> - Updates record or returns a Proposal.</td></tr>
+                <tr><td>delete_record</td><td>Destructive</td><td><code>{ recordType, id }</code> - Soft-deletes record or returns a Proposal.</td></tr>
+                <tr><td>share</td><td>Write</td><td><code>{ people: string[], recordType?, id?, view?, note?, canChange? }</code> - Shares app, view, or single record (blocked when tainted).</td></tr>
+                <tr><td>confirm_proposal / dismiss_proposal</td><td>Widget-only</td><td><code>{ proposal, token }</code> - Hidden from the LLM (<code>ui.visibility: ['app']</code>); called only by the widget UI using a one-time <code>_meta['sharable/confirmToken']</code>.</td></tr>
               </tbody>
             </table>
           </div>
@@ -1283,12 +1283,12 @@ export function verifyWebhook(rawBody: string, headers: Headers, secret: string)
       <div class="duo">
         <div class="prose">
           <h2>YAML package format &amp; Filter AST</h2>
-          <p class="sect-intro">Every Sharable app exports as a canonical, open-standard YAML package—clean enough for GitHub pull requests, CI checks, and Dev/IT handoff. Every YAML file carries <code>$schema: https://schemas.sharable.work/v1/&lt;kind&gt;.json</code>.</p>
+          <p class="sect-intro">Every Sharable app exports as a canonical, open-standard YAML package - clean enough for GitHub pull requests, CI checks, and Dev/IT handoff. Every YAML file carries <code>$schema: https://schemas.sharable.work/v1/&lt;kind&gt;.json</code>.</p>
 
           <h3>Directory structure</h3>
           <ul>
-            <li><code>sharable.yaml</code> — <code>AppDef</code> (theme, navigation, roles, audience, MCP/API config, <code>uses</code>, <code>updates</code>).</li>
-            <li><code>sharable.lock.yaml</code> — Pinned versions &amp; content hashes of shared Library assets.</li>
+            <li><code>sharable.yaml</code> - <code>AppDef</code> (theme, navigation, roles, audience, MCP/API config, <code>uses</code>, <code>updates</code>).</li>
+            <li><code>sharable.lock.yaml</code> - Pinned versions &amp; content hashes of shared Library assets.</li>
             <li><code>tables/*.yaml</code>, <code>record-types/*.yaml</code>, <code>views/*.{list,detail,form}.yaml</code>, <code>queries/*.yaml</code>, <code>pages/*.{app,dashboard,site}.yaml</code>, <code>pipelines/*.yaml</code>, <code>connectors/*.yaml</code>.</li>
             <li><code>functions/*.{yaml,ts,test.ts}</code> &amp; <code>components/*.{yaml,ts,tsx,test.ts}</code>.</li>
             <li><code>shared/&lt;kind&gt;/&lt;name&gt;@&lt;semver&gt;.yaml</code>, <code>README.md</code>, and <code>TRANSPARENCY.md</code> (generated, read-only).</li>
@@ -1373,11 +1373,11 @@ sharable publish crm --note "Tighten discount validation"</code></pre>
           <h2>Extension SDK &amp; Connector SDK</h2>
           <p class="sect-intro">Write typed, capability-sandboxed automations, renderers, UI components, and connectors in TypeScript using <code>@sharable/extension-sdk</code> and <code>@sharable/connector-sdk</code>.</p>
           <ul>
-            <li><code>@sharable/extension-sdk</code> — <code>defineFunction</code>, <code>respond</code>, <code>ValidationError</code>, and Zod (<code>z</code>). Sandboxed code has zero host <code>process.env</code>; <code>ctx.fetch</code> only allows declared HTTPS hosts, <code>ctx.data</code> uses generated <code>@generated/app</code> types, <code>ctx.secrets</code> reads declared secrets, and <code>ctx.ai.generate()</code> runs governed model calls.</li>
-            <li><code>@sharable/extension-sdk/ui</code> — <code>defineRenderer</code> (Web Worker field formatters returning <code>DisplaySegment[]</code>) and <code>defineComponent</code> (sandboxed TSX React blocks receiving a capability-scoped <code>Bridge</code>).</li>
-            <li><code>@sharable/extension-sdk/connector</code> — <code>defineConnector</code> and <code>ConnectorError</code> for custom code connectors.</li>
-            <li><code>@sharable/extension-sdk/testing</code> — <code>createTestHost</code> for fast unit tests in Vitest (run automatically on save &amp; publish via <code>run_checks</code>).</li>
-            <li><code>@sharable/connector-sdk</code> — Build out-of-process stateless HTTP connectors using <code>connectorRoutes(connector, { authorize })</code> serving <code>GET /v1/hello</code>, <code>POST /v1/catalog</code>, <code>POST /v1/records/{query,aggregate,changes,get,create,update,delete}</code>, and <code>POST /v1/auth/{check,refresh}</code>.</li>
+            <li><code>@sharable/extension-sdk</code> - <code>defineFunction</code>, <code>respond</code>, <code>ValidationError</code>, and Zod (<code>z</code>). Sandboxed code has zero host <code>process.env</code>; <code>ctx.fetch</code> only allows declared HTTPS hosts, <code>ctx.data</code> uses generated <code>@generated/app</code> types, <code>ctx.secrets</code> reads declared secrets, and <code>ctx.ai.generate()</code> runs governed model calls.</li>
+            <li><code>@sharable/extension-sdk/ui</code> - <code>defineRenderer</code> (Web Worker field formatters returning <code>DisplaySegment[]</code>) and <code>defineComponent</code> (sandboxed TSX React blocks receiving a capability-scoped <code>Bridge</code>).</li>
+            <li><code>@sharable/extension-sdk/connector</code> - <code>defineConnector</code> and <code>ConnectorError</code> for custom code connectors.</li>
+            <li><code>@sharable/extension-sdk/testing</code> - <code>createTestHost</code> for fast unit tests in Vitest (run automatically on save &amp; publish via <code>run_checks</code>).</li>
+            <li><code>@sharable/connector-sdk</code> - Build out-of-process stateless HTTP connectors using <code>connectorRoutes(connector, { authorize })</code> serving <code>GET /v1/hello</code>, <code>POST /v1/catalog</code>, <code>POST /v1/records/{query,aggregate,changes,get,create,update,delete}</code>, and <code>POST /v1/auth/{check,refresh}</code>.</li>
           </ul>
         </div>
         <div class="op-code">
@@ -1466,6 +1466,6 @@ export default defineFunction({
 </footer>
 <!-- /@partial:footer -->
 <script src="/js/site.js?v=8aa78e43" defer></script>
-<script src="/js/docs.js?v=e38304e5" defer></script>
+<script src="/js/docs.js?v=5e60338d" defer></script>
 </body>
 </html>

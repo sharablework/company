@@ -225,6 +225,19 @@ function validate(pages, files) {
       }
     }
   }
+  const emDashRe = /—|&mdash;|&#8212;|&#x2014;/;
+  const dashTargets = [
+    ...files,
+    PAGES_JSON,
+    ...fs.readdirSync(PARTIALS).filter((f) => f.endsWith('.html')).map((f) => path.join(PARTIALS, f)),
+  ];
+  if (fs.existsSync(llmsFile)) dashTargets.push(llmsFile);
+  for (const f of dashTargets) {
+    const content = fs.readFileSync(f, 'utf8');
+    if (emDashRe.test(content)) {
+      problems.push(`${path.relative(ROOT, f)}: contains an em dash (use a normal dash " - " instead)`);
+    }
+  }
   return problems;
 }
 

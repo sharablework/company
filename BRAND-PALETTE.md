@@ -1,6 +1,6 @@
-# Sharable Brand Palette — "Golden Hour" (Modern-70s Gradient System)
+# Sharable Brand Palette - "Golden Hour" (Modern-70s Gradient System)
 
-**Design goal:** Bring 1970s sunset warmth into a bright, airy, joyful 2026 consumer-app aesthetic. Every surface favors **subtle, sunlit gradients** over flat solid fills, paired with crisp floating UI cards and soft plum-tinted elevation—never heavy black borders or murky tones.
+**Design goal:** Bring 1970s sunset warmth into a bright, airy, joyful 2026 consumer-app aesthetic. Every surface favors **subtle, sunlit gradients** over flat solid fills, paired with crisp floating UI cards and soft plum-tinted elevation - never heavy black borders or murky tones.
 
 ---
 
@@ -76,11 +76,11 @@ Follow a **light-first rhythm**: roughly three-quarters of a page uses airy, pas
 
 ---
 
-## 4. Brand Mark — "Outward Share Petals" (4B)
+## 4. Brand Mark - "Outward Share Petals" (4B)
 
 Files: `images/sharable-icon.svg`, `favicon.svg`, `images/sharable-lockup-light.svg`, `images/sharable-lockup-dark.svg`.
 
-- **Geometry:** Four symmetric teardrop petals (`viewBox="0 0 64 64"`, outer arc radius `12.35`, inner corner radius `2.8`, center gap `3.6`) built from four pure SVG `<path>` elements with no `<mask>`—leaving a genuinely transparent negative-space spark at `(32, 32)` on any light or dark surface.
+- **Geometry:** Four symmetric teardrop petals (`viewBox="0 0 64 64"`, outer arc radius `12.35`, inner corner radius `2.8`, center gap `3.6`) built from four pure SVG `<path>` elements with no `<mask>` - leaving a genuinely transparent negative-space spark at `(32, 32)` on any light or dark surface.
 - **Petal Gradients:**
   - Top-left (Coral → Berry): `#FF5C8A` → `#A8329B`
   - Top-right (Marigold → Coral): `#FFC85E` → `#FF6E7A`

@@ -22,16 +22,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <!-- /@partial:head-start -->
 <!-- @meta -->
-<title>09. Governance, 3D Inspect &amp; Enterprise Setup — Sharable Guides</title>
+<title>09. Governance, 3D Inspect &amp; Enterprise Setup - Sharable Guides</title>
 <link rel="canonical" href="https://sharable.work/docs/guides/governance-and-inspect"/>
 <meta name="description" content="Set plain-English Data rules and audience caps, trace saves in 3D Inspect, handle Privacy requests, and configure SSO, SCIM, and GitHub sync."/>
 <meta property="og:site_name" content="Sharable"/>
 <meta property="og:type" content="website"/>
 <meta property="og:url" content="https://sharable.work/docs/guides/governance-and-inspect"/>
-<meta property="og:title" content="09. Governance, 3D Inspect &amp; Enterprise Setup — Sharable Guides"/>
+<meta property="og:title" content="09. Governance, 3D Inspect &amp; Enterprise Setup - Sharable Guides"/>
 <meta property="og:description" content="Set plain-English Data rules and audience caps, trace saves in 3D Inspect, handle Privacy requests, and configure SSO, SCIM, and GitHub sync."/>
 <meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:title" content="09. Governance, 3D Inspect &amp; Enterprise Setup — Sharable Guides"/>
+<meta name="twitter:title" content="09. Governance, 3D Inspect &amp; Enterprise Setup - Sharable Guides"/>
 <meta name="twitter:description" content="Set plain-English Data rules and audience caps, trace saves in 3D Inspect, handle Privacy requests, and configure SSO, SCIM, and GitHub sync."/>
 <!-- /@meta -->
 <!-- @partial:head-common -->
@@ -41,9 +41,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="/css/site.css?v=07275298"/>
+<link rel="stylesheet" href="/css/site.css?v=34e08ebe"/>
 <!-- /@partial:head-common -->
-<link rel="stylesheet" href="/css/docs.css?v=647e1506"/>
+<link rel="stylesheet" href="/css/docs.css?v=0d2eebf4"/>
 </head>
 <body>
 <!-- @partial:header -->
@@ -153,7 +153,7 @@
           <span>Guide 09 of 09</span>
         </div>
         <h1>Governance, 3D Inspect &amp; enterprise setup</h1>
-        <p class="doc-lead">Most AI app builders turn into shadow IT the moment a company grows. Sharable gives IT clear guardrails and complete visibility—without slowing down the people doing the work.</p>
+        <p class="doc-lead">Most AI app builders turn into shadow IT the moment a company grows. Sharable gives IT clear guardrails and complete visibility - without slowing down the people doing the work.</p>
         <div class="doc-meta-strip">
           <span class="doc-pill"><strong>Time:</strong> ~7 min</span>
           <span class="doc-pill"><strong>Level:</strong> Enterprise</span>
@@ -177,15 +177,15 @@
         <p>Under <strong>Workspace &rarr; Data rules</strong>, admins write rules as plain-English sentences that decide what happens to sensitive data across apps, AI assistants, exports, APIs, and code with network access:</p>
         <ul>
           <li><strong>Shaping rules:</strong> Leave a field out, partly hide it (mask), fully hide it, replace it with a hash code, or record every read in the audit log.</li>
-          <li><strong>Audience caps:</strong> Automatically cap how wide an app can be shared based on the fields it exposes (including fields used inside calculated formulas). Sharable <strong>never blocks publishing</strong>—instead, it narrows the effective audience to the safe ceiling and tells the builder why, along with one-line fixes (like hiding that one sensitive column from a public page). See <a href="/docs/reference#data-rules">Data rules &amp; audience caps</a>.</li>
+          <li><strong>Audience caps:</strong> Automatically cap how wide an app can be shared based on the fields it exposes (including fields used inside calculated formulas). Sharable <strong>never blocks publishing</strong> - instead, it narrows the effective audience to the safe ceiling and tells the builder why, along with one-line fixes (like hiding that one sensitive column from a public page). See <a href="/docs/reference#data-rules">Data rules &amp; audience caps</a>.</li>
         </ul>
 
         <h2>2. Inspecting your app in 3D and tracing Record trails</h2>
         <p>Ever wondered <em>why</em> a rule blocked a save, or where a number on a dashboard comes from? Toggle <strong>Inspect</strong> in the Builder bar to open Sharable&rsquo;s <a href="/docs/reference#inspect-machine">3D architectural view</a> of your app across three floors:</p>
         <ul>
-          <li><strong>Floor 1 — Screens &amp; Summaries:</strong> What people see (pages, views, charts, API and MCP surfaces).</li>
-          <li><strong>Floor 2 — Engine Room:</strong> Rules, calculated fields, automations, webhooks, and workspace privacy shields.</li>
-          <li><strong>Floor 3 — Data Vaults &amp; Docks:</strong> Native tables, synced/live tables, and external connection docks.</li>
+          <li><strong>Floor 1 - Screens &amp; Summaries:</strong> What people see (pages, views, charts, API and MCP surfaces).</li>
+          <li><strong>Floor 2 - Engine Room:</strong> Rules, calculated fields, automations, webhooks, and workspace privacy shields.</li>
+          <li><strong>Floor 3 - Data Vaults &amp; Docks:</strong> Native tables, synced/live tables, and external connection docks.</li>
         </ul>
         <p>Turn on <strong>Live</strong> replay to watch records travel through your app step by step, filter by <strong>Stopped only</strong> or <strong>From AI assistants</strong>, search by record title, click <strong>See why</strong> on any refused save in preview, or click <strong>See how this was saved</strong> inside any record&rsquo;s history tab.</p>
 
@@ -201,7 +201,7 @@
         <h2>5. Enterprise SSO, SCIM &amp; Two-way GitHub sync</h2>
         <ul>
           <li><strong>SSO &amp; SCIM (<code>Workspace &rarr; Sign-in</code>):</strong> Configure your company&rsquo;s OIDC or SAML identity provider after verifying your domain via a DNS TXT record (<code>_sharable-verify</code>), and generate a SCIM 2.0 bearer token for Okta or Entra ID to add, rename, and deactivate workspace members automatically.</li>
-          <li><strong>Two-way GitHub sync (<code>App options &rarr; Files &amp; GitHub</code>):</strong> Link any app to a GitHub repository in commit mode or pull-request-per-publish mode. Every app exports as clean, open-standard YAML (<code>sharable.yaml</code>, <code>tables/</code>, <code>views/</code>, <code>functions/</code>)—and in commit mode, edits made in GitHub sync back into your draft within two minutes with side-by-side conflict resolution.</li>
+          <li><strong>Two-way GitHub sync (<code>App options &rarr; Files &amp; GitHub</code>):</strong> Link any app to a GitHub repository in commit mode or pull-request-per-publish mode. Every app exports as clean, open-standard YAML (<code>sharable.yaml</code>, <code>tables/</code>, <code>views/</code>, <code>functions/</code>) - and in commit mode, edits made in GitHub sync back into your draft within two minutes with side-by-side conflict resolution.</li>
         </ul>
       </div>
 
@@ -286,6 +286,6 @@
 </footer>
 <!-- /@partial:footer -->
 <script src="/js/site.js?v=8aa78e43" defer></script>
-<script src="/js/docs.js?v=e38304e5" defer></script>
+<script src="/js/docs.js?v=5e60338d" defer></script>
 </body>
 </html>
