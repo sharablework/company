@@ -73,3 +73,17 @@ Follow a **light-first rhythm**: roughly three-quarters of a page uses airy, pas
   - Window titlebars (`.movie-bar`): `linear-gradient(90deg, #4a1a69 0%, #7d2994 100%)` instead of flat near-black.
 - **Typography:** `Plus Jakarta Sans` (700/800) for display headings (`h1, h2, h3`), `Inter` for body UI, `JetBrains Mono` for URLs/code. Optional tilted gradient highlight pills (`.hl-pill`) for single-word editorial punch.
 - **Animations & accessibility:** Pure HTML/CSS/SVG mini-movies with springy easing (`cubic-bezier(0.34, 1.56, 0.64, 1)`), triggered on scroll via `IntersectionObserver`, clickable for delight, and defaulting to a clear static payoff frame under `@media (prefers-reduced-motion: reduce)`.
+
+---
+
+## 4. Brand Mark — "Outward Share Petals" (4B)
+
+Files: `images/sharable-icon.svg`, `favicon.svg`, `images/sharable-lockup-light.svg`, `images/sharable-lockup-dark.svg`.
+
+- **Geometry:** Four symmetric teardrop petals (`viewBox="0 0 64 64"`, outer arc radius `12.35`, inner corner radius `2.8`, center gap `3.6`) built from four pure SVG `<path>` elements with no `<mask>`—leaving a genuinely transparent negative-space spark at `(32, 32)` on any light or dark surface.
+- **Petal Gradients:**
+  - Top-left (Coral → Berry): `#FF5C8A` → `#A8329B`
+  - Top-right (Marigold → Coral): `#FFC85E` → `#FF6E7A`
+  - Bottom-left (Sky → Violet): `#2CCDF5` → `#7B4FE8`
+  - Bottom-right (Mint → Sky): `#22D98A` → `#2CCDF5`
+- **Wordmark fill:** `#280F32` on light surfaces (`sharable-lockup-light.svg`), `#F8F4FA` on dark surfaces (`sharable-lockup-dark.svg`).
