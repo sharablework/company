@@ -34,7 +34,7 @@
       meta.name = 'theme-color';
       document.head.appendChild(meta);
     }
-    meta.content = theme === 'dark' ? '#160c1a' : '#faf7f5';
+    meta.content = theme === 'dark' ? '#160c1a' : '#fffbf8';
   }
 
   var themeBtn = document.getElementById('themeToggle');
@@ -202,15 +202,43 @@
     location.assign(target);
   }
 
+  var typingPulseTimer = null;
+  function pulsePetals() {
+    form.classList.add('is-typing');
+    if (typingPulseTimer) clearTimeout(typingPulseTimer);
+    typingPulseTimer = setTimeout(function () {
+      form.classList.remove('is-typing');
+    }, 340);
+  }
+
   input.addEventListener('input', function () {
     resize();
     updateControls();
+    pulsePetals();
     if (input.value.length > 0 && timer) {
       clearTimeout(timer);
       timer = null;
     } else if (input.value.length === 0 && !timer) {
       tick();
     }
+  });
+
+  // Colorful "steal an idea" hero chips
+  var fillChips = document.querySelectorAll('[data-fill-prompt]');
+  fillChips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var text = chip.getAttribute('data-fill-prompt');
+      if (!text) return;
+      input.value = text;
+      resize();
+      updateControls();
+      pulsePetals();
+      if (timer) {
+        clearTimeout(timer);
+        timer = null;
+      }
+      if (!coarse) input.focus();
+    });
   });
 
   input.addEventListener('keydown', function (e) {
@@ -259,6 +287,423 @@
       goToApp(text);
     });
   });
+
+  // Interactive micro-moments on Example App cards
+  var slotGrid = document.querySelector('[data-booking-slots]');
+  var slotStatus = document.querySelector('[data-booking-status]');
+  if (slotGrid && slotStatus) {
+    var slotBtns = slotGrid.querySelectorAll('button');
+    slotBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        slotBtns.forEach(function (b) {
+          b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+        });
+        slotStatus.textContent = 'Booked for ' + btn.textContent.trim();
+      });
+    });
+  }
+
+  var miniApprove = document.querySelector('[data-mini-approve]');
+  if (miniApprove) {
+    miniApprove.addEventListener('click', function () {
+      var done = miniApprove.classList.toggle('is-done');
+      miniApprove.textContent = done ? '✓ Approved' : 'Approve';
+    });
+  }
+
+  // =========================================================================
+  // Homepage Slack-Style Mini-Movies (IntersectionObserver + Clickable)
+  // =========================================================================
+  function observeMovie(el, onEnter, onLeave) {
+    if (!el) return;
+    if (reduced) return;
+    if (!('IntersectionObserver' in window)) {
+      onEnter();
+      return;
+    }
+    var visible = false;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting && !visible) {
+          visible = true;
+          onEnter();
+        } else if (!entry.isIntersecting && visible) {
+          visible = false;
+          onLeave();
+        }
+      });
+    }, { threshold: 0.3 });
+    io.observe(el);
+  }
+
+  // ---- Mini-Movie 1: Sentence -> Branded App
+  var movieDraft = document.getElementById('movieDraft');
+  if (movieDraft) {
+    var draftApp = document.getElementById('draftApp');
+    var draftIcon = document.getElementById('draftIcon');
+    var draftTitle = document.getElementById('draftTitle');
+    var draftDomain = document.getElementById('draftDomain');
+    var draftSwatches = movieDraft.querySelectorAll('[data-draft-brand]');
+    var draftBrands = [
+      { key: 'berry', icon: 'M', title: 'Mug Stock · Live', domain: 'mugs.sharable.app' },
+      { key: 'harbor', icon: 'H', title: 'Harbor Co. · Stock', domain: 'stock.harborco.com' },
+      { key: 'sunny', icon: 'S', title: 'Sunny Roasters · Ops', domain: 'ops.sunnyroasters.co' },
+      { key: 'forest', icon: 'F', title: 'FieldOps · Warehouse', domain: 'stock.fieldops.app' }
+    ];
+    var draftIdx = 0;
+    var draftTimer = null;
+    var draftManual = false;
+
+    function applyDraftBrand(key) {
+      var info = draftBrands[0];
+      for (var i = 0; i < draftBrands.length; i++) {
+        if (draftBrands[i].key === key) { info = draftBrands[i]; draftIdx = i; break; }
+      }
+      if (draftApp) {
+        draftApp.setAttribute('data-brand', info.key);
+        draftApp.classList.add('pop');
+        setTimeout(function () { draftApp.classList.remove('pop'); }, 260);
+      }
+      if (draftIcon) draftIcon.textContent = info.icon;
+      if (draftTitle) draftTitle.textContent = info.title;
+      if (draftDomain) draftDomain.textContent = info.domain;
+      draftSwatches.forEach(function (btn) {
+        btn.setAttribute('aria-pressed', btn.getAttribute('data-draft-brand') === info.key ? 'true' : 'false');
+      });
+    }
+
+    draftSwatches.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        draftManual = true;
+        if (draftTimer) { clearInterval(draftTimer); draftTimer = null; }
+        applyDraftBrand(btn.getAttribute('data-draft-brand'));
+      });
+    });
+
+    observeMovie(
+      movieDraft,
+      function () {
+        if (draftManual) return;
+        draftTimer = setInterval(function () {
+          draftIdx = (draftIdx + 1) % draftBrands.length;
+          applyDraftBrand(draftBrands[draftIdx].key);
+        }, 2500);
+      },
+      function () {
+        if (draftTimer) { clearInterval(draftTimer); draftTimer = null; }
+      }
+    );
+  }
+
+  // ---- Mini-Movie 2: One Link, Two Views
+  var movieViews = document.getElementById('movieViews');
+  if (movieViews) {
+    var roleBtns = movieViews.querySelectorAll('[data-view-role]');
+    var vRows = movieViews.querySelectorAll('[data-vrow]');
+    var vBudgets = movieViews.querySelectorAll('[data-vbudget]');
+    var curRole = 'team';
+    var viewsTimer = null;
+    var viewsManual = false;
+
+    function applyViewRole(role) {
+      curRole = role;
+      var guest = role === 'guest';
+      roleBtns.forEach(function (b) {
+        b.setAttribute('aria-pressed', b.getAttribute('data-view-role') === role ? 'true' : 'false');
+      });
+      vRows.forEach(function (row) {
+        var kind = row.getAttribute('data-vrow');
+        row.classList.toggle('is-dim', guest && kind === 'internal');
+        row.classList.toggle('is-focus', guest && kind === 'assigned');
+      });
+      vBudgets.forEach(function (el) {
+        el.textContent = guest ? '🔒 Hidden' : el.getAttribute('data-vbudget');
+        el.classList.toggle('is-locked', guest);
+        el.classList.toggle('is-open', !guest);
+      });
+    }
+
+    roleBtns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        viewsManual = true;
+        if (viewsTimer) { clearInterval(viewsTimer); viewsTimer = null; }
+        applyViewRole(b.getAttribute('data-view-role'));
+      });
+    });
+
+    observeMovie(
+      movieViews,
+      function () {
+        if (viewsManual) return;
+        applyViewRole('team');
+        viewsTimer = setInterval(function () {
+          applyViewRole(curRole === 'team' ? 'guest' : 'team');
+        }, 2700);
+      },
+      function () {
+        if (viewsTimer) { clearInterval(viewsTimer); viewsTimer = null; }
+      }
+    );
+  }
+
+  // ---- Mini-Movie 3: Slack Unfurl Silent Film
+  var movieSlack = document.getElementById('movieSlack');
+  if (movieSlack) {
+    var slackBtn = document.getElementById('slackMovieApprove');
+    var slackReplay = movieSlack.querySelector('[data-replay="slack"]');
+    var slackTimers = [];
+    var slackActive = false;
+
+    function clearSlackTimers() {
+      slackTimers.forEach(clearTimeout);
+      slackTimers = [];
+    }
+
+    function setSlackStep(step) {
+      movieSlack.setAttribute('data-step', String(step));
+      if (slackBtn) slackBtn.textContent = step >= 4 ? '✓ Approved' : 'Approve';
+    }
+
+    function playSlack() {
+      clearSlackTimers();
+      setSlackStep(0);
+      slackTimers.push(setTimeout(function () { setSlackStep(1); }, 380));
+      slackTimers.push(setTimeout(function () { setSlackStep(2); }, 1180));
+      slackTimers.push(setTimeout(function () { setSlackStep(3); }, 2180));
+      slackTimers.push(setTimeout(function () { setSlackStep(4); }, 2920));
+      slackTimers.push(setTimeout(function () {
+        if (slackActive) playSlack();
+      }, 6100));
+    }
+
+    if (slackBtn) {
+      slackBtn.addEventListener('click', function () {
+        clearSlackTimers();
+        setSlackStep(4);
+        if (!reduced) {
+          slackTimers.push(setTimeout(function () {
+            if (slackActive) playSlack();
+          }, 3400));
+        }
+      });
+    }
+    if (slackReplay) {
+      slackReplay.addEventListener('click', function () {
+        slackActive = !reduced;
+        playSlack();
+      });
+    }
+
+    observeMovie(
+      movieSlack,
+      function () { slackActive = true; playSlack(); },
+      function () { slackActive = false; clearSlackTimers(); }
+    );
+  }
+
+  // ---- Mini-Movie 4: AI Agent Teammate
+  var movieAi = document.getElementById('movieAi');
+  if (movieAi) {
+    var aiPills = movieAi.querySelectorAll('[data-ai-host]');
+    var aiStatuses = movieAi.querySelectorAll('[data-ai-status]');
+    var aiConfirmText = document.getElementById('aiConfirmText');
+    var aiConfirmBtn = document.getElementById('aiMovieConfirm');
+    var aiReplay = movieAi.querySelector('[data-replay="ai"]');
+    var aiHosts = ['Claude', 'ChatGPT', 'Codex', 'Gemini'];
+    var aiHostIdx = 0;
+    var aiTimers = [];
+    var aiActive = false;
+
+    function clearAiTimers() {
+      aiTimers.forEach(clearTimeout);
+      aiTimers = [];
+    }
+
+    function setAiHost(name) {
+      aiPills.forEach(function (p, i) {
+        var on = p.getAttribute('data-ai-host') === name;
+        p.setAttribute('aria-pressed', on ? 'true' : 'false');
+        if (on) aiHostIdx = i;
+      });
+    }
+
+    function setAiStep(step) {
+      movieAi.setAttribute('data-step', String(step));
+      var host = aiHosts[aiHostIdx % aiHosts.length];
+      aiStatuses.forEach(function (el) {
+        if (step >= 4) {
+          el.textContent = '✓ Follow-up sent';
+          el.className = 'pill pill-good';
+        } else {
+          el.textContent = el.getAttribute('data-ai-status');
+          el.className = step >= 2 ? 'pill pill-gold' : 'pill';
+        }
+      });
+      if (aiConfirmText) {
+        aiConfirmText.textContent = step >= 4
+          ? '3 follow-ups sent via ' + host
+          : 'Draft 3 follow-ups via ' + host + '?';
+      }
+      if (aiConfirmBtn) {
+        aiConfirmBtn.textContent = step >= 4 ? '✓ Done' : 'Confirm';
+      }
+    }
+
+    function playAi() {
+      clearAiTimers();
+      setAiHost(aiHosts[aiHostIdx % aiHosts.length]);
+      setAiStep(0);
+      aiTimers.push(setTimeout(function () { setAiStep(1); }, 380));
+      aiTimers.push(setTimeout(function () { setAiStep(2); }, 1180));
+      aiTimers.push(setTimeout(function () { setAiStep(3); }, 2120));
+      aiTimers.push(setTimeout(function () { setAiStep(4); }, 3350));
+      aiTimers.push(setTimeout(function () {
+        if (aiActive) {
+          aiHostIdx = (aiHostIdx + 1) % aiHosts.length;
+          playAi();
+        }
+      }, 6400));
+    }
+
+    aiPills.forEach(function (p) {
+      p.addEventListener('click', function () {
+        setAiHost(p.getAttribute('data-ai-host'));
+        setAiStep(Number(movieAi.getAttribute('data-step') || '4'));
+      });
+    });
+
+    if (aiConfirmBtn) {
+      aiConfirmBtn.addEventListener('click', function () {
+        clearAiTimers();
+        setAiStep(4);
+        if (!reduced) {
+          aiTimers.push(setTimeout(function () {
+            if (aiActive) {
+              aiHostIdx = (aiHostIdx + 1) % aiHosts.length;
+              playAi();
+            }
+          }, 3200));
+        }
+      });
+    }
+    if (aiReplay) {
+      aiReplay.addEventListener('click', function () {
+        aiActive = !reduced;
+        playAi();
+      });
+    }
+
+    observeMovie(
+      movieAi,
+      function () { aiActive = true; playAi(); },
+      function () { aiActive = false; clearAiTimers(); }
+    );
+  }
+
+  // ---- Mini-Movie 5: Already in Your Pocket (Phone + App Store)
+  var movieMobile = document.getElementById('movieMobile');
+  if (movieMobile) {
+    var checkinBtn = document.getElementById('mobileCheckinBtn');
+    var getPill = document.getElementById('mobileGetPill');
+    var mobileTimers = [];
+    var mobileActive = false;
+
+    function clearMobileTimers() {
+      mobileTimers.forEach(clearTimeout);
+      mobileTimers = [];
+    }
+
+    function setMobileStep(step) {
+      movieMobile.setAttribute('data-step', String(step));
+      if (checkinBtn) {
+        checkinBtn.textContent = step >= 2 ? '✓ Checked in · 9:42 AM' : 'Tap to Check in';
+      }
+      if (getPill) {
+        getPill.textContent = step >= 3 ? 'OPEN' : 'GET';
+      }
+    }
+
+    function playMobile() {
+      clearMobileTimers();
+      setMobileStep(1);
+      mobileTimers.push(setTimeout(function () { setMobileStep(2); }, 1500));
+      mobileTimers.push(setTimeout(function () { setMobileStep(3); }, 2900));
+      mobileTimers.push(setTimeout(function () {
+        if (mobileActive) playMobile();
+      }, 5900));
+    }
+
+    if (checkinBtn) {
+      checkinBtn.addEventListener('click', function () {
+        clearMobileTimers();
+        var cur = Number(movieMobile.getAttribute('data-step') || '1');
+        setMobileStep(cur >= 2 ? 1 : 3);
+      });
+    }
+
+    observeMovie(
+      movieMobile,
+      function () { mobileActive = true; playMobile(); },
+      function () { mobileActive = false; clearMobileTimers(); }
+    );
+  }
+
+  // ---- Mini-Movie 6: Two-Way Data Ping-Pong
+  var movieSync = document.getElementById('movieSync');
+  if (movieSync) {
+    var syncSrcSf = document.getElementById('syncSrcSf');
+    var syncKpi = document.getElementById('syncKpi');
+    var syncLabel = document.getElementById('syncLabel');
+    var syncReplay = movieSync.querySelector('[data-replay="sync"]');
+    var syncTimers = [];
+    var syncActive = false;
+
+    function clearSyncTimers() {
+      syncTimers.forEach(clearTimeout);
+      syncTimers = [];
+    }
+
+    function setSyncStep(step) {
+      movieSync.setAttribute('data-step', String(step));
+      if (syncSrcSf) {
+        syncSrcSf.classList.toggle('is-active', step === 1 || step === 2);
+        syncSrcSf.classList.toggle('is-back', step === 3);
+      }
+      if (syncKpi) {
+        syncKpi.textContent = step >= 2 ? '$402K' : '$384K';
+      }
+      if (syncLabel) {
+        if (step === 0) syncLabel.textContent = 'Listening to Salesforce…';
+        else if (step === 1) syncLabel.textContent = 'New $18K deal closed…';
+        else if (step === 2) syncLabel.textContent = '+$18K deal synced live';
+        else syncLabel.textContent = '✓ Edit written back';
+      }
+    }
+
+    function playSync() {
+      clearSyncTimers();
+      setSyncStep(0);
+      syncTimers.push(setTimeout(function () { setSyncStep(1); }, 550));
+      syncTimers.push(setTimeout(function () { setSyncStep(2); }, 1350));
+      syncTimers.push(setTimeout(function () { setSyncStep(3); }, 2750));
+      syncTimers.push(setTimeout(function () {
+        if (syncActive) playSync();
+      }, 5600));
+    }
+
+    if (syncReplay) {
+      syncReplay.addEventListener('click', function () {
+        syncActive = !reduced;
+        playSync();
+      });
+    }
+
+    observeMovie(
+      movieSync,
+      function () { syncActive = true; playSync(); },
+      function () { syncActive = false; clearSyncTimers(); }
+    );
+  }
 
   resize();
   updateControls();
