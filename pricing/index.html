@@ -41,7 +41,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="/css/site.css?v=bf05ded1"/>
+<link rel="stylesheet" href="/css/site.css?v=07275298"/>
 <!-- /@partial:head-common -->
 </head>
 <body>
@@ -94,35 +94,37 @@
 <main id="main">
   <div class="sub-hero-wrap">
     <section class="sub-hero t-gold">
-      <h1>Predictable pricing.<br/>Zero token math.</h1>
-      <p>Build freely without watching a meter spin every time you tweak a screen. Pay transparent, fixed rates only for the services you actually use.</p>
+      <h1>Predictable pricing.<br/><span class="hl-keep"><span class="hl-pill p-paper">Zero token math</span>.</span></h1>
+      <p>Tweak a screen forty times without watching a meter spin. Pay clear, fixed rates only for the built-in services you turn on.</p>
     </section>
   </div>
 
   <section class="beat">
     <div class="container">
       <div class="bento-two">
-        <article class="bento-tile bento-warm">
+        <article class="bento-tile bento-warm" id="movieMeter">
           <div>
             <h3>No surprise build bills.</h3>
-            <p>Iterate as much as you want—inside Sharable or with your own LLM. Know your total cost of ownership before the bill arrives.</p>
+            <p>Iterate freely inside Sharable or from your own LLM. Know your bill before it lands.</p>
           </div>
-          <div class="token-contrast">
-            <div class="price-stat struck">
-              <span class="big mono">Token burn</span>
-              <small>Unpredictable monthly spikes</small>
+          <div class="meter-grid">
+            <div class="meter-box is-burn is-spike" id="meterBurnBox">
+              <span class="m-label">Token meters</span>
+              <span class="m-num mono" id="meterBurnNum">$184?!</span>
+              <small id="meterBurnSub">Prompt 37: Still tweaking UI</small>
             </div>
-            <div class="price-stat win">
-              <span class="big">Fixed rates</span>
-              <small>Clear, predictable service pricing</small>
+            <div class="meter-box is-fixed">
+              <span class="m-label">Sharable</span>
+              <span class="m-num">$0 tokens</span>
+              <small>Fixed rates for services you use &check;</small>
             </div>
           </div>
         </article>
 
         <article class="bento-tile bento-sky">
           <div>
-            <h3>Built-in services included on tap.</h3>
-            <p>Stop stitching five subscriptions together. Turn on what your app needs with one clean bill.</p>
+            <h3>Built-in services on tap.</h3>
+            <p>Stop duct-taping five subscriptions together. Turn on what your app needs on one clean bill.</p>
           </div>
           <div class="mask-demo">
             <div class="mask-row"><span>Identity, SSO &amp; hosting</span><span class="pill pill-good">Built in</span></div>
@@ -137,7 +139,7 @@
   <section class="cta-band">
     <div class="cta-card">
       <h2>Build your first app free.</h2>
-      <p>Start on the hosted cloud or self-host the open-source core for your company.</p>
+      <p>Start on our cloud—or self-host the open-source core for your company.</p>
       <div class="cta-actions">
         <a href="https://app.sharable.work/sign-up" class="btn btn-light btn-lg auth-out">Start building free</a>
         <a href="https://app.sharable.work/" class="btn btn-light btn-lg auth-in">Open workspace &rarr;</a>
@@ -195,6 +197,6 @@
   </div>
 </footer>
 <!-- /@partial:footer -->
-<script defer src="/js/site.js?v=442a2112"></script>
+<script defer src="/js/site.js?v=8aa78e43"></script>
 </body>
 </html>

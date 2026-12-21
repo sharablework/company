@@ -101,32 +101,52 @@
     });
   }
 
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+
+  function observeMovie(el, onEnter, onLeave) {
+    if (!el) return;
+    if (reduced) return;
+    if (!('IntersectionObserver' in window)) {
+      onEnter();
+      return;
+    }
+    var visible = false;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting && !visible) {
+          visible = true;
+          onEnter();
+        } else if (!entry.isIntersecting && visible) {
+          visible = false;
+          onLeave();
+        }
+      });
+    }, { threshold: 0.25 });
+    io.observe(el);
+  }
+
   // ---- Hero PromptInput (mirrors sharablework/platform packages/web/src/Landing.tsx)
   var form = document.getElementById('heroPromptForm');
   var input = document.getElementById('heroPromptInput');
   var hint = document.getElementById('heroPromptHint');
   var submitBtn = document.getElementById('heroPromptSubmit');
-  if (!form || !input) return;
-
-  var LEAD = 'Ask Sharable to build an app that ';
-  var TAKEN = 'Build an app that ';
-  var IDEAS = [
-    'replaces the expenses spreadsheet nobody wants to open',
-    'lets clients book a time, then reminds them so they show up',
-    'turns our Salesforce pipeline into a live dashboard',
-    'collects team requests so they stop arriving by DM',
-    'tracks candidates and who still owes interview feedback',
-    'warns me before we run out of the 12oz mugs',
-    'keeps the launch plan in one place, with owners and dates'
-  ];
-
-  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // Phones and tablets have no Tab key, so the hint offers a tappable "Use this idea" instead.
-  var coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
-  var idx = 0;
-  var shown = 0;
-  var erasing = false;
-  var timer = null;
+  if (form && input) {
+    var LEAD = 'Ask Sharable to build an app that ';
+    var TAKEN = 'Build an app that ';
+    var IDEAS = [
+      'replaces the expenses spreadsheet nobody wants to open',
+      'lets clients book a time, then reminds them so they show up',
+      'turns our Salesforce pipeline into a live dashboard',
+      'collects team requests so they stop arriving by DM',
+      'tracks candidates and who still owes interview feedback',
+      'warns me before we run out of the 12oz mugs',
+      'keeps the launch plan in one place, with owners and dates'
+    ];
+    var idx = 0;
+    var shown = 0;
+    var erasing = false;
+    var timer = null;
 
   function currentIdea() {
     return IDEAS[idx % IDEAS.length];
@@ -288,30 +308,14 @@
     });
   });
 
-  // =========================================================================
-  // Homepage Slack-Style Mini-Movies (IntersectionObserver + Clickable)
-  // =========================================================================
-  function observeMovie(el, onEnter, onLeave) {
-    if (!el) return;
-    if (reduced) return;
-    if (!('IntersectionObserver' in window)) {
-      onEnter();
-      return;
-    }
-    var visible = false;
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting && !visible) {
-          visible = true;
-          onEnter();
-        } else if (!entry.isIntersecting && visible) {
-          visible = false;
-          onLeave();
-        }
-      });
-    }, { threshold: 0.25 });
-    io.observe(el);
+    resize();
+    updateControls();
+    tick();
   }
+
+  // =========================================================================
+  // Homepage & Subpage Slack-Style Mini-Movies
+  // =========================================================================
 
   // ---- Example Card 1: Sales Pipeline Live Story
   var pipeCard = document.querySelector('[data-card-story="pipeline"]');
@@ -905,7 +909,242 @@
     );
   }
 
-  resize();
-  updateControls();
-  tick();
+  // =========================================================================
+  // Subpage Mini-Movies (/product, /platform, /security, /pricing)
+  // =========================================================================
+
+  // ---- /product: Reusable Building Blocks Auto-Upgrade
+  var movieBlocks = document.getElementById('movieBlocks');
+  if (movieBlocks) {
+    var blockBadges = movieBlocks.querySelectorAll('[data-block-ver]');
+    var blockNote = document.getElementById('blockNote');
+    var blockBtn = document.getElementById('blockUpgradeBtn');
+    var blockTimers = [];
+    var blockActive = false;
+
+    function clearBlocks() { blockTimers.forEach(clearTimeout); blockTimers = []; }
+    function setBlockStep(step) {
+      movieBlocks.setAttribute('data-step', String(step));
+      blockBadges.forEach(function (el) {
+        if (step >= 2) {
+          el.textContent = '✓ v2.4 · Live';
+          el.className = 'pill pill-good';
+        } else if (step === 1) {
+          el.textContent = 'Upgrading…';
+          el.className = 'pill pill-sky';
+        } else {
+          el.textContent = el.getAttribute('data-block-ver');
+          el.className = 'pill pill-gold';
+        }
+      });
+      if (blockNote) {
+        blockNote.textContent = step >= 2
+          ? 'All 3 blocks upgraded · Zero downtime'
+          : step === 1 ? 'Applying platform patch v2.4…' : 'New platform update ready';
+      }
+    }
+    function playBlocks() {
+      clearBlocks();
+      setBlockStep(0);
+      blockTimers.push(setTimeout(function () { setBlockStep(1); }, 850));
+      blockTimers.push(setTimeout(function () { setBlockStep(2); }, 1850));
+      blockTimers.push(setTimeout(function () { if (blockActive) playBlocks(); }, 5400));
+    }
+    if (blockBtn) {
+      blockBtn.addEventListener('click', function () {
+        blockActive = !reduced;
+        playBlocks();
+      });
+    }
+    observeMovie(
+      movieBlocks,
+      function () { blockActive = true; playBlocks(); },
+      function () { blockActive = false; clearBlocks(); }
+    );
+  }
+
+  // ---- /product: Dedicated Governance Vault & Masking
+  var movieVault = document.getElementById('movieVault');
+  if (movieVault) {
+    var vaultPii = document.getElementById('vaultPiiVal');
+    var vaultNote = document.getElementById('vaultNote');
+    var vaultReplay = movieVault.querySelector('[data-replay="vault"]');
+    var vaultTimers = [];
+    var vaultActive = false;
+
+    function clearVault() { vaultTimers.forEach(clearTimeout); vaultTimers = []; }
+    function setVaultStep(step) {
+      movieVault.setAttribute('data-step', String(step));
+      if (vaultPii) {
+        vaultPii.textContent = step >= 2 ? '🔒 ••-••••••• Masked' : '84-2910482 (Internal)';
+        vaultPii.className = step >= 2 ? 'pill pill-good mono' : 'pill pill-bad mono';
+      }
+      if (vaultNote) {
+        vaultNote.textContent = step >= 2
+          ? 'Guest share safe · PII masked automatically'
+          : step === 1 ? 'External link opened · Checking rules…' : 'Internal workspace view';
+      }
+    }
+    function playVault() {
+      clearVault();
+      setVaultStep(0);
+      vaultTimers.push(setTimeout(function () { setVaultStep(1); }, 950));
+      vaultTimers.push(setTimeout(function () { setVaultStep(2); }, 1950));
+      vaultTimers.push(setTimeout(function () { if (vaultActive) playVault(); }, 5500));
+    }
+    if (vaultReplay) {
+      vaultReplay.addEventListener('click', function () {
+        vaultActive = !reduced;
+        playVault();
+      });
+    }
+    observeMovie(
+      movieVault,
+      function () { vaultActive = true; playVault(); },
+      function () { vaultActive = false; clearVault(); }
+    );
+  }
+
+  // ---- /product: Surround & Replace 3-Beat Flow
+  var movieMigrate = document.getElementById('movieMigrate');
+  if (movieMigrate) {
+    var migCards = movieMigrate.querySelectorAll('[data-mig-step]');
+    var migIdx = 0;
+    var migTimer = null;
+    var migManual = false;
+
+    function setMig(idx) {
+      migIdx = idx;
+      migCards.forEach(function (c, i) {
+        c.classList.toggle('is-lit', i === idx);
+      });
+    }
+    migCards.forEach(function (c, i) {
+      c.addEventListener('click', function () {
+        migManual = true;
+        if (migTimer) { clearInterval(migTimer); migTimer = null; }
+        setMig(i);
+      });
+    });
+    observeMovie(
+      movieMigrate,
+      function () {
+        if (migManual) return;
+        setMig(0);
+        migTimer = setInterval(function () {
+          setMig((migIdx + 1) % migCards.length);
+        }, 2300);
+      },
+      function () { if (migTimer) { clearInterval(migTimer); migTimer = null; } }
+    );
+  }
+
+  // ---- /platform: Live YAML -> Surfaces highlighter
+  var movieYaml = document.getElementById('movieYaml');
+  if (movieYaml) {
+    var yLines = movieYaml.querySelectorAll('[data-yaml-group]');
+    var yChips = movieYaml.querySelectorAll('[data-yaml-chip]');
+    var yGroups = ['pii', 'slack', 'mcp'];
+    var yIdx = 0;
+    var yTimer = null;
+
+    function setYamlGroup(name) {
+      yLines.forEach(function (l) {
+        l.classList.toggle('is-hl', l.getAttribute('data-yaml-group') === name);
+      });
+      yChips.forEach(function (c) {
+        c.classList.toggle('is-on', c.getAttribute('data-yaml-chip') === name);
+      });
+    }
+    yChips.forEach(function (c, i) {
+      c.addEventListener('click', function () {
+        if (yTimer) { clearInterval(yTimer); yTimer = null; }
+        yIdx = i;
+        setYamlGroup(c.getAttribute('data-yaml-chip'));
+      });
+    });
+    observeMovie(
+      movieYaml,
+      function () {
+        setYamlGroup(yGroups[0]);
+        yTimer = setInterval(function () {
+          yIdx = (yIdx + 1) % yGroups.length;
+          setYamlGroup(yGroups[yIdx]);
+        }, 2200);
+      },
+      function () { if (yTimer) { clearInterval(yTimer); yTimer = null; } }
+    );
+  }
+
+  // ---- /security: Animated Lovable App Risk Scanner
+  var movieScan = document.getElementById('movieScan');
+  if (movieScan) {
+    var scanStatus = document.getElementById('scanStatus');
+    var scanReplay = movieScan.querySelector('[data-replay="scan"]');
+    var scanTimers = [];
+    var scanActive = false;
+
+    function clearScan() { scanTimers.forEach(clearTimeout); scanTimers = []; }
+    function setScanStep(step) {
+      movieScan.setAttribute('data-step', String(step));
+      if (scanStatus) {
+        if (step === 0) { scanStatus.textContent = 'Scanning routes…'; scanStatus.className = 'pill pill-sky'; }
+        else if (step === 1) { scanStatus.textContent = '4 risks found'; scanStatus.className = 'pill pill-bad'; }
+        else { scanStatus.textContent = 'Migration ready'; scanStatus.className = 'pill pill-good'; }
+      }
+    }
+    function playScan() {
+      clearScan();
+      setScanStep(0);
+      scanTimers.push(setTimeout(function () { setScanStep(1); }, 850));
+      scanTimers.push(setTimeout(function () { setScanStep(2); }, 2250));
+      scanTimers.push(setTimeout(function () { if (scanActive) playScan(); }, 6000));
+    }
+    if (scanReplay) {
+      scanReplay.addEventListener('click', function () {
+        scanActive = !reduced;
+        playScan();
+      });
+    }
+    observeMovie(
+      movieScan,
+      function () { scanActive = true; playScan(); },
+      function () { scanActive = false; clearScan(); }
+    );
+  }
+
+  // ---- /pricing: Animated Token Meter vs. Fixed Rate
+  var movieMeter = document.getElementById('movieMeter');
+  if (movieMeter) {
+    var burnNum = document.getElementById('meterBurnNum');
+    var burnSub = document.getElementById('meterBurnSub');
+    var burnBox = document.getElementById('meterBurnBox');
+    var meterSteps = [
+      { n: '$14', s: 'Prompt 1: Build the tracker' },
+      { n: '$48', s: 'Prompt 9: Move two columns' },
+      { n: '$112', s: 'Prompt 22: Fix broken auth' },
+      { n: '$184?!', s: 'Prompt 37: Still tweaking UI' }
+    ];
+    var mIdx = 0;
+    var mTimer = null;
+
+    function setMeter(i) {
+      var st = meterSteps[i % meterSteps.length];
+      if (burnNum) burnNum.textContent = st.n;
+      if (burnSub) burnSub.textContent = st.s;
+      if (burnBox) burnBox.classList.toggle('is-spike', i === meterSteps.length - 1);
+    }
+    observeMovie(
+      movieMeter,
+      function () {
+        mIdx = 0;
+        setMeter(0);
+        mTimer = setInterval(function () {
+          mIdx = (mIdx + 1) % meterSteps.length;
+          setMeter(mIdx);
+        }, 1600);
+      },
+      function () { if (mTimer) { clearInterval(mTimer); mTimer = null; } }
+    );
+  }
 })();
