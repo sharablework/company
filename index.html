@@ -41,7 +41,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="/css/site.css?v=b454edbe"/>
+<link rel="stylesheet" href="/css/site.css?v=bf05ded1"/>
 <!-- /@partial:head-common -->
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"Sharable","url":"https://sharable.work/","logo":"https://sharable.work/images/sharable-icon.svg","slogan":"Your work, sharable."}
@@ -148,7 +148,7 @@
     </div>
   </section>
 
-  <!-- Section 1: Example Apps Showcase (Vibrant Petal Stages + Interactive Micro-Moments) -->
+  <!-- Section 1: Example Apps Showcase (Bright Golden Hour Animated Mini-Stories) -->
   <section class="beat" id="below-fold">
     <div class="container">
       <div class="beat-head">
@@ -159,28 +159,32 @@
       </div>
 
       <div class="example-grid">
-        <!-- Example 1 (Featured): Live Pipeline Dashboard -->
+        <!-- Example 1 (Featured): Live Pipeline Dashboard Story -->
         <article class="app-card featured c-sky">
           <div class="app-stage">
-            <div class="app-win" aria-label="Example Salesforce pipeline dashboard">
+            <div class="app-win" data-card-story="pipeline" data-step="2" aria-label="Example Salesforce pipeline dashboard">
               <div class="app-chrome">
                 <span class="app-dots" aria-hidden="true"><i></i><i></i><i></i></span>
                 <span class="mono">pipeline.acmeteam.app</span>
-                <span class="pill pill-sky">Live Salesforce</span>
+                <span class="pill">Live Salesforce</span>
               </div>
               <div class="app-body">
+                <div class="app-toast" id="pipeToast">
+                  <span>&#9889; Salesforce &middot; Northwind closed +$36K</span>
+                  <span style="color:var(--mint)">Live</span>
+                </div>
                 <div class="kpi-row">
                   <div class="kpi-box"><small>Open Pipeline</small><strong>$1.42M</strong></div>
-                  <div class="kpi-box"><small>Closing This Month</small><strong>$384K</strong></div>
-                  <div class="kpi-box"><small>Win Rate</small><strong>34%</strong></div>
+                  <div class="kpi-box is-pop"><small>Closing This Month</small><strong id="pipeClosing">$420K</strong></div>
+                  <div class="kpi-box is-pop"><small>Win Rate</small><strong id="pipeWin">38%</strong></div>
                 </div>
                 <div class="mini-bars" aria-hidden="true">
-                  <span style="--h:44%;--d:0s"></span>
-                  <span style="--h:68%;--d:0.4s"></span>
-                  <span style="--h:56%;--d:0.8s"></span>
-                  <span style="--h:84%;--d:1.2s"></span>
-                  <span style="--h:76%;--d:1.6s"></span>
-                  <span style="--h:96%;--d:2.0s"></span>
+                  <span style="--h:44%"></span>
+                  <span style="--h:68%"></span>
+                  <span style="--h:56%"></span>
+                  <span style="--h:80%"></span>
+                  <span style="--h:72%"></span>
+                  <span class="bar-hero" style="--h:64%"></span>
                 </div>
               </div>
             </div>
@@ -194,10 +198,10 @@
           </div>
         </article>
 
-        <!-- Example 2: Client Booking & Reminders (Interactive slots) -->
+        <!-- Example 2: Client Booking & Reminders Story -->
         <article class="app-card c-marigold">
           <div class="app-stage">
-            <div class="app-win" aria-label="Example client booking app">
+            <div class="app-win" data-card-story="booking" data-step="2" aria-label="Example client booking app">
               <div class="app-chrome">
                 <span class="app-dots" aria-hidden="true"><i></i><i></i><i></i></span>
                 <span class="mono">book.studio-north.app</span>
@@ -209,10 +213,13 @@
                   <button type="button" class="slot-chip" aria-pressed="true">Tue 2:00</button>
                   <button type="button" class="slot-chip" aria-pressed="false">Wed 11:30</button>
                 </div>
-                <div class="mini-row">
-                  <span data-booking-status>Booked for Tue 2:00</span>
-                  <strong style="color:var(--mint)">Text sent &check;</strong>
+                <div class="app-toast is-mint">
+                  <span data-booking-status>SMS: &ldquo;See you Tue 2:00!&rdquo;</span>
+                  <span>Sent &check;</span>
                 </div>
+                <svg class="card-cursor" viewBox="0 0 24 24" fill="#280f32" stroke="#ffffff" stroke-width="1.8" aria-hidden="true">
+                  <path d="M4 3l7.2 17 2.6-6.2L20 11.2 4 3z"/>
+                </svg>
               </div>
             </div>
           </div>
@@ -225,23 +232,29 @@
           </div>
         </article>
 
-        <!-- Example 3: Expense Approvals (Interactive approve pill) -->
+        <!-- Example 3: Expense Approvals Story -->
         <article class="app-card c-mint">
           <div class="app-stage">
-            <div class="app-win" aria-label="Example team approval hub">
+            <div class="app-win" data-card-story="expenses" data-step="2" aria-label="Example team approval hub">
               <div class="app-chrome">
                 <span class="app-dots" aria-hidden="true"><i></i><i></i><i></i></span>
                 <span class="mono">approvals.ops.app</span>
               </div>
               <div class="app-body">
                 <div class="mini-list">
-                  <div class="mini-row">
-                    <strong>Offsite Catering &middot; $640</strong>
-                    <button type="button" class="mini-approve-btn" data-mini-approve>Approve</button>
+                  <div class="mini-row is-active">
+                    <strong>Catering &middot; $640</strong>
+                    <button type="button" class="mini-approve-btn is-done" data-mini-approve>&check; Approved</button>
                   </div>
-                  <div class="mini-row"><strong>Figma Annual</strong><span class="pill pill-good">$1,200 &middot; Done</span></div>
-                  <div class="mini-row"><strong>Booth Shipping</strong><span class="pill pill-sky">$890 &middot; Paid</span></div>
+                  <div class="mini-row"><strong>Figma Annual</strong><span class="pill pill-good">$1,200 &middot; Paid</span></div>
                 </div>
+                <div class="app-toast is-mint">
+                  <span>&check; Sent to Finance</span>
+                  <span>Ready to pay</span>
+                </div>
+                <svg class="card-cursor" viewBox="0 0 24 24" fill="#280f32" stroke="#ffffff" stroke-width="1.8" aria-hidden="true">
+                  <path d="M4 3l7.2 17 2.6-6.2L20 11.2 4 3z"/>
+                </svg>
               </div>
             </div>
           </div>
@@ -254,10 +267,10 @@
           </div>
         </article>
 
-        <!-- Example 4: Branded Client Portal -->
+        <!-- Example 4: Branded Client Portal Story -->
         <article class="app-card c-plum">
           <div class="app-stage">
-            <div class="app-win" aria-label="Example branded customer portal website">
+            <div class="app-win" data-card-story="portal" data-step="2" aria-label="Example branded customer portal website">
               <div class="app-chrome">
                 <span class="app-dots" aria-hidden="true"><i></i><i></i><i></i></span>
                 <span class="mono">portal.harborco.com</span>
@@ -265,9 +278,17 @@
               <div class="app-body">
                 <div class="portal-banner">
                   <strong>Harbor Partner Portal</strong>
-                  <small>Deliverables, files &amp; requests in one calm place</small>
+                  <small>Deliverables, files &amp; sign-off in one calm place</small>
+                  <div class="portal-progress" aria-hidden="true"><i></i></div>
                 </div>
-                <div class="mini-row"><span>Brand Kit Refresh</span><span class="pill pill-good">Ready &check;</span></div>
+                <button type="button" class="mini-row portal-row-btn" id="portalSignoffBtn">
+                  <strong>Brand Kit Refresh</strong>
+                  <span class="pill pill-good" id="portalBadge">&check; Signed off</span>
+                </button>
+                <div class="app-toast is-mint">
+                  <span>Alex (Client): &ldquo;Love it!&rdquo;</span>
+                  <span>100%</span>
+                </div>
               </div>
             </div>
           </div>
@@ -280,19 +301,27 @@
           </div>
         </article>
 
-        <!-- Example 5: Inventory Tracker -->
+        <!-- Example 5: Inventory Tracker Story -->
         <article class="app-card c-crimson">
           <div class="app-stage">
-            <div class="app-win" aria-label="Example inventory and vendor tracker">
+            <div class="app-win" data-card-story="inventory" data-step="2" aria-label="Example inventory and vendor tracker">
               <div class="app-chrome">
                 <span class="app-dots" aria-hidden="true"><i></i><i></i><i></i></span>
                 <span class="mono">stock.fieldops.app</span>
               </div>
               <div class="app-body">
                 <div class="mini-list">
-                  <div class="mini-row"><strong>12oz Ceramic Mugs</strong><span class="pill pill-bad mug-alert">14 left (panic at 10)</span></div>
-                  <div class="mini-row"><strong>Gift Boxes (Med)</strong><span class="pill pill-good">340 in stock</span></div>
-                  <div class="mini-row"><strong>Reorder PO #419</strong><span class="pill pill-sky">Sent to vendor</span></div>
+                  <button type="button" class="mini-row portal-row-btn" id="mugStockBtn" style="flex-direction:column;align-items:stretch;gap:4px">
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+                      <strong>12oz Ceramic Mugs</strong>
+                      <span class="pill pill-bad mug-pill" id="mugPill">14 left &middot; Low!</span>
+                    </div>
+                    <div class="mug-stock-bar" aria-hidden="true"><i></i></div>
+                  </button>
+                  <div class="mini-row po-row">
+                    <strong>Reorder PO #419</strong>
+                    <span class="pill pill-good">&check; Sent to vendor</span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -706,6 +735,6 @@
   </div>
 </footer>
 <!-- /@partial:footer -->
-<script defer src="/js/site.js?v=2e3c0624"></script>
+<script defer src="/js/site.js?v=442a2112"></script>
 </body>
 </html>
