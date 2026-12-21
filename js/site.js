@@ -34,7 +34,7 @@
       meta.name = 'theme-color';
       document.head.appendChild(meta);
     }
-    meta.content = theme === 'dark' ? '#160c1a' : '#faf7f5';
+    meta.content = theme === 'dark' ? '#160c1a' : '#fffbf8';
   }
 
   var themeBtn = document.getElementById('themeToggle');
