@@ -288,29 +288,6 @@
     });
   });
 
-  // Interactive micro-moments on Example App cards
-  var slotGrid = document.querySelector('[data-booking-slots]');
-  var slotStatus = document.querySelector('[data-booking-status]');
-  if (slotGrid && slotStatus) {
-    var slotBtns = slotGrid.querySelectorAll('button');
-    slotBtns.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        slotBtns.forEach(function (b) {
-          b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
-        });
-        slotStatus.textContent = 'Booked for ' + btn.textContent.trim();
-      });
-    });
-  }
-
-  var miniApprove = document.querySelector('[data-mini-approve]');
-  if (miniApprove) {
-    miniApprove.addEventListener('click', function () {
-      var done = miniApprove.classList.toggle('is-done');
-      miniApprove.textContent = done ? '✓ Approved' : 'Approve';
-    });
-  }
-
   // =========================================================================
   // Homepage Slack-Style Mini-Movies (IntersectionObserver + Clickable)
   // =========================================================================
@@ -332,8 +309,231 @@
           onLeave();
         }
       });
-    }, { threshold: 0.3 });
+    }, { threshold: 0.25 });
     io.observe(el);
+  }
+
+  // ---- Example Card 1: Sales Pipeline Live Story
+  var pipeCard = document.querySelector('[data-card-story="pipeline"]');
+  if (pipeCard) {
+    var pipeClosing = document.getElementById('pipeClosing');
+    var pipeWin = document.getElementById('pipeWin');
+    var pipeTimers = [];
+    var pipeActive = false;
+
+    function clearPipe() { pipeTimers.forEach(clearTimeout); pipeTimers = []; }
+    function setPipeStep(step) {
+      pipeCard.setAttribute('data-step', String(step));
+      if (pipeClosing) pipeClosing.textContent = step >= 2 ? '$420K' : '$384K';
+      if (pipeWin) pipeWin.textContent = step >= 2 ? '38%' : '34%';
+    }
+    function playPipe(delay) {
+      clearPipe();
+      setPipeStep(0);
+      var d = delay || 0;
+      pipeTimers.push(setTimeout(function () { setPipeStep(1); }, d + 650));
+      pipeTimers.push(setTimeout(function () { setPipeStep(2); }, d + 1500));
+      pipeTimers.push(setTimeout(function () { if (pipeActive) playPipe(0); }, d + 5200));
+    }
+    observeMovie(
+      pipeCard,
+      function () { pipeActive = true; playPipe(200); },
+      function () { pipeActive = false; clearPipe(); }
+    );
+  }
+
+  // ---- Example Card 2: Client Booking & SMS Story
+  var bookCard = document.querySelector('[data-card-story="booking"]');
+  var slotGrid = document.querySelector('[data-booking-slots]');
+  var slotStatus = document.querySelector('[data-booking-status]');
+  if (bookCard && slotGrid && slotStatus) {
+    var slotBtns = Array.prototype.slice.call(slotGrid.querySelectorAll('button'));
+    var bookTimers = [];
+    var bookActive = false;
+    var bookManual = false;
+    var bookSlotIdx = 1;
+
+    function clearBook() { bookTimers.forEach(clearTimeout); bookTimers = []; }
+    function pickSlot(btn, sendToast) {
+      slotBtns.forEach(function (b) {
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
+      if (btn && sendToast) {
+        slotStatus.textContent = 'SMS: “See you ' + btn.textContent.trim() + '!”';
+      }
+    }
+    var slotCoords = ['18%', '50%', '82%'];
+    function playBook(delay) {
+      clearBook();
+      var idx = bookSlotIdx % slotBtns.length;
+      var target = slotBtns[idx];
+      bookCard.style.setProperty('--slot-x', slotCoords[idx] || '50%');
+      slotBtns.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+      bookCard.setAttribute('data-step', '0');
+      var d = delay || 0;
+      bookTimers.push(setTimeout(function () {
+        bookCard.setAttribute('data-step', '1');
+      }, d + 550));
+      bookTimers.push(setTimeout(function () {
+        pickSlot(target, true);
+        bookCard.setAttribute('data-step', '2');
+      }, d + 1350));
+      bookTimers.push(setTimeout(function () {
+        if (bookActive && !bookManual) {
+          bookSlotIdx = (bookSlotIdx + 1) % slotBtns.length;
+          playBook(0);
+        }
+      }, d + 5400));
+    }
+
+    slotBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        bookManual = true;
+        clearBook();
+        pickSlot(btn, true);
+        bookCard.setAttribute('data-step', '2');
+      });
+    });
+
+    observeMovie(
+      bookCard,
+      function () { if (!bookManual) { bookActive = true; playBook(750); } },
+      function () { bookActive = false; clearBook(); }
+    );
+  }
+
+  // ---- Example Card 3: Expense Approvals Story
+  var expCard = document.querySelector('[data-card-story="expenses"]');
+  var miniApprove = document.querySelector('[data-mini-approve]');
+  if (expCard && miniApprove) {
+    var expTimers = [];
+    var expActive = false;
+    var expManual = false;
+
+    function clearExp() { expTimers.forEach(clearTimeout); expTimers = []; }
+    function setExpStep(step) {
+      expCard.setAttribute('data-step', String(step));
+      var done = step >= 2;
+      miniApprove.classList.toggle('is-done', done);
+      miniApprove.textContent = done ? '✓ Approved' : 'Approve';
+    }
+    function playExp(delay) {
+      clearExp();
+      setExpStep(0);
+      var d = delay || 0;
+      expTimers.push(setTimeout(function () { setExpStep(1); }, d + 650));
+      expTimers.push(setTimeout(function () { setExpStep(2); }, d + 1450));
+      expTimers.push(setTimeout(function () {
+        if (expActive && !expManual) playExp(0);
+      }, d + 5500));
+    }
+
+    miniApprove.addEventListener('click', function () {
+      expManual = true;
+      clearExp();
+      var nextDone = !miniApprove.classList.contains('is-done');
+      setExpStep(nextDone ? 2 : 0);
+    });
+
+    observeMovie(
+      expCard,
+      function () { if (!expManual) { expActive = true; playExp(1300); } },
+      function () { expActive = false; clearExp(); }
+    );
+  }
+
+  // ---- Example Card 4: Branded Client Portal Story
+  var portalCard = document.querySelector('[data-card-story="portal"]');
+  var portalBtn = document.getElementById('portalSignoffBtn');
+  var portalBadge = document.getElementById('portalBadge');
+  if (portalCard && portalBadge) {
+    var portalTimers = [];
+    var portalActive = false;
+    var portalManual = false;
+
+    function clearPortal() { portalTimers.forEach(clearTimeout); portalTimers = []; }
+    function setPortalStep(step) {
+      portalCard.setAttribute('data-step', String(step));
+      if (step >= 2) {
+        portalBadge.textContent = '✓ Signed off';
+        portalBadge.className = 'pill pill-good';
+      } else if (step === 1) {
+        portalBadge.textContent = 'Client viewing…';
+        portalBadge.className = 'pill pill-sky';
+      } else {
+        portalBadge.textContent = 'In review';
+        portalBadge.className = 'pill pill-gold';
+      }
+    }
+    function playPortal(delay) {
+      clearPortal();
+      setPortalStep(0);
+      var d = delay || 0;
+      portalTimers.push(setTimeout(function () { setPortalStep(1); }, d + 750));
+      portalTimers.push(setTimeout(function () { setPortalStep(2); }, d + 1700));
+      portalTimers.push(setTimeout(function () {
+        if (portalActive && !portalManual) playPortal(0);
+      }, d + 5700));
+    }
+
+    if (portalBtn) {
+      portalBtn.addEventListener('click', function () {
+        portalManual = true;
+        clearPortal();
+        var cur = Number(portalCard.getAttribute('data-step') || '2');
+        setPortalStep(cur >= 2 ? 0 : 2);
+      });
+    }
+
+    observeMovie(
+      portalCard,
+      function () { if (!portalManual) { portalActive = true; playPortal(1850); } },
+      function () { portalActive = false; clearPortal(); }
+    );
+  }
+
+  // ---- Example Card 5: Inventory Tracker Story (18 -> 14 low -> PO sent)
+  var invCard = document.querySelector('[data-card-story="inventory"]');
+  var mugBtn = document.getElementById('mugStockBtn');
+  var mugPill = document.getElementById('mugPill');
+  if (invCard && mugPill) {
+    var invTimers = [];
+    var invActive = false;
+
+    function clearInv() { invTimers.forEach(clearTimeout); invTimers = []; }
+    function setInvStep(step) {
+      invCard.setAttribute('data-step', String(step));
+      if (step === 0) {
+        mugPill.textContent = '28 in stock';
+        mugPill.className = 'pill pill-sky mug-pill';
+      } else {
+        mugPill.textContent = '14 left · Low!';
+        mugPill.className = 'pill pill-bad mug-pill';
+      }
+    }
+    function playInv(delay) {
+      clearInv();
+      setInvStep(0);
+      var d = delay || 0;
+      invTimers.push(setTimeout(function () { setInvStep(1); }, d + 750));
+      invTimers.push(setTimeout(function () { setInvStep(2); }, d + 1750));
+      invTimers.push(setTimeout(function () {
+        if (invActive) playInv(0);
+      }, d + 5800));
+    }
+
+    if (mugBtn) {
+      mugBtn.addEventListener('click', function () {
+        invActive = !reduced;
+        playInv(0);
+      });
+    }
+
+    observeMovie(
+      invCard,
+      function () { invActive = true; playInv(2350); },
+      function () { invActive = false; clearInv(); }
+    );
   }
 
   // ---- Mini-Movie 1: Sentence -> Branded App
