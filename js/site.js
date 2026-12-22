@@ -837,14 +837,13 @@
         b.setAttribute('aria-pressed', b.getAttribute('data-studio-mode') === mode ? 'true' : 'false');
       });
       panels.forEach(function (p) {
-        p.classList.toggle('is-active', p.getAttribute('data-studio-panel') === mode);
+        var active = p.getAttribute('data-studio-panel') === mode;
+        p.classList.toggle('is-active', active);
+        p.setAttribute('aria-hidden', active ? 'false' : 'true');
       });
       if (mode === 'inspect') {
         setChat(curTrail === 'stuck' ? 'inspectStuck' : 'inspectOk');
-        requestAnimationFrame(function () {
-          updateWires();
-          startSparkLoop();
-        });
+        startSparkLoop();
       } else {
         stopSparkLoop();
         setChat(mode);
@@ -853,6 +852,10 @@
 
     function stopAuto() {
       manual = true;
+      if (!reduced && !visible) {
+        visible = true;
+        studio.classList.add('is-in-view');
+      }
       if (cycleTimer) {
         clearInterval(cycleTimer);
         cycleTimer = null;
@@ -926,21 +929,22 @@
       });
     });
 
-    // Initial layout & responsive wire recalculation
+    // Initial layout & responsive wire recalculation (Inspect stays laid out in grid, never display:none)
     setTrail('ok');
     setMode(curMode);
+    updateWires();
     if ('ResizeObserver' in window && stack) {
       var ro = new ResizeObserver(function () {
-        if (curMode === 'inspect') updateWires();
+        updateWires();
       });
       ro.observe(stack);
     } else {
       window.addEventListener('resize', function () {
-        if (curMode === 'inspect') updateWires();
+        updateWires();
       });
     }
 
-    // Calm scroll-triggered auto-cycle (pauses on any click)
+    // Calm scroll-triggered auto-cycle: do not start until the studio window is visibly on screen
     var seq = [
       { mode: 'inspect', trail: 'ok' },
       { mode: 'inspect', trail: 'stuck' },
@@ -949,32 +953,68 @@
     ];
     var seqIdx = 0;
 
-    observeMovie(
-      studio,
-      function () {
-        visible = true;
-        if (curMode === 'inspect') {
-          updateWires();
-          startSparkLoop();
-        }
-        if (manual) return;
-        cycleTimer = setInterval(function () {
-          if (manual) return;
-          seqIdx = (seqIdx + 1) % seq.length;
-          var step = seq[seqIdx];
-          setTrail(step.trail);
-          setMode(step.mode);
-        }, 4200);
-      },
-      function () {
-        visible = false;
-        stopSparkLoop();
-        if (cycleTimer) {
-          clearInterval(cycleTimer);
-          cycleTimer = null;
-        }
+    function onStudioEnter() {
+      if (visible) return;
+      visible = true;
+      studio.classList.add('is-in-view');
+      updateWires();
+      if (curMode === 'inspect') {
+        startSparkLoop();
       }
-    );
+      if (manual || reduced) return;
+      if (cycleTimer) clearInterval(cycleTimer);
+      cycleTimer = setInterval(function () {
+        if (manual || !visible) return;
+        seqIdx = (seqIdx + 1) % seq.length;
+        var step = seq[seqIdx];
+        if (step.mode === curMode) {
+          setTrail(step.trail);
+        } else {
+          curTrail = step.trail;
+          if (stack) stack.setAttribute('data-trail', step.trail);
+          trailBtns.forEach(function (b) {
+            b.setAttribute('aria-pressed', b.getAttribute('data-trail-pick') === step.trail ? 'true' : 'false');
+          });
+          floors.forEach(function (f) {
+            var num = f.getAttribute('data-studio-floor');
+            f.classList.toggle('is-lit', step.trail === 'stuck' ? num === '2' : false);
+          });
+          highlightFlowNodes(step.trail);
+          if (readout && trailCopy[step.trail]) readout.innerHTML = trailCopy[step.trail];
+          setMode(step.mode);
+        }
+      }, 4200);
+    }
+
+    function onStudioLeave() {
+      if (!visible) return;
+      visible = false;
+      studio.classList.remove('is-in-view');
+      stopSparkLoop();
+      if (cycleTimer) {
+        clearInterval(cycleTimer);
+        cycleTimer = null;
+      }
+    }
+
+    if (!reduced) {
+      var watchTarget = studio.querySelector('.movie-win') || studio;
+      if ('IntersectionObserver' in window) {
+        var enterRatio = window.innerHeight < 680 ? 0.35 : 0.55;
+        var studioIo = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting && entry.intersectionRatio >= enterRatio) {
+              onStudioEnter();
+            } else if (!entry.isIntersecting || entry.intersectionRatio < 0.12) {
+              onStudioLeave();
+            }
+          });
+        }, { threshold: [0, 0.12, 0.35, 0.55] });
+        studioIo.observe(watchTarget);
+      } else {
+        onStudioEnter();
+      }
+    }
   });
 
   // ---- Mini-Movie 2: One Link, Two Views
