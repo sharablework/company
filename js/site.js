@@ -126,6 +126,17 @@
     io.observe(el);
   }
 
+  // ---- Pause off-screen full-viewport hero blur animations while scrolling below the fold
+  var heroCard = document.querySelector('.sharable-hero-card');
+  if (heroCard && !reduced && 'IntersectionObserver' in window) {
+    var heroIo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        heroCard.classList.toggle('is-paused', !entry.isIntersecting);
+      });
+    }, { threshold: 0.01 });
+    heroIo.observe(heroCard);
+  }
+
   // ---- Hero PromptInput (mirrors sharablework/platform packages/web/src/Landing.tsx)
   var form = document.getElementById('heroPromptForm');
   var input = document.getElementById('heroPromptInput');
@@ -666,10 +677,18 @@
       return { cx: x + w / 2, top: y, bottom: y + h, cy: y + h / 2, w: w, h: h };
     }
 
-    function updateWires() {
-      if (!stack || !wireSvg || !stack.offsetWidth) return;
+    var lastWireW = 0;
+    var lastWireH = 0;
+    var okPathLen = 0;
+    var stuckPathLen = 0;
+
+    function updateWires(force) {
+      if (!stack || !wireSvg) return;
       var W = stack.offsetWidth;
       var H = stack.offsetHeight;
+      if (!W || (!force && W === lastWireW && H === lastWireH)) return;
+      lastWireW = W;
+      lastWireH = H;
       wireSvg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
 
       var n1 = stack.querySelector('[data-node="f1-dash"]');
@@ -703,6 +722,7 @@
                b4sh.cx.toFixed(1), (b4sh.top - 1).toFixed(1)
         ].join(' ');
         okPath.setAttribute('d', dOk);
+        try { okPathLen = okPath.getTotalLength ? okPath.getTotalLength() : 0; } catch (e) { okPathLen = 0; }
       }
 
       if (okBranch) {
@@ -725,6 +745,7 @@
                stopX.toFixed(1), (stopY - 1).toFixed(1)
         ].join(' ');
         stuckPath.setAttribute('d', dStuck);
+        try { stuckPathLen = stuckPath.getTotalLength ? stuckPath.getTotalLength() : 0; } catch (e) { stuckPathLen = 0; }
         if (stopGroup) {
           stopGroup.setAttribute('transform', 'translate(' + stopX.toFixed(1) + ',' + stopY.toFixed(1) + ')');
         }
@@ -735,15 +756,13 @@
 
     function placeStaticSparks() {
       try {
-        if (okPath && okSpark && okPath.getTotalLength) {
-          var l1 = okPath.getTotalLength();
-          var p1 = okPath.getPointAtLength(l1 * 0.56);
+        if (okPath && okSpark && okPathLen > 0) {
+          var p1 = okPath.getPointAtLength(okPathLen * 0.56);
           okSpark.setAttribute('cx', p1.x.toFixed(1));
           okSpark.setAttribute('cy', p1.y.toFixed(1));
         }
-        if (stuckPath && stuckSpark && stuckPath.getTotalLength) {
-          var l2 = stuckPath.getTotalLength();
-          var p2 = stuckPath.getPointAtLength(l2 * 0.86);
+        if (stuckPath && stuckSpark && stuckPathLen > 0) {
+          var p2 = stuckPath.getPointAtLength(stuckPathLen * 0.86);
           stuckSpark.setAttribute('cx', p2.x.toFixed(1));
           stuckSpark.setAttribute('cy', p2.y.toFixed(1));
         }
@@ -765,23 +784,17 @@
       if (!sparkStart) sparkStart = now;
       var elapsed = now - sparkStart;
       try {
-        if (curTrail === 'ok' && okPath && okSpark && okPath.getTotalLength) {
-          var len = okPath.getTotalLength();
-          if (len > 0) {
-            var t = (elapsed % 2400) / 2400;
-            var pt = okPath.getPointAtLength(t * len);
-            okSpark.setAttribute('cx', pt.x.toFixed(1));
-            okSpark.setAttribute('cy', pt.y.toFixed(1));
-          }
-        } else if (curTrail === 'stuck' && stuckPath && stuckSpark && stuckPath.getTotalLength) {
-          var sLen = stuckPath.getTotalLength();
-          if (sLen > 0) {
-            var phase = (elapsed % 1800) / 1800;
-            var st = Math.min(phase / 0.62, 1);
-            var spt = stuckPath.getPointAtLength(st * sLen);
-            stuckSpark.setAttribute('cx', spt.x.toFixed(1));
-            stuckSpark.setAttribute('cy', spt.y.toFixed(1));
-          }
+        if (curTrail === 'ok' && okPath && okSpark && okPathLen > 0) {
+          var t = (elapsed % 2400) / 2400;
+          var pt = okPath.getPointAtLength(t * okPathLen);
+          okSpark.setAttribute('cx', pt.x.toFixed(1));
+          okSpark.setAttribute('cy', pt.y.toFixed(1));
+        } else if (curTrail === 'stuck' && stuckPath && stuckSpark && stuckPathLen > 0) {
+          var phase = (elapsed % 1800) / 1800;
+          var st = Math.min(phase / 0.62, 1);
+          var spt = stuckPath.getPointAtLength(st * stuckPathLen);
+          stuckSpark.setAttribute('cx', spt.x.toFixed(1));
+          stuckSpark.setAttribute('cy', spt.y.toFixed(1));
         }
       } catch (e) {}
       rafId = requestAnimationFrame(tickSpark);
@@ -1082,7 +1095,7 @@
       if (visible) return;
       visible = true;
       studio.classList.add('is-in-view');
-      updateWires();
+      if (!lastWireW) updateWires();
       if (curMode === 'inspect') {
         startSparkLoop();
       }

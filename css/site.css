@@ -311,6 +311,13 @@ html[data-authed="true"] .auth-in { display: inline-flex !important; }
     sharable-hero-breathe calc(2.4s * var(--hero-pace, 1)) ease-in-out infinite alternate;
 }
 
+.sharable-hero-card.is-paused,
+.sharable-hero-card.is-paused::before,
+.sharable-hero-card.is-paused::after,
+.sharable-hero-card.is-paused .hero-scroll-btn {
+  animation-play-state: paused !important;
+}
+
 .sharable-hero-card > * { position: relative; z-index: 1; }
 .sharable-hero-card::before,
 .sharable-hero-card::after {
@@ -1875,6 +1882,7 @@ html[data-authed="true"] .auth-in { display: inline-flex !important; }
   align-items: center;
   position: relative;
   overflow: hidden;
+  contain: layout paint;
   border: 1px solid rgb(40 15 50 / 0.07);
   box-shadow: var(--shadow-soft);
 }
@@ -2231,11 +2239,10 @@ html[data-authed="true"] .auth-in { display: inline-flex !important; }
   padding: 7px 14px;
   border-radius: 999px;
   border: 1px solid rgb(40 15 50 / 0.14);
-  background: rgb(255 255 255 / 0.8);
+  background: rgb(255 255 255 / 0.88);
   color: #4a2d57;
   font-size: 0.8rem;
   font-weight: 750;
-  backdrop-filter: blur(6px);
   transition: transform 170ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 170ms ease;
 }
 .studio-tab:hover {
@@ -2857,7 +2864,6 @@ html[data-authed="true"] .auth-in { display: inline-flex !important; }
 }
 .studio-wire-line.is-ok {
   stroke: #1b9ad6;
-  filter: drop-shadow(0 0 4px rgb(44 205 245 / 0.45));
 }
 .studio-wire-line.is-ok-branch {
   stroke: #2ccdf5;
@@ -2866,7 +2872,6 @@ html[data-authed="true"] .auth-in { display: inline-flex !important; }
 }
 .studio-wire-line.is-stuck {
   stroke: #e03760;
-  filter: drop-shadow(0 0 4px rgb(224 55 96 / 0.45));
 }
 @keyframes studio-wire-flow {
   to { stroke-dashoffset: -21; }
@@ -2877,14 +2882,12 @@ html[data-authed="true"] .auth-in { display: inline-flex !important; }
 .studio-wire-spark.is-ok {
   fill: #2ccdf5;
   stroke: #ffffff;
-  stroke-width: 1.5;
-  filter: drop-shadow(0 0 6px rgb(44 205 245 / 0.95));
+  stroke-width: 2;
 }
 .studio-wire-spark.is-stuck {
   fill: #ff5c8a;
   stroke: #ffffff;
-  stroke-width: 1.5;
-  filter: drop-shadow(0 0 6px rgb(224 55 96 / 0.95));
+  stroke-width: 2;
 }
 .studio-wire-stop {
   opacity: 0;
@@ -2964,7 +2967,7 @@ html[data-authed="true"] .auth-in { display: inline-flex !important; }
   padding: 4px 10px;
   font-size: 0.68rem;
   font-weight: 800;
-  transition: all 150ms ease;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
 }
 .studio-trail-btn i {
   width: 7px;
