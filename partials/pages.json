@@ -2,16 +2,16 @@
   {
     "path": "/",
     "title": "Sharable - Build it. Share it.",
-    "description": "Build beautiful business apps, websites, and dashboards you can share with your team, inside Slack, on mobile, and with your AI agents.",
+    "description": "Build beautiful business apps, websites, and dashboards you can share with your team, on the web, inside Slack, and with your AI agents.",
     "sitemap": true,
-    "lastmod": "2026-12-18"
+    "lastmod": "2026-12-21"
   },
   {
     "path": "/product",
     "title": "Product - Sharable",
-    "description": "See how Sharable builds automatically polished, secure, maintained apps from reusable building blocks - ready for web, Slack, mobile, App Store, and AI.",
+    "description": "See how Sharable builds automatically polished, secure, maintained apps from reusable building blocks - ready for web, Slack, and AI, with native iOS and Android coming soon.",
     "sitemap": true,
-    "lastmod": "2026-12-18"
+    "lastmod": "2026-12-21"
   },
   {
     "path": "/platform",
@@ -37,51 +37,51 @@
   {
     "path": "/pricing",
     "title": "Pricing - Sharable",
-    "description": "Zero token math. Build freely and pay clear, fixed rates only for built-in services and native App Store publishing tiers.",
+    "description": "Zero token math. Build freely and pay clear, fixed rates only for built-in services, with flat-fee native iOS and Android publishing coming soon.",
     "sitemap": true,
-    "lastmod": "2026-12-18"
+    "lastmod": "2026-12-21"
   },
   {
     "path": "/compare",
     "title": "Compare Sharable - Sharable",
     "description": "See how Sharable compares with Lovable, Base44, v0, Retool, and Replit for building real, maintainable, sharable business apps.",
     "sitemap": true,
-    "lastmod": "2026-12-20"
+    "lastmod": "2026-12-21"
   },
   {
     "path": "/compare/lovable",
     "title": "Sharable vs. Lovable - Sharable",
-    "description": "Lovable gets an idea on screen fast, and you own the code. Sharable is for apps a team runs every week: maintained blocks, enforced roles, Slack and mobile.",
+    "description": "Lovable gets an idea on screen fast, and you own the code. Sharable is for apps a team runs every week: maintained blocks, enforced roles, Slack and AI.",
     "sitemap": true,
-    "lastmod": "2026-12-20"
+    "lastmod": "2026-12-21"
   },
   {
     "path": "/compare/base44",
     "title": "Sharable vs. Base44 - Sharable",
     "description": "Base44 puts screens, database, sign-in and hosting in one place, billed by credits. Sharable works on the data and tools your team already has, at fixed rates.",
     "sitemap": true,
-    "lastmod": "2026-12-20"
+    "lastmod": "2026-12-21"
   },
   {
     "path": "/compare/v0",
     "title": "Sharable vs. v0 - Sharable",
     "description": "v0 writes a full Next.js app and deploys it to Vercel for teams with developers. Sharable assembles governed business apps for everyone else. Zero token math.",
     "sitemap": true,
-    "lastmod": "2026-12-20"
+    "lastmod": "2026-12-21"
   },
   {
     "path": "/compare/retool",
     "title": "Sharable vs. Retool - Sharable",
-    "description": "Retool's AI builder writes React and TypeScript for engineers to own. Sharable assembles reusable building blocks a business team runs in Slack, mobile, and AI.",
+    "description": "Retool's AI builder writes React and TypeScript for engineers to own. Sharable assembles reusable building blocks a business team runs on the web, in Slack, and with AI.",
     "sitemap": true,
-    "lastmod": "2026-12-20"
+    "lastmod": "2026-12-21"
   },
   {
     "path": "/compare/replit",
     "title": "Sharable vs. Replit - Sharable",
-    "description": "Replit builds almost any software and hands you the code and a usage-based bill. Sharable builds governed business apps your team shares in Slack and on mobile.",
+    "description": "Replit builds almost any software and hands you the code and a usage-based bill. Sharable builds governed business apps your team shares on the web, in Slack, and with AI.",
     "sitemap": true,
-    "lastmod": "2026-12-20"
+    "lastmod": "2026-12-21"
   },
   {
     "path": "/docs",

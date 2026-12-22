@@ -1,11 +1,11 @@
 # Sharable
 
-> Your work, sharable. Build beautiful business apps, websites, and dashboards you can actually share - with your team, inside Slack, on mobile, with your AI agents, and powered by your existing business data.
+> Your work, sharable. Build beautiful business apps, websites, and dashboards you can actually share - with your team, inside Slack, with your AI agents, and powered by your existing business data (with native iOS and Android support coming soon).
 
 ## Core pages
 
-- [Home](https://sharable.work/): Build it. Share it. See example apps and how effortlessly Sharable apps work with your team, Slack, AI agents, mobile, and live business data.
-- [Product](https://sharable.work/product): How Sharable delivers automatically polished, maintained, governed apps from reusable building blocks - plus publishing tiers and Surround & Replace migrations.
+- [Home](https://sharable.work/): Build it. Share it. See example apps and how effortlessly Sharable apps work with your team, AI agents, Slack, and live business data, with native iOS and Android coming soon.
+- [Product](https://sharable.work/product): How Sharable delivers automatically polished, maintained, governed apps from reusable building blocks - plus upcoming native iOS/Android publishing tiers and Surround & Replace migrations.
 - [Platform](https://sharable.work/platform): Technical overview for developers and architects: REST Data & Admin APIs, Builder & App MCP servers, Connector & Extension SDKs, behind-the-firewall runtime, YAML specs, and open-source core.
 - [Security & IT](https://sharable.work/security): Built for IT leaders: reusable building blocks (no mystery code), SSO & SCIM, policy-based publishing, data lineage & 3D Inspect, predictable cost, self-hosting, and Lovable-app risk scanner.
 - [Integrations](https://sharable.work/integrations): Browse built-in and API-ready connectors (Salesforce, Google Sheets, Airtable, Snowflake, Slack, Stripe, Shopify, MCP AI assistants, and on-prem systems) or request a new integration.
@@ -15,7 +15,7 @@
 
 - [Compare Overview](https://sharable.work/compare): See how Sharable compares with AI code generators and app builders.
 - [Sharable vs. Lovable](https://sharable.work/compare/lovable): Maintained building blocks, platform-enforced roles and fixed service pricing vs. an app codebase you own and prompt, billed by build and run credits.
-- [Sharable vs. Base44](https://sharable.work/compare/base44): Apps on the data and tools a team already has, shared in Slack, mobile and AI, vs. an all-in-one hosted builder billed by message and integration credits.
+- [Sharable vs. Base44](https://sharable.work/compare/base44): Apps on the data and tools a team already has, shared on the web, in Slack and with AI, vs. an all-in-one hosted builder billed by message and integration credits.
 - [Sharable vs. v0](https://sharable.work/compare/v0): Governed business apps assembled from building blocks for non-developers vs. a full Next.js codebase deployed to Vercel and billed per user and per token.
 - [Sharable vs. Retool](https://sharable.work/compare/retool): Reusable building blocks a business team runs itself vs. React and TypeScript apps for engineers to own, priced per builder, per user, and by AI credit.
 - [Sharable vs. Replit](https://sharable.work/compare/replit): Governed business apps with platform-enforced roles and fixed service pricing vs. general-purpose software builds that come with a codebase and usage-based billing.

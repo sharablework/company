@@ -1887,6 +1887,7 @@ html[data-authed="true"] .auth-in { display: inline-flex !important; }
   box-shadow: var(--shadow-soft);
 }
 
+.stage-card.flip { grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); }
 .stage-card.flip .stage-movie { order: -1; }
 
 .stage-card.stage-centered {
@@ -3779,7 +3780,8 @@ html[data-authed="true"] .auth-in { display: inline-flex !important; }
 .conf-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 @media (max-width: 900px) {
-  .stage-card { grid-template-columns: 1fr; }
+  .stage-card,
+  .stage-card.flip { grid-template-columns: 1fr; }
   .stage-card.flip .stage-movie { order: 0; }
   .mm-draft-grid { grid-template-columns: 1fr; }
   .mm-mobile-stage { grid-template-columns: 1fr; }
