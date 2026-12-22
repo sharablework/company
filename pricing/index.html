@@ -24,15 +24,15 @@
 <!-- @meta -->
 <title>Pricing - Sharable</title>
 <link rel="canonical" href="https://sharable.work/pricing"/>
-<meta name="description" content="Zero token math. Build freely and pay clear, fixed rates only for built-in services, with flat-fee native iOS and Android publishing coming soon."/>
+<meta name="description" content="Flat workspace plans with a 14-day free trial on Pro and Business, unlimited app users, built-in SSO &amp; SCIM, zero token math, and fixed-rate services (with native mobile coming soon)."/>
 <meta property="og:site_name" content="Sharable"/>
 <meta property="og:type" content="website"/>
 <meta property="og:url" content="https://sharable.work/pricing"/>
 <meta property="og:title" content="Pricing - Sharable"/>
-<meta property="og:description" content="Zero token math. Build freely and pay clear, fixed rates only for built-in services, with flat-fee native iOS and Android publishing coming soon."/>
+<meta property="og:description" content="Flat workspace plans with a 14-day free trial on Pro and Business, unlimited app users, built-in SSO &amp; SCIM, zero token math, and fixed-rate services (with native mobile coming soon)."/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Pricing - Sharable"/>
-<meta name="twitter:description" content="Zero token math. Build freely and pay clear, fixed rates only for built-in services, with flat-fee native iOS and Android publishing coming soon."/>
+<meta name="twitter:description" content="Flat workspace plans with a 14-day free trial on Pro and Business, unlimited app users, built-in SSO &amp; SCIM, zero token math, and fixed-rate services (with native mobile coming soon)."/>
 <!-- /@meta -->
 <!-- @partial:head-common -->
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
@@ -41,7 +41,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="/css/site.css?v=4450cd91"/>
+<link rel="stylesheet" href="/css/site.css?v=01e2210a"/>
 <!-- /@partial:head-common -->
 </head>
 <body>
@@ -95,17 +95,177 @@
   <div class="sub-hero-wrap">
     <section class="sub-hero t-gold">
       <h1>Predictable pricing.<br/><span class="hl-keep"><span class="hl-pill p-paper">Zero token math</span>.</span></h1>
-      <p>Tweak a screen forty times without watching a meter spin. Pay clear, fixed rates only for the built-in services you turn on.</p>
+      <p>Flat workspace plans with unlimited app users on paid tiers - plus clear, fixed rates only for the built-in services you turn on.</p>
     </section>
   </div>
 
-  <section class="beat">
+  <!-- 4-Tier Workspace Plans -->
+  <section class="beat" id="plans">
+    <div class="container">
+      <div class="billing-bar">
+        <p><strong>No per-viewer seat tax.</strong> Invite your whole team and external guests on every paid workspace - Pro and Business include a 14-day free trial.</p>
+        <div class="billing-toggle" role="group" aria-label="Choose billing cycle">
+          <button type="button" data-billing-cycle="annual" aria-pressed="true">Annual <span class="billing-save">Save 20%</span></button>
+          <button type="button" data-billing-cycle="monthly" aria-pressed="false">Monthly</button>
+        </div>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- Tier 1: Free -->
+        <article class="plan-card" style="--bar:linear-gradient(90deg,#2ccdf5,#22d98a)">
+          <div class="plan-head">
+            <h3>Free</h3>
+            <span class="pill pill-sky">Try it</span>
+          </div>
+          <div class="plan-price">
+            <strong>$0</strong>
+            <span>/month</span>
+          </div>
+          <p class="plan-billed">No credit card needed</p>
+          <p class="plan-desc">Build your first app and share it in Slack in five minutes.</p>
+          <div class="plan-cap">1 builder &middot; up to 5 users</div>
+          <a href="https://app.sharable.work/sign-up" class="btn btn-default plan-cta auth-out">Start building free</a>
+          <a href="https://app.sharable.work/" class="btn btn-default plan-cta auth-in">Open workspace &rarr;</a>
+          <ul class="tier-list">
+            <li>Up to 3 apps on web &amp; Slack</li>
+            <li>Built-in AI (fair use) + unlimited BYO-LLM via MCP</li>
+            <li>1 live or synced connector (Sheets, Airtable, REST)</li>
+            <li>4-floor Inspect, YAML export &amp; per-app REST API</li>
+          </ul>
+          <p class="plan-foot-note">Includes Sharable badge</p>
+        </article>
+
+        <!-- Tier 2: Pro -->
+        <article class="plan-card" style="--bar:linear-gradient(90deg,#22d98a,#ffc45e)">
+          <div class="plan-head">
+            <h3>Pro</h3>
+            <span class="pill pill-good">Solo &amp; SMB</span>
+          </div>
+          <div class="plan-price">
+            <strong data-price-annual="$24" data-price-monthly="$29">$24</strong>
+            <span>/month</span>
+          </div>
+          <p class="plan-billed" data-billed-annual="Billed $288/year" data-billed-monthly="Billed monthly">Billed $288/year</p>
+          <p class="plan-desc">Launch branded client portals and team workflows with no user tax.</p>
+          <div class="plan-cap">3 builders &middot; unlimited app users</div>
+          <a href="https://app.sharable.work/sign-up?plan=pro&amp;billing=annual" data-plan-cta="pro" class="btn btn-default plan-cta auth-out">Start 14-day free trial</a>
+          <a href="https://app.sharable.work/billing?plan=pro&amp;billing=annual" data-plan-cta="pro" data-plan-authed="true" class="btn btn-default plan-cta auth-in">Start 14-day free trial &rarr;</a>
+          <ul class="tier-list">
+            <li>Unlimited apps, custom domains &amp; no Sharable badge</li>
+            <li>Google Sheets, Airtable, Stripe, Shopify, HubSpot &amp; REST</li>
+            <li>Roles, row-level filters, GitHub YAML sync &amp; webhooks</li>
+            <li>1,000 built-in transactional emails/month included</li>
+          </ul>
+          <p class="plan-foot-note">Zero token meters - tweak freely</p>
+        </article>
+
+        <!-- Tier 3: Business (Featured) -->
+        <article class="plan-card is-featured" style="--bar:linear-gradient(90deg,#a8329b,#ff5c8a,#ffc45e)">
+          <div class="plan-head">
+            <h3>Business</h3>
+            <span class="pill pill-bad">Most popular</span>
+          </div>
+          <div class="plan-price">
+            <strong data-price-annual="$99" data-price-monthly="$129">$99</strong>
+            <span>/month</span>
+          </div>
+          <p class="plan-billed" data-billed-annual="Billed $1,188/year" data-billed-monthly="Billed monthly">Billed $1,188/year</p>
+          <p class="plan-desc">IT-approved governance, live enterprise data, and no SSO tax.</p>
+          <div class="plan-cap">15 builders &middot; unlimited app users</div>
+          <a href="https://app.sharable.work/sign-up?plan=business&amp;billing=annual" data-plan-cta="business" class="btn btn-primary plan-cta auth-out">Start 14-day free trial</a>
+          <a href="https://app.sharable.work/billing?plan=business&amp;billing=annual" data-plan-cta="business" data-plan-authed="true" class="btn btn-primary plan-cta auth-in">Start 14-day free trial &rarr;</a>
+          <ul class="tier-list">
+            <li><strong>SAML / OIDC SSO &amp; SCIM 2.0 built in</strong> + 90-day audit log</li>
+            <li>Workspace Data rules, PII masking, audience caps &amp; Sandboxes</li>
+            <li>Salesforce, Snowflake &amp; 1 Local Runtime Agent (on-prem)</li>
+            <li>Shared Organization Library + 10,000 emails/month</li>
+          </ul>
+          <p class="plan-foot-note">Extra builders $10/month each</p>
+        </article>
+
+        <!-- Tier 4: Enterprise -->
+        <article class="plan-card" style="--bar:linear-gradient(90deg,#5d2182,#2ccdf5)">
+          <div class="plan-head">
+            <h3>Enterprise</h3>
+            <span class="pill pill-gold">Scale &amp; IT</span>
+          </div>
+          <div class="plan-price">
+            <strong>Custom</strong>
+          </div>
+          <p class="plan-billed">From $750/mo billed annually</p>
+          <p class="plan-desc">Multi-workspace rollouts, VPC deployment, and commercial self-host SLAs.</p>
+          <div class="plan-cap">Unlimited builders &amp; workspaces</div>
+          <a href="https://app.sharable.work/sign-up?intent=enterprise" class="btn btn-default plan-cta auth-out">Talk to us</a>
+          <a href="https://app.sharable.work/billing?intent=enterprise" class="btn btn-default plan-cta auth-in">Talk to us</a>
+          <ul class="tier-list">
+            <li>Multi-workspace org governance &amp; policy inheritance</li>
+            <li>Dedicated VPC / BYOC or commercial self-host SLA</li>
+            <li>Unlimited Local Runtime Agents &amp; high-volume sync SLAs</li>
+            <li>1-7 yr audit retention, SIEM, EU/US residency &amp; HIPAA BAA</li>
+          </ul>
+          <p class="plan-foot-note">Includes Surround &amp; Replace onboarding</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fixed-Rate Built-In Services -->
+  <section class="beat" id="services" style="padding-top:0">
+    <div class="container">
+      <div class="beat-head">
+        <h2>Built-in services on tap.</h2>
+        <div class="beat-sub">
+          <p>Turn on what your app needs on one clean bill - no duct-taped vendor subscriptions or silent overage spikes.</p>
+        </div>
+      </div>
+
+      <div class="tier-grid">
+        <article class="tier-card" style="--bar:linear-gradient(90deg,#22d98a,#2ccdf5)">
+          <span class="pill pill-good" style="align-self:flex-start">Built in &middot; Stripe</span>
+          <h3>Payments</h3>
+          <p>Collect invoices, bookings, or subscriptions directly inside your Sharable apps.</p>
+          <div class="svc-rates">
+            <div class="svc-row"><span>Starter rate</span><strong>$0/mo + 0.5%</strong></div>
+            <div class="svc-row"><span>Flat-rate cap</span><strong>$29/mo &middot; 0% fee</strong></div>
+          </div>
+          <p class="svc-note">Standard Stripe processing fees apply. Switch to the flat-rate cap anytime as volume grows.</p>
+        </article>
+
+        <article class="tier-card" style="--bar:linear-gradient(90deg,#ffc45e,#ff5c8a)">
+          <span class="pill pill-sky" style="align-self:flex-start">Predictable packs</span>
+          <h3>SMS &amp; Email</h3>
+          <p>Send reminders, alerts, and approvals natively - with US/Canada 10DLC setup handled.</p>
+          <div class="svc-rates">
+            <div class="svc-row"><span>Email (extra pack)</span><strong>$10/mo &middot; 25K</strong></div>
+            <div class="svc-row"><span>SMS Starter</span><strong>$15/mo &middot; 1,000</strong></div>
+            <div class="svc-row"><span>SMS Growth</span><strong>$49/mo &middot; 5,000</strong></div>
+          </div>
+          <p class="svc-note">1,000 emails/mo included on Pro and 10,000/mo on Business. Alerts fire at 80% with opt-in step-ups.</p>
+        </article>
+
+        <article class="tier-card is-soon" id="mobile-pricing" style="--bar:linear-gradient(90deg,#a8329b,#ff5c8a)">
+          <span class="pill pill-gold" style="align-self:flex-start">Coming soon</span>
+          <h3>Native Mobile &amp; App Store</h3>
+          <p>Planned flat-fee mobile tiers - previewed here so you can budget ahead. Today every app runs cleanly in mobile browsers and Slack.</p>
+          <div class="svc-rates">
+            <div class="svc-row"><span>Tier 1 &middot; Instant Native</span><strong>$0 included</strong></div>
+            <div class="svc-row"><span>Tier 2 &middot; Managed Store</span><strong>$499/yr flat</strong></div>
+            <div class="svc-row"><span>Tier 3 &middot; White-Label</span><strong>$1,499/yr flat</strong></div>
+          </div>
+          <p class="svc-note">Planned annual flat fees cover iOS + Android packaging, store review, and ongoing OS updates with zero Xcode.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Zero Token Math + Fair Source Self-Hosting -->
+  <section class="beat" style="padding-top:0">
     <div class="container">
       <div class="bento-two">
         <article class="bento-tile bento-warm" id="movieMeter">
           <div>
             <h3>No surprise build bills.</h3>
-            <p>Iterate freely inside Sharable or from your own LLM. Know your bill before it lands.</p>
+            <p>Tweak a screen forty times in Design Mode, chat with Sharable AI, or build from your own LLM via MCP. Know your bill before it lands.</p>
           </div>
           <div class="meter-grid">
             <div class="meter-box is-burn is-spike" id="meterBurnBox">
@@ -116,22 +276,60 @@
             <div class="meter-box is-fixed">
               <span class="m-label">Sharable</span>
               <span class="m-num">$0 tokens</span>
-              <small>Fixed rates for services you use &check;</small>
+              <small>Flat workspace plans &check;</small>
             </div>
           </div>
         </article>
 
         <article class="bento-tile bento-sky">
           <div>
-            <h3>Built-in services on tap.</h3>
-            <p>Stop duct-taping five subscriptions together. Turn on what your app needs on one clean bill.</p>
+            <h3>Self-host the core for free.</h3>
+            <p>Inspect the engine on GitHub or run it on your own infrastructure for internal company use at $0 - or let us host it for less than an hour of DevOps time.</p>
           </div>
           <div class="mask-demo">
-            <div class="mask-row"><span>Identity, SSO &amp; hosting</span><span class="pill pill-good">Built in</span></div>
-            <div class="mask-row"><span>Payments, SMS &amp; email</span><span class="pill pill-sky">Fixed service rates</span></div>
-            <div class="mask-row"><span>Native iOS, Android &amp; App Store</span><span class="pill pill-gold">Coming soon &middot; Flat fee</span></div>
+            <div class="mask-row"><span>Internal company self-host</span><span class="pill pill-good">$0 &middot; FSL-1.1-ALv2</span></div>
+            <div class="mask-row"><span>SDKs, connectors &amp; CLI</span><span class="pill pill-sky">Apache-2.0</span></div>
+            <div class="mask-row"><span>Commercial self-host SLA</span><span class="pill pill-gold">Enterprise</span></div>
           </div>
+          <a class="accent-link" href="https://github.com/sharablework/platform" rel="noopener" style="margin-top:0">Inspect sharablework/platform on GitHub &rarr;</a>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fair Questions on Pricing -->
+  <section class="beat" style="padding-top:0">
+    <div class="container">
+      <div class="beat-head">
+        <h2>Fair questions.</h2>
+        <div class="beat-sub">
+          <p>Straight answers on how we keep pricing predictable as your team grows.</p>
+        </div>
+      </div>
+
+      <div class="confidence-strip">
+        <div class="conf-item">
+          <span class="conf-dot" style="--dot-c:var(--mint)" aria-hidden="true"></span>
+          <strong>Why no per-user pricing?</strong>
+          <span>Your work should be easy to share. Paid workspaces include unlimited teammates and external guests so pasting a link in Slack never adds to your bill.</span>
+        </div>
+        <div class="conf-item">
+          <span class="conf-dot" style="--dot-c:var(--marigold)" aria-hidden="true"></span>
+          <strong>How can AI building have zero token fees?</strong>
+          <span>Apps snap together from compact building blocks, not 40,000-line codebases - plus Design Mode edits visually and Builder MCP works with your own AI.</span>
+        </div>
+        <div class="conf-item">
+          <span class="conf-dot" style="--dot-c:var(--sky)" aria-hidden="true"></span>
+          <strong>Why put SSO and SCIM in Business?</strong>
+          <span>Basic company sign-in should not take a five-figure sales call. IT gets SAML, OIDC, SCIM 2.0, and workspace Data rules self-serve.</span>
+          <a class="conf-link" href="/security">Security &amp; IT &rarr;</a>
+        </div>
+        <div class="conf-item">
+          <span class="conf-dot" style="--dot-c:var(--crimson)" aria-hidden="true"></span>
+          <strong>When is native mobile launching?</strong>
+          <span>Native mobile and flat-fee App Store publishing are coming soon. Today every Sharable app already runs responsively in mobile browsers and Slack.</span>
+          <a class="conf-link" href="/product#publish">See mobile roadmap &rarr;</a>
+        </div>
       </div>
     </div>
   </section>
@@ -139,11 +337,11 @@
   <section class="cta-band">
     <div class="cta-card">
       <h2>Build your first app free.</h2>
-      <p>Start on our cloud - or self-host the open-source core for your company.</p>
+      <p>Start on our cloud in sixty seconds - or self-host the Fair Source core for your company.</p>
       <div class="cta-actions">
         <a href="https://app.sharable.work/sign-up" class="btn btn-light btn-lg auth-out">Start building free</a>
         <a href="https://app.sharable.work/" class="btn btn-light btn-lg auth-in">Open workspace &rarr;</a>
-        <a href="/product#publish" class="btn btn-ghost-light btn-lg">See upcoming mobile tiers</a>
+        <a href="/security" class="btn btn-ghost-light btn-lg">Security &amp; IT overview</a>
       </div>
     </div>
   </section>
@@ -198,6 +396,6 @@
   </div>
 </footer>
 <!-- /@partial:footer -->
-<script defer src="/js/site.js?v=cb88c209"></script>
+<script defer src="/js/site.js?v=cccce97a"></script>
 </body>
 </html>

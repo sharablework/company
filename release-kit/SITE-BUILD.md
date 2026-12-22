@@ -35,6 +35,10 @@ python3 release-kit/build.py --release /how-it-works
 - Submitting the hero prompt box redirects to:
   - Signed out: `https://app.sharable.work/sign-up?prompt=<encoded>`
   - Signed in (`sharable_authed=1` cookie on `.sharable.work`): `https://app.sharable.work/?prompt=<encoded>`
+- Clicking a paid plan CTA on `/pricing` (`Pro` or `Business`) hands off the selected plan and billing interval (`annual` or `monthly`) to `app.sharable.work` for Stripe Checkout:
+  - Signed out: `https://app.sharable.work/sign-up?plan=<pro|business>&billing=<annual|monthly>`
+  - Signed in: `https://app.sharable.work/billing?plan=<pro|business>&billing=<annual|monthly>`
+  - Enterprise: `/sign-up?intent=enterprise` (signed out) or `/billing?intent=enterprise` (signed in)
 - The homepage example cards' **Build this** links use the same handoff with the card's prompt (`data-use-prompt`); the link `href` is the signed-out URL and `js/site.js` reroutes signed-in visitors.
 - `app.sharable.work` captures `?prompt=` into `localStorage` (`packages/web/src/pending-prompt.ts`) on first render and strips it from the URL.
 - `app.sharable.work` sets/clears the non-sensitive `sharable_authed=1` hint cookie on `.sharable.work` when `/api/me` resolves or on sign-out. Better Auth's real `HttpOnly` session cookie stays strictly host-only on `app.sharable.work`.
