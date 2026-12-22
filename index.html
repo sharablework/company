@@ -41,7 +41,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="/css/site.css?v=245a5109"/>
+<link rel="stylesheet" href="/css/site.css?v=8284dc99"/>
 <!-- /@partial:head-common -->
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"Sharable","url":"https://sharable.work/","logo":"https://sharable.work/images/sharable-icon.svg","slogan":"Your work, sharable."}
@@ -624,48 +624,64 @@
     </section>
   </div>
 
-  <!-- Stage 3 (Warm Paper Split): Mini-Movie - AI Agent Teammate -->
+  <!-- Stage 3 (Warm Paper Split): Mini-Movie - AI Builds a Shared CRM -->
   <div class="stage-band">
-    <section class="stage-card stage-paper flip" aria-label="Share with your AI agents">
+    <section class="stage-card stage-paper flip" aria-label="Work together with your AI">
       <div class="stage-copy">
         <h2>Your AI gets a seat at the table.</h2>
-        <p>Every app is MCP-ready for Claude, ChatGPT, Codex or Gemini - and waits for your click before changing anything big.</p>
-        <span class="stage-cue">Click Confirm to apply</span>
+        <p>Ask Claude, ChatGPT, or Gemini for help with your work. Instead of a wall of text, it builds a real Sharable app you can both use together.</p>
+        <span class="stage-cue">Works in Claude, ChatGPT &amp; Gemini</span>
       </div>
 
       <div class="stage-movie">
-        <div class="movie-win mm-ai" id="movieAi" data-step="4">
+        <div class="movie-win mm-ai" id="movieAi" data-step="5">
           <div class="movie-bar">
             <span class="movie-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="mono">Renewals Hub &middot; MCP</span>
+            <span class="mono">AI Chat &middot; Sharable</span>
             <button type="button" class="movie-replay" data-replay="ai">&#8635; Replay</button>
           </div>
-          <div class="movie-body">
-            <div class="mm-ai-tabs" role="group" aria-label="Supported AI assistants">
-              <button type="button" class="mm-ai-pill" data-ai-host="Claude" aria-pressed="true">Claude</button>
-              <button type="button" class="mm-ai-pill" data-ai-host="ChatGPT" aria-pressed="false">ChatGPT</button>
-              <button type="button" class="mm-ai-pill" data-ai-host="Codex" aria-pressed="false">Codex</button>
-              <button type="button" class="mm-ai-pill" data-ai-host="Gemini" aria-pressed="false">Gemini</button>
+          <div class="movie-body mm-ai-chat">
+            <div class="mm-ai-user">
+              I need help tracking my customers. Can you make sure I follow up on the deal with Rukmini next week?
             </div>
-            <div class="mm-ai-prompt">&ldquo;Who&rsquo;s gone quiet for 14 days? Draft follow-ups.&rdquo;</div>
-            <div class="mm-ai-rows">
-              <div class="mm-ai-row">
-                <span>Northside Coffee</span>
-                <span class="pill pill-good" data-ai-status="16d quiet">&check; Follow-up sent</span>
-              </div>
-              <div class="mm-ai-row">
-                <span>Pine &amp; Co.</span>
-                <span class="pill pill-good" data-ai-status="19d quiet">&check; Follow-up sent</span>
-              </div>
-              <div class="mm-ai-row">
-                <span>Brightline Studio</span>
-                <span class="pill pill-good" data-ai-status="22d quiet">&check; Follow-up sent</span>
+
+            <div class="mm-ai-reply">
+              <div class="mm-ai-av" aria-hidden="true">&#10022;</div>
+              <div class="mm-ai-stack">
+                <div class="mm-ai-bubble mm-ai-b1">
+                  <span>No problem, I&rsquo;m going to build us a CRM so we can track everyone easily&hellip;</span>
+                  <span class="mm-ai-build" id="aiBuildPill"><i aria-hidden="true"></i><span id="aiBuildText">&check; CRM ready</span></span>
+                </div>
+
+                <div class="mm-ai-bubble mm-ai-b2">
+                  All done. Now we can work together better.
+                </div>
+
+                <div class="mm-ai-crm" aria-label="Rukmini contact and opportunity card">
+                  <div class="mm-crm-head">
+                    <div class="mm-crm-av" aria-hidden="true">R</div>
+                    <div class="mm-crm-who">
+                      <strong>Rukmini Nair</strong>
+                      <small>VP Ops &middot; Northstar Co.</small>
+                    </div>
+                    <span class="mm-crm-tag">Contact</span>
+                  </div>
+                  <div class="mm-crm-opp">
+                    <div class="mm-crm-opp-top">
+                      <span class="mm-crm-opp-label">Opportunity</span>
+                      <span class="mm-crm-opp-amt">$24,000</span>
+                    </div>
+                    <div class="mm-crm-opp-name">Q3 Team Rollout</div>
+                    <div class="mm-crm-opp-foot">
+                      <span class="pill pill-gold">Proposal</span>
+                      <span class="mm-crm-due">&#128276; Follow up next Tue</span>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
-            <div class="mm-ai-confirm">
-              <span id="aiConfirmText">3 follow-ups sent via Claude</span>
-              <button type="button" class="mm-ai-btn" id="aiMovieConfirm">&check; Done</button>
-            </div>
+
+            <button type="button" class="mm-ai-cheers" id="aiCheersBtn" aria-label="Celebrate with raised hands">&#128588;</button>
           </div>
         </div>
       </div>
@@ -872,6 +888,6 @@
   </div>
 </footer>
 <!-- /@partial:footer -->
-<script defer src="/js/site.js?v=0dbd6049"></script>
+<script defer src="/js/site.js?v=4fb9a08c"></script>
 </body>
 </html>
