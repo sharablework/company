@@ -41,51 +41,41 @@ Follow these steps sequentially after reviewing and merging the SEO/GEO/Telemetr
    curl -sI https://sharable.work/llms-full.txt | grep -iE 'http/|content-type'
    ```
 
-### Step 2: Fix Live Domain Redirects & Custom 404 (AWS Amplify + GoDaddy)
-Before this fix, `https://www.sharable.work/` served `200` duplicate content alongside `https://sharable.work/`, bad paths returned plain-text `404`, and `https://shareable.work/` redirected to insecure `http://sharable.work`.
+### Step 2: Fix Live Domain Redirects (AWS Amplify Gen 3 + GoDaddy)
+Before this fix, `https://www.sharable.work/` served `200` duplicate content alongside `https://sharable.work/` and `https://shareable.work/` redirected to insecure `http://sharable.work`.
 
-1. **Apply `release-kit/amplify-redirects.json` in AWS Amplify:**
-   - **Option A (AWS Console):** Open **AWS Amplify -> your app -> Hosting -> Rewrites and redirects -> Manage redirects -> Open text editor**, paste the contents of `release-kit/amplify-redirects.json`, and click **Save**.
-   - **Option B (AWS CLI):**
-     ```sh
-     aws amplify update-app \
-       --app-id <AMPLIFY_APP_ID> \
-       --custom-rules file://release-kit/amplify-redirects.json
-     ```
-2. **Fix `shareable.work` in GoDaddy (or attach it in Amplify):**
-   - **Best option:** Attach `shareable.work` in **AWS Amplify -> Domain management** (pointing DNS to Amplify's CNAME/ALIAS) so Amplify terminates HTTPS and runs the path-preserving 301 rules in `amplify-redirects.json`.
-   - **Quickest alternative (GoDaddy Forwarding):** In GoDaddy DNS -> Forwarding for `shareable.work`, change the destination from `http://sharable.work` to **`https://sharable.work`** (Permanent 301, Forward with path).
-3. **Verify live redirects & 404:**
+1. **Redirect `www.sharable.work` -> `sharable.work` in AWS Amplify Gen 3 (`us-east-2`, app `sharablework`):**
+   - Open **AWS Amplify Gen 3 -> `sharablework` -> `Domains`** (left sidebar).
+   - Next to `www.sharable.work`, open the **actions menu -> Edit configuration**.
+   - Change **Target** to **`Redirect to another domain`**, choose **`Moved Permanently (301)`**, set **Target domain** to **`sharable.work`**, and click **Save**.
+   - *(Note: Amplify Gen 3 static sites automatically handle 1-year CloudFront edge caching via `s-maxage=31536000` and `404 Not Found` handling without legacy `amplify-redirects.json` console rules.)*
+2. **Redirect `shareable.work` -> `https://sharable.work` in GoDaddy (or Amplify `Domains`):**
+   - In **GoDaddy DNS -> Forwarding** for `shareable.work`, set destination to **`https://sharable.work`** (`301 Permanent`).
+   - *(Or add `shareable.work` under Amplify Gen 3 `Domains` -> Manually managed -> Redirect to `sharable.work` `301`.)*
+3. **Verify live redirects:**
    ```sh
    curl -sI https://www.sharable.work/pricing | grep -iE 'http/|location:'
    # Expect: HTTP/2 301 -> https://sharable.work/pricing
 
-   curl -sI https://shareable.work/ | grep -iE 'http/|location:'
-   # Expect: 301 -> https://sharable.work/ (HTTPS, not HTTP)
-
-   curl -sI https://sharable.work/does-not-exist-check | grep -iE 'http/|content-type:'
-   # Expect: HTTP/2 404 with content-type: text/html
+   curl -s -D - -o /dev/null https://shareable.work/ | grep -iE 'http/|location:'
+   # Expect: HTTP/1.1 301 -> https://sharable.work (HTTPS, not HTTP)
    ```
 
 ### Step 3: Verify Search Engines & Instant Indexing (Google + Bing/ChatGPT Search)
 1. **Google Search Console (https://search.google.com/search-console):**
    - Add **Domain property** `sharable.work` and verify via DNS TXT record in GoDaddy.
-   - Go to **Sitemaps** and submit `https://sharable.work/sitemap.xml`.
-   - Use **URL Inspection -> Request Indexing** on the 6 highest-value pages: `/`, `/product`, `/pricing`, `/security`, `/compare/lovable`, `/docs`.
+   - Go to **Sitemaps**, enter the full URL `https://sharable.work/sitemap.xml`, and click **Submit** (28 URLs).
+   - Use **Inspect any URL -> Test Live URL -> Request Indexing** on the 6 highest-value pages: `/`, `/product`, `/pricing`, `/security`, `/compare/lovable`, `/docs`.
 2. **Bing Webmaster Tools (https://www.bing.com/webmasters) - critical for GEO:**
    - ChatGPT Search and Microsoft Copilot heavily draw from Bing's web index.
    - Sign in and click **Import from Google Search Console** (takes 30 seconds).
-   - Confirm `https://sharable.work/sitemap.xml` is submitted.
-3. **Set up IndexNow (instant indexing on future deploys):**
-   - Generate a 32-char hex key:
+3. **Submit all URLs via IndexNow (instant indexing on deploys):**
+   - Verification key file `aab1cd2c87aabe7c4d71e089fbc99071.txt` is deployed at `https://sharable.work/aab1cd2c87aabe7c4d71e089fbc99071.txt`.
+   - After any content or page deploy, run:
      ```sh
-     openssl rand -hex 16
+     npm run indexnow
      ```
-   - Save that exact key string inside `<KEY>.txt` in the repo root, add `<KEY>.txt` to `PUBLIC_ROOT_FILES` in `release-kit/build.mjs`, deploy, then run:
-     ```sh
-     INDEXNOW_KEY=<KEY> npm run indexnow
-     ```
-   - Expect `HTTP 200` or `HTTP 202` submitting all 25 sitemap URLs to Bing, ChatGPT Search, Copilot, DuckDuckGo, Yandex, and Seznam simultaneously.
+   - Expect `HTTP 200` or `HTTP 202` submitting all 28 sitemap URLs to Bing, ChatGPT Search, Copilot, DuckDuckGo, Yandex, and Seznam simultaneously.
 
 ### Step 4: Validate Social Unfurls & Rich Results
 Paste `https://sharable.work/`, `https://sharable.work/pricing`, and `https://sharable.work/compare/lovable` into:
@@ -94,31 +84,16 @@ Paste `https://sharable.work/`, `https://sharable.work/pricing`, and `https://sh
 - **Slack** - paste in a private DM to yourself to confirm the Golden Hour card unfurls cleanly.
 - **Google Rich Results Test** (`https://search.google.com/test/rich-results`) - verifies `Organization`, `SoftwareApplication`, `BreadcrumbList`, and `FAQPage` schemas pass with zero errors.
 
-### Step 5: Set Up Telemetry (PostHog + Microsoft Clarity)
-1. **Create a free PostHog project (https://posthog.com - US Cloud):**
-   - Copy your Project API Key (`phc_...`).
-   - *(Strongly recommended for developer & IT traffic)* Configure a **first-party reverse proxy** (e.g., `https://t.sharable.work` via CloudFront or Cloudflare Worker proxying to `https://us.i.posthog.com` and `/static/*` to `https://us-assets.i.posthog.com`). 30-50% of developers and IT buyers visiting `/platform`, `/security`, and `/docs/api` block direct `posthog.com` requests.
-2. **Create a free Microsoft Clarity project (https://clarity.microsoft.com):**
-   - Add `https://sharable.work`, copy the short Project ID (e.g. `p9x8abc123`).
-   - Gives unlimited free session replays, scroll heatmaps, and rage/dead-click recordings.
-3. **Drop IDs into `partials/telemetry-config.json`:**
-   ```json
-   {
-     "posthogKey": "phc_YOUR_KEY_HERE",
-     "posthogHost": "https://t.sharable.work",
-     "clarityId": "YOUR_CLARITY_ID",
-     "ga4Id": "",
-     "endpoint": "",
-     "cookieDomain": ".sharable.work",
-     "debug": false
-   }
-   ```
-   *(If you haven't set up the `t.sharable.work` proxy yet, leave `posthogHost` as `"https://us.i.posthog.com"` to start collecting immediately.)*
-4. **Build, verify locally, and ship:**
-   ```sh
-   npm run build && npm run check
-   ```
-   Open any page with `?telemetry_debug=1` (e.g. `https://sharable.work/?utm_source=chatgpt.com&telemetry_debug=1`) and inspect DevTools Console for `[sharable:telemetry]` events. Confirm live events appear in PostHog **Activity -> Live events**.
+### Step 5: Live Telemetry Configuration (PostHog + Microsoft Clarity)
+Active providers configured in `partials/telemetry-config.json`:
+- **PostHog (US Cloud · Project `836522`):** `posthogKey` (`phc_...`) -> `https://us.i.posthog.com` (loads `array.js` from `https://us-assets.i.posthog.com`).
+  - *(Recommended growth upgrade)* Add a **first-party reverse proxy** at `https://t.sharable.work` (CloudFront or Cloudflare Worker -> `https://us.i.posthog.com` and `/static/*` -> `https://us-assets.i.posthog.com`) and set `"posthogHost": "https://t.sharable.work"` in `partials/telemetry-config.json` so dev/IT ad-blockers stop dropping 30-50% of `/platform`, `/security`, and `/docs/api` traffic.
+- **Microsoft Clarity (`zwx2lq4cx2`):** Unlimited free session replays, scroll heatmaps, and rage/dead-click recordings.
+
+To update keys anytime:
+1. Edit `partials/telemetry-config.json`.
+2. Run `npm run build && npm run check` (stamps all 28 pages + `404.html`).
+3. Verify live with `?telemetry_debug=1` (e.g. `https://sharable.work/?utm_source=chatgpt.com&telemetry_debug=1`) and confirm events appear in PostHog **Activity -> Live events** (`https://us.posthog.com/project/836522/activity/explore`).
 
 ### Step 6: Close the Attribution Loop in `app.sharable.work` (`sharablework/platform`)
 Because `js/telemetry.js` writes a first-party cookie on `Domain=.sharable.work` (`sharable_attr`) AND appends `utm_*` + `sh_ch` to every `app.sharable.work` handoff URL, `app.sharable.work` can tie every workspace sign-up and Stripe trial back to its exact acquisition channel and marketing journey:

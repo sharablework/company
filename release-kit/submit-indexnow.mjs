@@ -3,10 +3,10 @@
  * Submit all canonical URLs from sitemap.xml to IndexNow (Bing, ChatGPT Search,
  * Microsoft Copilot, DuckDuckGo, Yandex, Seznam) for near-instant indexing.
  *
- * One-time setup:
- *   1. Generate a 32-char hex key: `openssl rand -hex 16`
- *   2. Save it to `<KEY>.txt` in the repo root (contents = `<KEY>`) and deploy.
- *   3. Run: `INDEXNOW_KEY=<KEY> node release-kit/submit-indexnow.mjs`
+ * Auto-detects the 32-hex `<KEY>.txt` file in the repo root (or reads INDEXNOW_KEY env var).
+ *
+ * Usage:
+ *   npm run indexnow
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -14,10 +14,15 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const HOST = 'sharable.work';
-const KEY = process.env.INDEXNOW_KEY;
+
+let KEY = process.env.INDEXNOW_KEY || '';
+if (!KEY) {
+  const keyFile = fs.readdirSync(ROOT).find((f) => /^[a-f0-9]{32}\.txt$/.test(f));
+  if (keyFile) KEY = keyFile.replace(/\.txt$/, '');
+}
 
 if (!KEY) {
-  console.error('Set INDEXNOW_KEY=<your-key> (and ensure https://sharable.work/<key>.txt is deployed).');
+  console.error('No <32hex>.txt IndexNow key file found in repo root and INDEXNOW_KEY is unset.');
   process.exit(1);
 }
 
@@ -37,7 +42,7 @@ const res = await fetch('https://api.indexnow.org/indexnow', {
   body: JSON.stringify(payload),
 });
 
-console.log(`IndexNow submitted ${urlList.length} URLs -> HTTP ${res.status} ${res.statusText}`);
+console.log(`IndexNow submitted ${urlList.length} URLs (key ${KEY}) -> HTTP ${res.status} ${res.statusText}`);
 if (!res.ok) {
   console.error(await res.text());
   process.exit(1);

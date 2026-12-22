@@ -698,6 +698,12 @@ function assembleOutDir(outDir, files) {
     const src = path.join(ROOT, rel);
     if (fs.existsSync(src)) fs.copyFileSync(src, path.join(target, rel));
   }
+  // Copy any 32-hex IndexNow verification key file in repo root (e.g., <32hex>.txt)
+  for (const entry of fs.readdirSync(ROOT)) {
+    if (/^[a-f0-9]{32}\.txt$/.test(entry)) {
+      fs.copyFileSync(path.join(ROOT, entry), path.join(target, entry));
+    }
+  }
   for (const dir of PUBLIC_DIRS) {
     const src = path.join(ROOT, dir);
     if (fs.existsSync(src)) fs.cpSync(src, path.join(target, dir), { recursive: true });

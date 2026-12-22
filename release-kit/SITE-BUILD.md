@@ -57,8 +57,10 @@ INDEXNOW_KEY=<your-key> npm run indexnow
 - `app.sharable.work` sets/clears the non-sensitive `sharable_authed=1` hint cookie on `.sharable.work` when `/api/me` resolves or on sign-out. Better Auth's real `HttpOnly` session cookie stays strictly host-only on `app.sharable.work`.
 - To enable Lovable-style auto-redirect of returning signed-in visitors from `/` straight to `app.sharable.work`, flip `AUTO_REDIRECT_AUTHED = true` at the top of `js/site.js` (bypassable with `/?home=1`).
 
-## Amplify setup
+## Amplify setup (AWS Amplify Gen 3, `us-east-2`, app `sharablework`)
 
-1. Connect the repository in **AWS Amplify Hosting** (`amplify.yml` runs `npm run build`, emits `dist/` with `<slug>.html` clean-URL siblings, `404.html`, `.well-known/security.txt`, and `customHeaders`, blocks indexing on preview branches, and strips `release-kit/` and `partials/`).
-2. Attach `sharable.work` (apex) and `shareable.work` in Amplify Domain Management (GoDaddy keeps `sharable.work` while delegating only `app.sharable.work` to Route 53 for `sharablework/platform`).
-3. Apply `release-kit/amplify-redirects.json` under **Rewrites and redirects** (or via `aws amplify update-app --app-id <id> --custom-rules file://release-kit/amplify-redirects.json`).
+1. Connect the repository in **AWS Amplify Gen 3** (`amplify.yml` runs `npm run build` and emits `dist/` with `<slug>.html` clean-URL siblings, `404.html`, `.well-known/security.txt`, and the IndexNow `<key>.txt` file).
+2. Configure custom domains under **Amplify Gen 3 -> `Domains`**:
+   - `sharable.work` -> connected to `production` environment
+   - `www.sharable.work` -> **Redirect to another domain** (`301` -> `sharable.work`)
+   - `shareable.work` -> GoDaddy 301 forwarding to `https://sharable.work` (or attached as a redirect domain in Amplify `Domains`)
