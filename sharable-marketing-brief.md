@@ -231,14 +231,13 @@ The Homepage speaks directly to a **first-time business user** who heard about S
 * **Subheadline:** Start with a sentence. Steal one of these.
 * **Visuals:** 5 bright Golden Hour pure HTML/CSS/SVG animated mini-story cards (live Salesforce pipeline close, client booking slot + SMS confirmation, one-tap expense approval -> Finance sync, Harbor branded client portal sign-off, 12oz mug low-stock alert -> auto vendor PO) with one-click prompt launch.
 
-#### 3. Dedicated Golden Hour Story Stages (6 Looping + Clickable Mini-Movies)
+#### 3. Dedicated Golden Hour Story Stages (5 Looping + Clickable Mini-Movies)
 Each superpower gets its own sunlit gradient stage (breaking layout rhythm between centered showcase and alternating splits, with Slack as the glowing magenta-sunset anchor):
 1. **Looks sharp on draft one (`Sky -> Mint` centered):** Sentence -> live app with clickable/auto-cycling brand color dots.
-2. **Same link. No oversharing (`Sun -> Peach -> Rose`):** Interactive Ops Team vs. Agency Guest toggle dimming internal tasks and masking budgets (`Hidden`).
-3. **Paste it in Slack. Approve right there (`Glowing Sunset Anchor`):** Maya pastes a link -> card springs open -> cursor clicks **Approve** -> flips to `Approved` with Slack List sync and party reaction.
-4. **Your AI gets a seat at the table (`Blush -> Lilac`):** Cycles Claude, ChatGPT, Codex, and Gemini flagging quiet renewals and waiting for human **Confirm**.
-5. **Already in your pocket (`Mint -> Sky`):** Interactive mobile check-in with live push notification + branded App Store listing (`GET -> OPEN`).
-6. **Plays nice with your live data (`Orchid -> Sky -> Peach`):** Two-way data ping-pong showing a Salesforce deal closing live and edits writing straight back.
+2. **Paste it in Slack. Approve right there (`Glowing Sunset Anchor`):** Maya pastes a link -> card springs open -> cursor clicks **Approve** -> flips to `Approved` with Slack List sync and party reaction.
+3. **Your AI gets a seat at the table (`Blush -> Lilac`):** Cycles Claude, ChatGPT, Codex, and Gemini flagging quiet renewals and waiting for human **Confirm**.
+4. **Already in your pocket (`Mint -> Sky`):** Interactive mobile check-in with live push notification + branded App Store listing (`GET -> OPEN`).
+5. **Plays nice with your live data (`Orchid -> Sky -> Peach`):** Two-way data ping-pong showing a Salesforce deal closing live and edits writing straight back.
 
 #### 4. Fair Questions Strip (Short Answers, Human Wit)
 * **Role:** Quietly answer the four practical questions (*Will it break in six months?*, *Is our data safe?*, *What does it cost?*, *Do I need IT to start?*) in one reassuring line each, with links to `/product`, `/security`, and `/pricing`.

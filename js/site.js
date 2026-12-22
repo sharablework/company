@@ -1156,57 +1156,6 @@
     }
   });
 
-  // ---- Mini-Movie 2: One Link, Two Views
-  var movieViews = document.getElementById('movieViews');
-  if (movieViews) {
-    var roleBtns = movieViews.querySelectorAll('[data-view-role]');
-    var vRows = movieViews.querySelectorAll('[data-vrow]');
-    var vBudgets = movieViews.querySelectorAll('[data-vbudget]');
-    var curRole = 'team';
-    var viewsTimer = null;
-    var viewsManual = false;
-
-    function applyViewRole(role) {
-      curRole = role;
-      var guest = role === 'guest';
-      roleBtns.forEach(function (b) {
-        b.setAttribute('aria-pressed', b.getAttribute('data-view-role') === role ? 'true' : 'false');
-      });
-      vRows.forEach(function (row) {
-        var kind = row.getAttribute('data-vrow');
-        row.classList.toggle('is-dim', guest && kind === 'internal');
-        row.classList.toggle('is-focus', guest && kind === 'assigned');
-      });
-      vBudgets.forEach(function (el) {
-        el.textContent = guest ? '🔒 Hidden' : el.getAttribute('data-vbudget');
-        el.classList.toggle('is-locked', guest);
-        el.classList.toggle('is-open', !guest);
-      });
-    }
-
-    roleBtns.forEach(function (b) {
-      b.addEventListener('click', function () {
-        viewsManual = true;
-        if (viewsTimer) { clearInterval(viewsTimer); viewsTimer = null; }
-        applyViewRole(b.getAttribute('data-view-role'));
-      });
-    });
-
-    observeMovie(
-      movieViews,
-      function () {
-        if (viewsManual) return;
-        applyViewRole('team');
-        viewsTimer = setInterval(function () {
-          applyViewRole(curRole === 'team' ? 'guest' : 'team');
-        }, 2700);
-      },
-      function () {
-        if (viewsTimer) { clearInterval(viewsTimer); viewsTimer = null; }
-      }
-    );
-  }
-
   // ---- Mini-Movie 3: Slack Unfurl Silent Film
   var movieSlack = document.getElementById('movieSlack');
   if (movieSlack) {
