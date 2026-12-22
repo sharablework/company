@@ -1120,7 +1120,7 @@ data: {"type":"done","stopReason":"end_turn"}</code></pre>
           <h2>MCP Servers (Builder &amp; App)</h2>
           <p class="sect-intro">Sharable runs two <strong>stateless Streamable HTTP</strong> Model Context Protocol servers (no stdio or legacy SSE transport), secured with OAuth 2.1 (RFC 7591 Dynamic Client Registration + PKCE) or Better Auth bearer tokens.</p>
           <ul>
-            <li><strong>Builder MCP:</strong> <code>POST /mcp/builder</code> (defaults to user&rsquo;s first workspace) or <code>POST /mcp/w/:ws/builder</code>. Exposes <strong>92 tools</strong> for creating, inspecting, testing, sharing, upgrading, and publishing apps.</li>
+            <li><strong>Builder MCP:</strong> <code>POST /mcp/builder</code> (defaults to user&rsquo;s first workspace, or accepts an optional <code>workspace</code> slug on any tool) or <code>POST /mcp/w/:ws/builder</code>. Exposes <strong>100 tools</strong> for creating, inspecting, testing, sharing, upgrading, and publishing apps.</li>
             <li><strong>App MCP:</strong> <code>POST /mcp/w/:ws/apps/:app</code> (optional <code>?contract=&lt;major&gt;</code>). Dynamically built from the app&rsquo;s live version and caller permissions; exposes only Data types and actions opted in with <code>ai.expose: true</code>.</li>
           </ul>
           <div class="callout warn">
@@ -1185,7 +1185,7 @@ ui://sharable/component-&lt;name&gt;.&lt;hash&gt;.html</code></pre>
       <article class="op" id="mcp-builder-tools">
         <div class="doc-prose">
           <div class="op-head">
-            <h3 class="op-name">Builder MCP tools (92 tools)</h3>
+            <h3 class="op-name">Builder MCP tools (100 tools)</h3>
             <span class="chip mcp">MCP</span>
             <span class="route">POST /mcp/builder</span>
           </div>
