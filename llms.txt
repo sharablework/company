@@ -59,6 +59,12 @@ For the complete single-file Markdown digest of all product, pricing, comparison
 - [sharablework/connectors](https://github.com/sharablework/connectors): Official Apache-2.0 data connectors for Salesforce, Google Sheets, Airtable, Snowflake, and Supabase.
 - [sharablework/company](https://github.com/sharablework/company): Website, CC BY-SA 4.0 documentation, competitor comparisons, and brand assets.
 
+## Support & Legal
+
+- [Support](https://sharable.work/support): Customer support contact details, response expectations, security reporting, and AI/MCP plugin troubleshooting.
+- [Privacy Policy](https://sharable.work/privacy): How Sharable collects, uses, retains, and protects personal data across the platform and MCP integrations.
+- [Terms of Service](https://sharable.work/terms): Terms governing Sharable's hosted platform, APIs, website, and AI assistant plugins.
+
 ## App
 
 - [Start building](https://app.sharable.work/sign-up): Create a free workspace and build your first app.

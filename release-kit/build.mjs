@@ -85,6 +85,9 @@ const SEGMENT_LABELS = {
   'connections-and-flows': '07. Connected Systems & Data Flows',
   'library-and-reuse': '08. Shared Building Blocks & Scaling',
   'governance-and-inspect': '09. Governance, 3D Inspect & Enterprise Setup',
+  privacy: 'Privacy Policy',
+  terms: 'Terms of Service',
+  support: 'Support',
 };
 
 function escAttr(s) {

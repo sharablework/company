@@ -198,7 +198,7 @@
     "path": "/docs/guides/ai-and-mcp",
     "title": "06. Working with AI Assistants (MCP) - Sharable Guides",
     "og_type": "article",
-    "description": "Connect Claude to Sharable's Builder MCP and per-app App MCP, use slash commands, and keep AI writes safe with Confirmation Proposals.",
+    "description": "Connect ChatGPT, Codex, Claude, or any OAuth 2.1 MCP host to Sharable's Builder MCP and per-app App MCP, and keep AI writes safe with Confirmation Proposals.",
     "image": "/og/docs.png",
     "image_alt": "Sharable Guide 06 - Working with AI Assistants via MCP.",
     "sitemap": true,
@@ -249,6 +249,33 @@
     "description": "Developer reference for Sharable REST Data & Admin APIs, Builder & App MCP servers, Standard Webhooks, SCIM 2.0, YAML specs, CLI, and TypeScript SDKs.",
     "image": "/og/platform.png",
     "image_alt": "Sharable API & Developer Reference - REST, MCP, Webhooks, SCIM, YAML & SDKs.",
+    "sitemap": true,
+    "lastmod": "2026-12-21"
+  },
+  {
+    "path": "/privacy",
+    "title": "Privacy Policy - Sharable",
+    "description": "How Sharable collects, uses, retains, and protects personal data across sharable.work, app.sharable.work, and AI assistant (MCP) integrations.",
+    "image": "/og/security.png",
+    "image_alt": "Sharable Privacy Policy - Data handling and protection across Sharable and MCP.",
+    "sitemap": true,
+    "lastmod": "2026-12-21"
+  },
+  {
+    "path": "/terms",
+    "title": "Terms of Service - Sharable",
+    "description": "Terms of Service for using Sharable's hosted business app platform, APIs, website, and AI assistant (MCP) plugins.",
+    "image": "/og/default.png",
+    "image_alt": "Sharable Terms of Service.",
+    "sitemap": true,
+    "lastmod": "2026-12-21"
+  },
+  {
+    "path": "/support",
+    "title": "Support - Sharable",
+    "description": "Customer support contact details, response expectations, security reporting, and troubleshooting for Sharable apps and ChatGPT, Codex, and Claude plugins.",
+    "image": "/og/default.png",
+    "image_alt": "Sharable Support - Contact, security reporting, and AI/MCP troubleshooting.",
     "sitemap": true,
     "lastmod": "2026-12-21"
   }

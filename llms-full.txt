@@ -1348,7 +1348,7 @@ Builder MCP, App MCP, Claude commands, and Confirmation Proposals.
 ## 06. Working with AI Assistants (MCP) - Sharable Guides
 
 URL: https://sharable.work/docs/guides/ai-and-mcp
-Summary: Connect Claude to Sharable's Builder MCP and per-app App MCP, use slash commands, and keep AI writes safe with Confirmation Proposals.
+Summary: Connect ChatGPT, Codex, Claude, or any OAuth 2.1 MCP host to Sharable's Builder MCP and per-app App MCP, and keep AI writes safe with Confirmation Proposals.
 
 All guides
 /
@@ -1360,17 +1360,17 @@ Level: Intermediate
 Completed [ok]
 #### What you'll cover
 - The difference between the Builder MCP and a per-app App MCP
-- Building, upgrading, and explaining apps directly from Claude
+- Building, upgrading, and explaining apps directly from ChatGPT, Codex, or Claude
 - Using human-in-the-loop Confirmation Proposals for sensitive writes
 - How automatic untrusted-content protection stops prompt injection
 #### 1. Two distinct MCP servers
 Sharable gives you two separate MCP connections - one for building apps, and one per published app for day-to-day work:
 ##### Builder MCP (build & manage apps)
-Connect Claude or any OAuth 2.1 MCP host to https://app.sharable.work/mcp/builder to create tables, tune views, inspect trails, handle upgrade notices, and publish apps directly from your chat.
+Connect ChatGPT, Codex, Claude, or any OAuth 2.1 MCP host to https://app.sharable.work/mcp/builder to create tables, tune views, inspect trails, handle upgrade notices, and publish apps directly from your chat.
 ##### App MCP (use a published app)
-Every published app gets its own MCP address under App options (...) -> Connect & API -> AI assistants (MCP) . Connect it so teammates can search records, view live dashboards, and update rows from Claude.
-#### 2. Building from Claude with the Sharable plugin
-When you connect Claude with the Sharable plugin, you get three handy slash commands right inside your conversation:
+Every published app gets its own MCP address under App options (...) -> Connect & API -> AI assistants (MCP) . Connect it so teammates can search records, view live dashboards, and update rows from their AI assistant.
+#### 2. Building from ChatGPT, Codex, or Claude with the Sharable plugin
+Install the Sharable plugin in ChatGPT, Codex, or Claude to sign in via OAuth 2.1 and build governed apps right inside your conversation. In Claude, you also get three slash commands:
 - /sharable:new <description> - Interviews you briefly, proposes a plan, builds and polishes the app, and hands back a one-click preview link.
 - /sharable:upgrade [app] - Walks through open upgrade notices from shared building blocks and applies them cleanly.
 - /sharable:explain <app> - Produces a plain-English transparency report of what the app stores, who can reach it, and what rules apply.
@@ -2318,3 +2318,135 @@ HTTP endpoint response functions/health-ping.ts
 ```
 import { defineFunction, respond } from '@sharable/extension-sdk'; export default defineFunction({ async run({ request }) { return respond(200, { ok: true, method: request?.method }, { 'cache-control': 'no-store', }); }, });
 ```
+
+---
+
+## Privacy Policy - Sharable
+
+URL: https://sharable.work/privacy
+Summary: How Sharable collects, uses, retains, and protects personal data across sharable.work, app.sharable.work, and AI assistant (MCP) integrations.
+
+### Privacy Policy
+How Sharable collects, uses, retains, and protects personal data across sharable.work , app.sharable.work , and our AI assistant (MCP) integrations.
+Effective date: December 21, 2026 · Contact: privacy@sharable.work
+#### 1. Who we are and scope
+This Privacy Policy explains how Sharable ("Sharable", "we", "us") handles personal data when you visit sharable.work , use our hosted app platform at app.sharable.work , or connect Sharable to AI assistants such as ChatGPT, Codex, Claude, or Gemini via the Model Context Protocol (MCP).
+When your organization uses Sharable for its workspace, your organization is the controller of the business records stored in its workspace apps, and Sharable acts as a processor following workspace permissions, Row-Level Security, and configured Data rules.
+#### 2. Categories of personal data we collect
+- Account and identity information: Name, email address, password hash (when password sign-in is used), single sign-on (SSO) identity attributes, workspace memberships, and roles.
+- Workspace and app data you create: App definitions (tables, data types, views, dashboards, automations), records, uploaded files, comments, and sharing lists you explicitly store in your workspace.
+- Connected service tokens: OAuth tokens or API keys you configure in Sharable Workspace settings to connect third-party systems (such as Salesforce, Google Sheets, Airtable, Snowflake, Slack, or Supabase). Credentials are encrypted with AWS KMS and are never exposed to AI models or chat transcripts.
+- AI assistant (MCP) integration data: OAuth 2.1 tokens and scopes you approve when connecting an AI client (such as ChatGPT or Codex), plus the specific tool inputs and outputs required to carry out your requests inside your authorized workspace.
+- Billing information: Subscription plan, workspace billing status, and invoice records processed through Stripe. Sharable does not store full payment card numbers or CVV codes.
+- Structural telemetry and operational logs: API latency, error status counts, rate-limit headroom, and anonymized hourly platform health rollups as documented openly in our Telemetry Contract . Record values, table rows, app names, prompts, user emails, and raw IP addresses never leave your tenant boundary in telemetry.
+#### 3. How we use personal data
+- Provide and operate the platform: Authenticate you, render your apps, execute workflows and connectors, and process requests sent through web, API, Slack, and MCP clients.
+- Enforce security and governance: Apply PostgreSQL Row-Level Security, field sensitivity classifications, masking rules, human-in-the-loop Confirmation Proposals, and per-workspace audit trails.
+- Maintain reliability and support: Monitor platform uptime, prevent abuse, troubleshoot reported issues, and respond to support requests sent to support@sharable.work .
+- Manage billing and accounts: Process subscriptions, send transactional emails (such as sign-in links, invitations, and access requests), and fulfill legal obligations.
+No AI model training on your data: Sharable does not sell your personal data, does not serve third-party advertisements, and does not use your workspace records, app definitions, or prompts to train foundation AI models.
+#### 4. AI assistant and MCP privacy commitments
+When you connect Sharable to ChatGPT, Codex, or another MCP host:
+- Scoped OAuth 2.1 access: Sharable only accesses workspaces, apps, and records that your authenticated user account is already permitted to access.
+- Minimum necessary data: MCP tools request only the specific arguments needed for your task and return only data directly relevant to your request. Sharable does not request or collect full chat conversation histories.
+- Sensitive field protection: Columns classified as Restricted (such as government IDs, payment card fields, health records, or credentials) are excluded from MCP tool outputs by default.
+- No credentials in chat: Connecting third-party systems or adding workspace secrets always happens inside Sharable's authenticated web interface - never by pasting passwords or API keys into chat.
+#### 5. Categories of recipients and subprocessors
+We share personal data only with service providers needed to operate Sharable, or as you explicitly instruct:
+- Cloud infrastructure: Amazon Web Services (AWS) for compute, encrypted PostgreSQL databases, object storage, KMS key management, and CDN delivery.
+- Billing and payments: Stripe, Inc. for subscription billing and payment processing.
+- Transactional email: Email delivery infrastructure used to send sign-in links, workspace invitations, and notifications.
+- Customer-directed integrations: Third-party systems and AI hosts (such as OpenAI ChatGPT/Codex, Slack, Salesforce, Google, Airtable, or your SSO identity provider) strictly when you connect and authorize them.
+- Legal compliance: Law enforcement or regulators only where required by applicable law.
+#### 6. Data retention timelines
+- Workspace and app data: Retained while your workspace is active. When a workspace or account is deleted, active data is purged from production databases within 30 days and from encrypted backups according to rolling backup expiry (up to 35 days).
+- Record trails and audit logs: Retained according to workspace governance settings (default 90 days for operational trails).
+- Structural telemetry rollups: Anonymized hourly rollups are retained for up to 90 days.
+- OAuth tokens and sessions: Retained until expiration, sign-out, or revocation.
+- Billing and tax records: Retained as required by applicable accounting and tax laws.
+#### 7. Your privacy controls and rights
+- Access, export, and deletion: Workspace admins can inspect data maps, export records, and fulfill subject access or deletion requests directly in Workspace -> Privacy . Any user may also email privacy@sharable.work to request access, correction, export, or deletion of personal data.
+- Disconnect AI assistants: You can revoke Sharable's OAuth connection at any time from your ChatGPT, Codex, or other AI client settings, or by signing out and revoking sessions in Sharable.
+- Telemetry controls: Workspace admins can inspect the last sanitized telemetry payload and opt out of product outcome rollups down to reliability-only operational mode in Admin -> Health & telemetry . Self-hosted installs default to telemetry off .
+#### 8. Children's privacy
+Sharable is designed for general business and productivity audiences aged 13 and older. We do not knowingly collect personal data from children under 13. If you believe a child under 13 has provided personal data to Sharable, contact privacy@sharable.work and we will delete it promptly.
+#### 9. Security
+We protect data with TLS in transit, AES-256 and AWS KMS encryption at rest, PostgreSQL Row-Level Security across tenants, isolated execution sandboxes for automations and widgets, and continuous vulnerability management. See our Security & IT page or report vulnerabilities to security@sharable.work .
+#### 10. Changes and contact
+We may update this Privacy Policy as Sharable evolves. When we make material changes, we update the effective date above and notify workspace administrators where appropriate. Questions or privacy requests can be sent to privacy@sharable.work or legal@sharable.work .
+
+---
+
+## Terms of Service - Sharable
+
+URL: https://sharable.work/terms
+Summary: Terms of Service for using Sharable's hosted business app platform, APIs, website, and AI assistant (MCP) plugins.
+
+### Terms of Service
+The terms governing your use of Sharable's hosted platform, APIs, website, and AI assistant (MCP) plugins.
+Effective date: December 21, 2026 · Contact: legal@sharable.work
+#### 1. Agreement to these Terms
+By accessing or using sharable.work , app.sharable.work , our APIs, or Sharable plugins for ChatGPT, Codex, Claude, or other AI hosts (collectively, the "Service"), you agree to these Terms of Service ("Terms") and our Privacy Policy . If you use the Service on behalf of a company or organization, you represent that you have authority to bind that organization.
+#### 2. Eligibility and accounts
+- You must be at least 13 years old (or the minimum age required in your jurisdiction) to use the Service.
+- You are responsible for maintaining the confidentiality of your account credentials, API keys, and connected workspace permissions, and for activity carried out under your account.
+- Workspace administrators control workspace membership, roles, data rules, connected systems, and access for users within their workspace.
+#### 3. Your data and apps
+You retain ownership: You keep all right, title, and interest in the app definitions, data, records, and files ("Customer Content") you submit to or create on Sharable. You grant Sharable a limited license to host, process, transmit, and display Customer Content solely to provide, secure, and support the Service as you direct.
+You are responsible for ensuring that you have the necessary rights and consents to store, share, or connect Customer Content and third-party services in your workspace.
+#### 4. AI assistant and MCP integrations
+Sharable offers OAuth 2.1 MCP servers and plugins so you can build and operate Sharable apps from external AI hosts such as ChatGPT, Codex, Claude, and Gemini:
+- Actions performed through an authenticated AI host run under your workspace identity and permissions and are recorded in workspace history and audit trails.
+- You are responsible for reviewing plans, previews, audience settings, and Confirmation Proposals before publishing apps, sharing access, or confirming changes.
+- Your use of third-party AI hosts (including OpenAI's ChatGPT and Codex) is also governed by those providers' own terms and policies.
+#### 5. Acceptable use
+You agree not to use the Service to:
+- Violate applicable laws, regulations, or third-party intellectual property, privacy, or terms of service.
+- Distribute malware, phishing, spam, deceptive content, or unlawful, harmful, or abusive material.
+- Attempt to bypass Row-Level Security, rate limits, sandbox boundaries, authentication controls, or third-party API restrictions.
+- Solicit or store payment card data (PCI DSS) or regulated medical records (PHI) in violation of applicable legal requirements or without appropriate governance agreements.
+- Probe, scan, or attack the Service without authorization (report security issues responsibly to security@sharable.work ).
+#### 6. Plans, billing, and source-available licensing
+- Hosted plans: Paid hosted workspace plans, trials, and service rates are listed at sharable.work/pricing and billed through Stripe. Subscriptions renew automatically according to the billing cycle you select unless canceled before renewal.
+- Self-hosted and open-source software: Our public repositories on GitHub are governed by their respective licenses: the core platform uses the Functional Source License, Version 1.1, ALv2 Future License ( FSL-1.1-ALv2 ), and our SDKs, CLI, schemas, plugins, and official connectors use the Apache License 2.0.
+#### 7. Intellectual property
+Excluding Customer Content and open-source components licensed separately, Sharable owns the Service, its visual design, trademarks, and underlying hosted technology. Brand usage is governed by our Trademarks policy .
+#### 8. Suspension and termination
+You may stop using the Service or delete your workspace at any time. We may suspend or terminate access if you materially breach these Terms, pose a security or legal risk to the Service or other users, or fail to pay applicable fees after notice.
+#### 9. Disclaimers and limitation of liability
+THE SERVICE IS PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, OR NON-INFRINGEMENT.
+TO THE MAXIMUM EXTENT PERMITTED BY LAW, SHARABLE WILL NOT BE LIABLE FOR INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, OR LOSS OF PROFITS OR DATA. SHARABLE'S TOTAL LIABILITY FOR CLAIMS ARISING FROM THE SERVICE WILL NOT EXCEED THE GREATER OF THE AMOUNTS YOU PAID TO SHARABLE IN THE TWELVE (12) MONTHS BEFORE THE CLAIM OR ONE HUNDRED U.S. DOLLARS ($100).
+#### 10. Changes and contact
+We may update these Terms from time to time by posting a revised version with an updated effective date. Continued use of the Service after updates take effect constitutes acceptance. For questions about these Terms, contact legal@sharable.work .
+
+---
+
+## Support - Sharable
+
+URL: https://sharable.work/support
+Summary: Customer support contact details, response expectations, security reporting, and troubleshooting for Sharable apps and ChatGPT, Codex, and Claude plugins.
+
+### Support
+Real help for building, sharing, and connecting Sharable apps - including ChatGPT, Codex, Claude, Slack, and enterprise workspaces.
+Email support@sharable.work
+Read the guides ->
+#### How to reach Sharable
+##### Customer Support
+Questions about your workspace, billing, app permissions, or the ChatGPT and Codex plugin? Email our support team directly.
+Email: support@sharable.work Response target: Within 1 business day (priority response for Business & Enterprise).
+##### Security & Privacy
+Need to report a security vulnerability, ask an IT governance question, or submit a privacy data request?
+Security: security@sharable.work (48h ack) Privacy: privacy@sharable.work
+##### Community & Docs
+Explore step-by-step guides, API references, or share feedback and feature ideas with the Sharable community on GitHub.
+GitHub Discussions -> Browse documentation ->
+#### ChatGPT, Codex & AI Assistant (MCP) Troubleshooting
+- Connecting your workspace: When you install the Sharable plugin in ChatGPT or Codex, sign in with your Sharable account and approve OAuth access. You can disconnect or reconnect anytime from your AI client's plugin settings.
+- Switching or verifying accounts: Ask "What apps are in my Sharable workspace?" to confirm the active workspace. Sharable only exposes workspaces and apps your signed-in account can access.
+- Connecting external tools (Salesforce, Google Sheets, Airtable, Snowflake, Supabase): Always sign in using the secure Sharable link provided by the assistant - never paste passwords, API keys, or service role secrets into chat.
+- Full AI & MCP guide: See Guide 06: Working with AI assistants (MCP) and our API & Developer Reference .
+#### Helpful links
+- Privacy Policy
+- Terms of Service
+- Security & IT
+- Sign in to Sharable
