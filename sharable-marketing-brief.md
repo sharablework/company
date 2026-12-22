@@ -33,7 +33,7 @@ Business operators are caught between three frustrating options:
 | **Maintenance** | Breaks easily; you fix the code | Manual upkeep as UI/needs evolve | Expensive admins & dev cycles | **Platform-maintained & auto-upgraded over time** |
 | **AI & Agents** | Uses AI to write code | Bolted-on AI features | Locked-in proprietary agents | **BYO-LLM to build + MCP-ready & agent-aware out of the gate** |
 | **Slack & Sharing** | Basic web URL; manual integrations | Clunky embeds or third-party glue | Complex setup | **Slack-ready out of the box (unfurls, interactive views, Slack Lists)** |
-| **Mobile / App Store** | Web-only or painful wrappers | Separate workarounds | Custom mobile builds | **3 clear paths to native mobile & App Store distribution** |
+| **Mobile / App Store** | Web-only or painful wrappers | Separate workarounds | Custom mobile builds | **Responsive mobile web today + 3 native iOS/Android & App Store paths (coming soon)** |
 | **Security & IT Trust** | Shadow IT risk; opaque code | Basic permissions | Strong, but slow and rigid | **Built-in governance, lineage, policy-based sharing & open-standard YAML** |
 | **Pricing** | Unpredictable token burn | Per-seat creep | High license + consulting fees | **No token anxiety - transparent, fixed pricing for services used** |
 
@@ -76,9 +76,9 @@ Business operators are caught between three frustrating options:
 3. **BYO-LLM & Headless Agent-Readiness (MCP):** Build inside Sharable or orchestrate app building directly from Claude, ChatGPT, Codex, or Gemini. Every app is **MCP-ready out of the gate**, meaning any AI agent can read, update, and operate your app safely - without locking you into a proprietary agent.
 4. **Native Distribution Everywhere:**
    * **Slack-ready out of the box:** Rich record unfurls, interactive views, and Slack Lists support.
-   * **3-Tier Native Mobile & App Store Distribution:**
-     1. *Instant Native:* Run immediately as a native iOS/Android app inside Sharable's pre-approved container.
-     2. *Managed Store App:* Fixed-fee App Store submission and approval handled by Sharable (published under Sharable).
+   * **3-Tier Native Mobile & App Store Distribution (Coming Soon):**
+     1. *Instant Native:* Run as a native iOS/Android app inside Sharable's pre-approved container.
+     2. *Managed Store App:* Fixed-fee App Store & Google Play submission and approval handled by Sharable (published under Sharable).
      3. *White-Label Store App:* Higher fixed-fee submission published under the customer's own developer account.
 5. **Effortless Connected Data & Migrations:**
    * Simple tables with **automatic linked data** (no manual join tables or schema diagrams - tag a field as an Account and it connects, with usage/frequency context surfaced to your LLM).
@@ -233,10 +233,10 @@ The Homepage speaks directly to a **first-time business user** who heard about S
 
 #### 3. Dedicated Golden Hour Story Stages (5 Looping + Clickable Mini-Movies)
 Each superpower gets its own sunlit gradient stage (breaking layout rhythm between centered showcase and alternating splits, with Slack as the glowing magenta-sunset anchor):
-1. **Looks sharp on draft one (`Sky -> Mint` centered):** Sentence -> live app with clickable/auto-cycling brand color dots.
-2. **Paste it in Slack. Approve right there (`Glowing Sunset Anchor`):** Maya pastes a link -> card springs open -> cursor clicks **Approve** -> flips to `Approved` with Slack List sync and party reaction.
-3. **Your AI gets a seat at the table (`Blush -> Lilac`):** User asks AI for help tracking customers and following up on Rukmini's deal next week -> AI builds a shared CRM -> drops in Rukmini's live Contact + Opportunity card -> user celebrates with raised hands (`🙌`).
-4. **Already in your pocket (`Mint -> Sky`):** Interactive mobile check-in with live push notification + branded App Store listing (`GET -> OPEN`).
+1. **Use it. Tweak it. Peek inside (`Sky -> Mint` centered):** Interactive View / Edit / 4-floor Inspect studio stage.
+2. **Your AI gets a seat at the table (`Warm Paper`):** User asks AI for help tracking customers and following up on Rukmini's deal next week -> AI builds a shared CRM -> drops in Rukmini's live Contact + Opportunity card -> user celebrates with raised hands (`🙌`).
+3. **Native iOS & Android - Coming soon (`Mint -> Sky`):** Preview of upcoming native mobile check-in with push notification + branded App Store / Google Play listing (`GET -> OPEN`).
+4. **Paste it in Slack. Approve right there (`Glowing Sunset Anchor`):** Maya pastes a link -> card springs open -> cursor clicks **Approve** -> flips to `Approved` with Slack List sync and party reaction.
 5. **Plays nice with your live data (`Orchid -> Sky -> Peach`):** Two-way data ping-pong showing a Salesforce deal closing live and edits writing straight back.
 
 #### 4. Fair Questions Strip (Short Answers, Human Wit)
