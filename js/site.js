@@ -1235,14 +1235,19 @@
     function playAi() {
       clearAiTimers();
       setAiStep(0);
-      aiTimers.push(setTimeout(function () { setAiStep(1); }, 320));
-      aiTimers.push(setTimeout(function () { setAiStep(2); }, 1500));
-      aiTimers.push(setTimeout(function () { setAiStep(3); }, 2900));
-      aiTimers.push(setTimeout(function () { setAiStep(4); }, 3800));
-      aiTimers.push(setTimeout(function () { setAiStep(5); }, 5100));
+      aiTimers.push(setTimeout(function () { setAiStep(1); }, 350));
+      aiTimers.push(setTimeout(function () { setAiStep(2); }, 1700));
+      aiTimers.push(setTimeout(function () {
+        if (aiBuildText && movieAi.getAttribute('data-step') === '2') {
+          aiBuildText.textContent = 'Adding Contacts & Deals…';
+        }
+      }, 3150));
+      aiTimers.push(setTimeout(function () { setAiStep(3); }, 4650));
+      aiTimers.push(setTimeout(function () { setAiStep(4); }, 5650));
+      aiTimers.push(setTimeout(function () { setAiStep(5); }, 7100));
       aiTimers.push(setTimeout(function () {
         if (aiActive) playAi();
-      }, 9800));
+      }, 14500));
     }
 
     if (aiCheersBtn) {
