@@ -41,7 +41,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="/css/site.css?v=5693f9f6"/>
+<link rel="stylesheet" href="/css/site.css?v=44febe0c"/>
 <!-- /@partial:head-common -->
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"Sharable","url":"https://sharable.work/","logo":"https://sharable.work/images/sharable-icon.svg","slogan":"Your work, sharable."}
@@ -323,9 +323,9 @@
         <p>You and your AI build with the same blocks. Flip to <strong>Edit</strong> to nudge layouts or brand colors by hand, or hit <strong>Inspect</strong> to watch your app run like a living machine.</p>
       </div>
 
-      <div class="stage-movie stage-movie-wide" data-studio-movie data-default-mode="inspect">
+      <div class="stage-movie stage-movie-wide" data-studio-movie data-default-mode="view">
         <div class="studio-tabs" role="group" aria-label="Try builder modes">
-          <button type="button" class="studio-tab" data-studio-mode="view" aria-pressed="false">
+          <button type="button" class="studio-tab" data-studio-mode="view" aria-pressed="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
             1. View live app
           </button>
@@ -333,7 +333,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
             2. Edit blocks &amp; theme
           </button>
-          <button type="button" class="studio-tab" data-studio-mode="inspect" aria-pressed="true">
+          <button type="button" class="studio-tab" data-studio-mode="inspect" aria-pressed="false">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M12 2 3 7l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
             3. Inspect the machine
           </button>
@@ -347,7 +347,7 @@
             </div>
 
             <div class="studio-seg" role="group" aria-label="Builder mode switch">
-              <button type="button" data-studio-mode="view" aria-pressed="false" title="View mode">
+              <button type="button" data-studio-mode="view" aria-pressed="true" title="View mode">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
                 View
               </button>
@@ -355,7 +355,7 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
                 Edit
               </button>
-              <button type="button" data-studio-mode="inspect" aria-pressed="true" title="Inspect mode">
+              <button type="button" data-studio-mode="inspect" aria-pressed="false" title="Inspect mode">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M12 2 3 7l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
                 Inspect
               </button>
@@ -367,10 +367,10 @@
           <div class="studio-grid">
             <aside class="studio-chat">
               <div class="studio-chat-stack">
-                <div class="studio-chat-label" data-studio-chat-label>Inspect the machine</div>
-                <div class="studio-msg-user" data-studio-chat-user>&ldquo;When an Opportunity hits Closed Won, send the order to Shopify.&rdquo;</div>
+                <div class="studio-chat-label" data-studio-chat-label>Build with AI</div>
+                <div class="studio-msg-user" data-studio-chat-user>&ldquo;Turn our Salesforce pipeline into a live dashboard with a stage chart.&rdquo;</div>
                 <div class="studio-msg-ai" data-studio-chat-ai>
-                  Wired <span class="studio-block-ref"><i style="background:#a8329b"></i>Pipeline Dashboard</span> to <span class="studio-block-ref"><i style="background:#1890c4"></i>Send order to Shopify</span> on Floor 2, syncing straight to vaults &amp; Shopify.
+                  Built <span class="studio-block-ref"><i style="background:#a8329b"></i>Pipeline Dashboard</span> on live <span class="studio-block-ref"><i style="background:#1890c4"></i>Salesforce</span> data. Try it right here.
                 </div>
               </div>
               <div class="studio-chat-input">
@@ -381,7 +381,7 @@
 
             <div class="studio-canvas">
               <!-- VIEW PANEL -->
-              <div class="studio-panel" data-studio-panel="view">
+              <div class="studio-panel is-active" data-studio-panel="view">
                 <div class="studio-app" data-studio-app data-accent="berry">
                   <div class="studio-app-top">
                     <span class="studio-app-brand">
@@ -431,7 +431,7 @@
                       <span class="studio-app-mark" data-studio-mark>P</span>
                       <span data-studio-title>Pipeline Dashboard</span>
                     </span>
-                    <span class="pill pill-sky">Design Mode</span>
+                    <span class="pill pill-sky" data-studio-edit-status>Design Mode</span>
                   </div>
                   <div class="studio-edit-list" data-studio-edit-list>
                     <div class="studio-chart studio-edit-block is-selected" data-studio-edit-block="Deals by Stage">
@@ -453,12 +453,16 @@
                       <div class="studio-row"><span><strong>Harbor Logistics</strong> &middot; $125K</span><span class="studio-stage-pill">Proposal</span></div>
                       <span class="studio-edit-handle" aria-hidden="true"></span>
                     </div>
+
+                    <svg class="studio-drag-cursor" data-studio-drag-cursor viewBox="0 0 24 24" fill="#280f32" stroke="#ffffff" stroke-width="1.8" aria-hidden="true">
+                      <path d="M4 3l7.2 17 2.6-6.2L20 11.2 4 3z"/>
+                    </svg>
                   </div>
                 </div>
               </div>
 
               <!-- INSPECT PANEL (4-Floor Living Machine) -->
-              <div class="studio-panel is-active" data-studio-panel="inspect">
+              <div class="studio-panel" data-studio-panel="inspect" aria-hidden="true">
                 <div class="studio-machine-wrap">
                   <div class="studio-machine-stack" data-studio-stack data-trail="ok">
                     <!-- Floor 1 -->
@@ -912,6 +916,6 @@
   </div>
 </footer>
 <!-- /@partial:footer -->
-<script defer src="/js/site.js?v=cad3b82d"></script>
+<script defer src="/js/site.js?v=ea033514"></script>
 </body>
 </html>

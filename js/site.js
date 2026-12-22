@@ -126,6 +126,17 @@
     io.observe(el);
   }
 
+  // ---- Pause off-screen full-viewport hero blur animations while scrolling below the fold
+  var heroCard = document.querySelector('.sharable-hero-card');
+  if (heroCard && !reduced && 'IntersectionObserver' in window) {
+    var heroIo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        heroCard.classList.toggle('is-paused', !entry.isIntersecting);
+      });
+    }, { threshold: 0.01 });
+    heroIo.observe(heroCard);
+  }
+
   // ---- Hero PromptInput (mirrors sharablework/platform packages/web/src/Landing.tsx)
   var form = document.getElementById('heroPromptForm');
   var input = document.getElementById('heroPromptInput');
@@ -587,6 +598,8 @@
     var swapBtn = studio.querySelector('[data-studio-swap]');
     var editList = studio.querySelector('[data-studio-edit-list]');
     var editBlocks = studio.querySelectorAll('[data-studio-edit-block]');
+    var editStatus = studio.querySelector('[data-studio-edit-status]');
+    var dragCursor = studio.querySelector('[data-studio-drag-cursor]');
     var stack = studio.querySelector('[data-studio-stack]');
     var wireSvg = studio.querySelector('[data-studio-wire]');
     var okPath = studio.querySelector('[data-wire-ok]');
@@ -599,11 +612,12 @@
     var trailBtns = studio.querySelectorAll('[data-trail-pick]');
     var readout = studio.querySelector('[data-studio-readout]');
 
-    var curMode = studio.getAttribute('data-default-mode') || 'inspect';
+    var curMode = studio.getAttribute('data-default-mode') || 'view';
     var curTrail = 'ok';
     var manual = false;
     var visible = false;
     var cycleTimer = null;
+    var editTimers = [];
     var rafId = null;
     var sparkStart = 0;
 
@@ -622,8 +636,8 @@
       },
       edit: {
         label: 'Shared block language',
-        user: '“Put the Deals by Stage chart on top and switch to Harbor Blue.”',
-        ai: 'Or skip the prompt - tap a color swatch, click <span class="studio-block-ref"><i style="background:#a8329b"></i>Deals by Stage</span>, or reorder blocks directly.'
+        user: '“Move the Opportunities table above the chart - or let me drag it.”',
+        ai: 'Drag <span class="studio-block-ref"><i style="background:#a8329b"></i>Table · Opportunities</span> right on the page, or tap a color swatch to rebrand.'
       },
       inspectOk: {
         label: 'Inspect the machine',
@@ -663,10 +677,18 @@
       return { cx: x + w / 2, top: y, bottom: y + h, cy: y + h / 2, w: w, h: h };
     }
 
-    function updateWires() {
-      if (!stack || !wireSvg || !stack.offsetWidth) return;
+    var lastWireW = 0;
+    var lastWireH = 0;
+    var okPathLen = 0;
+    var stuckPathLen = 0;
+
+    function updateWires(force) {
+      if (!stack || !wireSvg) return;
       var W = stack.offsetWidth;
       var H = stack.offsetHeight;
+      if (!W || (!force && W === lastWireW && H === lastWireH)) return;
+      lastWireW = W;
+      lastWireH = H;
       wireSvg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
 
       var n1 = stack.querySelector('[data-node="f1-dash"]');
@@ -700,6 +722,7 @@
                b4sh.cx.toFixed(1), (b4sh.top - 1).toFixed(1)
         ].join(' ');
         okPath.setAttribute('d', dOk);
+        try { okPathLen = okPath.getTotalLength ? okPath.getTotalLength() : 0; } catch (e) { okPathLen = 0; }
       }
 
       if (okBranch) {
@@ -722,6 +745,7 @@
                stopX.toFixed(1), (stopY - 1).toFixed(1)
         ].join(' ');
         stuckPath.setAttribute('d', dStuck);
+        try { stuckPathLen = stuckPath.getTotalLength ? stuckPath.getTotalLength() : 0; } catch (e) { stuckPathLen = 0; }
         if (stopGroup) {
           stopGroup.setAttribute('transform', 'translate(' + stopX.toFixed(1) + ',' + stopY.toFixed(1) + ')');
         }
@@ -732,15 +756,13 @@
 
     function placeStaticSparks() {
       try {
-        if (okPath && okSpark && okPath.getTotalLength) {
-          var l1 = okPath.getTotalLength();
-          var p1 = okPath.getPointAtLength(l1 * 0.56);
+        if (okPath && okSpark && okPathLen > 0) {
+          var p1 = okPath.getPointAtLength(okPathLen * 0.56);
           okSpark.setAttribute('cx', p1.x.toFixed(1));
           okSpark.setAttribute('cy', p1.y.toFixed(1));
         }
-        if (stuckPath && stuckSpark && stuckPath.getTotalLength) {
-          var l2 = stuckPath.getTotalLength();
-          var p2 = stuckPath.getPointAtLength(l2 * 0.86);
+        if (stuckPath && stuckSpark && stuckPathLen > 0) {
+          var p2 = stuckPath.getPointAtLength(stuckPathLen * 0.86);
           stuckSpark.setAttribute('cx', p2.x.toFixed(1));
           stuckSpark.setAttribute('cy', p2.y.toFixed(1));
         }
@@ -762,23 +784,17 @@
       if (!sparkStart) sparkStart = now;
       var elapsed = now - sparkStart;
       try {
-        if (curTrail === 'ok' && okPath && okSpark && okPath.getTotalLength) {
-          var len = okPath.getTotalLength();
-          if (len > 0) {
-            var t = (elapsed % 2400) / 2400;
-            var pt = okPath.getPointAtLength(t * len);
-            okSpark.setAttribute('cx', pt.x.toFixed(1));
-            okSpark.setAttribute('cy', pt.y.toFixed(1));
-          }
-        } else if (curTrail === 'stuck' && stuckPath && stuckSpark && stuckPath.getTotalLength) {
-          var sLen = stuckPath.getTotalLength();
-          if (sLen > 0) {
-            var phase = (elapsed % 1800) / 1800;
-            var st = Math.min(phase / 0.62, 1);
-            var spt = stuckPath.getPointAtLength(st * sLen);
-            stuckSpark.setAttribute('cx', spt.x.toFixed(1));
-            stuckSpark.setAttribute('cy', spt.y.toFixed(1));
-          }
+        if (curTrail === 'ok' && okPath && okSpark && okPathLen > 0) {
+          var t = (elapsed % 2400) / 2400;
+          var pt = okPath.getPointAtLength(t * okPathLen);
+          okSpark.setAttribute('cx', pt.x.toFixed(1));
+          okSpark.setAttribute('cy', pt.y.toFixed(1));
+        } else if (curTrail === 'stuck' && stuckPath && stuckSpark && stuckPathLen > 0) {
+          var phase = (elapsed % 1800) / 1800;
+          var st = Math.min(phase / 0.62, 1);
+          var spt = stuckPath.getPointAtLength(st * stuckPathLen);
+          stuckSpark.setAttribute('cx', spt.x.toFixed(1));
+          stuckSpark.setAttribute('cy', spt.y.toFixed(1));
         }
       } catch (e) {}
       rafId = requestAnimationFrame(tickSpark);
@@ -831,6 +847,122 @@
       startSparkLoop();
     }
 
+    function clearEditDemo() {
+      editTimers.forEach(clearTimeout);
+      editTimers = [];
+      if (dragCursor) dragCursor.classList.remove('is-show');
+      if (editList) {
+        editList.querySelectorAll('[data-studio-edit-block]').forEach(function (el) {
+          el.classList.remove('is-dragging');
+          el.style.transition = '';
+          el.style.transform = '';
+        });
+      }
+      if (editStatus) {
+        editStatus.textContent = 'Design Mode';
+        editStatus.className = 'pill pill-sky';
+      }
+    }
+
+    function animateEditSwap(withCursor) {
+      if (!editList) return;
+      var items = editList.querySelectorAll('[data-studio-edit-block]');
+      if (items.length < 2) return;
+      var topEl = items[0];
+      var botEl = items[1];
+
+      if (reduced) {
+        editList.insertBefore(botEl, topEl);
+        editBlocks.forEach(function (x) { x.classList.toggle('is-selected', x === botEl); });
+        return;
+      }
+
+      var listTop = editList.getBoundingClientRect().top;
+      var bTop = topEl.getBoundingClientRect();
+      var bBot = botEl.getBoundingClientRect();
+      var startCursorY = bBot.top - listTop + 2;
+
+      function runFlip() {
+        var fTop = topEl.getBoundingClientRect();
+        var fBot = botEl.getBoundingClientRect();
+
+        editBlocks.forEach(function (x) { x.classList.toggle('is-selected', x === botEl); });
+        botEl.classList.add('is-dragging');
+        if (editStatus) {
+          editStatus.textContent = 'Reordering…';
+          editStatus.className = 'pill pill-gold';
+        }
+
+        // Move bottom block above top block in DOM, then FLIP-animate both smoothly
+        editList.insertBefore(botEl, topEl);
+        var lTop = topEl.getBoundingClientRect();
+        var lBot = botEl.getBoundingClientRect();
+
+        var dyTop = fTop.top - lTop.top;
+        var dyBot = fBot.top - lBot.top;
+
+        topEl.style.transition = 'none';
+        botEl.style.transition = 'none';
+        topEl.style.transform = 'translateY(' + dyTop.toFixed(1) + 'px)';
+        botEl.style.transform = 'translateY(' + dyBot.toFixed(1) + 'px) scale(1.015)';
+        void editList.offsetWidth;
+
+        topEl.style.transition = 'transform 540ms cubic-bezier(0.22, 1, 0.36, 1)';
+        botEl.style.transition = 'transform 540ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease';
+        topEl.style.transform = 'translateY(0)';
+        botEl.style.transform = 'translateY(0) scale(1.015)';
+
+        if (withCursor && dragCursor) {
+          var endCursorY = lBot.top - listTop + 2;
+          dragCursor.style.transform = 'translateY(' + endCursorY.toFixed(1) + 'px) scale(0.92)';
+        }
+
+        editTimers.push(setTimeout(function () {
+          botEl.style.transform = 'translateY(0) scale(1)';
+          botEl.classList.remove('is-dragging');
+          if (editStatus) {
+            editStatus.textContent = '✓ Saved to draft';
+            editStatus.className = 'pill pill-good';
+          }
+          if (withCursor && dragCursor) {
+            dragCursor.style.transform = 'translateY(' + (lBot.top - listTop + 2).toFixed(1) + 'px) scale(1)';
+          }
+        }, 560));
+
+        editTimers.push(setTimeout(function () {
+          topEl.style.transition = '';
+          botEl.style.transition = '';
+          topEl.style.transform = '';
+          botEl.style.transform = '';
+          if (dragCursor) dragCursor.classList.remove('is-show');
+        }, 980));
+      }
+
+      if (withCursor && dragCursor) {
+        dragCursor.style.transition = 'none';
+        dragCursor.style.transform = 'translateY(' + (startCursorY + 18).toFixed(1) + 'px) scale(1)';
+        void dragCursor.offsetWidth;
+        dragCursor.style.transition = '';
+        dragCursor.classList.add('is-show');
+        editTimers.push(setTimeout(function () {
+          dragCursor.style.transform = 'translateY(' + startCursorY.toFixed(1) + 'px) scale(0.92)';
+        }, 40));
+        editTimers.push(setTimeout(runFlip, 360));
+      } else {
+        runFlip();
+      }
+    }
+
+    function scheduleEditDemo() {
+      clearEditDemo();
+      if (reduced || !visible || curMode !== 'edit') return;
+      editTimers.push(setTimeout(function () {
+        if (visible && curMode === 'edit') {
+          animateEditSwap(true);
+        }
+      }, 650));
+    }
+
     function setMode(mode) {
       curMode = mode;
       modeBtns.forEach(function (b) {
@@ -842,9 +974,15 @@
         p.setAttribute('aria-hidden', active ? 'false' : 'true');
       });
       if (mode === 'inspect') {
+        clearEditDemo();
         setChat(curTrail === 'stuck' ? 'inspectStuck' : 'inspectOk');
         startSparkLoop();
+      } else if (mode === 'edit') {
+        stopSparkLoop();
+        setChat('edit');
+        scheduleEditDemo();
       } else {
+        clearEditDemo();
         stopSparkLoop();
         setChat(mode);
       }
@@ -891,8 +1029,8 @@
     if (swapBtn && editList) {
       swapBtn.addEventListener('click', function () {
         stopAuto();
-        var first = editList.firstElementChild;
-        if (first) editList.appendChild(first);
+        clearEditDemo();
+        animateEditSwap(false);
       });
     }
 
@@ -946,10 +1084,10 @@
 
     // Calm scroll-triggered auto-cycle: do not start until the studio window is visibly on screen
     var seq = [
-      { mode: 'inspect', trail: 'ok' },
-      { mode: 'inspect', trail: 'stuck' },
       { mode: 'view',    trail: 'ok' },
-      { mode: 'edit',    trail: 'ok' }
+      { mode: 'edit',    trail: 'ok' },
+      { mode: 'inspect', trail: 'ok' },
+      { mode: 'inspect', trail: 'stuck' }
     ];
     var seqIdx = 0;
 
@@ -957,7 +1095,7 @@
       if (visible) return;
       visible = true;
       studio.classList.add('is-in-view');
-      updateWires();
+      if (!lastWireW) updateWires();
       if (curMode === 'inspect') {
         startSparkLoop();
       }
@@ -990,6 +1128,7 @@
       if (!visible) return;
       visible = false;
       studio.classList.remove('is-in-view');
+      clearEditDemo();
       stopSparkLoop();
       if (cycleTimer) {
         clearInterval(cycleTimer);
