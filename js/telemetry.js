@@ -272,6 +272,7 @@
   function bootPostHog() {
     if (!cfg.posthogKey || window.posthog) return;
     var host = (cfg.posthogHost || 'https://us.i.posthog.com').replace(/\/+$/, '');
+    var assetsHost = host.replace('.i.posthog.com', '-assets.i.posthog.com');
     !(function (t, e) {
       var o, n, p, r;
       e.__SV ||
@@ -288,7 +289,7 @@
           ((p = t.createElement('script')).type = 'text/javascript'),
             (p.crossOrigin = 'anonymous'),
             (p.async = !0),
-            (p.src = host + '/static/array.js'),
+            (p.src = assetsHost + '/static/array.js'),
             (r = t.getElementsByTagName('script')[0]).parentNode.insertBefore(p, r);
           var u = e;
           for (
