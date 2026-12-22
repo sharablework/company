@@ -10,47 +10,6 @@ Summary: Build governed business apps, dashboards, and portals from reusable bui
 ### Build it. Share it.
 Create remarkable apps for your favorite humans and friendly agents.
 Press Tab to use this idea, or type your own.
-#### Apps your team will actually open.
-Start with a sentence. Steal one of these.
-pipeline.acmeteam.app
-Live Salesforce
-⚡ Salesforce · Northwind closed +$36K
-Live
-Open Pipeline $1.42M
-Closing This Month $420K
-Win Rate 38%
-##### Sales pipeline, live
-Monday's numbers, straight from Salesforce. Zero exports or screenshots.
-Build this ->
-book.studio-north.app
-Kickoff Call 30 min
-SMS: "See you Tue 2:00!"
-Sent [ok]
-##### Client booking
-Clients pick a slot. Reminders text themselves so people actually show up.
-Build this ->
-approvals.ops.app
-Catering · $640
-Figma Annual $1,200 · Paid
-[ok] Sent to Finance
-Ready to pay
-##### Expense approvals
-Requests land, a manager taps once, and finance sees it paid.
-Build this ->
-portal.harborco.com
-Harbor Partner Portal
-Deliverables, files & sign-off in one calm place
-Alex (Client): "Love it!"
-100%
-##### Client portal
-Your logo, your domain. Zero hunting through 18 email threads.
-Build this ->
-stock.fieldops.app
-Reorder PO #419
-[ok] Sent to vendor
-##### Inventory tracker
-Know you're down to 14 mugs before a customer finds out.
-Build this ->
 #### Use it. Tweak it. Peek inside.
 You and your AI build with the same blocks. Flip to Edit to nudge layouts or brand colors by hand, or hit Inspect to watch your app run like a living machine.
 Sales Pipeline Dashboard
@@ -162,6 +121,47 @@ Closing This Month
 $402K
 +$18K deal synced live
 2-way
+#### Apps your team will actually open.
+Start with a sentence. Steal one of these.
+pipeline.acmeteam.app
+Live Salesforce
+⚡ Salesforce · Northwind closed +$36K
+Live
+Open Pipeline $1.42M
+Closing This Month $420K
+Win Rate 38%
+##### Sales pipeline, live
+Monday's numbers, straight from Salesforce. Zero exports or screenshots.
+Build this ->
+book.studio-north.app
+Kickoff Call 30 min
+SMS: "See you Tue 2:00!"
+Sent [ok]
+##### Client booking
+Clients pick a slot. Reminders text themselves so people actually show up.
+Build this ->
+approvals.ops.app
+Catering · $640
+Figma Annual $1,200 · Paid
+[ok] Sent to Finance
+Ready to pay
+##### Expense approvals
+Requests land, a manager taps once, and finance sees it paid.
+Build this ->
+portal.harborco.com
+Harbor Partner Portal
+Deliverables, files & sign-off in one calm place
+Alex (Client): "Love it!"
+100%
+##### Client portal
+Your logo, your domain. Zero hunting through 18 email threads.
+Build this ->
+stock.fieldops.app
+Reorder PO #419
+[ok] Sent to vendor
+##### Inventory tracker
+Know you're down to 14 mugs before a customer finds out.
+Build this ->
 #### Fair questions.
 Short answers here. Longer ones a click away.
 Will it break in six months?

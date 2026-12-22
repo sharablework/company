@@ -226,18 +226,18 @@ The Homepage speaks directly to a **first-time business user** who heard about S
 * **Subheadline:** Create remarkable apps for your favorite humans and friendly agents.
 * **Interactive Prompt Box:** Single focused call to action with cycling plain-English app ideas (`Tab` to accept, `Enter` to start building on `app.sharable.work`).
 
-#### 2. What You Can Build (Animated Example Apps Showcase)
-* **Headline:** **Apps your team will actually open.**
-* **Subheadline:** Start with a sentence. Steal one of these.
-* **Visuals:** 5 bright Golden Hour pure HTML/CSS/SVG animated mini-story cards (live Salesforce pipeline close, client booking slot + SMS confirmation, one-tap expense approval -> Finance sync, Harbor branded client portal sign-off, 12oz mug low-stock alert -> auto vendor PO) with one-click prompt launch.
-
-#### 3. Dedicated Golden Hour Story Stages (5 Looping + Clickable Mini-Movies)
+#### 2. Dedicated Golden Hour Story Stages (5 Looping + Clickable Mini-Movies)
 Each superpower gets its own sunlit gradient stage (breaking layout rhythm between centered showcase and alternating splits, with Slack as the glowing magenta-sunset anchor):
 1. **Use it. Tweak it. Peek inside (`Sky -> Mint` centered):** Interactive View / Edit / 4-floor Inspect studio stage.
 2. **Your AI gets a seat at the table (`Warm Paper`):** User asks AI for help tracking customers and following up on Rukmini's deal next week -> AI builds a shared CRM -> drops in Rukmini's live Contact + Opportunity card -> user celebrates with raised hands (`🙌`).
 3. **Native iOS & Android - Coming soon (`Mint -> Sky`):** Preview of upcoming native mobile check-in with push notification + branded App Store / Google Play listing (`GET -> OPEN`).
 4. **Paste it in Slack. Approve right there (`Glowing Sunset Anchor`):** Maya pastes a link -> card springs open -> cursor clicks **Approve** -> flips to `Approved` with Slack List sync and party reaction.
 5. **Plays nice with your live data (`Orchid -> Sky -> Peach`):** Two-way data ping-pong showing a Salesforce deal closing live and edits writing straight back.
+
+#### 3. What You Can Build (Animated Example Apps Showcase)
+* **Headline:** **Apps your team will actually open.**
+* **Subheadline:** Start with a sentence. Steal one of these.
+* **Visuals:** 5 bright Golden Hour pure HTML/CSS/SVG animated mini-story cards (live Salesforce pipeline close, client booking slot + SMS confirmation, one-tap expense approval -> Finance sync, Harbor branded client portal sign-off, 12oz mug low-stock alert -> auto vendor PO) with one-click prompt launch. Positioned right above Fair Questions as a concrete inspiration helper before visitors scroll off the page.
 
 #### 4. Fair Questions Strip (Short Answers, Human Wit)
 * **Role:** Quietly answer the four practical questions (*Will it break in six months?*, *Is our data safe?*, *What does it cost?*, *Do I need IT to start?*) in one reassuring line each, with links to `/product`, `/security`, and `/pricing`.

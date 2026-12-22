@@ -60,7 +60,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="/css/site.css?v=ac488b72"/>
+<link rel="stylesheet" href="/css/site.css?v=07573a48"/>
 <!-- @telemetry-config -->
 <script>window.SHARABLE_TELEMETRY={"posthogKey":"phc_xKSgdMT2zY5W8qBHCTpjee7HfKhHBjNFRPew765zqiYZ","posthogHost":"https://us.i.posthog.com","clarityId":"zwx2lq4cx2","ga4Id":"","endpoint":"","cookieDomain":".sharable.work","debug":false};</script>
 <!-- /@telemetry-config -->
@@ -146,198 +146,8 @@
     </div>
   </section>
 
-  <!-- Section 1: Example Apps Showcase (Bright Golden Hour Animated Mini-Stories) -->
-  <section class="beat" id="below-fold">
-    <div class="container">
-      <div class="beat-head">
-        <h2>Apps your team will actually open.</h2>
-        <div class="beat-sub">
-          <p>Start with a sentence. Steal one of these.</p>
-        </div>
-      </div>
-
-      <div class="example-grid">
-        <!-- Example 1 (Featured): Live Pipeline Dashboard Story -->
-        <article class="app-card featured c-sky">
-          <div class="app-stage">
-            <div class="app-win" data-card-story="pipeline" data-step="2" aria-label="Example Salesforce pipeline dashboard">
-              <div class="app-chrome">
-                <span class="app-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="mono">pipeline.acmeteam.app</span>
-                <span class="pill">Live Salesforce</span>
-              </div>
-              <div class="app-body">
-                <div class="app-toast" id="pipeToast">
-                  <span>&#9889; Salesforce &middot; Northwind closed +$36K</span>
-                  <span style="color:var(--mint)">Live</span>
-                </div>
-                <div class="kpi-row">
-                  <div class="kpi-box"><small>Open Pipeline</small><strong>$1.42M</strong></div>
-                  <div class="kpi-box is-pop"><small>Closing This Month</small><strong id="pipeClosing">$420K</strong></div>
-                  <div class="kpi-box is-pop"><small>Win Rate</small><strong id="pipeWin">38%</strong></div>
-                </div>
-                <div class="mini-bars" aria-hidden="true">
-                  <span style="--h:44%"></span>
-                  <span style="--h:68%"></span>
-                  <span style="--h:56%"></span>
-                  <span style="--h:80%"></span>
-                  <span style="--h:72%"></span>
-                  <span class="bar-hero" style="--h:64%"></span>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="app-meta">
-            <div>
-              <h3>Sales pipeline, live</h3>
-              <p>Monday&rsquo;s numbers, straight from Salesforce. Zero exports or screenshots.</p>
-            </div>
-            <a class="try-prompt" href="https://app.sharable.work/sign-up?prompt=Build%20an%20app%20that%20turns%20our%20Salesforce%20pipeline%20into%20a%20live%20dashboard%20with%20monthly%20KPIs%20and%20rep%20filters" data-use-prompt="Build an app that turns our Salesforce pipeline into a live dashboard with monthly KPIs and rep filters">Build this &rarr;</a>
-          </div>
-        </article>
-
-        <!-- Example 2: Client Booking & Reminders Story -->
-        <article class="app-card c-marigold">
-          <div class="app-stage">
-            <div class="app-win" data-card-story="booking" data-step="2" aria-label="Example client booking app">
-              <div class="app-chrome">
-                <span class="app-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="mono">book.studio-north.app</span>
-              </div>
-              <div class="app-body">
-                <div class="mini-row"><strong>Kickoff Call</strong><span class="pill pill-good">30 min</span></div>
-                <div class="slot-grid" data-booking-slots>
-                  <button type="button" class="slot-chip" aria-pressed="false">Tue 10:00</button>
-                  <button type="button" class="slot-chip" aria-pressed="true">Tue 2:00</button>
-                  <button type="button" class="slot-chip" aria-pressed="false">Wed 11:30</button>
-                </div>
-                <div class="app-toast is-mint">
-                  <span data-booking-status>SMS: &ldquo;See you Tue 2:00!&rdquo;</span>
-                  <span>Sent &check;</span>
-                </div>
-                <svg class="card-cursor" viewBox="0 0 24 24" fill="#280f32" stroke="#ffffff" stroke-width="1.8" aria-hidden="true">
-                  <path d="M4 3l7.2 17 2.6-6.2L20 11.2 4 3z"/>
-                </svg>
-              </div>
-            </div>
-          </div>
-          <div class="app-meta">
-            <div>
-              <h3>Client booking</h3>
-              <p>Clients pick a slot. Reminders text themselves so people actually show up.</p>
-            </div>
-            <a class="try-prompt" href="https://app.sharable.work/sign-up?prompt=Build%20an%20app%20that%20lets%20clients%20book%20a%20time%20slot%20and%20sends%20them%20automatic%20email%20and%20SMS%20reminders" data-use-prompt="Build an app that lets clients book a time slot and sends them automatic email and SMS reminders">Build this &rarr;</a>
-          </div>
-        </article>
-
-        <!-- Example 3: Expense Approvals Story -->
-        <article class="app-card c-mint">
-          <div class="app-stage">
-            <div class="app-win" data-card-story="expenses" data-step="2" aria-label="Example team approval hub">
-              <div class="app-chrome">
-                <span class="app-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="mono">approvals.ops.app</span>
-              </div>
-              <div class="app-body">
-                <div class="mini-list">
-                  <div class="mini-row is-active">
-                    <strong>Catering &middot; $640</strong>
-                    <button type="button" class="mini-approve-btn is-done" data-mini-approve>&check; Approved</button>
-                  </div>
-                  <div class="mini-row"><strong>Figma Annual</strong><span class="pill pill-good">$1,200 &middot; Paid</span></div>
-                </div>
-                <div class="app-toast is-mint">
-                  <span>&check; Sent to Finance</span>
-                  <span>Ready to pay</span>
-                </div>
-                <svg class="card-cursor" viewBox="0 0 24 24" fill="#280f32" stroke="#ffffff" stroke-width="1.8" aria-hidden="true">
-                  <path d="M4 3l7.2 17 2.6-6.2L20 11.2 4 3z"/>
-                </svg>
-              </div>
-            </div>
-          </div>
-          <div class="app-meta">
-            <div>
-              <h3>Expense approvals</h3>
-              <p>Requests land, a manager taps once, and finance sees it paid.</p>
-            </div>
-            <a class="try-prompt" href="https://app.sharable.work/sign-up?prompt=Build%20an%20app%20that%20routes%20team%20expenses%20and%20purchase%20requests%20to%20a%20manager%20for%20one-click%20approval" data-use-prompt="Build an app that routes team expenses and purchase requests to a manager for one-click approval">Build this &rarr;</a>
-          </div>
-        </article>
-
-        <!-- Example 4: Branded Client Portal Story -->
-        <article class="app-card c-plum">
-          <div class="app-stage">
-            <div class="app-win" data-card-story="portal" data-step="2" aria-label="Example branded customer portal website">
-              <div class="app-chrome">
-                <span class="app-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="mono">portal.harborco.com</span>
-              </div>
-              <div class="app-body">
-                <div class="portal-banner">
-                  <strong>Harbor Partner Portal</strong>
-                  <small>Deliverables, files &amp; sign-off in one calm place</small>
-                  <div class="portal-progress" aria-hidden="true"><i></i></div>
-                </div>
-                <button type="button" class="mini-row portal-row-btn" id="portalSignoffBtn">
-                  <strong>Brand Kit Refresh</strong>
-                  <span class="pill pill-good" id="portalBadge">&check; Signed off</span>
-                </button>
-                <div class="app-toast is-mint">
-                  <span>Alex (Client): &ldquo;Love it!&rdquo;</span>
-                  <span>100%</span>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="app-meta">
-            <div>
-              <h3>Client portal</h3>
-              <p>Your logo, your domain. Zero hunting through 18 email threads.</p>
-            </div>
-            <a class="try-prompt" href="https://app.sharable.work/sign-up?prompt=Build%20a%20branded%20client%20portal%20website%20where%20customers%20can%20track%20project%20milestones%20and%20submit%20new%20requests" data-use-prompt="Build a branded client portal website where customers can track project milestones and submit new requests">Build this &rarr;</a>
-          </div>
-        </article>
-
-        <!-- Example 5: Inventory Tracker Story -->
-        <article class="app-card c-crimson">
-          <div class="app-stage">
-            <div class="app-win" data-card-story="inventory" data-step="2" aria-label="Example inventory and vendor tracker">
-              <div class="app-chrome">
-                <span class="app-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="mono">stock.fieldops.app</span>
-              </div>
-              <div class="app-body">
-                <div class="mini-list">
-                  <button type="button" class="mini-row portal-row-btn" id="mugStockBtn" style="flex-direction:column;align-items:stretch;gap:4px">
-                    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-                      <strong>12oz Ceramic Mugs</strong>
-                      <span class="pill pill-bad mug-pill" id="mugPill">14 left &middot; Low!</span>
-                    </div>
-                    <div class="mug-stock-bar" aria-hidden="true"><i></i></div>
-                  </button>
-                  <div class="mini-row po-row">
-                    <strong>Reorder PO #419</strong>
-                    <span class="pill pill-good">&check; Sent to vendor</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="app-meta">
-            <div>
-              <h3>Inventory tracker</h3>
-              <p>Know you&rsquo;re down to 14 mugs before a customer finds out.</p>
-            </div>
-            <a class="try-prompt" href="https://app.sharable.work/sign-up?prompt=Build%20an%20app%20that%20tracks%20inventory%20levels%20by%20warehouse%2C%20flags%20low%20stock%2C%20and%20creates%20vendor%20reorder%20requests" data-use-prompt="Build an app that tracks inventory levels by warehouse, flags low stock, and creates vendor reorder requests">Build this &rarr;</a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
   <!-- Stage 1 (Centered Sky Stage): Interactive Studio - View / Edit / Inspect -->
-  <div class="stage-band">
+  <div class="stage-band" id="below-fold">
     <section class="stage-card stage-sky stage-centered" aria-label="View, Edit, and Inspect your app">
       <div class="stage-copy">
         <h2>Use it. <span class="hl-keep">Tweak it.</span> <span class="hl-pill">Peek inside.</span></h2>
@@ -811,6 +621,196 @@
       </div>
     </section>
   </div>
+
+  <!-- Example Apps Showcase (Bright Golden Hour Animated Mini-Stories) -->
+  <section class="beat">
+    <div class="container">
+      <div class="beat-head">
+        <h2>Apps your team will actually open.</h2>
+        <div class="beat-sub">
+          <p>Start with a sentence. Steal one of these.</p>
+        </div>
+      </div>
+
+      <div class="example-grid">
+        <!-- Example 1 (Featured): Live Pipeline Dashboard Story -->
+        <article class="app-card featured c-sky">
+          <div class="app-stage">
+            <div class="app-win" data-card-story="pipeline" data-step="2" aria-label="Example Salesforce pipeline dashboard">
+              <div class="app-chrome">
+                <span class="app-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="mono">pipeline.acmeteam.app</span>
+                <span class="pill">Live Salesforce</span>
+              </div>
+              <div class="app-body">
+                <div class="app-toast" id="pipeToast">
+                  <span>&#9889; Salesforce &middot; Northwind closed +$36K</span>
+                  <span style="color:var(--mint)">Live</span>
+                </div>
+                <div class="kpi-row">
+                  <div class="kpi-box"><small>Open Pipeline</small><strong>$1.42M</strong></div>
+                  <div class="kpi-box is-pop"><small>Closing This Month</small><strong id="pipeClosing">$420K</strong></div>
+                  <div class="kpi-box is-pop"><small>Win Rate</small><strong id="pipeWin">38%</strong></div>
+                </div>
+                <div class="mini-bars" aria-hidden="true">
+                  <span style="--h:44%"></span>
+                  <span style="--h:68%"></span>
+                  <span style="--h:56%"></span>
+                  <span style="--h:80%"></span>
+                  <span style="--h:72%"></span>
+                  <span class="bar-hero" style="--h:64%"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="app-meta">
+            <div>
+              <h3>Sales pipeline, live</h3>
+              <p>Monday&rsquo;s numbers, straight from Salesforce. Zero exports or screenshots.</p>
+            </div>
+            <a class="try-prompt" href="https://app.sharable.work/sign-up?prompt=Build%20an%20app%20that%20turns%20our%20Salesforce%20pipeline%20into%20a%20live%20dashboard%20with%20monthly%20KPIs%20and%20rep%20filters" data-use-prompt="Build an app that turns our Salesforce pipeline into a live dashboard with monthly KPIs and rep filters">Build this &rarr;</a>
+          </div>
+        </article>
+
+        <!-- Example 2: Client Booking & Reminders Story -->
+        <article class="app-card c-marigold">
+          <div class="app-stage">
+            <div class="app-win" data-card-story="booking" data-step="2" aria-label="Example client booking app">
+              <div class="app-chrome">
+                <span class="app-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="mono">book.studio-north.app</span>
+              </div>
+              <div class="app-body">
+                <div class="mini-row"><strong>Kickoff Call</strong><span class="pill pill-good">30 min</span></div>
+                <div class="slot-grid" data-booking-slots>
+                  <button type="button" class="slot-chip" aria-pressed="false">Tue 10:00</button>
+                  <button type="button" class="slot-chip" aria-pressed="true">Tue 2:00</button>
+                  <button type="button" class="slot-chip" aria-pressed="false">Wed 11:30</button>
+                </div>
+                <div class="app-toast is-mint">
+                  <span data-booking-status>SMS: &ldquo;See you Tue 2:00!&rdquo;</span>
+                  <span>Sent &check;</span>
+                </div>
+                <svg class="card-cursor" viewBox="0 0 24 24" fill="#280f32" stroke="#ffffff" stroke-width="1.8" aria-hidden="true">
+                  <path d="M4 3l7.2 17 2.6-6.2L20 11.2 4 3z"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="app-meta">
+            <div>
+              <h3>Client booking</h3>
+              <p>Clients pick a slot. Reminders text themselves so people actually show up.</p>
+            </div>
+            <a class="try-prompt" href="https://app.sharable.work/sign-up?prompt=Build%20an%20app%20that%20lets%20clients%20book%20a%20time%20slot%20and%20sends%20them%20automatic%20email%20and%20SMS%20reminders" data-use-prompt="Build an app that lets clients book a time slot and sends them automatic email and SMS reminders">Build this &rarr;</a>
+          </div>
+        </article>
+
+        <!-- Example 3: Expense Approvals Story -->
+        <article class="app-card c-mint">
+          <div class="app-stage">
+            <div class="app-win" data-card-story="expenses" data-step="2" aria-label="Example team approval hub">
+              <div class="app-chrome">
+                <span class="app-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="mono">approvals.ops.app</span>
+              </div>
+              <div class="app-body">
+                <div class="mini-list">
+                  <div class="mini-row is-active">
+                    <strong>Catering &middot; $640</strong>
+                    <button type="button" class="mini-approve-btn is-done" data-mini-approve>&check; Approved</button>
+                  </div>
+                  <div class="mini-row"><strong>Figma Annual</strong><span class="pill pill-good">$1,200 &middot; Paid</span></div>
+                </div>
+                <div class="app-toast is-mint">
+                  <span>&check; Sent to Finance</span>
+                  <span>Ready to pay</span>
+                </div>
+                <svg class="card-cursor" viewBox="0 0 24 24" fill="#280f32" stroke="#ffffff" stroke-width="1.8" aria-hidden="true">
+                  <path d="M4 3l7.2 17 2.6-6.2L20 11.2 4 3z"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="app-meta">
+            <div>
+              <h3>Expense approvals</h3>
+              <p>Requests land, a manager taps once, and finance sees it paid.</p>
+            </div>
+            <a class="try-prompt" href="https://app.sharable.work/sign-up?prompt=Build%20an%20app%20that%20routes%20team%20expenses%20and%20purchase%20requests%20to%20a%20manager%20for%20one-click%20approval" data-use-prompt="Build an app that routes team expenses and purchase requests to a manager for one-click approval">Build this &rarr;</a>
+          </div>
+        </article>
+
+        <!-- Example 4: Branded Client Portal Story -->
+        <article class="app-card c-plum">
+          <div class="app-stage">
+            <div class="app-win" data-card-story="portal" data-step="2" aria-label="Example branded customer portal website">
+              <div class="app-chrome">
+                <span class="app-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="mono">portal.harborco.com</span>
+              </div>
+              <div class="app-body">
+                <div class="portal-banner">
+                  <strong>Harbor Partner Portal</strong>
+                  <small>Deliverables, files &amp; sign-off in one calm place</small>
+                  <div class="portal-progress" aria-hidden="true"><i></i></div>
+                </div>
+                <button type="button" class="mini-row portal-row-btn" id="portalSignoffBtn">
+                  <strong>Brand Kit Refresh</strong>
+                  <span class="pill pill-good" id="portalBadge">&check; Signed off</span>
+                </button>
+                <div class="app-toast is-mint">
+                  <span>Alex (Client): &ldquo;Love it!&rdquo;</span>
+                  <span>100%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="app-meta">
+            <div>
+              <h3>Client portal</h3>
+              <p>Your logo, your domain. Zero hunting through 18 email threads.</p>
+            </div>
+            <a class="try-prompt" href="https://app.sharable.work/sign-up?prompt=Build%20a%20branded%20client%20portal%20website%20where%20customers%20can%20track%20project%20milestones%20and%20submit%20new%20requests" data-use-prompt="Build a branded client portal website where customers can track project milestones and submit new requests">Build this &rarr;</a>
+          </div>
+        </article>
+
+        <!-- Example 5: Inventory Tracker Story -->
+        <article class="app-card c-crimson">
+          <div class="app-stage">
+            <div class="app-win" data-card-story="inventory" data-step="2" aria-label="Example inventory and vendor tracker">
+              <div class="app-chrome">
+                <span class="app-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="mono">stock.fieldops.app</span>
+              </div>
+              <div class="app-body">
+                <div class="mini-list">
+                  <button type="button" class="mini-row portal-row-btn" id="mugStockBtn" style="flex-direction:column;align-items:stretch;gap:4px">
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+                      <strong>12oz Ceramic Mugs</strong>
+                      <span class="pill pill-bad mug-pill" id="mugPill">14 left &middot; Low!</span>
+                    </div>
+                    <div class="mug-stock-bar" aria-hidden="true"><i></i></div>
+                  </button>
+                  <div class="mini-row po-row">
+                    <strong>Reorder PO #419</strong>
+                    <span class="pill pill-good">&check; Sent to vendor</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="app-meta">
+            <div>
+              <h3>Inventory tracker</h3>
+              <p>Know you&rsquo;re down to 14 mugs before a customer finds out.</p>
+            </div>
+            <a class="try-prompt" href="https://app.sharable.work/sign-up?prompt=Build%20an%20app%20that%20tracks%20inventory%20levels%20by%20warehouse%2C%20flags%20low%20stock%2C%20and%20creates%20vendor%20reorder%20requests" data-use-prompt="Build an app that tracks inventory levels by warehouse, flags low stock, and creates vendor reorder requests">Build this &rarr;</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
 
   <!-- Fair Questions Strip -->
   <section class="beat">
