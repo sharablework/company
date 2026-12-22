@@ -1579,6 +1579,43 @@
     );
   }
 
+  // ---- /pricing: Annual / Monthly billing toggle
+  var billingBtns = document.querySelectorAll('[data-billing-cycle]');
+  if (billingBtns.length) {
+    var priceEls = document.querySelectorAll('[data-price-annual]');
+    var billedEls = document.querySelectorAll('[data-billed-annual]');
+    var planCtas = document.querySelectorAll('[data-plan-cta]');
+
+    function applyBillingCycle(cycle) {
+      var mode = cycle === 'monthly' ? 'monthly' : 'annual';
+      billingBtns.forEach(function (btn) {
+        btn.setAttribute('aria-pressed', btn.getAttribute('data-billing-cycle') === mode ? 'true' : 'false');
+      });
+      priceEls.forEach(function (el) {
+        var val = el.getAttribute(mode === 'monthly' ? 'data-price-monthly' : 'data-price-annual');
+        if (val) el.textContent = val;
+      });
+      billedEls.forEach(function (el) {
+        var val = el.getAttribute(mode === 'monthly' ? 'data-billed-monthly' : 'data-billed-annual');
+        if (val !== null) el.textContent = val;
+      });
+      planCtas.forEach(function (link) {
+        var plan = link.getAttribute('data-plan-cta');
+        if (!plan) return;
+        var base = link.getAttribute('data-plan-authed') === 'true'
+          ? APP_ORIGIN + '/billing'
+          : APP_ORIGIN + '/sign-up';
+        link.setAttribute('href', base + '?plan=' + encodeURIComponent(plan) + '&billing=' + mode);
+      });
+    }
+
+    billingBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        applyBillingCycle(btn.getAttribute('data-billing-cycle'));
+      });
+    });
+  }
+
   // ---- /pricing: Animated Token Meter vs. Fixed Rate
   var movieMeter = document.getElementById('movieMeter');
   if (movieMeter) {
