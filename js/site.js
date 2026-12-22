@@ -1211,16 +1211,12 @@
     );
   }
 
-  // ---- Mini-Movie 4: AI Agent Teammate
+  // ---- Mini-Movie 4: AI Builds a Shared CRM
   var movieAi = document.getElementById('movieAi');
   if (movieAi) {
-    var aiPills = movieAi.querySelectorAll('[data-ai-host]');
-    var aiStatuses = movieAi.querySelectorAll('[data-ai-status]');
-    var aiConfirmText = document.getElementById('aiConfirmText');
-    var aiConfirmBtn = document.getElementById('aiMovieConfirm');
+    var aiBuildText = document.getElementById('aiBuildText');
+    var aiCheersBtn = document.getElementById('aiCheersBtn');
     var aiReplay = movieAi.querySelector('[data-replay="ai"]');
-    var aiHosts = ['Claude', 'ChatGPT', 'Codex', 'Gemini'];
-    var aiHostIdx = 0;
     var aiTimers = [];
     var aiActive = false;
 
@@ -1229,71 +1225,35 @@
       aiTimers = [];
     }
 
-    function setAiHost(name) {
-      aiPills.forEach(function (p, i) {
-        var on = p.getAttribute('data-ai-host') === name;
-        p.setAttribute('aria-pressed', on ? 'true' : 'false');
-        if (on) aiHostIdx = i;
-      });
-    }
-
     function setAiStep(step) {
       movieAi.setAttribute('data-step', String(step));
-      var host = aiHosts[aiHostIdx % aiHosts.length];
-      aiStatuses.forEach(function (el) {
-        if (step >= 4) {
-          el.textContent = '✓ Follow-up sent';
-          el.className = 'pill pill-good';
-        } else {
-          el.textContent = el.getAttribute('data-ai-status');
-          el.className = step >= 2 ? 'pill pill-gold' : 'pill';
-        }
-      });
-      if (aiConfirmText) {
-        aiConfirmText.textContent = step >= 4
-          ? '3 follow-ups sent via ' + host
-          : 'Draft 3 follow-ups via ' + host + '?';
-      }
-      if (aiConfirmBtn) {
-        aiConfirmBtn.textContent = step >= 4 ? '✓ Done' : 'Confirm';
+      if (aiBuildText) {
+        aiBuildText.textContent = step >= 3 ? '✓ CRM ready' : 'Building CRM…';
       }
     }
 
     function playAi() {
       clearAiTimers();
-      setAiHost(aiHosts[aiHostIdx % aiHosts.length]);
       setAiStep(0);
-      aiTimers.push(setTimeout(function () { setAiStep(1); }, 380));
-      aiTimers.push(setTimeout(function () { setAiStep(2); }, 1180));
-      aiTimers.push(setTimeout(function () { setAiStep(3); }, 2120));
-      aiTimers.push(setTimeout(function () { setAiStep(4); }, 3350));
+      aiTimers.push(setTimeout(function () { setAiStep(1); }, 350));
+      aiTimers.push(setTimeout(function () { setAiStep(2); }, 1700));
       aiTimers.push(setTimeout(function () {
-        if (aiActive) {
-          aiHostIdx = (aiHostIdx + 1) % aiHosts.length;
-          playAi();
+        if (aiBuildText && movieAi.getAttribute('data-step') === '2') {
+          aiBuildText.textContent = 'Adding Contacts & Deals…';
         }
-      }, 6400));
+      }, 3150));
+      aiTimers.push(setTimeout(function () { setAiStep(3); }, 4650));
+      aiTimers.push(setTimeout(function () { setAiStep(4); }, 5650));
+      aiTimers.push(setTimeout(function () { setAiStep(5); }, 7100));
+      aiTimers.push(setTimeout(function () {
+        if (aiActive) playAi();
+      }, 14500));
     }
 
-    aiPills.forEach(function (p) {
-      p.addEventListener('click', function () {
-        setAiHost(p.getAttribute('data-ai-host'));
-        setAiStep(Number(movieAi.getAttribute('data-step') || '4'));
-      });
-    });
-
-    if (aiConfirmBtn) {
-      aiConfirmBtn.addEventListener('click', function () {
-        clearAiTimers();
-        setAiStep(4);
-        if (!reduced) {
-          aiTimers.push(setTimeout(function () {
-            if (aiActive) {
-              aiHostIdx = (aiHostIdx + 1) % aiHosts.length;
-              playAi();
-            }
-          }, 3200));
-        }
+    if (aiCheersBtn) {
+      aiCheersBtn.addEventListener('click', function () {
+        aiCheersBtn.classList.add('is-pop');
+        setTimeout(function () { aiCheersBtn.classList.remove('is-pop'); }, 260);
       });
     }
     if (aiReplay) {

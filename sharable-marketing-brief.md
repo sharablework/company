@@ -235,7 +235,7 @@ The Homepage speaks directly to a **first-time business user** who heard about S
 Each superpower gets its own sunlit gradient stage (breaking layout rhythm between centered showcase and alternating splits, with Slack as the glowing magenta-sunset anchor):
 1. **Looks sharp on draft one (`Sky -> Mint` centered):** Sentence -> live app with clickable/auto-cycling brand color dots.
 2. **Paste it in Slack. Approve right there (`Glowing Sunset Anchor`):** Maya pastes a link -> card springs open -> cursor clicks **Approve** -> flips to `Approved` with Slack List sync and party reaction.
-3. **Your AI gets a seat at the table (`Blush -> Lilac`):** Cycles Claude, ChatGPT, Codex, and Gemini flagging quiet renewals and waiting for human **Confirm**.
+3. **Your AI gets a seat at the table (`Blush -> Lilac`):** User asks AI for help tracking customers and following up on Rukmini's deal next week -> AI builds a shared CRM -> drops in Rukmini's live Contact + Opportunity card -> user celebrates with raised hands (`🙌`).
 4. **Already in your pocket (`Mint -> Sky`):** Interactive mobile check-in with live push notification + branded App Store listing (`GET -> OPEN`).
 5. **Plays nice with your live data (`Orchid -> Sky -> Peach`):** Two-way data ping-pong showing a Salesforce deal closing live and edits writing straight back.
 
