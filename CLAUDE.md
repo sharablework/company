@@ -4,7 +4,8 @@
 
 - Plain static HTML hosted on **AWS Amplify**, synced with `sharablework/platform` (`app.sharable.work`) via Approach 1 (subdomain handoff).
 - Shared chrome lives in `partials/` (`header.html` includes both the desktop nav and mobile drawer; `footer.html`; `head-start.html`; `head-common.html`). Never hand-edit inside `<!-- @partial:... -->` or `<!-- @meta -->` markers.
-- Always run `npm run build` (`node release-kit/build.mjs --out dist`) after editing any partial, `partials/pages.json`, CSS/JS, or adding/removing a page, and verify with `npm run check` (`node release-kit/build.mjs --check`).
+- Always run `npm run build` (`node release-kit/build.mjs --out dist`) after editing any partial, `partials/pages.json`, `partials/telemetry-config.json`, CSS/JS, or adding/removing a page, and verify with `npm run check` (`node release-kit/build.mjs --check`). Run `npm run assets` to regenerate `og/*.png` cards and PNG favicons.
+- Full SEO, GEO (`llms.txt` / `llms-full.txt`), unfurl, Amplify redirect, and growth telemetry documentation lives in `release-kit/GROWTH-AND-SEO-PLAYBOOK.md`.
 
 ## Brand & visuals
 
