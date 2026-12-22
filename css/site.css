@@ -1897,6 +1897,10 @@ html[data-authed="true"] .auth-in { display: inline-flex !important; }
 /* ==========================================================================
    Golden Hour Gradient Story Stages & Slack-Style Interactive Mini-Movies
    ========================================================================== */
+#below-fold {
+  scroll-margin-top: 66px;
+}
+
 .stage-band {
   padding: clamp(14px, 2.2vw, 24px) 12px;
 }
