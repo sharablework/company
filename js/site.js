@@ -587,6 +587,8 @@
     var swapBtn = studio.querySelector('[data-studio-swap]');
     var editList = studio.querySelector('[data-studio-edit-list]');
     var editBlocks = studio.querySelectorAll('[data-studio-edit-block]');
+    var editStatus = studio.querySelector('[data-studio-edit-status]');
+    var dragCursor = studio.querySelector('[data-studio-drag-cursor]');
     var stack = studio.querySelector('[data-studio-stack]');
     var wireSvg = studio.querySelector('[data-studio-wire]');
     var okPath = studio.querySelector('[data-wire-ok]');
@@ -604,6 +606,7 @@
     var manual = false;
     var visible = false;
     var cycleTimer = null;
+    var editTimers = [];
     var rafId = null;
     var sparkStart = 0;
 
@@ -622,8 +625,8 @@
       },
       edit: {
         label: 'Shared block language',
-        user: '“Put the Deals by Stage chart on top and switch to Harbor Blue.”',
-        ai: 'Or skip the prompt - tap a color swatch, click <span class="studio-block-ref"><i style="background:#a8329b"></i>Deals by Stage</span>, or reorder blocks directly.'
+        user: '“Move the Opportunities table above the chart - or let me drag it.”',
+        ai: 'Drag <span class="studio-block-ref"><i style="background:#a8329b"></i>Table · Opportunities</span> right on the page, or tap a color swatch to rebrand.'
       },
       inspectOk: {
         label: 'Inspect the machine',
@@ -831,6 +834,122 @@
       startSparkLoop();
     }
 
+    function clearEditDemo() {
+      editTimers.forEach(clearTimeout);
+      editTimers = [];
+      if (dragCursor) dragCursor.classList.remove('is-show');
+      if (editList) {
+        editList.querySelectorAll('[data-studio-edit-block]').forEach(function (el) {
+          el.classList.remove('is-dragging');
+          el.style.transition = '';
+          el.style.transform = '';
+        });
+      }
+      if (editStatus) {
+        editStatus.textContent = 'Design Mode';
+        editStatus.className = 'pill pill-sky';
+      }
+    }
+
+    function animateEditSwap(withCursor) {
+      if (!editList) return;
+      var items = editList.querySelectorAll('[data-studio-edit-block]');
+      if (items.length < 2) return;
+      var topEl = items[0];
+      var botEl = items[1];
+
+      if (reduced) {
+        editList.insertBefore(botEl, topEl);
+        editBlocks.forEach(function (x) { x.classList.toggle('is-selected', x === botEl); });
+        return;
+      }
+
+      var listTop = editList.getBoundingClientRect().top;
+      var bTop = topEl.getBoundingClientRect();
+      var bBot = botEl.getBoundingClientRect();
+      var startCursorY = bBot.top - listTop + 2;
+
+      function runFlip() {
+        var fTop = topEl.getBoundingClientRect();
+        var fBot = botEl.getBoundingClientRect();
+
+        editBlocks.forEach(function (x) { x.classList.toggle('is-selected', x === botEl); });
+        botEl.classList.add('is-dragging');
+        if (editStatus) {
+          editStatus.textContent = 'Reordering…';
+          editStatus.className = 'pill pill-gold';
+        }
+
+        // Move bottom block above top block in DOM, then FLIP-animate both smoothly
+        editList.insertBefore(botEl, topEl);
+        var lTop = topEl.getBoundingClientRect();
+        var lBot = botEl.getBoundingClientRect();
+
+        var dyTop = fTop.top - lTop.top;
+        var dyBot = fBot.top - lBot.top;
+
+        topEl.style.transition = 'none';
+        botEl.style.transition = 'none';
+        topEl.style.transform = 'translateY(' + dyTop.toFixed(1) + 'px)';
+        botEl.style.transform = 'translateY(' + dyBot.toFixed(1) + 'px) scale(1.015)';
+        void editList.offsetWidth;
+
+        topEl.style.transition = 'transform 540ms cubic-bezier(0.22, 1, 0.36, 1)';
+        botEl.style.transition = 'transform 540ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease';
+        topEl.style.transform = 'translateY(0)';
+        botEl.style.transform = 'translateY(0) scale(1.015)';
+
+        if (withCursor && dragCursor) {
+          var endCursorY = lBot.top - listTop + 2;
+          dragCursor.style.transform = 'translateY(' + endCursorY.toFixed(1) + 'px) scale(0.92)';
+        }
+
+        editTimers.push(setTimeout(function () {
+          botEl.style.transform = 'translateY(0) scale(1)';
+          botEl.classList.remove('is-dragging');
+          if (editStatus) {
+            editStatus.textContent = '✓ Saved to draft';
+            editStatus.className = 'pill pill-good';
+          }
+          if (withCursor && dragCursor) {
+            dragCursor.style.transform = 'translateY(' + (lBot.top - listTop + 2).toFixed(1) + 'px) scale(1)';
+          }
+        }, 560));
+
+        editTimers.push(setTimeout(function () {
+          topEl.style.transition = '';
+          botEl.style.transition = '';
+          topEl.style.transform = '';
+          botEl.style.transform = '';
+          if (dragCursor) dragCursor.classList.remove('is-show');
+        }, 980));
+      }
+
+      if (withCursor && dragCursor) {
+        dragCursor.style.transition = 'none';
+        dragCursor.style.transform = 'translateY(' + (startCursorY + 18).toFixed(1) + 'px) scale(1)';
+        void dragCursor.offsetWidth;
+        dragCursor.style.transition = '';
+        dragCursor.classList.add('is-show');
+        editTimers.push(setTimeout(function () {
+          dragCursor.style.transform = 'translateY(' + startCursorY.toFixed(1) + 'px) scale(0.92)';
+        }, 40));
+        editTimers.push(setTimeout(runFlip, 360));
+      } else {
+        runFlip();
+      }
+    }
+
+    function scheduleEditDemo() {
+      clearEditDemo();
+      if (reduced || !visible || curMode !== 'edit') return;
+      editTimers.push(setTimeout(function () {
+        if (visible && curMode === 'edit') {
+          animateEditSwap(true);
+        }
+      }, 650));
+    }
+
     function setMode(mode) {
       curMode = mode;
       modeBtns.forEach(function (b) {
@@ -842,9 +961,15 @@
         p.setAttribute('aria-hidden', active ? 'false' : 'true');
       });
       if (mode === 'inspect') {
+        clearEditDemo();
         setChat(curTrail === 'stuck' ? 'inspectStuck' : 'inspectOk');
         startSparkLoop();
+      } else if (mode === 'edit') {
+        stopSparkLoop();
+        setChat('edit');
+        scheduleEditDemo();
       } else {
+        clearEditDemo();
         stopSparkLoop();
         setChat(mode);
       }
@@ -891,8 +1016,8 @@
     if (swapBtn && editList) {
       swapBtn.addEventListener('click', function () {
         stopAuto();
-        var first = editList.firstElementChild;
-        if (first) editList.appendChild(first);
+        clearEditDemo();
+        animateEditSwap(false);
       });
     }
 
@@ -990,6 +1115,7 @@
       if (!visible) return;
       visible = false;
       studio.classList.remove('is-in-view');
+      clearEditDemo();
       stopSparkLoop();
       if (cycleTimer) {
         clearInterval(cycleTimer);
