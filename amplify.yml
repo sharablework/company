@@ -8,3 +8,54 @@ frontend:
     baseDirectory: dist
     files:
       - '**/*'
+  customHeaders:
+    - pattern: '**/*'
+      headers:
+        - key: X-Content-Type-Options
+          value: nosniff
+        - key: X-Frame-Options
+          value: SAMEORIGIN
+        - key: Referrer-Policy
+          value: strict-origin-when-cross-origin
+        - key: Permissions-Policy
+          value: 'camera=(), microphone=(), geolocation=()'
+    - pattern: '/css/*'
+      headers:
+        - key: Cache-Control
+          value: 'public, max-age=31536000, immutable'
+    - pattern: '/js/*'
+      headers:
+        - key: Cache-Control
+          value: 'public, max-age=31536000, immutable'
+    - pattern: '/images/*'
+      headers:
+        - key: Cache-Control
+          value: 'public, max-age=2592000, stale-while-revalidate=86400'
+    - pattern: '/og/*'
+      headers:
+        - key: Cache-Control
+          value: 'public, max-age=604800, stale-while-revalidate=86400'
+    - pattern: '/llms*.txt'
+      headers:
+        - key: Content-Type
+          value: 'text/plain; charset=utf-8'
+        - key: Cache-Control
+          value: 'public, max-age=3600, stale-while-revalidate=86400'
+    - pattern: '/robots.txt'
+      headers:
+        - key: Content-Type
+          value: 'text/plain; charset=utf-8'
+        - key: Cache-Control
+          value: 'public, max-age=3600'
+    - pattern: '/sitemap.xml'
+      headers:
+        - key: Content-Type
+          value: 'application/xml; charset=utf-8'
+        - key: Cache-Control
+          value: 'public, max-age=3600'
+    - pattern: '/site.webmanifest'
+      headers:
+        - key: Content-Type
+          value: 'application/manifest+json; charset=utf-8'
+        - key: Cache-Control
+          value: 'public, max-age=86400'

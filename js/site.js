@@ -15,6 +15,12 @@
     return document.documentElement.getAttribute('data-authed') === 'true';
   }
 
+  function track(eventName, props) {
+    if (typeof window.sharableTrack === 'function') {
+      window.sharableTrack(eventName, props);
+    }
+  }
+
   if (
     AUTO_REDIRECT_AUTHED &&
     isAuthed() &&
@@ -43,6 +49,7 @@
       var cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
       var next = cur === 'dark' ? 'light' : 'dark';
       applyTheme(next);
+      track('theme_toggled', { next_theme: next });
       try {
         localStorage.setItem('sharable-theme', next);
       } catch (e) {}
@@ -90,6 +97,7 @@
     filterTabs.forEach(function (tab) {
       tab.addEventListener('click', function () {
         var cat = tab.getAttribute('data-int-filter');
+        track('integrations_filtered', { category: cat });
         filterTabs.forEach(function (t) {
           t.setAttribute('aria-pressed', t === tab ? 'true' : 'false');
         });
@@ -188,10 +196,15 @@
     }
   }
 
-  function acceptIdea() {
+  var usedSuggestedIdea = false;
+  var promptFocusedOnce = false;
+
+  function acceptIdea(trigger) {
+    usedSuggestedIdea = true;
     input.value = TAKEN + currentIdea();
     resize();
     updateControls();
+    track('prompt_idea_accepted', { idea_index: idx % IDEAS.length, trigger: trigger || 'tab' });
     if (timer) {
       clearTimeout(timer);
       timer = null;
@@ -226,12 +239,37 @@
     }
   }
 
-  function goToApp(promptText) {
+  function goToApp(promptText, source) {
     var q = (promptText || '').trim();
     var target = isAuthed() ? APP_ORIGIN + '/' : APP_ORIGIN + '/sign-up';
-    if (q) target += '?prompt=' + encodeURIComponent(q);
+    var qs = new URLSearchParams();
+    if (q) qs.set('prompt', q);
+    try {
+      var attr = typeof window.sharableAttribution === 'function' ? window.sharableAttribution() : null;
+      var srcUtm = (attr && (attr.last_utm || attr.first_utm)) || {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'ref'].forEach(function (k) {
+        if (srcUtm[k]) qs.set(k, srcUtm[k]);
+      });
+      if (attr && attr.last_channel) qs.set('sh_ch', attr.last_channel);
+    } catch (e) {}
+    var queryStr = qs.toString();
+    if (queryStr) target += '?' + queryStr;
+    track('prompt_submitted', {
+      source: source || 'hero_form',
+      char_count: q.length,
+      word_count: q ? q.split(/\s+/).length : 0,
+      used_suggested_idea: source === 'example_card' ? false : usedSuggestedIdea,
+      is_authed: isAuthed(),
+    });
     location.assign(target);
   }
+
+  input.addEventListener('focus', function () {
+    if (!promptFocusedOnce) {
+      promptFocusedOnce = true;
+      track('prompt_focused', {});
+    }
+  });
 
   input.addEventListener('input', function () {
     resize();
@@ -240,6 +278,7 @@
       clearTimeout(timer);
       timer = null;
     } else if (input.value.length === 0 && !timer) {
+      usedSuggestedIdea = false;
       tick();
     }
   });
@@ -247,16 +286,16 @@
   input.addEventListener('keydown', function (e) {
     if (e.key === 'Tab' && !e.shiftKey && input.value.length === 0) {
       e.preventDefault();
-      acceptIdea();
+      acceptIdea('tab');
     } else if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault();
-      if (input.value.trim()) goToApp(input.value);
+      if (input.value.trim()) goToApp(input.value, 'hero_enter');
     }
   });
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    if (input.value.trim()) goToApp(input.value);
+    if (input.value.trim()) goToApp(input.value, 'hero_submit');
   });
 
   // Touch: tapping "Use this idea" in the hint accepts the idea on screen. The textarea is not
@@ -265,7 +304,7 @@
     hint.addEventListener('click', function (e) {
       var use = e.target.closest ? e.target.closest('[data-accept-idea]') : null;
       if (!use || input.value.length > 0) return;
-      acceptIdea();
+      acceptIdea('tap_hint');
     });
   }
 
@@ -274,6 +313,7 @@
   var below = document.getElementById('below-fold');
   if (cue && below) {
     cue.addEventListener('click', function () {
+      track('hero_scroll_cue_clicked', {});
       below.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
     });
   }
@@ -287,7 +327,12 @@
       if (!text) return;
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button === 1) return;
       e.preventDefault();
-      goToApp(text);
+      var cardEl = link.closest ? link.closest('[data-card-story], .app-card') : null;
+      var storyEl = cardEl ? (cardEl.querySelector('[data-card-story]') || cardEl) : null;
+      track('example_card_build_clicked', {
+        card_id: (storyEl && storyEl.getAttribute('data-card-story')) || 'unknown',
+      });
+      goToApp(text, 'example_card');
     });
   });
 
@@ -379,6 +424,7 @@
         clearBook();
         pickSlot(btn, true);
         bookCard.setAttribute('data-step', '2');
+        track('example_card_interacted', { card_id: 'booking', action: 'pick_slot' });
       });
     });
 
@@ -420,6 +466,7 @@
       clearExp();
       var nextDone = !miniApprove.classList.contains('is-done');
       setExpStep(nextDone ? 2 : 0);
+      track('example_card_interacted', { card_id: 'expenses', action: 'approve_toggle' });
     });
 
     observeMovie(
@@ -1003,7 +1050,9 @@
     modeBtns.forEach(function (b) {
       b.addEventListener('click', function () {
         stopAuto();
-        setMode(b.getAttribute('data-studio-mode'));
+        var mode = b.getAttribute('data-studio-mode');
+        track('studio_interacted', { action: 'mode_switch', value: mode });
+        setMode(mode);
       });
     });
 
@@ -1011,6 +1060,7 @@
       s.addEventListener('click', function () {
         stopAuto();
         var val = s.getAttribute('data-studio-swatch');
+        track('studio_interacted', { action: 'swatch', value: val });
         var meta = brandMeta[val] || brandMeta.berry;
         swatches.forEach(function (x) {
           x.setAttribute('aria-pressed', x === s ? 'true' : 'false');
@@ -1030,6 +1080,7 @@
       swapBtn.addEventListener('click', function () {
         stopAuto();
         clearEditDemo();
+        track('studio_interacted', { action: 'reorder', value: 'swap' });
         animateEditSwap(false);
       });
     }
@@ -1040,6 +1091,7 @@
         editBlocks.forEach(function (x) { x.classList.remove('is-selected'); });
         blk.classList.add('is-selected');
         var name = blk.getAttribute('data-studio-edit-block');
+        track('studio_interacted', { action: 'block_select', value: name });
         if (chatAi) {
           chatAi.innerHTML = 'Selected <span class="studio-block-ref"><i style="background:#a8329b"></i>' + name + '</span>. Tweak it directly, or ask AI to change just this block.';
         }
@@ -1049,7 +1101,9 @@
     trailBtns.forEach(function (b) {
       b.addEventListener('click', function () {
         stopAuto();
-        setTrail(b.getAttribute('data-trail-pick'));
+        var trail = b.getAttribute('data-trail-pick');
+        track('studio_interacted', { action: 'trail_pick', value: trail });
+        setTrail(trail);
       });
     });
 
@@ -1188,6 +1242,7 @@
 
     if (slackBtn) {
       slackBtn.addEventListener('click', function () {
+        track('stage_interacted', { stage: 'slack', action: 'approve' });
         clearSlackTimers();
         setSlackStep(4);
         if (!reduced) {
@@ -1611,7 +1666,9 @@
 
     billingBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
-        applyBillingCycle(btn.getAttribute('data-billing-cycle'));
+        var cycle = btn.getAttribute('data-billing-cycle');
+        track('pricing_billing_toggled', { cycle: cycle });
+        applyBillingCycle(cycle);
       });
     });
   }
