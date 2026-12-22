@@ -210,15 +210,29 @@
         </div>
 
         <h2>2. Building from ChatGPT, Codex, or Claude with the Sharable plugin</h2>
-        <p>Install the Sharable plugin in ChatGPT, Codex, or Claude to sign in via OAuth 2.1 and build governed apps right inside your conversation. In Claude, you also get three slash commands:</p>
-        <ul>
-          <li><code>/sharable:new &lt;description&gt;</code> - Interviews you briefly, proposes a plan, builds and polishes the app, and hands back a one-click preview link.</li>
-          <li><code>/sharable:upgrade [app]</code> - Walks through open upgrade notices from shared building blocks and applies them cleanly.</li>
-          <li><code>/sharable:explain &lt;app&gt;</code> - Produces a plain-English transparency report of what the app stores, who can reach it, and what rules apply.</li>
-        </ul>
+        <p>You can connect Sharable in <strong>ChatGPT</strong>, <strong>Codex</strong>, <strong>claude.ai</strong>, <strong>Claude Desktop / Cowork</strong>, and <strong>Claude Code</strong> using OAuth 2.1 with PKCE - no API keys to copy:</p>
+        <ol class="doc-steps">
+          <li>
+            <strong>Install the plugin or connector</strong>
+            <p>Add <strong>Sharable</strong> from the Claude or ChatGPT directory (or connect the remote Builder MCP server directly at <code>https://app.sharable.work/mcp/builder</code>). In Claude, the plugin bundles the Builder MCP server, the <code>sharable-app-builder</code> skill, and three slash commands.</p>
+          </li>
+          <li>
+            <strong>Sign in with your Sharable account</strong>
+            <p>The first time your assistant calls a Sharable tool, it opens your browser to <code>app.sharable.work</code> so you can sign in and approve access on the consent screen. Your assistant can only reach workspaces and records you can reach yourself, and you can disconnect at any time.</p>
+          </li>
+          <li>
+            <strong>Start building or inspecting apps</strong>
+            <p>Describe what you need in plain English, or in Claude invoke one of the bundled slash commands:</p>
+            <ul>
+              <li><code>/sharable:new &lt;description&gt;</code> - Interviews you briefly, proposes a plan, builds and polishes the app, and hands back a one-click preview link.</li>
+              <li><code>/sharable:upgrade [app]</code> - Walks through open upgrade notices from shared building blocks and applies them cleanly.</li>
+              <li><code>/sharable:explain &lt;app&gt;</code> - Produces a plain-English transparency report of what the app stores, who can reach it, and what rules apply.</li>
+            </ul>
+          </li>
+        </ol>
 
         <div class="callout tip">
-          <p><strong>Interactive widgets inside chat:</strong> Compatible MCP hosts render live Sharable record tables, record details, full dashboard pages, and Proposal review cards right inside the conversation - not walls of raw JSON.</p>
+          <p><strong>Private by default, reversible by design:</strong> Newly built apps start private to you until you ask Claude to share or publish them. Every edit is recorded in the app&rsquo;s version history and can be rolled back in one click. Compatible MCP hosts also render live Sharable record tables, record details, full dashboard pages, and Proposal review cards right inside the conversation - not walls of raw JSON.</p>
         </div>
 
         <h2>3. Keeping AI writes safe: Confirmation Proposals</h2>
