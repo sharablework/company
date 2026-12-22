@@ -44,7 +44,7 @@
 <meta name="twitter:description" content="How Sharable collects, uses, retains, and protects personal data across sharable.work, app.sharable.work, and AI assistant (MCP) integrations."/>
 <meta name="twitter:image" content="https://sharable.work/og/security.png"/>
 <meta name="twitter:image:alt" content="Sharable Privacy Policy - Data handling and protection across Sharable and MCP."/>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://sharable.work/privacy#webpage","url":"https://sharable.work/privacy","name":"Privacy Policy - Sharable","description":"How Sharable collects, uses, retains, and protects personal data across sharable.work, app.sharable.work, and AI assistant (MCP) integrations.","inLanguage":"en-US","isPartOf":{"@id":"https://sharable.work/#website"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://sharable.work/og/security.png","width":1200,"height":630},"dateModified":"2026-12-21"},{"@type":"BreadcrumbList","@id":"https://sharable.work/privacy#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sharable.work/"},{"@type":"ListItem","position":2,"name":"Privacy Policy","item":"https://sharable.work/privacy"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://sharable.work/privacy#webpage","url":"https://sharable.work/privacy","name":"Privacy Policy - Sharable","description":"How Sharable collects, uses, retains, and protects personal data across sharable.work, app.sharable.work, and AI assistant (MCP) integrations.","inLanguage":"en-US","isPartOf":{"@id":"https://sharable.work/#website"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://sharable.work/og/security.png","width":1200,"height":630},"dateModified":"2026-12-22"},{"@type":"BreadcrumbList","@id":"https://sharable.work/privacy#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sharable.work/"},{"@type":"ListItem","position":2,"name":"Privacy Policy","item":"https://sharable.work/privacy"}]}]}</script>
 <!-- /@meta -->
 <!-- @partial:head-common -->
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
@@ -121,7 +121,7 @@
     <section class="sub-hero t-sky">
       <h1>Privacy Policy</h1>
       <p>How Sharable collects, uses, retains, and protects personal data across <code>sharable.work</code>, <code>app.sharable.work</code>, and our AI assistant (MCP) integrations.</p>
-      <p style="margin-top:12px;font-size:.9rem;opacity:.8">Effective date: December 21, 2026 &middot; Contact: <a href="mailto:privacy@sharable.work">privacy@sharable.work</a></p>
+      <p style="margin-top:12px;font-size:.9rem;opacity:.8">Effective date: December 22, 2026 &middot; Contact: <a href="mailto:privacy@sharable.work">privacy@sharable.work</a></p>
     </section>
   </div>
 
@@ -139,6 +139,7 @@
         <li><strong>AI assistant (MCP) integration data:</strong> OAuth 2.1 tokens and scopes you approve when connecting an AI client (such as ChatGPT or Codex), plus the specific tool inputs and outputs required to carry out your requests inside your authorized workspace.</li>
         <li><strong>Billing information:</strong> Subscription plan, workspace billing status, and invoice records processed through Stripe. Sharable does not store full payment card numbers or CVV codes.</li>
         <li><strong>Structural telemetry and operational logs:</strong> API latency, error status counts, rate-limit headroom, and anonymized hourly platform health rollups as documented openly in our <a href="https://github.com/sharablework/platform/blob/main/TELEMETRY.md" rel="noopener">Telemetry Contract</a>. Record values, table rows, app names, prompts, user emails, and raw IP addresses never leave your tenant boundary in telemetry.</li>
+        <li><strong>Marketing website analytics (<code>sharable.work</code> only):</strong> When you visit our public marketing and documentation site at <code>sharable.work</code>, we collect page views, referrer/UTM attribution (via a first-party <code>sharable_attr</code> cookie), Core Web Vitals performance metrics, and usability interaction events using PostHog and Microsoft Clarity. These marketing analytics scripts do not run inside your hosted workspace apps on <code>app.sharable.work</code> or during AI assistant (MCP) tool calls.</li>
       </ul>
 
       <h2>3. How we use personal data</h2>
@@ -165,6 +166,7 @@
         <li><strong>Cloud infrastructure:</strong> Amazon Web Services (AWS) for compute, encrypted PostgreSQL databases, object storage, KMS key management, and CDN delivery.</li>
         <li><strong>Billing and payments:</strong> Stripe, Inc. for subscription billing and payment processing.</li>
         <li><strong>Transactional email:</strong> Email delivery infrastructure used to send sign-in links, workspace invitations, and notifications.</li>
+        <li><strong>Marketing website analytics (<code>sharable.work</code> only):</strong> PostHog, Inc. and Microsoft Corporation (Microsoft Clarity) for public website performance, referrer attribution, and usability analytics.</li>
         <li><strong>Customer-directed integrations:</strong> Third-party systems and AI hosts (such as OpenAI ChatGPT/Codex, Slack, Salesforce, Google, Airtable, or your SSO identity provider) strictly when you connect and authorize them.</li>
         <li><strong>Legal compliance:</strong> Law enforcement or regulators only where required by applicable law.</li>
       </ul>
@@ -183,6 +185,7 @@
         <li><strong>Access, export, and deletion:</strong> Workspace admins can inspect data maps, export records, and fulfill subject access or deletion requests directly in <strong>Workspace &rarr; Privacy</strong>. Any user may also email <a href="mailto:privacy@sharable.work">privacy@sharable.work</a> to request access, correction, export, or deletion of personal data.</li>
         <li><strong>Disconnect AI assistants:</strong> You can revoke Sharable&rsquo;s OAuth connection at any time from your ChatGPT, Codex, or other AI client settings, or by signing out and revoking sessions in Sharable.</li>
         <li><strong>Telemetry controls:</strong> Workspace admins can inspect the last sanitized telemetry payload and opt out of product outcome rollups down to reliability-only <code>operational</code> mode in <strong>Admin &rarr; Health &amp; telemetry</strong>. Self-hosted installs default to telemetry <code>off</code>.</li>
+        <li><strong>Marketing website analytics opt-out:</strong> You can disable analytics on <code>sharable.work</code> in your browser at any time by setting <code>localStorage.setItem('sharable_telemetry_optout', '1')</code> or using your browser&rsquo;s cookie and tracking controls.</li>
       </ul>
 
       <h2>8. Children&rsquo;s privacy</h2>
