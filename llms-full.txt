@@ -497,7 +497,7 @@ Messaging · Declarative ingestion
 CL
 ##### Claude (MCP + Plugin)
 MCP Ready
-Build apps directly from Claude using 92 Builder MCP tools and slash commands, or share published apps via App MCP.
+Build apps directly from Claude using 100 Builder MCP tools and slash commands, or share published apps via App MCP.
 OAuth 2.1 · Interactive widgets
 AI
 ##### ChatGPT, Codex & Gemini
@@ -1370,11 +1370,20 @@ Connect ChatGPT, Codex, Claude, or any OAuth 2.1 MCP host to https://app.sharabl
 ##### App MCP (use a published app)
 Every published app gets its own MCP address under App options (...) -> Connect & API -> AI assistants (MCP) . Connect it so teammates can search records, view live dashboards, and update rows from their AI assistant.
 #### 2. Building from ChatGPT, Codex, or Claude with the Sharable plugin
-Install the Sharable plugin in ChatGPT, Codex, or Claude to sign in via OAuth 2.1 and build governed apps right inside your conversation. In Claude, you also get three slash commands:
-- /sharable:new <description> - Interviews you briefly, proposes a plan, builds and polishes the app, and hands back a one-click preview link.
+You can connect Sharable in ChatGPT , Codex , claude.ai , Claude Desktop / Cowork , and Claude Code using OAuth 2.1 with PKCE - no API keys to copy:
+-
+Install the plugin or connector
+Add Sharable from the Claude or ChatGPT directory (or connect the remote Builder MCP server directly at https://app.sharable.work/mcp/builder ). In Claude, the plugin bundles the Builder MCP server, the sharable-app-builder skill, and three slash commands.
+-
+Sign in with your Sharable account
+The first time your assistant calls a Sharable tool, it opens your browser to app.sharable.work so you can sign in and approve access on the consent screen. Your assistant can only reach workspaces and records you can reach yourself, and you can disconnect at any time.
+-
+Start building or inspecting apps
+Describe what you need in plain English, or in Claude invoke one of the bundled slash commands:
+/sharable:new <description> - Interviews you briefly, proposes a plan, builds and polishes the app, and hands back a one-click preview link.
 - /sharable:upgrade [app] - Walks through open upgrade notices from shared building blocks and applies them cleanly.
 - /sharable:explain <app> - Produces a plain-English transparency report of what the app stores, who can reach it, and what rules apply.
-Interactive widgets inside chat: Compatible MCP hosts render live Sharable record tables, record details, full dashboard pages, and Proposal review cards right inside the conversation - not walls of raw JSON.
+Private by default, reversible by design: Newly built apps start private to you until you ask your assistant to share or publish them. Every edit is recorded in the app's version history and can be rolled back in one click. Compatible MCP hosts also render live Sharable record tables, record details, full dashboard pages, and Proposal review cards right inside the conversation - not walls of raw JSON.
 #### 3. Keeping AI writes safe: Confirmation Proposals
 You stay in charge of what AI assistants can see and change in your published apps:
 -
@@ -2206,7 +2215,7 @@ event: conversation data: {"type":"conversation","id":"cnv_01jf...","title":"Exp
 ```
 #### MCP Servers (Builder & App)
 Sharable runs two stateless Streamable HTTP Model Context Protocol servers (no stdio or legacy SSE transport), secured with OAuth 2.1 (RFC 7591 Dynamic Client Registration + PKCE) or Better Auth bearer tokens.
-- Builder MCP: POST /mcp/builder (defaults to user's first workspace) or POST /mcp/w/:ws/builder . Exposes 92 tools for creating, inspecting, testing, sharing, upgrading, and publishing apps.
+- Builder MCP: POST /mcp/builder (defaults to user's first workspace, or accepts an optional workspace slug on any tool) or POST /mcp/w/:ws/builder . Exposes 100 tools for creating, inspecting, testing, sharing, upgrading, and publishing apps.
 - App MCP: POST /mcp/w/:ws/apps/:app (optional ?contract=<major> ). Dynamically built from the app's live version and caller permissions; exposes only Data types and actions opted in with ai.expose: true .
 Untrusted-Content Guard (D24): App MCP issues a synthetic mcp-session-id on initialize . If any read tool returns non-empty text from a field labeled untrusted (or writable via a public form), all subsequent writes in that conversation automatically become human-confirmed Proposals for 1 hour, and the share tool is blocked.
 Connect Claude Code Builder & App MCP
@@ -2235,7 +2244,7 @@ Core tools available on every MCP-enabled app. When app.mcp.toolStyle is perReco
 | delete_record | Destructive | { recordType, id } - Soft-deletes record or returns a Proposal. |
 | share | Write | { people: string[], recordType?, id?, view?, note?, canChange? } - Shares app, view, or single record (blocked when tainted). |
 | confirm_proposal / dismiss_proposal | Widget-only | { proposal, token } - Hidden from the LLM ( ui.visibility: ['app'] ); called only by the widget UI using a one-time _meta['sharable/confirmToken'] . |
-##### Builder MCP tools (92 tools)
+##### Builder MCP tools (100 tools)
 MCP
 POST /mcp/builder
 The Builder MCP server powers both the Studio Assistant and external AI hosts like Claude. Call get_builder_guide first (or pass reference for topic guides such as cel , views , automations , sensitive-data , custom-connectors ).
@@ -2328,7 +2337,7 @@ Summary: How Sharable collects, uses, retains, and protects personal data across
 
 ### Privacy Policy
 How Sharable collects, uses, retains, and protects personal data across sharable.work , app.sharable.work , and our AI assistant (MCP) integrations.
-Effective date: December 21, 2026 · Contact: privacy@sharable.work
+Effective date: December 22, 2026 · Contact: privacy@sharable.work
 #### 1. Who we are and scope
 This Privacy Policy explains how Sharable ("Sharable", "we", "us") handles personal data when you visit sharable.work , use our hosted app platform at app.sharable.work , or connect Sharable to AI assistants such as ChatGPT, Codex, Claude, or Gemini via the Model Context Protocol (MCP).
 When your organization uses Sharable for its workspace, your organization is the controller of the business records stored in its workspace apps, and Sharable acts as a processor following workspace permissions, Row-Level Security, and configured Data rules.
@@ -2339,6 +2348,7 @@ When your organization uses Sharable for its workspace, your organization is the
 - AI assistant (MCP) integration data: OAuth 2.1 tokens and scopes you approve when connecting an AI client (such as ChatGPT or Codex), plus the specific tool inputs and outputs required to carry out your requests inside your authorized workspace.
 - Billing information: Subscription plan, workspace billing status, and invoice records processed through Stripe. Sharable does not store full payment card numbers or CVV codes.
 - Structural telemetry and operational logs: API latency, error status counts, rate-limit headroom, and anonymized hourly platform health rollups as documented openly in our Telemetry Contract . Record values, table rows, app names, prompts, user emails, and raw IP addresses never leave your tenant boundary in telemetry.
+- Marketing website analytics ( sharable.work only): When you visit our public marketing and documentation site at sharable.work , we collect page views, referrer/UTM attribution (via a first-party sharable_attr cookie), Core Web Vitals performance metrics, and usability interaction events using PostHog and Microsoft Clarity. These marketing analytics scripts do not run inside your hosted workspace apps on app.sharable.work or during AI assistant (MCP) tool calls.
 #### 3. How we use personal data
 - Provide and operate the platform: Authenticate you, render your apps, execute workflows and connectors, and process requests sent through web, API, Slack, and MCP clients.
 - Enforce security and governance: Apply PostgreSQL Row-Level Security, field sensitivity classifications, masking rules, human-in-the-loop Confirmation Proposals, and per-workspace audit trails.
@@ -2356,6 +2366,7 @@ We share personal data only with service providers needed to operate Sharable, o
 - Cloud infrastructure: Amazon Web Services (AWS) for compute, encrypted PostgreSQL databases, object storage, KMS key management, and CDN delivery.
 - Billing and payments: Stripe, Inc. for subscription billing and payment processing.
 - Transactional email: Email delivery infrastructure used to send sign-in links, workspace invitations, and notifications.
+- Marketing website analytics ( sharable.work only): PostHog, Inc. and Microsoft Corporation (Microsoft Clarity) for public website performance, referrer attribution, and usability analytics.
 - Customer-directed integrations: Third-party systems and AI hosts (such as OpenAI ChatGPT/Codex, Slack, Salesforce, Google, Airtable, or your SSO identity provider) strictly when you connect and authorize them.
 - Legal compliance: Law enforcement or regulators only where required by applicable law.
 #### 6. Data retention timelines
@@ -2368,6 +2379,7 @@ We share personal data only with service providers needed to operate Sharable, o
 - Access, export, and deletion: Workspace admins can inspect data maps, export records, and fulfill subject access or deletion requests directly in Workspace -> Privacy . Any user may also email privacy@sharable.work to request access, correction, export, or deletion of personal data.
 - Disconnect AI assistants: You can revoke Sharable's OAuth connection at any time from your ChatGPT, Codex, or other AI client settings, or by signing out and revoking sessions in Sharable.
 - Telemetry controls: Workspace admins can inspect the last sanitized telemetry payload and opt out of product outcome rollups down to reliability-only operational mode in Admin -> Health & telemetry . Self-hosted installs default to telemetry off .
+- Marketing website analytics opt-out: You can disable analytics on sharable.work in your browser at any time by setting localStorage.setItem('sharable_telemetry_optout', '1') or using your browser's cookie and tracking controls.
 #### 8. Children's privacy
 Sharable is designed for general business and productivity audiences aged 13 and older. We do not knowingly collect personal data from children under 13. If you believe a child under 13 has provided personal data to Sharable, contact privacy@sharable.work and we will delete it promptly.
 #### 9. Security
