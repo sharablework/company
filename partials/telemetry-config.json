@@ -1,0 +1,9 @@
+{
+  "posthogKey": "",
+  "posthogHost": "https://us.i.posthog.com",
+  "clarityId": "",
+  "ga4Id": "",
+  "endpoint": "",
+  "cookieDomain": ".sharable.work",
+  "debug": false
+}

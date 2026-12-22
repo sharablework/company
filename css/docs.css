@@ -764,6 +764,7 @@ section.doc-sect > article.ref-entry:first-of-type {
   border-radius: 14px;
   padding: 16px 18px;
 }
+.doc-mini-card h3,
 .doc-mini-card h4 {
   margin: 0 0 6px;
   font-size: 0.96rem;

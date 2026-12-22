@@ -111,6 +111,10 @@
       var text = codeEl.getAttribute('data-raw') || codeEl.textContent || '';
       if (!navigator.clipboard) return;
       navigator.clipboard.writeText(text).then(function () {
+        if (typeof window.sharableTrack === 'function') {
+          var langMatch = (codeEl.className || '').match(/lang-([a-z]+)/);
+          window.sharableTrack('docs_code_copied', { lang: langMatch ? langMatch[1] : 'text' });
+        }
         btn.textContent = 'Copied';
         btn.classList.add('copied');
         setTimeout(function () {
@@ -183,8 +187,10 @@
     var searchInput = document.getElementById('docNavSearch');
     if (searchInput) {
       var groups = Array.prototype.slice.call(sidenav.querySelectorAll('.doc-nav-group'));
+      var searchTrackTimer = null;
       searchInput.addEventListener('input', function () {
         var q = searchInput.value.trim().toLowerCase();
+        var totalShown = 0;
         groups.forEach(function (group) {
           var links = Array.prototype.slice.call(group.querySelectorAll('a'));
           var shown = 0;
@@ -194,8 +200,17 @@
             a.hidden = !match;
             if (match) shown += 1;
           });
+          totalShown += shown;
           group.hidden = shown === 0;
         });
+        if (searchTrackTimer) clearTimeout(searchTrackTimer);
+        if (q.length >= 2) {
+          searchTrackTimer = setTimeout(function () {
+            if (typeof window.sharableTrack === 'function') {
+              window.sharableTrack('docs_search_used', { query_len: q.length, results_count: totalShown });
+            }
+          }, 700);
+        }
       });
     }
 
@@ -411,6 +426,12 @@
           delete map[currentSlug];
         } else {
           map[currentSlug] = new Date().toISOString().slice(0, 10);
+          if (typeof window.sharableTrack === 'function') {
+            window.sharableTrack('docs_guide_completed', {
+              guide_slug: currentSlug,
+              completed_count: countDone(map),
+            });
+          }
         }
         saveProgress(map);
         renderCourseUI();

@@ -1,177 +1,255 @@
 [
   {
     "path": "/",
-    "title": "Sharable - Build it. Share it.",
-    "description": "Build beautiful business apps, websites, and dashboards you can share with your team, on the web, inside Slack, and with your AI agents.",
+    "title": "Sharable - AI Business App Builder for Teams, Slack & AI",
+    "og_title": "Sharable - Build it. Share it.",
+    "description": "Build governed business apps, dashboards, and portals from reusable building blocks. Share on the web, inside Slack, and with AI agents via MCP.",
+    "image": "/og/default.png",
+    "image_alt": "Sharable - Build it. Share it. Governed business apps for web, Slack, and AI agents.",
     "sitemap": true,
     "lastmod": "2026-12-21"
   },
   {
     "path": "/product",
-    "title": "Product - Sharable",
-    "description": "See how Sharable builds automatically polished, secure, maintained apps from reusable building blocks - ready for web, Slack, and AI, with native iOS and Android coming soon.",
+    "title": "How Sharable Works - Reusable, Governed Apps - Sharable",
+    "og_title": "Product - How Sharable Works",
+    "description": "See how Sharable builds polished, secure, maintained apps from reusable building blocks - with Design Mode, 4-floor Inspect, Slack, and MCP.",
+    "image": "/og/product.png",
+    "image_alt": "Sharable Product - Reusable building blocks, Design Mode, and 4-floor Inspect.",
     "sitemap": true,
     "lastmod": "2026-12-21"
   },
   {
     "path": "/platform",
-    "title": "Platform & Developers - Sharable",
-    "description": "Technical overview for developers and architects: governed REST & Admin APIs, Builder & App MCP servers, Connector & Extension SDKs, local behind-the-firewall runtime, and open-source YAML core.",
+    "title": "Platform & Developers - REST API, MCP & YAML - Sharable",
+    "og_title": "Platform & Developers - Sharable",
+    "description": "For developers and architects: governed REST & Admin APIs, Builder & App MCP servers, TypeScript SDKs, behind-the-firewall runtime, and YAML core.",
+    "image": "/og/platform.png",
+    "image_alt": "Sharable Platform - Open standards, governed REST APIs, MCP servers, and YAML.",
     "sitemap": true,
-    "lastmod": "2026-12-18"
+    "lastmod": "2026-12-21"
   },
   {
     "path": "/security",
-    "title": "Security & IT - Sharable",
-    "description": "Give business teams an app builder IT can approve: shared building blocks (no mystery code), SSO & SCIM, policy-based publishing, lineage & 3D Inspect, self-hosting, and Lovable-app risk scanning.",
+    "title": "Security & IT - SSO, SCIM, RLS & Governance - Sharable",
+    "og_title": "Security & IT - Sharable",
+    "description": "An AI app builder IT can approve: shared building blocks with zero mystery code, SSO & SCIM, PII masking, 3D Inspect, self-hosting, and app scanner.",
+    "image": "/og/security.png",
+    "image_alt": "Sharable Security & IT - SAML/OIDC SSO, SCIM 2.0, PII masking, and 3D Inspect.",
     "sitemap": true,
-    "lastmod": "2026-12-18"
+    "lastmod": "2026-12-21"
   },
   {
     "path": "/integrations",
-    "title": "Integrations - Sharable",
-    "description": "Connect Salesforce, Google Sheets, Airtable, Snowflake, Slack, Stripe, Shopify, AI assistants via MCP, and on-prem systems - or request a new integration.",
+    "title": "Integrations - Salesforce, Slack, Sheets & MCP - Sharable",
+    "og_title": "Integrations - Sharable",
+    "description": "Connect Salesforce, Google Sheets, Airtable, Snowflake, Slack, Stripe, Shopify, AI assistants via MCP, and on-prem databases with two-way live sync.",
+    "image": "/og/integrations.png",
+    "image_alt": "Sharable Integrations - Salesforce, Google Sheets, Airtable, Stripe, Shopify, Slack, and MCP.",
     "sitemap": true,
-    "lastmod": "2026-12-18"
+    "lastmod": "2026-12-21"
   },
   {
     "path": "/pricing",
-    "title": "Pricing - Sharable",
-    "description": "Flat workspace plans with a 14-day free trial on Pro and Business, unlimited app users, built-in SSO & SCIM, zero token math, and fixed-rate services (with native mobile coming soon).",
+    "title": "Pricing - Flat Plans & Zero Token Math - Sharable",
+    "og_title": "Pricing - Predictable Plans, Zero Token Math",
+    "description": "Flat workspace plans from $0 to $99/mo with a 14-day free trial, unlimited app users, built-in SSO & SCIM, zero token math, and fixed-rate services.",
+    "image": "/og/pricing.png",
+    "image_alt": "Sharable Pricing - Free $0, Pro $24/mo, Business $99/mo with unlimited users and zero token math.",
     "sitemap": true,
     "lastmod": "2026-12-21"
   },
   {
     "path": "/compare",
-    "title": "Compare Sharable - Sharable",
-    "description": "See how Sharable compares with Lovable, Base44, v0, Retool, and Replit for building real, maintainable, sharable business apps.",
+    "title": "Compare Sharable vs. Lovable, Base44, v0, Retool & Replit",
+    "og_title": "How Sharable Compares",
+    "description": "Honest side-by-side comparisons of Sharable vs. Lovable, Base44, v0, Retool, and Replit for building maintainable, governed business apps.",
+    "image": "/og/compare.png",
+    "image_alt": "Compare Sharable with Lovable, Base44, v0, Retool, and Replit.",
     "sitemap": true,
     "lastmod": "2026-12-21"
   },
   {
     "path": "/compare/lovable",
-    "title": "Sharable vs. Lovable - Sharable",
-    "description": "Lovable gets an idea on screen fast, and you own the code. Sharable is for apps a team runs every week: maintained blocks, enforced roles, Slack and AI.",
+    "title": "Sharable vs. Lovable - Governed Apps vs. AI Code - Sharable",
+    "og_title": "Sharable vs. Lovable",
+    "og_type": "article",
+    "description": "Lovable builds demos fast and hands you raw code. Sharable is for apps a team runs every week: maintained blocks, enforced roles, Slack, and MCP.",
+    "image": "/og/compare-lovable.png",
+    "image_alt": "Sharable vs. Lovable - Maintained building blocks and enforced roles vs. raw AI code.",
     "sitemap": true,
     "lastmod": "2026-12-21"
   },
   {
     "path": "/compare/base44",
-    "title": "Sharable vs. Base44 - Sharable",
-    "description": "Base44 puts screens, database, sign-in and hosting in one place, billed by credits. Sharable works on the data and tools your team already has, at fixed rates.",
+    "title": "Sharable vs. Base44 - Your Data & Fixed Pricing - Sharable",
+    "og_title": "Sharable vs. Base44",
+    "og_type": "article",
+    "description": "Base44 bundles screens and hosting billed by credits. Sharable works on the live Salesforce, Sheets, and Airtable data you already have at flat rates.",
+    "image": "/og/compare-base44.png",
+    "image_alt": "Sharable vs. Base44 - Live business data, Slack and MCP, with flat pricing.",
     "sitemap": true,
     "lastmod": "2026-12-21"
   },
   {
     "path": "/compare/v0",
-    "title": "Sharable vs. v0 - Sharable",
-    "description": "v0 writes a full Next.js app and deploys it to Vercel for teams with developers. Sharable assembles governed business apps for everyone else. Zero token math.",
+    "title": "Sharable vs. v0 - Business Apps Without DevOps - Sharable",
+    "og_title": "Sharable vs. v0",
+    "og_type": "article",
+    "description": "v0 writes a Next.js codebase on Vercel for developers. Sharable assembles governed business apps from reusable blocks for non-developers. Zero tokens.",
+    "image": "/og/compare-v0.png",
+    "image_alt": "Sharable vs. v0 - Governed business apps without Next.js maintenance or token bills.",
     "sitemap": true,
     "lastmod": "2026-12-21"
   },
   {
     "path": "/compare/retool",
-    "title": "Sharable vs. Retool - Sharable",
-    "description": "Retool's AI builder writes React and TypeScript for engineers to own. Sharable assembles reusable building blocks a business team runs on the web, in Slack, and with AI.",
+    "title": "Sharable vs. Retool - Apps Teams Run Themselves - Sharable",
+    "og_title": "Sharable vs. Retool",
+    "og_type": "article",
+    "description": "Retool targets engineers with per-viewer seat pricing. Sharable lets business teams build and run apps on web, Slack, and MCP with unlimited users.",
+    "image": "/og/compare-retool.png",
+    "image_alt": "Sharable vs. Retool - Reusable building blocks with unlimited app users and Slack.",
     "sitemap": true,
     "lastmod": "2026-12-21"
   },
   {
     "path": "/compare/replit",
-    "title": "Sharable vs. Replit - Sharable",
-    "description": "Replit builds almost any software and hands you the code and a usage-based bill. Sharable builds governed business apps your team shares on the web, in Slack, and with AI.",
+    "title": "Sharable vs. Replit - Governed Apps vs. Raw Code - Sharable",
+    "og_title": "Sharable vs. Replit",
+    "og_type": "article",
+    "description": "Replit builds general software with raw code and usage billing. Sharable builds governed business apps with enforced roles, Slack, MCP, and flat plans.",
+    "image": "/og/compare-replit.png",
+    "image_alt": "Sharable vs. Replit - Governed business apps with fixed pricing vs. raw codebases.",
     "sitemap": true,
     "lastmod": "2026-12-21"
   },
   {
     "path": "/docs",
-    "title": "Documentation - Sharable",
-    "description": "Step-by-step guides, feature reference, and developer API documentation for building, governing, and sharing apps on Sharable.",
+    "title": "Documentation - Guides, Reference & MCP API - Sharable",
+    "og_title": "Sharable Documentation",
+    "description": "Step-by-step non-technical guides, complete feature reference, and developer REST & MCP API docs for building and governing apps on Sharable.",
+    "image": "/og/docs.png",
+    "image_alt": "Sharable Documentation - Learning guides, feature reference, and REST & MCP APIs.",
     "sitemap": true,
-    "lastmod": "2026-12-16"
+    "lastmod": "2026-12-21"
   },
   {
     "path": "/docs/guides",
     "title": "Learning Path & Guides - Sharable Documentation",
+    "og_title": "Sharable Learning Path & Guides",
     "description": "Nine self-contained, non-technical guides with progress tracking - from Getting Started to connected systems, shared libraries, and enterprise governance.",
+    "image": "/og/docs.png",
+    "image_alt": "Sharable Learning Path - Nine plain-English guides from first app to enterprise governance.",
     "sitemap": true,
-    "lastmod": "2026-12-17"
+    "lastmod": "2026-12-21"
   },
   {
     "path": "/docs/guides/getting-started",
     "title": "01. Getting Started - Sharable Guides",
+    "og_type": "article",
     "description": "Set up your Sharable workspace, build your first app from a prompt, template, or spreadsheet, test in live preview, and publish Version 1.",
+    "image": "/og/docs.png",
+    "image_alt": "Sharable Guide 01 - Getting Started.",
     "sitemap": true,
-    "lastmod": "2026-12-17"
+    "lastmod": "2026-12-21"
   },
   {
     "path": "/docs/guides/design-mode",
     "title": "02. Shaping Your App in Design Mode - Sharable Guides",
+    "og_type": "article",
     "description": "Edit screens directly with Design Mode, style your app with Look and feel themes and motion, choose list modes, and run Polish this app.",
+    "image": "/og/docs.png",
+    "image_alt": "Sharable Guide 02 - Shaping Your App in Design Mode.",
     "sitemap": true,
-    "lastmod": "2026-12-17"
+    "lastmod": "2026-12-21"
   },
   {
     "path": "/docs/guides/data-and-rules",
     "title": "03. Organizing Data, Formulas & Rules - Sharable Guides",
+    "og_type": "article",
     "description": "Understand Tables vs. Data types, link records together, build Calculated fields without formula syntax, and add Checks before saving.",
+    "image": "/og/docs.png",
+    "image_alt": "Sharable Guide 03 - Organizing Data, Formulas & Rules.",
     "sitemap": true,
-    "lastmod": "2026-12-17"
+    "lastmod": "2026-12-21"
   },
   {
     "path": "/docs/guides/dashboards-and-forms",
     "title": "04. Dashboards, Forms & Public Pages - Sharable Guides",
+    "og_type": "article",
     "description": "Turn lists into live KPI dashboards with shared filter bars, collect submissions with write-only public forms, and publish on a custom domain.",
+    "image": "/og/docs.png",
+    "image_alt": "Sharable Guide 04 - Dashboards, Forms & Public Pages.",
     "sitemap": true,
-    "lastmod": "2026-12-17"
+    "lastmod": "2026-12-21"
   },
   {
     "path": "/docs/guides/sharing-and-roles",
     "title": "05. Sharing, Roles & Team Access - Sharable Guides",
+    "og_type": "article",
     "description": "Invite teammates and guests live without passwords, understand audiences, configure Who can do what with Preview as, and share single records.",
+    "image": "/og/docs.png",
+    "image_alt": "Sharable Guide 05 - Sharing, Roles & Team Access.",
     "sitemap": true,
-    "lastmod": "2026-12-17"
+    "lastmod": "2026-12-21"
   },
   {
     "path": "/docs/guides/ai-and-mcp",
     "title": "06. Working with AI Assistants (MCP) - Sharable Guides",
+    "og_type": "article",
     "description": "Connect Claude to Sharable's Builder MCP and per-app App MCP, use slash commands, and keep AI writes safe with Confirmation Proposals.",
+    "image": "/og/docs.png",
+    "image_alt": "Sharable Guide 06 - Working with AI Assistants via MCP.",
     "sitemap": true,
-    "lastmod": "2026-12-17"
+    "lastmod": "2026-12-21"
   },
   {
     "path": "/docs/guides/connections-and-flows",
     "title": "07. Connected Systems & Data Flows - Sharable Guides",
+    "og_type": "article",
     "description": "Connect Salesforce, Google Sheets, Airtable, Snowflake, or REST APIs, test safely in a Sandbox, and automate Data flows.",
+    "image": "/og/docs.png",
+    "image_alt": "Sharable Guide 07 - Connected Systems & Data Flows.",
     "sitemap": true,
-    "lastmod": "2026-12-17"
+    "lastmod": "2026-12-21"
   },
   {
     "path": "/docs/guides/library-and-reuse",
     "title": "08. Shared Building Blocks & Scaling - Sharable Guides",
+    "og_type": "article",
     "description": "Share data types in the Workspace Library, handle Upgrade notices cleanly, collaborate via forks and change requests, and scale across workspaces.",
+    "image": "/og/docs.png",
+    "image_alt": "Sharable Guide 08 - Shared Building Blocks & Scaling.",
     "sitemap": true,
-    "lastmod": "2026-12-17"
+    "lastmod": "2026-12-21"
   },
   {
     "path": "/docs/guides/governance-and-inspect",
-    "title": "09. Governance, 3D Inspect & Enterprise Setup - Sharable Guides",
+    "title": "09. Governance, 3D Inspect & Enterprise Setup - Guides",
+    "og_type": "article",
     "description": "Set plain-English Data rules and audience caps, trace saves in 3D Inspect, handle Privacy requests, and configure SSO, SCIM, and GitHub sync.",
+    "image": "/og/docs.png",
+    "image_alt": "Sharable Guide 09 - Governance, 3D Inspect & Enterprise Setup.",
     "sitemap": true,
-    "lastmod": "2026-12-17"
+    "lastmod": "2026-12-21"
   },
   {
     "path": "/docs/reference",
     "title": "Feature Reference - Sharable Documentation",
     "description": "Plain-English reference documentation for every Sharable feature, field type, view, sharing policy, Data rule, MCP surface, and 3D Inspect tool.",
+    "image": "/og/docs.png",
+    "image_alt": "Sharable Feature Reference Documentation.",
     "sitemap": true,
-    "lastmod": "2026-12-16"
+    "lastmod": "2026-12-21"
   },
   {
     "path": "/docs/api",
     "title": "API & Developer Reference - Sharable Documentation",
-    "description": "Developer reference for Sharable's per-app REST Data API, Admin API, Builder and App MCP servers, Standard Webhooks, SCIM 2.0, YAML package spec, CLI, and TypeScript SDKs.",
+    "description": "Developer reference for Sharable REST Data & Admin APIs, Builder & App MCP servers, Standard Webhooks, SCIM 2.0, YAML specs, CLI, and TypeScript SDKs.",
+    "image": "/og/platform.png",
+    "image_alt": "Sharable API & Developer Reference - REST, MCP, Webhooks, SCIM, YAML & SDKs.",
     "sitemap": true,
-    "lastmod": "2026-12-16"
+    "lastmod": "2026-12-21"
   }
 ]

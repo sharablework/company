@@ -7,6 +7,8 @@
   "scripts": {
     "build": "node release-kit/build.mjs --out dist",
     "stamp": "node release-kit/build.mjs",
-    "check": "node release-kit/build.mjs --check"
+    "check": "node release-kit/build.mjs --check",
+    "assets": "node release-kit/generate-assets.mjs",
+    "indexnow": "node release-kit/submit-indexnow.mjs"
   }
 }

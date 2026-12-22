@@ -1,7 +1,19 @@
 [
   {
+    "source": "https://www.sharable.work/<*>",
+    "target": "https://sharable.work/<*>",
+    "status": "301",
+    "condition": null
+  },
+  {
     "source": "https://www.sharable.work",
     "target": "https://sharable.work",
+    "status": "301",
+    "condition": null
+  },
+  {
+    "source": "https://shareable.work/<*>",
+    "target": "https://sharable.work/<*>",
     "status": "301",
     "condition": null
   },
@@ -12,9 +24,21 @@
     "condition": null
   },
   {
+    "source": "https://www.shareable.work/<*>",
+    "target": "https://sharable.work/<*>",
+    "status": "301",
+    "condition": null
+  },
+  {
     "source": "https://www.shareable.work",
     "target": "https://sharable.work",
     "status": "301",
+    "condition": null
+  },
+  {
+    "source": "/<*>",
+    "target": "/404.html",
+    "status": "404-200",
     "condition": null
   }
 ]
