@@ -599,7 +599,7 @@
     var trailBtns = studio.querySelectorAll('[data-trail-pick]');
     var readout = studio.querySelector('[data-studio-readout]');
 
-    var curMode = studio.getAttribute('data-default-mode') || 'inspect';
+    var curMode = studio.getAttribute('data-default-mode') || 'view';
     var curTrail = 'ok';
     var manual = false;
     var visible = false;
@@ -946,10 +946,10 @@
 
     // Calm scroll-triggered auto-cycle: do not start until the studio window is visibly on screen
     var seq = [
-      { mode: 'inspect', trail: 'ok' },
-      { mode: 'inspect', trail: 'stuck' },
       { mode: 'view',    trail: 'ok' },
-      { mode: 'edit',    trail: 'ok' }
+      { mode: 'edit',    trail: 'ok' },
+      { mode: 'inspect', trail: 'ok' },
+      { mode: 'inspect', trail: 'stuck' }
     ];
     var seqIdx = 0;
 
