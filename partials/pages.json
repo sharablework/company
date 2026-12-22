@@ -135,9 +135,9 @@
   {
     "path": "/docs/guides/ai-and-mcp",
     "title": "06. Working with AI Assistants (MCP) - Sharable Guides",
-    "description": "Connect Claude to Sharable's Builder MCP and per-app App MCP, use slash commands, and keep AI writes safe with Confirmation Proposals.",
+    "description": "Connect ChatGPT, Codex, Claude, or any OAuth 2.1 MCP host to Sharable's Builder MCP and per-app App MCP, and keep AI writes safe with Confirmation Proposals.",
     "sitemap": true,
-    "lastmod": "2026-12-17"
+    "lastmod": "2026-12-21"
   },
   {
     "path": "/docs/guides/connections-and-flows",
@@ -173,5 +173,26 @@
     "description": "Developer reference for Sharable's per-app REST Data API, Admin API, Builder and App MCP servers, Standard Webhooks, SCIM 2.0, YAML package spec, CLI, and TypeScript SDKs.",
     "sitemap": true,
     "lastmod": "2026-12-16"
+  },
+  {
+    "path": "/privacy",
+    "title": "Privacy Policy - Sharable",
+    "description": "How Sharable collects, uses, retains, and protects personal data across sharable.work, app.sharable.work, and AI assistant (MCP) integrations.",
+    "sitemap": true,
+    "lastmod": "2026-12-21"
+  },
+  {
+    "path": "/terms",
+    "title": "Terms of Service - Sharable",
+    "description": "Terms of Service for using Sharable's hosted business app platform, APIs, website, and AI assistant (MCP) plugins.",
+    "sitemap": true,
+    "lastmod": "2026-12-21"
+  },
+  {
+    "path": "/support",
+    "title": "Support - Sharable",
+    "description": "Customer support contact details, response expectations, security reporting, and troubleshooting for Sharable apps and ChatGPT, Codex, and Claude plugins.",
+    "sitemap": true,
+    "lastmod": "2026-12-21"
   }
 ]

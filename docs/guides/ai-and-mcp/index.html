@@ -24,15 +24,15 @@
 <!-- @meta -->
 <title>06. Working with AI Assistants (MCP) - Sharable Guides</title>
 <link rel="canonical" href="https://sharable.work/docs/guides/ai-and-mcp"/>
-<meta name="description" content="Connect Claude to Sharable&#x27;s Builder MCP and per-app App MCP, use slash commands, and keep AI writes safe with Confirmation Proposals."/>
+<meta name="description" content="Connect ChatGPT, Codex, Claude, or any OAuth 2.1 MCP host to Sharable&#x27;s Builder MCP and per-app App MCP, and keep AI writes safe with Confirmation Proposals."/>
 <meta property="og:site_name" content="Sharable"/>
 <meta property="og:type" content="website"/>
 <meta property="og:url" content="https://sharable.work/docs/guides/ai-and-mcp"/>
 <meta property="og:title" content="06. Working with AI Assistants (MCP) - Sharable Guides"/>
-<meta property="og:description" content="Connect Claude to Sharable&#x27;s Builder MCP and per-app App MCP, use slash commands, and keep AI writes safe with Confirmation Proposals."/>
+<meta property="og:description" content="Connect ChatGPT, Codex, Claude, or any OAuth 2.1 MCP host to Sharable&#x27;s Builder MCP and per-app App MCP, and keep AI writes safe with Confirmation Proposals."/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="06. Working with AI Assistants (MCP) - Sharable Guides"/>
-<meta name="twitter:description" content="Connect Claude to Sharable&#x27;s Builder MCP and per-app App MCP, use slash commands, and keep AI writes safe with Confirmation Proposals."/>
+<meta name="twitter:description" content="Connect ChatGPT, Codex, Claude, or any OAuth 2.1 MCP host to Sharable&#x27;s Builder MCP and per-app App MCP, and keep AI writes safe with Confirmation Proposals."/>
 <!-- /@meta -->
 <!-- @partial:head-common -->
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
@@ -165,7 +165,7 @@
         <h2>What you&rsquo;ll cover</h2>
         <ul>
           <li>The difference between the <strong>Builder MCP</strong> and a per-app <strong>App MCP</strong></li>
-          <li>Building, upgrading, and explaining apps directly from Claude</li>
+          <li>Building, upgrading, and explaining apps directly from ChatGPT, Codex, or Claude</li>
           <li>Using human-in-the-loop <strong>Confirmation Proposals</strong> for sensitive writes</li>
           <li>How automatic untrusted-content protection stops prompt injection</li>
         </ul>
@@ -177,16 +177,16 @@
         <div class="doc-card-grid">
           <div class="doc-mini-card">
             <h4>Builder MCP (build &amp; manage apps)</h4>
-            <p>Connect Claude or any OAuth 2.1 MCP host to <code>https://app.sharable.work/mcp/builder</code> to create tables, tune views, inspect trails, handle upgrade notices, and publish apps directly from your chat.</p>
+            <p>Connect ChatGPT, Codex, Claude, or any OAuth 2.1 MCP host to <code>https://app.sharable.work/mcp/builder</code> to create tables, tune views, inspect trails, handle upgrade notices, and publish apps directly from your chat.</p>
           </div>
           <div class="doc-mini-card">
             <h4>App MCP (use a published app)</h4>
-            <p>Every published app gets its own MCP address under <strong>App options (&hellip;) &rarr; Connect &amp; API &rarr; AI assistants (MCP)</strong>. Connect it so teammates can search records, view live dashboards, and update rows from Claude.</p>
+            <p>Every published app gets its own MCP address under <strong>App options (&hellip;) &rarr; Connect &amp; API &rarr; AI assistants (MCP)</strong>. Connect it so teammates can search records, view live dashboards, and update rows from their AI assistant.</p>
           </div>
         </div>
 
-        <h2>2. Building from Claude with the Sharable plugin</h2>
-        <p>When you connect Claude with the Sharable plugin, you get three handy slash commands right inside your conversation:</p>
+        <h2>2. Building from ChatGPT, Codex, or Claude with the Sharable plugin</h2>
+        <p>Install the Sharable plugin in ChatGPT, Codex, or Claude to sign in via OAuth 2.1 and build governed apps right inside your conversation. In Claude, you also get three slash commands:</p>
         <ul>
           <li><code>/sharable:new &lt;description&gt;</code> - Interviews you briefly, proposes a plan, builds and polishes the app, and hands back a one-click preview link.</li>
           <li><code>/sharable:upgrade [app]</code> - Walks through open upgrade notices from shared building blocks and applies them cleanly.</li>
@@ -292,7 +292,12 @@
   </div>
   <div class="container footer-bottom">
     <span>&copy; 2026 Sharable</span>
-    <span>sharable.work</span>
+    <span style="display:flex;gap:16px;flex-wrap:wrap">
+      <a href="/support">Support</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+      <span>sharable.work</span>
+    </span>
   </div>
 </footer>
 <!-- /@partial:footer -->

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- @partial:head-start -->
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('sharable-theme');
+    if (t !== 'light' && t !== 'dark') {
+      t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+    if (/(?:^|;\s*)sharable_authed=1(?:;|$)/.test(document.cookie)) {
+      document.documentElement.setAttribute('data-authed', 'true');
+    }
+  } catch (e) {
+    document.documentElement.setAttribute('data-theme', 'light');
+  }
+})();
+</script>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<!-- /@partial:head-start -->
+<!-- @meta -->
+<title>Privacy Policy - Sharable</title>
+<link rel="canonical" href="https://sharable.work/privacy"/>
+<meta name="description" content="How Sharable collects, uses, retains, and protects personal data across sharable.work, app.sharable.work, and AI assistant (MCP) integrations."/>
+<meta property="og:site_name" content="Sharable"/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://sharable.work/privacy"/>
+<meta property="og:title" content="Privacy Policy - Sharable"/>
+<meta property="og:description" content="How Sharable collects, uses, retains, and protects personal data across sharable.work, app.sharable.work, and AI assistant (MCP) integrations."/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Privacy Policy - Sharable"/>
+<meta name="twitter:description" content="How Sharable collects, uses, retains, and protects personal data across sharable.work, app.sharable.work, and AI assistant (MCP) integrations."/>
+<!-- /@meta -->
+<!-- @partial:head-common -->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<meta name="theme-color" content="#fffbf8" media="(prefers-color-scheme: light)"/>
+<meta name="theme-color" content="#160c1a" media="(prefers-color-scheme: dark)"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/css/site.css?v=01e2210a"/>
+<!-- /@partial:head-common -->
+<link rel="stylesheet" href="/css/docs.css?v=0d2eebf4"/>
+</head>
+<body>
+<!-- @partial:header -->
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="/" class="brand-link" aria-label="Sharable home">
+      <img class="brand-logo brand-logo-light" src="/images/sharable-lockup-light.svg" alt="Sharable" height="28" width="128"/>
+      <img class="brand-logo brand-logo-dark" src="/images/sharable-lockup-dark.svg" alt="Sharable" height="28" width="128"/>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="/product">Product</a>
+      <a href="/platform">Platform</a>
+      <a href="/integrations">Integrations</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/docs">Docs</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle light or dark mode">
+        <svg class="ic-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="ic-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M2.5 12h2.2M19.3 12h2.2M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56"/></svg>
+      </button>
+      <a href="https://app.sharable.work/sign-in" class="btn btn-default auth-out">Log in</a>
+      <a href="https://app.sharable.work/sign-up" class="btn btn-primary auth-out">Get started</a>
+      <a href="https://app.sharable.work/" class="btn btn-primary auth-in">Open workspace <span aria-hidden="true">&rarr;</span></a>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="drawer" id="mobileDrawer" hidden>
+  <div class="drawer-panel" role="dialog" aria-label="Navigation menu">
+    <nav class="drawer-nav" aria-label="Mobile navigation">
+      <a href="/product">Product</a>
+      <a href="/platform">Platform</a>
+      <a href="/integrations">Integrations</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/docs">Docs</a>
+    </nav>
+    <div class="drawer-actions">
+      <a href="https://app.sharable.work/sign-in" class="btn btn-default auth-out">Log in</a>
+      <a href="https://app.sharable.work/sign-up" class="btn btn-primary auth-out">Get started</a>
+      <a href="https://app.sharable.work/" class="btn btn-primary auth-in">Open workspace &rarr;</a>
+    </div>
+  </div>
+</div>
+<!-- /@partial:header -->
+
+<main id="main">
+  <div class="sub-hero-wrap">
+    <section class="sub-hero t-sky">
+      <h1>Privacy Policy</h1>
+      <p>How Sharable collects, uses, retains, and protects personal data across <code>sharable.work</code>, <code>app.sharable.work</code>, and our AI assistant (MCP) integrations.</p>
+      <p style="margin-top:12px;font-size:.9rem;opacity:.8">Effective date: December 21, 2026 &middot; Contact: <a href="mailto:privacy@sharable.work">privacy@sharable.work</a></p>
+    </section>
+  </div>
+
+  <section class="beat">
+    <div class="container doc-prose" style="max-width:820px;margin:0 auto">
+      <h2>1. Who we are and scope</h2>
+      <p>This Privacy Policy explains how <strong>Sharable</strong> (&ldquo;Sharable&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) handles personal data when you visit <a href="https://sharable.work">sharable.work</a>, use our hosted app platform at <a href="https://app.sharable.work">app.sharable.work</a>, or connect Sharable to AI assistants such as ChatGPT, Codex, Claude, or Gemini via the Model Context Protocol (MCP).</p>
+      <p>When your organization uses Sharable for its workspace, your organization is the controller of the business records stored in its workspace apps, and Sharable acts as a processor following workspace permissions, Row-Level Security, and configured Data rules.</p>
+
+      <h2>2. Categories of personal data we collect</h2>
+      <ul>
+        <li><strong>Account and identity information:</strong> Name, email address, password hash (when password sign-in is used), single sign-on (SSO) identity attributes, workspace memberships, and roles.</li>
+        <li><strong>Workspace and app data you create:</strong> App definitions (tables, data types, views, dashboards, automations), records, uploaded files, comments, and sharing lists you explicitly store in your workspace.</li>
+        <li><strong>Connected service tokens:</strong> OAuth tokens or API keys you configure in Sharable Workspace settings to connect third-party systems (such as Salesforce, Google Sheets, Airtable, Snowflake, Slack, or Supabase). Credentials are encrypted with AWS KMS and are never exposed to AI models or chat transcripts.</li>
+        <li><strong>AI assistant (MCP) integration data:</strong> OAuth 2.1 tokens and scopes you approve when connecting an AI client (such as ChatGPT or Codex), plus the specific tool inputs and outputs required to carry out your requests inside your authorized workspace.</li>
+        <li><strong>Billing information:</strong> Subscription plan, workspace billing status, and invoice records processed through Stripe. Sharable does not store full payment card numbers or CVV codes.</li>
+        <li><strong>Structural telemetry and operational logs:</strong> API latency, error status counts, rate-limit headroom, and anonymized hourly platform health rollups as documented openly in our <a href="https://github.com/sharablework/platform/blob/main/TELEMETRY.md" rel="noopener">Telemetry Contract</a>. Record values, table rows, app names, prompts, user emails, and raw IP addresses never leave your tenant boundary in telemetry.</li>
+      </ul>
+
+      <h2>3. How we use personal data</h2>
+      <ul>
+        <li><strong>Provide and operate the platform:</strong> Authenticate you, render your apps, execute workflows and connectors, and process requests sent through web, API, Slack, and MCP clients.</li>
+        <li><strong>Enforce security and governance:</strong> Apply PostgreSQL Row-Level Security, field sensitivity classifications, masking rules, human-in-the-loop Confirmation Proposals, and per-workspace audit trails.</li>
+        <li><strong>Maintain reliability and support:</strong> Monitor platform uptime, prevent abuse, troubleshoot reported issues, and respond to support requests sent to <a href="mailto:support@sharable.work">support@sharable.work</a>.</li>
+        <li><strong>Manage billing and accounts:</strong> Process subscriptions, send transactional emails (such as sign-in links, invitations, and access requests), and fulfill legal obligations.</li>
+      </ul>
+      <p><strong>No AI model training on your data:</strong> Sharable does not sell your personal data, does not serve third-party advertisements, and does not use your workspace records, app definitions, or prompts to train foundation AI models.</p>
+
+      <h2>4. AI assistant and MCP privacy commitments</h2>
+      <p>When you connect Sharable to ChatGPT, Codex, or another MCP host:</p>
+      <ul>
+        <li><strong>Scoped OAuth 2.1 access:</strong> Sharable only accesses workspaces, apps, and records that your authenticated user account is already permitted to access.</li>
+        <li><strong>Minimum necessary data:</strong> MCP tools request only the specific arguments needed for your task and return only data directly relevant to your request. Sharable does not request or collect full chat conversation histories.</li>
+        <li><strong>Sensitive field protection:</strong> Columns classified as <em>Restricted</em> (such as government IDs, payment card fields, health records, or credentials) are excluded from MCP tool outputs by default.</li>
+        <li><strong>No credentials in chat:</strong> Connecting third-party systems or adding workspace secrets always happens inside Sharable&rsquo;s authenticated web interface - never by pasting passwords or API keys into chat.</li>
+      </ul>
+
+      <h2>5. Categories of recipients and subprocessors</h2>
+      <p>We share personal data only with service providers needed to operate Sharable, or as you explicitly instruct:</p>
+      <ul>
+        <li><strong>Cloud infrastructure:</strong> Amazon Web Services (AWS) for compute, encrypted PostgreSQL databases, object storage, KMS key management, and CDN delivery.</li>
+        <li><strong>Billing and payments:</strong> Stripe, Inc. for subscription billing and payment processing.</li>
+        <li><strong>Transactional email:</strong> Email delivery infrastructure used to send sign-in links, workspace invitations, and notifications.</li>
+        <li><strong>Customer-directed integrations:</strong> Third-party systems and AI hosts (such as OpenAI ChatGPT/Codex, Slack, Salesforce, Google, Airtable, or your SSO identity provider) strictly when you connect and authorize them.</li>
+        <li><strong>Legal compliance:</strong> Law enforcement or regulators only where required by applicable law.</li>
+      </ul>
+
+      <h2>6. Data retention timelines</h2>
+      <ul>
+        <li><strong>Workspace and app data:</strong> Retained while your workspace is active. When a workspace or account is deleted, active data is purged from production databases within 30 days and from encrypted backups according to rolling backup expiry (up to 35 days).</li>
+        <li><strong>Record trails and audit logs:</strong> Retained according to workspace governance settings (default 90 days for operational trails).</li>
+        <li><strong>Structural telemetry rollups:</strong> Anonymized hourly rollups are retained for up to 90 days.</li>
+        <li><strong>OAuth tokens and sessions:</strong> Retained until expiration, sign-out, or revocation.</li>
+        <li><strong>Billing and tax records:</strong> Retained as required by applicable accounting and tax laws.</li>
+      </ul>
+
+      <h2>7. Your privacy controls and rights</h2>
+      <ul>
+        <li><strong>Access, export, and deletion:</strong> Workspace admins can inspect data maps, export records, and fulfill subject access or deletion requests directly in <strong>Workspace &rarr; Privacy</strong>. Any user may also email <a href="mailto:privacy@sharable.work">privacy@sharable.work</a> to request access, correction, export, or deletion of personal data.</li>
+        <li><strong>Disconnect AI assistants:</strong> You can revoke Sharable&rsquo;s OAuth connection at any time from your ChatGPT, Codex, or other AI client settings, or by signing out and revoking sessions in Sharable.</li>
+        <li><strong>Telemetry controls:</strong> Workspace admins can inspect the last sanitized telemetry payload and opt out of product outcome rollups down to reliability-only <code>operational</code> mode in <strong>Admin &rarr; Health &amp; telemetry</strong>. Self-hosted installs default to telemetry <code>off</code>.</li>
+      </ul>
+
+      <h2>8. Children&rsquo;s privacy</h2>
+      <p>Sharable is designed for general business and productivity audiences aged 13 and older. We do not knowingly collect personal data from children under 13. If you believe a child under 13 has provided personal data to Sharable, contact <a href="mailto:privacy@sharable.work">privacy@sharable.work</a> and we will delete it promptly.</p>
+
+      <h2>9. Security</h2>
+      <p>We protect data with TLS in transit, AES-256 and AWS KMS encryption at rest, PostgreSQL Row-Level Security across tenants, isolated execution sandboxes for automations and widgets, and continuous vulnerability management. See our <a href="/security">Security &amp; IT</a> page or report vulnerabilities to <a href="mailto:security@sharable.work">security@sharable.work</a>.</p>
+
+      <h2>10. Changes and contact</h2>
+      <p>We may update this Privacy Policy as Sharable evolves. When we make material changes, we update the effective date above and notify workspace administrators where appropriate. Questions or privacy requests can be sent to <a href="mailto:privacy@sharable.work">privacy@sharable.work</a> or <a href="mailto:legal@sharable.work">legal@sharable.work</a>.</p>
+    </div>
+  </section>
+</main>
+
+<!-- @partial:footer -->
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a href="/" class="brand-link" aria-label="Sharable home">
+        <img class="brand-logo brand-logo-light" src="/images/sharable-lockup-light.svg" alt="Sharable" height="24" width="110"/>
+        <img class="brand-logo brand-logo-dark" src="/images/sharable-lockup-dark.svg" alt="Sharable" height="24" width="110"/>
+      </a>
+      <p class="footer-tagline">Your work, sharable.</p>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h3>Product</h3>
+        <a href="/product">How it works</a>
+        <a href="/integrations">Integrations</a>
+        <a href="/pricing">Pricing</a>
+        <a href="https://app.sharable.work/sign-up">Start free</a>
+      </div>
+      <div class="footer-col">
+        <h3>Platform &amp; IT</h3>
+        <a href="/platform">Platform &amp; Developers</a>
+        <a href="/security">Security &amp; IT</a>
+        <a href="/platform#open-source">Open-source core</a>
+        <a href="https://github.com/sharablework" rel="me noopener">GitHub</a>
+      </div>
+      <div class="footer-col">
+        <h3>Compare</h3>
+        <a href="/compare/lovable">Sharable vs. Lovable</a>
+        <a href="/compare/base44">Sharable vs. Base44</a>
+        <a href="/compare/v0">Sharable vs. v0</a>
+        <a href="/compare/retool">Sharable vs. Retool</a>
+        <a href="/compare/replit">Sharable vs. Replit</a>
+        <a href="/compare">All comparisons</a>
+      </div>
+      <div class="footer-col">
+        <h3>Documentation</h3>
+        <a href="/docs/guides">Guides</a>
+        <a href="/docs/reference">Feature Reference</a>
+        <a href="/docs/api">API &amp; Developers</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>&copy; 2026 Sharable</span>
+    <span style="display:flex;gap:16px;flex-wrap:wrap">
+      <a href="/support">Support</a>
+      <a href="/privacy" aria-current="page">Privacy</a>
+      <a href="/terms">Terms</a>
+      <span>sharable.work</span>
+    </span>
+  </div>
+</footer>
+<!-- /@partial:footer -->
+<script src="/js/site.js?v=cccce97a" defer></script>
+</body>
+</html>
