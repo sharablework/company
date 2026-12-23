@@ -61,6 +61,7 @@ const PUBLIC_ROOT_FILES = [
 ];
 
 const SEGMENT_LABELS = {
+  manifesto: 'Manifesto',
   product: 'Product',
   platform: 'Platform & Developers',
   security: 'Security & IT',

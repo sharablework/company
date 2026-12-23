@@ -343,6 +343,23 @@ const OG_CARDS = [
     footChip: 'Your work, sharable · Web, Slack & AI',
   },
   {
+    file: 'manifesto.png',
+    bg: 'linear-gradient(130deg, #ffe7a3 0%, #ffd6d6 50%, #e7d8ff 100%)',
+    urlChip: 'sharable.work/manifesto',
+    titleHtml: 'The Sharable<br/><span class="accent">Manifesto</span>',
+    titleSize: 64,
+    subtitle: 'Why we exist, our mission, and the eight beliefs behind apps real teams trust on Monday morning.',
+    winTitle: 'MANIFESTO.md',
+    winTag: 'Why We Exist',
+    rows: [
+      { label: 'Building Blocks, Not Mystery Code', badge: 'Maintained', tone: 'berry' },
+      { label: 'Guardrails Without Bottlenecks', badge: 'One Data Plane', tone: 'mint' },
+      { label: 'Web, Slack, Mobile & Open MCP', badge: 'Unlimited users', tone: 'sky' },
+      { label: 'No Token Math · No SSO Tax', badge: 'Zero lock-in', tone: 'gold' },
+    ],
+    footChip: 'Build it. Share it. · Your work, sharable.',
+  },
+  {
     file: 'product.png',
     bg: 'linear-gradient(130deg, #ccefff 0%, #ddf6ff 48%, #d8fae9 100%)',
     urlChip: 'sharable.work/product',

@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- @partial:head-start -->
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('sharable-theme');
+    if (t !== 'light' && t !== 'dark') {
+      t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+    if (/(?:^|;\s*)sharable_authed=1(?:;|$)/.test(document.cookie)) {
+      document.documentElement.setAttribute('data-authed', 'true');
+    }
+  } catch (e) {
+    document.documentElement.setAttribute('data-theme', 'light');
+  }
+})();
+</script>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<!-- /@partial:head-start -->
+<!-- @meta -->
+<title>The Sharable Manifesto - Why We Exist - Sharable</title>
+<link rel="canonical" href="https://sharable.work/manifesto"/>
+<meta name="description" content="Why Sharable exists, our mission, and the eight beliefs behind reusable building blocks, radical transparency, guardrails without bottlenecks, and zero lock-in."/>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"/>
+<meta property="og:locale" content="en_US"/>
+<meta property="og:site_name" content="Sharable"/>
+<meta property="og:type" content="article"/>
+<meta property="og:url" content="https://sharable.work/manifesto"/>
+<meta property="og:title" content="The Sharable Manifesto"/>
+<meta property="og:description" content="Why Sharable exists, our mission, and the eight beliefs behind reusable building blocks, radical transparency, guardrails without bottlenecks, and zero lock-in."/>
+<meta property="og:image" content="https://sharable.work/og/manifesto.png"/>
+<meta property="og:image:secure_url" content="https://sharable.work/og/manifesto.png"/>
+<meta property="og:image:type" content="image/png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="The Sharable Manifesto - Your work, sharable. Reusable building blocks, guardrails without bottlenecks, and zero lock-in."/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:site" content="@sharablework"/>
+<meta name="twitter:title" content="The Sharable Manifesto"/>
+<meta name="twitter:description" content="Why Sharable exists, our mission, and the eight beliefs behind reusable building blocks, radical transparency, guardrails without bottlenecks, and zero lock-in."/>
+<meta name="twitter:image" content="https://sharable.work/og/manifesto.png"/>
+<meta name="twitter:image:alt" content="The Sharable Manifesto - Your work, sharable. Reusable building blocks, guardrails without bottlenecks, and zero lock-in."/>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://sharable.work/manifesto#webpage","url":"https://sharable.work/manifesto","name":"The Sharable Manifesto - Why We Exist - Sharable","description":"Why Sharable exists, our mission, and the eight beliefs behind reusable building blocks, radical transparency, guardrails without bottlenecks, and zero lock-in.","inLanguage":"en-US","isPartOf":{"@id":"https://sharable.work/#website"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://sharable.work/og/manifesto.png","width":1200,"height":630},"dateModified":"2026-12-22"},{"@type":"BreadcrumbList","@id":"https://sharable.work/manifesto#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sharable.work/"},{"@type":"ListItem","position":2,"name":"Manifesto","item":"https://sharable.work/manifesto"}]}]}</script>
+<!-- /@meta -->
+<!-- @partial:head-common -->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<link rel="icon" href="/favicon.ico" sizes="48x48"/>
+<link rel="icon" href="/images/favicon-48.png" type="image/png" sizes="48x48"/>
+<link rel="icon" href="/images/favicon-96.png" type="image/png" sizes="96x96"/>
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png" sizes="180x180"/>
+<link rel="manifest" href="/site.webmanifest"/>
+<link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt"/>
+<link rel="alternate" type="text/plain" href="/llms-full.txt" title="LLMs Full Documentation"/>
+<meta name="theme-color" content="#fffbf8" media="(prefers-color-scheme: light)"/>
+<meta name="theme-color" content="#160c1a" media="(prefers-color-scheme: dark)"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/css/site.css?v=3ef1fb73"/>
+<!-- @telemetry-config -->
+<script>window.SHARABLE_TELEMETRY={"posthogKey":"phc_xKSgdMT2zY5W8qBHCTpjee7HfKhHBjNFRPew765zqiYZ","posthogHost":"https://us.i.posthog.com","clarityId":"zwx2lq4cx2","ga4Id":"","endpoint":"","cookieDomain":".sharable.work","debug":false};</script>
+<!-- /@telemetry-config -->
+<script defer src="/js/telemetry.js?v=f6cd5d41"></script>
+<!-- /@partial:head-common -->
+</head>
+<body>
+<!-- @partial:header -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="/" class="brand-link" aria-label="Sharable home">
+      <img class="brand-logo brand-logo-light" src="/images/sharable-lockup-light.svg" alt="Sharable" height="28" width="128"/>
+      <img class="brand-logo brand-logo-dark" src="/images/sharable-lockup-dark.svg" alt="Sharable" height="28" width="128"/>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="/product">Product</a>
+      <a href="/platform">Platform</a>
+      <a href="/integrations">Integrations</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/docs">Docs</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle light or dark mode">
+        <svg class="ic-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="ic-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M2.5 12h2.2M19.3 12h2.2M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56"/></svg>
+      </button>
+      <a href="https://app.sharable.work/sign-in" class="btn btn-default auth-out">Log in</a>
+      <a href="https://app.sharable.work/sign-up" class="btn btn-primary auth-out">Get started</a>
+      <a href="https://app.sharable.work/" class="btn btn-primary auth-in">Open workspace <span aria-hidden="true">&rarr;</span></a>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="drawer" id="mobileDrawer" hidden>
+  <div class="drawer-panel" role="dialog" aria-label="Navigation menu">
+    <nav class="drawer-nav" aria-label="Mobile navigation">
+      <a href="/product">Product</a>
+      <a href="/platform">Platform</a>
+      <a href="/integrations">Integrations</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/docs">Docs</a>
+    </nav>
+    <div class="drawer-actions">
+      <a href="https://app.sharable.work/sign-in" class="btn btn-default auth-out">Log in</a>
+      <a href="https://app.sharable.work/sign-up" class="btn btn-primary auth-out">Get started</a>
+      <a href="https://app.sharable.work/" class="btn btn-primary auth-in">Open workspace &rarr;</a>
+    </div>
+  </div>
+</div>
+<!-- /@partial:header -->
+
+<main id="main">
+  <div class="sub-hero-wrap">
+    <section class="sub-hero t-sunset">
+      <h1>The Sharable <span class="hl-pill">Manifesto</span></h1>
+      <p>Your work, sharable. Why we exist, what we believe, and what makes Sharable, Sharable.</p>
+      <div class="sub-hero-actions">
+        <a href="https://app.sharable.work/sign-up" class="btn btn-primary btn-lg auth-out">Start building free</a>
+        <a href="https://app.sharable.work/" class="btn btn-primary btn-lg auth-in">Open workspace &rarr;</a>
+        <a href="https://github.com/sharablework/.github/blob/main/MANIFESTO.md" class="btn btn-default btn-lg" rel="noopener">Read on GitHub &rarr;</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- Why We Exist -->
+  <section class="beat manifesto-opening" aria-labelledby="why-we-exist">
+    <div class="container">
+      <article class="manifesto-essay">
+        <h2 id="why-we-exist">Why we exist</h2>
+        <p class="manifesto-lead">Most of the software people actually need at work never gets built.</p>
+        <p>Not because the problems are complicated. A sales lead wants a clean view of deals at risk. An operations manager wants to replace the expense spreadsheet nobody opens. A founder wants a booking page that reminds clients to show up. The people closest to the work know exactly what the tool should do.</p>
+        <p>For decades, they had two bad options: wait in an IT queue for months, or duct-tape five bloated SaaS subscriptions together and live with the gaps.</p>
+        <p>Then AI arrived and promised that anyone could build an app in an afternoon.</p>
+        <p>It worked, up to a point. First-wave AI app builders made it easy to build a Friday demo, and nearly impossible to trust it on Monday morning. They handed non-technical teams 40,000 lines of fragile mystery code nobody owned, databases accidentally open to the internet, surprise token bills just to move a column, and isolated toys disconnected from the real systems where work happens.</p>
+        <p>So the old divide came right back. Makers were stuck with prototypes they could not maintain, and IT was forced to shut them down to protect company data.</p>
+        <p class="manifesto-turn">That is why Sharable exists.</p>
+        <blockquote class="manifesto-quote">
+          <p>Other AI builders are about the code. Sharable is about getting your work into the hands of the people - and AI agents - who need it.</p>
+        </blockquote>
+      </article>
+    </div>
+  </section>
+
+  <!-- Our Mission -->
+  <div class="stage-band" id="mission">
+    <section class="stage-card stage-marigold stage-centered manifesto-mission" aria-labelledby="our-mission">
+      <div class="stage-copy">
+        <h2 id="our-mission">Our <span class="hl-pill p-paper">Mission</span></h2>
+        <p class="manifesto-mission-text">Make it effortless for anyone to turn everyday work into real, lasting software - safe to trust, simple to understand, and ready to share anywhere people and AI work.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- 8 Core Beliefs -->
+  <section class="beat" id="beliefs" aria-labelledby="what-makes-sharable">
+    <div class="container">
+      <div class="beat-head manifesto-section-head">
+        <h2 id="what-makes-sharable">What makes Sharable, Sharable</h2>
+      </div>
+
+      <div class="manifesto-list">
+        <article class="manifesto-card" style="--m-bar:linear-gradient(90deg,#a8329b,#ff5c8a)">
+          <span class="manifesto-num mono">01</span>
+          <div class="manifesto-card-body">
+            <h3>Building blocks, not piles of mystery code</h3>
+            <p>You do not need a fresh 40,000-line codebase to run a team tracker or an approval flow. Sharable assembles apps from reusable, platform-maintained building blocks: tables, rules, views, forms, dashboards, and workflows. You and your AI speak the same block language. When a building block improves, your app improves automatically. Nobody has to babysit dependencies or reverse-engineer what a prompt wrote six months ago. And when a workflow genuinely needs custom code, it drops in cleanly without turning the whole app into a maintenance project.</p>
+          </div>
+        </article>
+
+        <article class="manifesto-card" style="--m-bar:linear-gradient(90deg,#ff5c8a,#ffc45e)">
+          <span class="manifesto-num mono">02</span>
+          <div class="manifesto-card-body">
+            <h3>Makers first, craft built in</h3>
+            <p>The people who run the work should be able to build and adjust the tools for it in plain words - without ever touching code, database schemas, or version numbers. Describe what you need, or click directly on the running app to tweak it by hand. Good design, fast performance, and accessibility belong in the runtime itself, so every app looks and feels finished from publish number one.</p>
+          </div>
+        </article>
+
+        <article class="manifesto-card" style="--m-bar:linear-gradient(90deg,#2ccdf5,#22d98a)">
+          <span class="manifesto-num mono">03</span>
+          <div class="manifesto-card-body">
+            <h3>Radical transparency: see inside the machine</h3>
+            <p>Business software should never be a black box. Every Sharable app documents itself in plain English: what data it reads, who can open it, what rules apply, and what AI can see. You can peek inside to watch your app run like a living machine, floor by floor, and replay any saved or refused action to see exactly why it happened. No guesswork, no hidden logic, and no painful handoffs when someone new joins the team.</p>
+          </div>
+        </article>
+
+        <article class="manifesto-card" style="--m-bar:linear-gradient(90deg,#22d98a,#2ccdf5)">
+          <span class="manifesto-num mono">04</span>
+          <div class="manifesto-card-body">
+            <h3>Guardrails without bottlenecks</h3>
+            <p>Teams should never have to choose between locking everyone out and leaking customer data. Every screen, link, Slack button, API call, export, and AI agent in Sharable passes through one governed door. Sensitive data is recognized and protected automatically. Publishing is never stuck behind an approval ticket: guardrails shape the data and cap who can see it safely, then explain why in one sentence.</p>
+            <p>We care enough about safe AI-built software that we give away our Apache-2.0 <a class="manifesto-inline-link" href="https://github.com/sharablework/scanner" rel="noopener">security scanner</a> for <em>any</em> vibe-coded app - Lovable, Bolt, v0, Replit, Base44, or Supabase - with zero strings attached.</p>
+          </div>
+        </article>
+
+        <article class="manifesto-card" style="--m-bar:linear-gradient(90deg,#a8329b,#2ccdf5)">
+          <span class="manifesto-num mono">05</span>
+          <div class="manifesto-card-body">
+            <h3>Built to be shared where work already happens</h3>
+            <p>An app people have to bookmark and remember to visit dies in a week. Sharable is named for what happens the second you click Publish: one link that opens the exact screen you see, passwordless sign-in for teammates and guests, interactive cards and approvals right inside Slack, and layouts that work on a phone out of the box. And because sharing should never be punished, paid workspaces include unlimited app users and guests. Pasting a link in Slack should never raise your bill.</p>
+          </div>
+        </article>
+
+        <article class="manifesto-card" style="--m-bar:linear-gradient(90deg,#ffc45e,#a8329b)">
+          <span class="manifesto-num mono">06</span>
+          <div class="manifesto-card-body">
+            <h3>Give your AI a seat at the table</h3>
+            <p>We do not lock you into a proprietary AI, and we do not sell sci-fi promises about autonomous employees. Bring the AI you already trust - Claude, ChatGPT, Codex, or Gemini - and build real shared apps together instead of trading walls of text. Every published Sharable app is agent-ready from day one through open MCP, with humans confirming sensitive writes and built-in defenses against prompt injection.</p>
+          </div>
+        </article>
+
+        <article class="manifesto-card" style="--m-bar:linear-gradient(90deg,#2ccdf5,#a8329b)">
+          <span class="manifesto-num mono">07</span>
+          <div class="manifesto-card-body">
+            <h3>Meet your data where it already lives</h3>
+            <p>Building a better workflow should not force you to move your company into another data silo. Sharable connects to the tools you already run - Salesforce, Google Sheets, Airtable, Snowflake, Supabase, REST APIs, and behind-the-firewall systems - using open Apache-2.0 <a class="manifesto-inline-link" href="https://github.com/sharablework/connectors" rel="noopener">connectors</a> that keep your data in place. Start with one workflow, surround the bloated legacy tools you have outgrown, and replace them calmly on your own timeline.</p>
+          </div>
+        </article>
+
+        <article class="manifesto-card" style="--m-bar:linear-gradient(90deg,#22d98a,#ffc45e)">
+          <span class="manifesto-num mono">08</span>
+          <div class="manifesto-card-body">
+            <h3>Honest economics, open foundations, zero lock-in</h3>
+            <p>Trust is proven in the business model, not just the marketing copy.</p>
+            <div class="manifesto-pledges">
+              <div class="manifesto-pledge">
+                <strong>No token math</strong>
+                <span>Flat workspace plans and transparent, fixed rates for services you turn on. Tweaking a screen forty times should never spin a meter. <a class="accent-link" href="/pricing">See pricing &rarr;</a></span>
+              </div>
+              <div class="manifesto-pledge">
+                <strong>No SSO tax</strong>
+                <span>Basic company sign-in and user provisioning belong in a normal business plan, not behind a five-figure enterprise sales call. <a class="accent-link" href="/security">Security &amp; IT &rarr;</a></span>
+              </div>
+              <div class="manifesto-pledge">
+                <strong>Open formats &amp; inspectable code</strong>
+                <span>Every app exports to open-standard YAML and syncs to your own GitHub anytime. Our SDKs, CLI, connectors, and scanner are Apache-2.0. Our <a class="manifesto-inline-link" href="https://github.com/sharablework/platform" rel="noopener">core platform</a> is Fair Source (<code class="mono">FSL-1.1-ALv2</code>, converting to Apache-2.0 after two years), free to inspect or self-host inside your company.</span>
+              </div>
+              <div class="manifesto-pledge">
+                <strong>Your data stays yours</strong>
+                <span>We never train models on customer data, and self-hosted installs make zero outbound telemetry calls by default. <a class="accent-link" href="/privacy">Privacy Policy &rarr;</a></span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- What We Are Not -->
+  <div class="stage-band" id="what-we-are-not">
+    <section class="stage-card stage-paper stage-centered manifesto-honest" aria-labelledby="what-we-are-not-heading">
+      <div class="stage-copy">
+        <h2 id="what-we-are-not-heading">What we are not</h2>
+        <p>We believe in being straight about what a tool is for. If you want a general-purpose cloud IDE, a game engine, or a custom frontend repo for a consumer product, other tools are built for that and do it well.</p>
+        <p><strong>Sharable exists to do one job remarkably well:</strong> operational apps that real teams build in minutes, trust on Monday morning, and share without friction.</p>
+        <div class="manifesto-honest-links">
+          <a href="/compare" class="accent-link">Read our honest comparisons &rarr;</a>
+          <a href="/product" class="accent-link">See how Sharable works &rarr;</a>
+          <a href="/platform" class="accent-link">Explore the platform &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- The Standard We Hold Ourselves To + Closing CTA -->
+  <section class="cta-band" id="standard">
+    <div class="cta-card manifesto-closing">
+      <div class="manifesto-cadence" aria-label="The standard we hold ourselves to">
+        <span>Software should not be fragile.</span>
+        <span>Sharing should not be expensive.</span>
+        <span>Safety should not be slow.</span>
+      </div>
+      <h2>Build it. Share it.</h2>
+      <p>Describe it at 10:00. Share it in Slack at 10:05. Your work, sharable.</p>
+      <div class="cta-actions">
+        <a href="https://app.sharable.work/sign-up" class="btn btn-light btn-lg auth-out">Start building free</a>
+        <a href="https://app.sharable.work/" class="btn btn-light btn-lg auth-in">Open workspace &rarr;</a>
+        <a href="https://github.com/sharablework/.github/blob/main/MANIFESTO.md" class="btn btn-ghost-light btn-lg" rel="noopener">Read on GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- @partial:footer -->
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a href="/" class="brand-link" aria-label="Sharable home">
+        <img class="brand-logo brand-logo-light" src="/images/sharable-lockup-light.svg" alt="Sharable" height="24" width="110"/>
+        <img class="brand-logo brand-logo-dark" src="/images/sharable-lockup-dark.svg" alt="Sharable" height="24" width="110"/>
+      </a>
+      <p class="footer-tagline">Your work, sharable.</p>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h3>Product</h3>
+        <a href="/manifesto" aria-current="page">Manifesto</a>
+        <a href="/product">How it works</a>
+        <a href="/integrations">Integrations</a>
+        <a href="/pricing">Pricing</a>
+        <a href="https://app.sharable.work/sign-up">Start free</a>
+      </div>
+      <div class="footer-col">
+        <h3>Platform &amp; IT</h3>
+        <a href="/platform">Platform &amp; Developers</a>
+        <a href="/security">Security &amp; IT</a>
+        <a href="/platform#open-source">Open-source core</a>
+        <a href="https://github.com/sharablework" rel="me noopener">GitHub</a>
+      </div>
+      <div class="footer-col">
+        <h3>Compare</h3>
+        <a href="/compare/lovable">Sharable vs. Lovable</a>
+        <a href="/compare/base44">Sharable vs. Base44</a>
+        <a href="/compare/v0">Sharable vs. v0</a>
+        <a href="/compare/retool">Sharable vs. Retool</a>
+        <a href="/compare/replit">Sharable vs. Replit</a>
+        <a href="/compare">All comparisons</a>
+      </div>
+      <div class="footer-col">
+        <h3>Documentation</h3>
+        <a href="/docs/guides">Guides</a>
+        <a href="/docs/reference">Feature Reference</a>
+        <a href="/docs/api">API &amp; Developers</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>&copy; 2026 Sharable</span>
+    <span style="display:flex;gap:16px;flex-wrap:wrap">
+      <a href="/support">Support</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+      <span>sharable.work</span>
+    </span>
+  </div>
+</footer>
+<!-- /@partial:footer -->
+<script defer src="/js/site.js?v=be221a9c"></script>
+</body>
+</html>

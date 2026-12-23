@@ -20,6 +20,7 @@ For the complete single-file Markdown digest of all product, pricing, comparison
 ## Core Pages
 
 - [Home](https://sharable.work/): Build it. Share it. Example apps (Sales pipeline, Client booking, Expense approvals, Client portal, Inventory tracker), interactive View / Edit / 4-floor Inspect studio, Slack unfurls, AI CRM via MCP, and two-way live data sync.
+- [Manifesto](https://sharable.work/manifesto): Why Sharable exists, our mission, and the eight beliefs behind reusable building blocks, radical transparency, guardrails without bottlenecks, BYO-LLM + MCP, in-place data, and zero lock-in.
 - [Product](https://sharable.work/product): How Sharable builds polished, secure, auto-upgraded apps from reusable building blocks, Dedicated Governance Vault & PII masking, Surround & Replace migrations, and upcoming native mobile tiers.
 - [Platform & Developers](https://sharable.work/platform): Technical overview for developers and architects: governed REST Data & Admin APIs, Builder & App MCP servers, Connector & Extension TypeScript SDKs, behind-the-firewall Local Runtime Agent, YAML specs, and open-source core.
 - [Security & IT](https://sharable.work/security): Guardrails without bottlenecks: shared blocks (no mystery code), SAML/OIDC SSO & SCIM 2.0, policy-based publishing & automatic PII masking, 3D Inspect lineage & `TRANSPARENCY.md`, self-hosting, and free Apache-2.0 Lovable/Supabase risk scanner.
@@ -54,6 +55,7 @@ For the complete single-file Markdown digest of all product, pricing, comparison
 ## Open Source & GitHub
 
 - [Sharable on GitHub](https://github.com/sharablework): Organization profile and all public repositories.
+- [The Sharable Manifesto on GitHub](https://github.com/sharablework/.github/blob/main/MANIFESTO.md): Plain-English statement of why Sharable exists, our mission, and our core principles.
 - [sharablework/platform](https://github.com/sharablework/platform): Core Sharable platform (Fair Source FSL-1.1-ALv2) plus Apache-2.0 SDKs, schemas, expressions, and CLI.
 - [sharablework/scanner](https://github.com/sharablework/scanner): Free Apache-2.0 security scanner (CLI, Web UI, API, and GitHub Action with SARIF) for Lovable, Bolt, v0, Replit, Base44, and Supabase apps.
 - [sharablework/connectors](https://github.com/sharablework/connectors): Official Apache-2.0 data connectors for Salesforce, Google Sheets, Airtable, Snowflake, and Supabase.
