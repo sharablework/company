@@ -420,7 +420,7 @@ Every published app ships with a typed REST Data API - OpenAPI, ETags, RFC 9457 
 Explore REST APIs ->
 ##### Builder MCP & App MCP
 First-class Model Context Protocol over Streamable HTTP with OAuth 2.1 - for building apps and running them headlessly.
-- 92 Builder MCP tools for Claude, Codex & MCP hosts
+- 100 Builder MCP tools for Claude, ChatGPT, Codex & MCP hosts
 - Per-app governed MCP server with role & row filters
 - Interactive MCP widgets & Confirmation Proposals
 Inspect MCP spec ->
@@ -1034,10 +1034,10 @@ Start with Getting Started ->
 Product handbook
 #### Feature Reference
 Straightforward explanations of every Sharable feature, setting, and building block - organized so you (and the app itself) can jump straight to the answer.
-- All 18 field types & calculated fields
-- Views, dashboards & public forms
-- Audiences, Data rules & 3D Inspect
-- Library, Organisations & Privacy requests
+- All 18 field types, lookups & rollups
+- 6 list views, 15 page blocks & 10 charts
+- Workflows, Screen Flows, lifecycles & templates
+- Groups, Data rules, 4-floor 3D Inspect & privacy
 Browse the reference ->
 For developers & IT
 #### API & Developers
@@ -1050,13 +1050,13 @@ Read the API docs ->
 #### Popular starting points
 Jump straight to the topic you need right now.
 Build your first app
-Start from a plain-English idea, a template, or a spreadsheet.
+Start from a plain-English idea, a spreadsheet, or a connected system.
 ->
 Share safely with your team
 Invite people without passwords, set roles, and preview what they see.
 ->
-Connect Claude to your workspace
-Build apps from Claude or let AI safely operate your published apps.
+Connect Claude, ChatGPT, or Codex
+Build apps from your AI assistant or let AI safely operate published apps.
 ->
 How Data rules & audience caps work
 Set guardrails for sensitive fields without blocking your team.
@@ -1073,7 +1073,7 @@ Authenticate with a per-app API key and query, filter, or update records.
 ## Learning Path & Guides - Sharable Documentation
 
 URL: https://sharable.work/docs/guides
-Summary: Nine self-contained, non-technical guides with progress tracking - from Getting Started to connected systems, shared libraries, and enterprise governance.
+Summary: Nine self-contained, non-technical guides with progress tracking - from Getting Started to connected systems, workflows, shared libraries, and enterprise governance.
 
 ### Sharable Learning Path
 Nine self-contained guides that take you from your first prompt to connected systems, reusable libraries, and enterprise governance. Work through them in order or jump straight to what you need - your progress is saved automatically in this browser.
@@ -1086,19 +1086,19 @@ Start Guide 01 ->
 01
 5 min · Basics
 ##### Getting started
-Create your workspace, build your first app from a prompt, template, or spreadsheet, preview it live, and publish Version 1.
+Create your workspace, build your first app from a prompt, spreadsheet, or connected system, preview it live, and publish Version 1.
 Start guide
 ->
 02
 5 min · Basics
 ##### Shaping your app in Design Mode
-Adjust screens directly with Edit handles, choose a theme personality and brand colors, tune your views, and run Polish this app.
+Adjust screens directly with Edit handles, style with 20 fonts and Golden Hour palettes, pick from 6 list modes, and run Polish this app.
 Start guide
 ->
 03
-6 min · Core
+7 min · Core
 ##### Organizing data, formulas & rules
-Understand Tables vs. Data types, link records together, add Calculated fields without formula syntax, and enforce Checks before saving.
+Understand Tables vs. Data types, add Lookup, Rollup, and Calculated fields, enforce Checks before saving, and set up Lifecycles & Approvals.
 Start guide
 ->
 #### Track 2 · Share & collaborate
@@ -1106,19 +1106,19 @@ Start guide
 04
 5 min · Core
 ##### Dashboards, forms & public pages
-Turn lists into live metric tiles and charts with shared filter bars, collect submissions through public forms, and attach a custom domain.
+Build dashboards with 15 block types, 10 charts, cross-table joins, and cross-filtering, create email/Slack/PDF templates, and publish public forms.
 Start guide
 ->
 05
 6 min · Intermediate
 ##### Sharing, roles & team access
-Invite teammates and guests live without passwords, set audiences and app roles, test with Preview as, and share single records.
+Invite teammates and guests live without passwords, organize Groups & Teams, collaborate with Record Comments, and test roles with Preview as.
 Start guide
 ->
 06
 6 min · Intermediate
 ##### Working with AI assistants (MCP)
-Build and upgrade apps right from Claude, give AI assistants safe access to published apps, and keep writes governed with Proposals.
+Build and upgrade apps from ChatGPT, Codex, or Claude, give AI assistants safe access to published apps, and keep writes governed with Proposals.
 Start guide
 ->
 #### Track 3 · Scale & govern
@@ -1126,7 +1126,7 @@ Start guide
 07
 6 min · Advanced
 ##### Connected systems & Data flows
-Connect Salesforce, Google Sheets, Airtable, Snowflake, or REST APIs, test safely in a Sandbox, and automate Data flows.
+Connect Salesforce, Sheets, Airtable, Snowflake, Supabase, or REST APIs, promote from Sandbox to Production, and build Workflows, Screen Flows & Data flows.
 Start guide
 ->
 08
@@ -1138,7 +1138,7 @@ Start guide
 09
 7 min · Enterprise
 ##### Governance, 3D Inspect & enterprise setup
-Set plain-English Data rules and audience caps, trace saves in 3D Inspect, handle Privacy requests, and configure SSO, SCIM, and GitHub sync.
+Set plain-English Data rules and audience caps, trace saves in 4-floor 3D Inspect, manage Privacy requests & telemetry, and configure SSO, SCIM, and GitHub sync.
 Start guide
 ->
 Looking up one setting?
@@ -1153,7 +1153,7 @@ REST Data API, Admin API, Builder & App MCP servers, Standard Webhooks, SCIM 2.0
 ## 01. Getting Started - Sharable Guides
 
 URL: https://sharable.work/docs/guides/getting-started
-Summary: Set up your Sharable workspace, build your first app from a prompt, template, or spreadsheet, test in live preview, and publish Version 1.
+Summary: Set up your Sharable workspace, build your first app from a prompt, spreadsheet, or connected system, test in live preview, and publish Version 1.
 
 All guides
 /
@@ -1165,9 +1165,9 @@ Level: Basics
 Completed [ok]
 #### What you'll cover
 - Setting up your account and personal workspace
-- Starting an app from a plain-English prompt, a template, or a spreadsheet
+- Starting an app from a plain-English prompt, a spreadsheet, a connected system, or your AI assistant
 - Testing your app in the live preview and undoing experiments
-- Publishing Version 1 and rolling back safely if you ever need to
+- Publishing Version 1, rolling back safely, and deleting unused apps with dependency protection
 #### 1. Create your account and workspace
 Head to app.sharable.work and sign up with your work email. You can sign in with a password, a one-click email link, or a 6-digit email code - and if your company already configured single sign-on, pick Sign in with your company account .
 Sharable automatically creates your personal workspace on sign-up. You can rename it and pick a backdrop anytime under Workspace -> Appearance (the default Sunset Mist backdrop is purely for your workspace shell; each app gets its own look and feel). See Workspaces & appearance in the Reference for details.
@@ -1175,13 +1175,13 @@ Starting from sharable.work? If you typed an app idea into the prompt box on the
 #### 2. Pick how you want to start
 From Workspace Home, you have four ways to start your first app - every path produces the exact same maintained, reusable building blocks:
 ##### Describe an idea
-Tell the assistant what your team tracks in plain English. It asks at most a few quick clarifying questions, proposes a plain-English plan, and builds your tables, rules, views, and sample rows.
-##### Start from a template
-Click Templates on Workspace Home to install one of 7 ready-made apps - Simple CRM , Bookings , Inventory , Project tracker , Client portal , Survey , or Sales dashboard - complete with sample data.
+Tell the assistant what your team tracks in plain English. It asks at most a few quick clarifying questions, proposes a plain-English plan, and builds your tables, rules, views, and realistic sample rows right inside the live preview.
 ##### Upload a spreadsheet
 Attach a .csv , .tsv , or Excel .xlsx file (up to 20 MB and 10,000 rows) directly in the Build chat. Sharable infers column types, choices, and sensitive fields automatically - and keeps your real rows intact.
-##### Build from Claude
-Already working in Claude? Connect the Sharable Builder MCP and build the entire app from your Claude conversation. You'll set this up in Guide 06 .
+##### Connect live data
+Already tracking work in Salesforce, Google Sheets, Airtable, Snowflake, or Supabase? Connect your account under Workspace -> Connections and generate views, dashboards, and roles directly over your live tables.
+##### Build from Claude, ChatGPT, or Codex
+Already working in Claude, ChatGPT, or Codex? Connect the Sharable Builder MCP and build the entire app from your chat conversation. You'll set this up in Guide 06 .
 Example first prompt
 "Build an expense approval app for a 15-person team. Employees submit expenses with amount, category, receipt file, and date. Anything over $500 needs manager approval before it can be marked Paid. Give managers a board grouped by status and a monthly spend summary."
 #### 3. Review the plan, try the preview, and publish
@@ -1190,14 +1190,14 @@ Approve the plan
 Before changing anything, the assistant summarizes what it will build - the tables, columns, checks before saving, views, and who can open it. Click Build it (or reply with tweaks). Every app starts only you so nothing leaks while you work.
 -
 Try it in the live preview
-Your working app appears on the right side of the Build screen. Click rows to open the slide-over peek panel, double-click any cell to edit inline, switch between Table and Board modes, or press ⌘K to jump anywhere. New tables come pre-filled with sample rows marked as samples so you can test right away - and clear them with one request when real data arrives.
+Your working app appears on the right side of the Build screen and refreshes in place as the assistant builds, keeping your current screen, filters, and open Theme panel intact. Click rows to open the slide-over peek panel, double-click any cell to edit inline, switch between list modes (Table, Board, Calendar, Cards, Timeline, or Tree), or press ⌘K to jump anywhere. New tables come pre-filled with sample rows marked as samples so you can test right away - and clear them with one request when real data arrives.
 -
 Undo anything, anytime
 Every change the assistant makes is logged to the conversation (and saved under Previous chats on Workspace Home). If an experiment misses the mark, undo it straight from the chat without losing earlier work.
 -
 Click Publish when it holds up
 Draft changes stay private in preview until you click Publish in the top bar. Sharable checks the entire app for broken references or rule conflicts, creates immutable Version 1 , and gives you a live link. If something fails a check, click Fix with AI to resolve it automatically.
-Need to roll back? Open App options (...) -> Versions and click Restore on any earlier version. It becomes live immediately - no data is lost.
+Need to roll back or clean up? Open App options (...) -> Versions and click Restore on any earlier version - no data is lost. If you ever retire an app completely, Delete app previews every table and asset affected, requires typing the app slug, and automatically protects any shared Library blocks, tables used by other apps, or records under legal hold.
 Guide 01 of 09
 #### Ready to mark Guide 01 complete?
 Mark this guide done to keep track of where you are in the learning path.
@@ -1214,7 +1214,7 @@ Edit blocks directly, pick a theme personality, and polish your views.
 ## 02. Shaping Your App in Design Mode - Sharable Guides
 
 URL: https://sharable.work/docs/guides/design-mode
-Summary: Edit screens directly with Design Mode, style your app with Look and feel themes and motion, choose list modes, and run Polish this app.
+Summary: Edit screens directly with Design Mode, style your app with 20 web fonts and Golden Hour palettes, choose from 6 list modes, and run Polish this app.
 
 All guides
 /
@@ -1225,29 +1225,33 @@ Time: ~5 min
 Level: Basics
 Completed [ok]
 #### What you'll cover
-- Using the Edit switch to drag, resize, and configure blocks on screen
-- Styling your app with personalities, contrast-checked colors, fonts, and motion
-- Picking the right list mode - Table, Board, Calendar, or Cards
+- Using the Edit switch to drag, resize, and configure blocks, detail layouts, and comment sections on screen
+- Styling your app with personalities, contrast-checked colors, 20 web fonts, surfaces, and motion
+- Picking from all 6 list modes - Table, Board, Calendar, Cards, Timeline, and Tree
 - Organizing your Menu and running Polish this app before sharing
 #### 1. Switching on Edit (Design Mode)
 In the Builder bar above your preview card, flip the Edit switch on. Edit handles appear on lists, detail views, forms, fields, and dashboard blocks. On any page, you can drag blocks to reorder them, grab a corner handle to resize a block across the 12-column grid, or click a block to open its inline settings popover.
-Every adjustment saves straight to your unpublished draft - so you can try layouts freely without changing the live version your team is using.
+On a record's Detail view , Design Mode also lets you arrange 12-column field sections, add related child lists, and toggle the built-in Comments / Discussion section (with @mentions ) on or off with a custom heading. Every adjustment saves straight to your unpublished draft - so you can experiment freely without affecting the live version your team is using.
 #### 2. Choosing a look and feel
-Click App settings -> Look and feel to style your app without writing a line of CSS. Every color scale is generated automatically and verified for accessible 4.5:1 text contrast - so you cannot accidentally make a button or badge unreadable. See Look and feel & motion in the Reference for every option.
-- Personality: Pick Calm , Professional , Playful , or Bold . This sets the overall visual rhythm and motion feel (for instance, Playful adds lively springs and a subtle celebration when a card moves to Done).
-- Accent & neutral: Choose from 16 built-in palettes or enter your company's exact hex color ( #rrggbb ), paired with plum , slate , stone , or zinc neutrals.
-- Corners, spacing & font: Adjust corner radius ( none to full ), density ( compact , comfortable , spacious ), typography ( Inter , Geist , Rounded , Serif , Mono ), light/dark/auto mode, and upload your logo.
-Set your company default once: Workspace admins can set a workspace brand accent and font under Workspace -> Appearance so every new app starts on-brand automatically.
+Click the Theme button in the Build chat editor toolbar (or in the Builder bar when viewing a standalone preview) to style your app without writing a line of CSS. Every color scale is generated automatically and verified for accessible 4.5:1 text contrast - so you cannot accidentally make a button or badge unreadable. See Look and feel & motion in the Reference for every option.
+- Personality & motion: Pick Calm , Professional , Playful , or Bold . This sets the overall visual rhythm and motion feel ( Subtle , Standard , or Lively springs - always respecting each user's Reduced Motion OS setting, with a subtle celebration when a card moves to Done).
+- Accent, neutral & surfaces: Choose from 16 built-in palettes or enter your company's exact hex color ( #rrggbb ), paired with plum , slate , stone , or zinc neutrals, 5 navigation styles ( blended to accent ), and 3 card surface treatments ( flat , bordered , elevated ).
+- Typography, corners & density: Pick from 20 web fonts (5 built-in core fonts: Inter , Geist , Nunito / Rounded , Source Serif 4 , and JetBrains Mono , plus 15 on-demand Google Fonts including Plus Jakarta Sans , DM Sans , Space Grotesk , Playfair Display , and Lora ), adjust corner radius ( none to full ) and density ( compact , comfortable , spacious ), choose light/dark/auto mode, and upload your logo.
+Set your company default once: Workspace admins can set a workspace brand accent, font, and logo under Workspace -> Appearance so every new app starts on-brand automatically.
 #### 3. Picking the right view for the work
-Every list view supports up to four modes - switch them on in App settings -> Lists or ask the assistant:
+Every list view supports up to six switchable modes - turn them on in App settings -> Lists or ask the assistant:
 ##### Table
-Spreadsheet-speed grid with pinned headers, inline editing, multi-cell paste straight from Excel or Google Sheets, ⌘Z undo, column totals ( Total , Average , Lowest , Highest ), and conditional row highlights.
+Spreadsheet-speed grid with pinned headers, inline editing, multi-cell paste straight from Excel or Google Sheets, ⌘Z undo, column totals ( Total , Average , Lowest , Highest ), preset tabs, and conditional row highlights.
 ##### Board
-Kanban columns grouped by a Choice, Link, or Yes/No field. Drag cards between columns to update status with instant undo.
+Kanban columns grouped by a Choice field with instant optimistic drag-and-drop (no snap-back), undo, column header totals (sum, average, min, max), and per-column WIP limits .
 ##### Calendar
 Month or week view driven by a start date (and optional end date). Drag events to reschedule; on phones, it automatically becomes a clean agenda view.
 ##### Cards
 Visual grid ideal for directories, catalogs, or records with images - and the automatic mobile layout for lists on smaller screens.
+##### Timeline
+Gantt-style bars across start and end dates with optional group swimlanes, 2-week / Month / Quarter zoom levels, a Today marker, and click-to-peek record editing.
+##### Tree
+Expandable hierarchical rows built on a self-referencing parent link (ideal for org charts, sub-tasks, or BOMs) with child counts, inline columns, and Expand / Collapse all.
 #### 4. Organizing the Menu and running "Polish this app"
 Open App settings -> Menu to reorder pages, views, collapsible groups, and external links, pick icons for each entry, and set your app's home screen.
 When your app feels close, ask the assistant to Polish this app . It runs Sharable's automated design review - checking column counts, meaningful status colors (green for won/done, red for lost/overdue, amber for waiting), empty-state copy, and navigation clarity - and applies the fixes so the app looks finished the first time your team opens it.
@@ -1267,39 +1271,37 @@ Tables vs. Data types, links, Calculated fields, and Checks before saving.
 ## 03. Organizing Data, Formulas & Rules - Sharable Guides
 
 URL: https://sharable.work/docs/guides/data-and-rules
-Summary: Understand Tables vs. Data types, link records together, build Calculated fields without formula syntax, and add Checks before saving.
+Summary: Understand Tables vs. Data types, build Lookup, Rollup, and Calculated fields, enforce Checks before saving, and configure Record Lifecycles & Approvals.
 
 All guides
 /
 Guide 03 of 09
 ### Organizing data, formulas & rules
 Understanding two simple concepts - Tables and Data types - unlocks the real power of Sharable's building blocks, keeping your records clean across every screen.
-Time: ~6 min
+Time: ~7 min
 Level: Core
 Completed [ok]
 #### What you'll cover
 - Why Sharable separates Tables from Data types
-- Linking tables together and assigning records to workspace teammates
+- Linking tables together with rich editors, Lookup fields, and Rollup summaries
 - Creating Calculated fields from guided templates or plain English
-- Enforcing business logic with Checks before saving and conditional fields
+- Enforcing Checks before saving and governed Record Lifecycles & Approvals
 #### 1. Tables vs. Data types
-A Table is where rows actually live (inside Sharable, synced from another system, or read live from Salesforce or Snowflake). A Data type is how an app sees and governs that table - which columns are visible, which checks run before saving, how each record's title reads, and what AI assistants are allowed to do with it.
+A Table is where rows actually live (inside Sharable, synced from another system, or read live from Salesforce, Snowflake, or Supabase). A Data type is how an app sees and governs that table - which columns are visible, which checks run before saving, how each record's title reads, what status lifecycle it follows, and what AI assistants are allowed to do with it.
 Why separate them? Because your Sales app and your Finance app can both work on the same Accounts table while showing different columns, applying different rules, and hiding fields that do not belong on the other team's screen. Even better: renaming a column updates formulas and rules automatically without migrating or losing stored values.
-#### 2. Choosing field types and linking tables
-Sharable gives you 18 typed field primitives - including Short text, Long text, Formatted text, Email, Phone, Link, Number, Money, Percent, Date, Date and time, Time, Yes / no, Choice (with cascading options), Multiple choice, File attachments, JSON, and Link to another table .
+#### 2. Choosing field types, rich editors & linked tables
+Sharable gives you 18 typed field primitives - including Short text, Long text, Formatted text (with a rich Markdown editor and viewer), Email, Phone, Link, Number, Money, Percent (with progress bars), Date, Date and time, Time, Yes / no, Choice (with cascading options), Multiple choice, File attachments (governed uploads up to 25 MB with inline image and PDF preview), Structured data (with an interactive JSON editor/viewer), and Link to another table .
 To relate two tables - say, linking every Deal to a Company , or assigning every Task to a teammate - add a Link to another table field (or point it at workspace people). Sharable automatically renders searchable pickers on forms, clickable badges in tables, and reverse Related lists inside each record's detail view.
-#### 3. Adding Calculated fields (no formula syntax required)
-Open App settings -> Calculated fields (or ask the assistant) to add columns that compute themselves whenever a row changes - like Net total after discount, Days until renewal , or a Priority tier label. You have two effortless ways to build them:
-- Guided templates: Pick from Add, subtract, multiply or divide , Days between two dates , A value that depends on conditions , or Combine text .
-- Plain-English AI formula: Describe what you want ("10% commission if the deal is over $25,000, otherwise 5%") and Sharable generates and checks the formula for you.
-Standard calculated fields save with the row (and recalculate retroactively if you tweak the formula), so you can sort, filter, and chart them just like normal columns. Date-relative formulas using "today" recalculate on the fly every time you open the screen.
-Governance follows your formulas: If a calculated field references a sensitive column, Sharable's Data rules automatically treat the calculated output with the same care. See Calculated fields in the Reference.
-#### 4. Adding Checks before saving
-Spreadsheets let anyone type anything anywhere. Sharable lets you enforce business rules right at the moment someone hits Save. Under App settings -> Checks before saving , add plain-English rules like:
-- "A deal marked Lost must include a Lost reason ."
-- "End date cannot be earlier than start date."
-- "Discount cannot exceed 30% unless approved."
-You can also show or require fields conditionally - for example, only showing the Reason field once Status changes to Rejected . And because checks live on the Data type, they are enforced everywhere: in the web app, in public forms, in the Data API, and when an AI assistant tries to save a record.
+#### 3. Adding Lookups, Rollups & Calculated fields
+Instead of copying data across tables or maintaining brittle spreadsheet formulas, Sharable offers three declarative computed column types - each inheriting sensitivity rules from every column it reads:
+- Lookup fields: Pull a column from a linked record automatically (for example, show a Company's Tier right on every Deal ). Choice colors and sensitivity labels inherit automatically from the parent column.
+- Rollup fields: Summarize child records linked back to a parent row using count , sum , average , min , or max with an optional filter (for example, Total won deal value on each Company ). Add both visually via Add lookup or rollup in the Table editor or Floor 2 Calculators - see Lookup & Rollup fields .
+- Calculated fields: Open App settings -> Calculated fields to compute values on the same row using 4 guided templates ( Add, subtract, multiply or divide , Days between two dates , A value that depends on conditions , Combine text ) or a plain-English AI formula. Standard formulas save with the row (and recalculate retroactively when edited) so you can filter, sort, and chart them; date-relative formulas using today() compute live on read. See Calculated fields .
+Governance follows your formulas and links: If a Lookup, Rollup, or Calculated field reads a sensitive column, Sharable's Data rules automatically protect the derived output with the same care.
+#### 4. Checks before saving & Record Lifecycles
+Spreadsheets let anyone type anything anywhere. Sharable enforces your business rules right in the data plane - identically across the web app, public forms, Data API, automations, and AI assistants:
+- Checks before saving ( App settings -> Checks before saving ): Add plain-English validation rules (such as "A deal marked Lost must include a Lost reason " or "End date cannot be earlier than start date") plus conditional field visibility and conditional required rules.
+- Record Lifecycles & Approvals ( Lifecycle & approvals tab): Turn any Choice status field into an enforced state machine - complete with a 1-click Linear pipeline preset . Define valid transitions, which roles can move a record forward, required fields per transition, and optional human-in-the-loop Approval gates . Records display an interactive stage bar with inline Approve, Reject, and Cancel actions, and gated transitions cannot be bypassed by direct edits or API calls. See Record lifecycles & Approvals .
 Guide 03 of 09
 #### Ready to mark Guide 03 complete?
 Mark this guide done to keep track of where you are in the learning path.
@@ -1316,7 +1318,7 @@ Summaries, charts, shared filter bars, public forms, and custom domains.
 ## 04. Dashboards, Forms & Public Pages - Sharable Guides
 
 URL: https://sharable.work/docs/guides/dashboards-and-forms
-Summary: Turn lists into live KPI dashboards with shared filter bars, collect submissions with write-only public forms, and publish on a custom domain.
+Summary: Build dashboards with 15 block types, 10 charts, cross-table joins, and cross-filtering, create email/Slack/PDF templates, and publish public forms.
 
 All guides
 /
@@ -1327,28 +1329,34 @@ Time: ~5 min
 Level: Core
 Completed [ok]
 #### What you'll cover
-- Building live dashboards powered by reusable Summaries
-- Arranging KPI metric tiles, charts, and shared filter bars on the 12-column grid
-- Publishing write-only public intake forms (including multi-step wizards)
-- Serving a public app on your own custom domain
+- Building live dashboards powered by Summaries and cross-table joins
+- Using all 15 page block types , 10 chart types , range filters, and interactive cross-filtering
+- Creating branded Email, Slack, and Document templates with live preview
+- Publishing write-only public intake forms and serving apps on a custom domain
 #### 1. Building a live dashboard
 -
-Define what to measure (Summaries)
-Ask the assistant for the numbers and trends you want - for example, "Add a dashboard showing total open pipeline, win rate, deals by stage as a bar chart, and monthly revenue as a line chart." Behind the scenes, Sharable creates reusable Summaries (counts, sums, averages, min/max grouped by field or by day/week/month/quarter/year).
+Define what to measure (Summaries & Cross-table joins)
+Ask the assistant for the numbers and trends you want - for example, "Add a dashboard showing total open pipeline, win rate, deals by company tier as a stacked bar chart, and a funnel by stage." Behind the scenes, Sharable creates reusable Summaries ( count , distinct count , sum , average , min , max grouped by field or day/week/month/quarter/year) and can join across linked tables (such as grouping Deals by Company -> Tier ) right from Design Mode.
 -
-Arrange blocks on the 12-column grid
-A dashboard page can combine 8 block types: KPI metric tiles (with optional period comparisons), charts (bar, line, area, pie, donut, scatter), summary tables , embedded list views , embedded forms , markdown text , uploaded images , and custom components . Flip Edit on to drag and resize them.
+Arrange 15 block types on the 12-column grid
+Pages can combine KPI metric tiles (with period comparisons and goal progress targets), 10 chart types ( bar , horizontal bar , stacked bar , line , area , pie , donut , scatter , combo , and funnel , plus reference lines), summary tables , pivot tables (cross-tabs with row/column/grand totals), embedded list views , inline record detail panels (master-detail split views), embedded forms , quick action button bars , callout banners , tabbed and accordion containers, markdown , uploaded images , sandboxed embeds (YouTube, Loom, Figma, Google Docs, Calendly, and more), and custom components . Flip Edit on to drag and resize them.
 -
-Add a shared filter bar
-Give your dashboard page shared filters - like Date range , Owner , or Region - so changing one dropdown at the top updates every metric tile and chart on the page at once.
+Add range filters and interactive cross-filtering
+Give your dashboard a sticky, URL-synced filter bar with date range presets & custom ranges , numeric min-max ranges , choices, booleans, and linked records (including a Me shortcut for people fields). Turn on cross-filtering on any chart or list block in Design Mode so clicking a bar, funnel stage, pie slice, or row filters sibling blocks - or opens the selected record inside a side-by-side Record Detail block.
 Example dashboard prompt
-"Create a leadership dashboard page as the home screen with three KPI tiles across the top (open pipeline, deals won this month, average deal size), a bar chart of pipeline by stage, a monthly revenue line chart, and top filters for Region and Owner."
-#### 2. Collecting requests with public forms
-Need customers, vendors, or candidates to submit information without seeing your internal records? Place a Form view on a page whose audience is set to anyone with the link .
+"Create a leadership dashboard page as the home screen with three KPI tiles across the top (open pipeline against a $500K target, deals won this month, average deal size), a stage conversion funnel chart that cross-filters a deal table below, a pivot table of revenue by region and quarter, and top filters for Date range, Region, and Owner."
+#### 2. Branded Email, Slack & Document templates
+Open App options (...) -> Advanced -> Templates to create declarative Message & Document templates without writing custom rendering code:
+- Email templates: Branded HTML and plain-text emails with recipient fields and one-click test sends.
+- Slack templates: Structured Slack mrkdwn and Block Kit cards.
+- Document templates: Print and PDF-ready HTML layouts for quotes, invoices, or summaries.
+Every template supports safe Liquid formatting ( date , number , currency , percent , default , truncate , upcase , downcase ), previews live against real records, and strictly enforces the caller's role permissions and Data rule masks.
+#### 3. Collecting requests with public forms
+Need customers, vendors, or candidates to submit information without seeing your internal records? Place a Form view on a page whose audience is set to anyone with the link (standalone public pages allow forms, markdown, images, and callouts).
 - Write-only by default: Public form submissions create a new row and show your custom confirmation message - they never return existing records.
 - Multi-step wizards: Long intake forms can split into stepped sections with Next and Back buttons.
 - Built-in safety: Public forms are rate-limited automatically, and text entered by outsiders is automatically tagged Written by outsiders (untrusted) so AI assistants treat it cautiously later.
-#### 3. Publishing on your own domain
+#### 4. Publishing on your own domain
 For public-facing pages (like a booking portal or partner directory), open App options (...) -> Connect & API -> Custom domain , enter a domain such as book.yourcompany.com , and add the shown CNAME record in your DNS provider. Sharable handles SSL provisioning and status checks automatically. See Custom site domains in the Reference.
 Guide 04 of 09
 #### Ready to mark Guide 04 complete?
@@ -1366,7 +1374,7 @@ Live Share dialog, passwordless invites, audiences, roles, and Preview as.
 ## 05. Sharing, Roles & Team Access - Sharable Guides
 
 URL: https://sharable.work/docs/guides/sharing-and-roles
-Summary: Invite teammates and guests live without passwords, understand audiences, configure Who can do what with Preview as, and share single records.
+Summary: Invite teammates and guests live without passwords, manage Workspace Groups, collaborate with Record Comments & @mentions, and test roles with Preview as.
 
 All guides
 /
@@ -1378,9 +1386,9 @@ Level: Intermediate
 Completed [ok]
 #### What you'll cover
 - Inviting teammates and external guests live without republishing
-- Choosing among Sharable's 5 audience levels
+- Choosing among Sharable's 5 audience levels and organizing Workspace Groups & Teams
 - Setting up app roles in Who can do what and checking them with Preview as
-- Sharing a single record and approving incoming Request access alerts
+- Collaborating with Record Comments & @mentions , live updates, and single-record sharing
 #### 1. Invite people with the live Share dialog
 Click Share in the top bar (or inside any published screen) and enter teammate or external guest email addresses, pick their access level, and add an optional note. Access changes take effect immediately - you do not need to republish your app just to add a person.
 If someone you invite does not have a Sharable account yet, they receive a passwordless email link (valid for 7 days, with an automatic reminder after 3 days). They enter their name once and land straight on the exact screen you shared.
@@ -1393,13 +1401,15 @@ Beyond named invitations, every app - and each individual page, Data API, or AI 
 | Everyone in the workspace | All members of your workspace | Company-wide internal ops apps |
 | Signed-in people | Workspace members plus invited external guests or approved company email domains | Client portals, partner hubs (free consumer mail domains like gmail.com cannot be domain-whitelisted) |
 | Anyone with the link | Anonymous visitors - no sign-in required | Public intake forms, catalogs, status pages |
-#### 3. Set up roles ("Who can do what")
+#### 3. Set up roles ("Who can do what") & Groups
 Open App settings -> Who can do what to give different teams different permissions inside the same app. Start from a built-in preset ( Viewer / Editor or Member / Manager ) and customize per Data type:
 - Actions: Toggle See , Add , Change , and Delete .
-- Row filters: Restrict a role to specific rows - for example, Owner is current user so reps only see their own accounts while managers see all accounts.
+- Row filters: Restrict a role to specific rows - for example, Owner is current user so reps only see their own accounts, or filter by Workspace Groups ( currentUserGroups ) so everyone on a regional team automatically sees their team's records.
+- Workspace Groups & Teams: Manage teams under Workspace -> Members -> Groups & teams (manually or synced automatically from Okta or Entra ID via SCIM /Groups ). See Workspace Groups & teams .
 - Field controls: Mark sensitive columns hidden or read-only for specific roles.
 Before publishing, use Preview as in the roles panel to view the app as any role or specific teammate. The server enforces the exact same narrowing during preview so you know for certain what they will see.
-#### 4. Single-record sharing and Request access
+#### 4. Record Comments, live updates & single-record sharing
+- Record Comments & @mentions : Teammates discuss work right inside a record's Discussion section (enabled per Detail view in Design Mode). Type @email to mention a colleague and send an instant real-time notification via the bell. Published apps also stay fresh automatically through live server-sent event (SSE) updates when records or comments change. See Record comments & live updates .
 - Share one record: Need a colleague to weigh in on one specific deal that their row filter normally hides? Share that single record from its peek panel or detail page with view or edit access - never delete, and off by default for restricted data types. See Single-record sharing .
 - Control who can invite: Choose whether app users can invite teammates (default), teammates and guests , or nobody .
 - Request access: If a signed-in teammate opens a link they do not have access to yet, they see a Request access button. Their request routes straight to you (via email and the notifications bell) so you can approve or decline in one click.
@@ -1419,7 +1429,7 @@ Builder MCP, App MCP, Claude commands, and Confirmation Proposals.
 ## 06. Working with AI Assistants (MCP) - Sharable Guides
 
 URL: https://sharable.work/docs/guides/ai-and-mcp
-Summary: Connect ChatGPT, Codex, Claude, or any OAuth 2.1 MCP host to Sharable's Builder MCP and per-app App MCP, and keep AI writes safe with Confirmation Proposals.
+Summary: Connect ChatGPT, Codex, Claude, or any OAuth 2.1 MCP host to Sharable's 100-tool Builder MCP and per-app App MCP, use Confirmation Proposals, and add Ask AI workflow steps.
 
 All guides
 /
@@ -1430,16 +1440,16 @@ Time: ~6 min
 Level: Intermediate
 Completed [ok]
 #### What you'll cover
-- The difference between the Builder MCP and a per-app App MCP
+- The difference between the Builder MCP (100 tools) and a per-app App MCP
 - Building, upgrading, and explaining apps directly from ChatGPT, Codex, or Claude
-- Using human-in-the-loop Confirmation Proposals for sensitive writes
-- How automatic untrusted-content protection stops prompt injection
+- Using human-in-the-loop Confirmation Proposals and tool safety boundaries
+- Adding a governed Ask AI step inside declarative workflows to read photos and PDFs
 #### 1. Two distinct MCP servers
 Sharable gives you two separate MCP connections - one for building apps, and one per published app for day-to-day work:
 ##### Builder MCP (build & manage apps)
-Connect ChatGPT, Codex, Claude, or any OAuth 2.1 MCP host to https://app.sharable.work/mcp/builder to create tables, tune views, inspect trails, handle upgrade notices, and publish apps directly from your chat.
+Connect ChatGPT, Codex, Claude, or any OAuth 2.1 MCP host to https://app.sharable.work/mcp/builder to use 100 building-block tools for creating tables, workflows, templates, groups, views, trails, upgrades, sandbox promotions, and published releases right from your chat.
 ##### App MCP (use a published app)
-Every published app gets its own MCP address under App options (...) -> Connect & API -> AI assistants (MCP) . Connect it so teammates can search records, view live dashboards, and update rows from their AI assistant.
+Every published app gets its own MCP address under App options (...) -> Connect & API -> AI assistants (MCP) ( /mcp/w/:ws/apps/:app ). Connect it so teammates can search records, view live dashboards, run exposed actions, and update rows from their AI assistant - with lifecycles and roles enforced automatically.
 #### 2. Building from ChatGPT, Codex, or Claude with the Sharable plugin
 You can connect Sharable in ChatGPT , Codex , claude.ai , Claude Desktop / Cowork , and Claude Code using OAuth 2.1 with PKCE - no API keys to copy:
 -
@@ -1454,7 +1464,7 @@ Describe what you need in plain English, or in Claude invoke one of the bundled 
 /sharable:new <description> - Interviews you briefly, proposes a plan, builds and polishes the app, and hands back a one-click preview link.
 - /sharable:upgrade [app] - Walks through open upgrade notices from shared building blocks and applies them cleanly.
 - /sharable:explain <app> - Produces a plain-English transparency report of what the app stores, who can reach it, and what rules apply.
-Private by default, reversible by design: Newly built apps start private to you until you ask your assistant to share or publish them. Every edit is recorded in the app's version history and can be rolled back in one click. Compatible MCP hosts also render live Sharable record tables, record details, full dashboard pages, and Proposal review cards right inside the conversation - not walls of raw JSON.
+Clear boundaries for external AI hosts: Every Builder MCP tool carries explicit MCP safety annotations ( readOnlyHint , destructiveHint , openWorldHint ) so your host prompts before overwriting, sharing, publishing, or deleting. Creating or testing brand-new custom connectors stays scoped inside Sharable Studio - external MCP assistants connect only to built-in services or custom connectors your team has already configured in Studio. Compatible MCP hosts also render live Sharable record tables, record details, full dashboard pages, and Proposal review cards right inside the conversation.
 #### 3. Keeping AI writes safe: Confirmation Proposals
 You stay in charge of what AI assistants can see and change in your published apps:
 -
@@ -1465,7 +1475,9 @@ Human-in-the-loop Proposals
 Turn on write confirmation for creates, updates, or deletes (recommended for deletions and sensitive records). When an AI asks to make that change, Sharable dry-runs all validations and shows you an interactive Proposal card right inside the chat - the change only happens after you click Confirm . See Confirmation proposals .
 -
 Automatic untrusted-content protection
-If an AI assistant reads text from any field labeled Written by outsiders (such as a public form submission or imported spreadsheet notes), Sharable automatically requires your click confirmation for every subsequent write in that conversation and disables automated sharing - stopping prompt-injection attacks cold.
+If an AI assistant reads text from any field labeled Written by outsiders (such as a public form submission or imported spreadsheet notes), Sharable automatically requires your click confirmation for every subsequent write in that conversation for one hour and disables automated sharing - stopping prompt-injection attacks cold.
+#### 4. Governed AI inside your app's workflows
+Beyond MCP chat assistants, you can drop an Ask AI step straight into any declarative workflow . Pass up to 4 governed file attachments (images or PDFs from File fields) along with a structured output schema, and Sharable extracts typed fields (like receipt vendor, amount, and line items) directly into downstream steps while honoring workspace Data rules for AI.
 Guide 06 of 09
 #### Ready to mark Guide 06 complete?
 Mark this guide done to keep track of where you are in the learning path.
@@ -1482,7 +1494,7 @@ Salesforce, Sheets, Airtable, Snowflake, Sandboxes, and Data flows.
 ## 07. Connected Systems & Data Flows - Sharable Guides
 
 URL: https://sharable.work/docs/guides/connections-and-flows
-Summary: Connect Salesforce, Google Sheets, Airtable, Snowflake, or REST APIs, test safely in a Sandbox, and automate Data flows.
+Summary: Connect Salesforce, Google Sheets, Airtable, Snowflake, Supabase, or REST APIs, promote from Sandbox to Production, and automate Workflows, Screen Flows & Data flows.
 
 All guides
 /
@@ -1493,30 +1505,29 @@ Time: ~6 min
 Level: Advanced
 Completed [ok]
 #### What you'll cover
-- Connecting Salesforce, Google Sheets, Airtable, Snowflake, or any HTTPS REST API
+- Connecting Salesforce, Google Sheets, Airtable, Snowflake, Supabase, or any HTTPS REST API
 - Choosing between Live and Synced tables (plus handling schema drift)
-- Testing against real workflows safely in a Sandbox with masked data
-- Automating cleaning, deduplication, combining, and masking with Data flows
+- Testing in a Sandbox and promoting releases cleanly to Production
+- Building visual Workflows & Screen Flows and automated Data flows
 #### 1. Connect your existing systems
-Open Workspace -> Connections to link Sharable's built-in connectors :
+Open Workspace -> Connections to link Sharable's five built-in connectors :
 - Salesforce: Live or synced objects (supports My Domain and Salesforce sandboxes) with write-through - so edits in Sharable update Salesforce directly and surface Salesforce validation errors right on the field.
 - Google Sheets & Airtable: Connect bases or sheets as live or synced tables via OAuth 2.0.
 - Snowflake: Connect with a programmatic access token for live read-only tables and views, with dashboard summaries pushed down to execute inside Snowflake.
-- Any HTTPS REST API: Need to connect Stripe, Shopify, HubSpot, or an internal tool? Describe it as a Custom REST connector (or TypeScript code connector) and Sharable enforces the host allowlist and auth automatically.
+- Supabase: Connect existing Postgres tables in Supabase via API key for live or synced access (and migrate Supabase-backed apps cleanly).
+- Any HTTPS REST API: Under the dedicated Custom connectors section in Studio, describe Stripe, Shopify, HubSpot, or an internal tool as a Custom REST connector (or TypeScript code connector) and Sharable enforces the host allowlist and auth automatically.
 Need IT to sign in for you? If you do not have admin credentials for Salesforce or Snowflake, click Ask an admin . Sharable generates a ready-to-send message and a secure setup link for your administrator.
 #### 2. Live tables vs. Synced tables
 - Live tables query the source system directly when someone opens a view - ideal for up-to-the-second data or Snowflake warehouses where data should stay put.
 - Synced tables keep a fast, scheduled copy inside Sharable (with write-through on edits) so you can search, filter, and feed downstream Data flows effortlessly.
 Sharable checks every active connection daily with read-only health probes (you can also click Check now anytime) and detects schema drift if an admin renames or removes a column in Salesforce - flagging the affected field gracefully instead of crashing your app. Already built an app on a native table? You can rebind your Data type onto a connected table without rebuilding your screens.
-#### 3. Test safely with a Sandbox
-When working against an important connected system, create a Sandbox environment. Your app definitions stay shared, while records and connections stay isolated. Use Fill sandbox to copy masked sample records from production into your sandbox so you can test new workflows without touching real customer data. Builder previews automatically use your sandbox when one exists.
-#### 4. Combine and clean data with Data flows
-A Data flow (under Workspace -> Data flows ) takes one or more native or synced tables, runs ordered transformation steps, and maintains a clean, read-only output table automatically whenever upstream sources change or on a schedule:
-- Normalise: Trim whitespace, standardize casing, lowercase email domains, and format phone numbers.
-- Filter & Dedupe: Keep only relevant rows and collapse duplicates (keeping the first, last, or most complete row).
-- Combine: Join multiple tables by a match key - picking which source owns each column when two systems disagree.
-- Aggregate & Mask: Roll up summaries or mask sensitive columns (full, partial, or hashed) before sharing with wider teams.
-Every output column automatically tracks its lineage back to the source tables and inherits the highest sensitivity classification - so governance follows your data automatically.
+#### 3. Test in a Sandbox & promote to Production
+When working against an important connected system, create a Sandbox environment. Your app definitions stay shared while records and connections stay isolated. Use Fill sandbox to copy masked sample records from production into your sandbox so you can test new workflows without touching real customer data. Builder previews automatically use your sandbox when one exists.
+When your sandbox changes are ready for everyone, click Promote from sandbox... in the Publish or Versions drawer. Sharable shows a structured Added / Changed / Removed diff, flags any missing production connections before you release, and publishes an audited production version in one click.
+#### 4. Visual Workflows, Screen Flows & Data flows
+Sharable gives you two complementary automation engines - both governed by the same roles and Data rules:
+- Declarative Workflows & Screen Flows ( Studio -> Automations & Floor 2): Chain together 9 no-code steps - Update , Create , Delete , Find records , Ask AI (with up to 4 photo/PDF attachments & structured JSON extraction), For each , If branches, Send notification , and Show a message . For guided record actions, build multi-step Screen Flows with conditional branching and all 18 field types as inputs. See Declarative Workflows & Screen Flows .
+- Data flows ( Workspace -> Data flows ): Take one or more native or synced tables, run ordered steps - Normalise , Filter , Dedupe (first / last / most complete), Combine (join with per-column source precedence), Aggregate , Custom step , and Mask (full, partial, or hashed) - and maintain a clean, read-only output table automatically whenever upstream sources change or on a schedule. Every output column automatically tracks its lineage back to the source tables and inherits the highest sensitivity classification. See Data flows .
 Guide 07 of 09
 #### Ready to mark Guide 07 complete?
 Mark this guide done to keep track of where you are in the learning path.
@@ -1561,9 +1572,10 @@ If another team owns a shared building block you rely on, you have two clean pat
 Propose an edit to the owner. When they accept, every app using the shared building block benefits together.
 ##### Make your own copy (Fork)
 Branch off your own editable copy when your team truly needs to diverge - and click Rebase later whenever you want to pull in upstream improvements.
-#### 4. Scaling across multiple workspaces
+#### 4. Scaling across multiple workspaces & safe cleanup
 - Organisation Library ( Library -> Your organisation ): Admins who manage multiple workspaces can group them into an Organisation , publish approved building blocks, and import them into other workspaces as read-only copies that stay up to date automatically.
 - Shared tables ( Workspace -> Shared tables ): Share a live Data type directly with another workspace (read-only or read-write, optionally limited to named people). The owning workspace's Data rules continue to apply on every read, and revoking the share stops access instantly. See Shared tables .
+- Dependency-safe app deletion: Retiring an app never breaks teammates who reuse its shared assets. Delete app inspects every dependency up front and automatically preserves Workspace Library blocks, Organisation assets, tables referenced by other apps (draft or live), active shared tables, and tables covered by legal holds.
 Guide 08 of 09
 #### Ready to mark Guide 08 complete?
 Mark this guide done to keep track of where you are in the learning path.
@@ -1577,10 +1589,10 @@ Data rules, audience caps, 3D Inspect, Privacy requests, SSO & GitHub.
 
 ---
 
-## 09. Governance, 3D Inspect & Enterprise Setup - Guides
+## 09. Governance, 3D Inspect & Enterprise Setup - Sharable Guides
 
 URL: https://sharable.work/docs/guides/governance-and-inspect
-Summary: Set plain-English Data rules and audience caps, trace saves in 3D Inspect, handle Privacy requests, and configure SSO, SCIM, and GitHub sync.
+Summary: Set plain-English Data rules and audience caps, trace saves in 4-floor 3D Inspect, handle Privacy requests & Admin Health, and configure SSO, SCIM Users & Groups, and GitHub sync.
 
 All guides
 /
@@ -1592,28 +1604,30 @@ Level: Enterprise
 Completed [ok]
 #### What you'll cover
 - Setting sensitive data labels and plain-English Data rules (guardrails without bottlenecks)
-- Tracing how records move through your app in 3D Inspect and Record trails
-- Reading How this app works , Data map , and handling Privacy requests (DSAR)
-- Configuring company SSO (OIDC/SAML) , SCIM , and two-way GitHub sync
+- Tracing how records move through your app in 4-floor 3D Inspect and Record trails
+- Reading How this app works , Data map , Admin Health & telemetry , and handling Privacy requests (DSAR)
+- Configuring company SSO (OIDC/SAML) , SCIM Users & Groups , and two-way GitHub sync
 #### 1. Data classification and Data rules
 Every column in Sharable carries a sensitivity level ( Public , Internal , Confidential , Restricted ) and optional labels ( Personal , Health , Card , Financial , Secret , Written by outsiders ). Sharable suggests labels automatically on spreadsheet import and table creation, and confirmed changes apply live across the workspace without republishing.
 Under Workspace -> Data rules , admins write rules as plain-English sentences that decide what happens to sensitive data across apps, AI assistants, exports, APIs, and code with network access:
 - Shaping rules: Leave a field out, partly hide it (mask), fully hide it, replace it with a hash code, or record every read in the audit log.
-- Audience caps: Automatically cap how wide an app can be shared based on the fields it exposes (including fields used inside calculated formulas). Sharable never blocks publishing - instead, it narrows the effective audience to the safe ceiling and tells the builder why, along with one-line fixes (like hiding that one sensitive column from a public page). See Data rules & audience caps .
-#### 2. Inspecting your app in 3D and tracing Record trails
-Ever wondered why a rule blocked a save, or where a number on a dashboard comes from? Toggle Inspect in the Builder bar to open Sharable's 3D architectural view of your app across three floors:
-- Floor 1 - Screens & Summaries: What people see (pages, views, charts, API and MCP surfaces).
-- Floor 2 - Engine Room: Rules, calculated fields, automations, webhooks, and workspace privacy shields.
-- Floor 3 - Data Vaults & Docks: Native tables, synced/live tables, and external connection docks.
+- Audience caps: Automatically cap how wide an app can be shared based on the fields it exposes (including fields used inside calculated formulas, lookups, and rollups). Sharable never blocks publishing - instead, it narrows the effective audience to the safe ceiling and tells the builder why, along with one-line fixes (like hiding that one sensitive column from a public page). See Data rules & audience caps .
+#### 2. Inspecting your app in 4-floor 3D & tracing Record trails
+Ever wondered why a rule blocked a save, or where a number on a dashboard comes from? Toggle Inspect in the Builder bar to open Sharable's 4-floor 3D architectural view of your app:
+- Floor 1 - Screens & Summaries: What people see (pages, views, forms, summaries, API and MCP surfaces).
+- Floor 2 - Engine Room: Rules, formulas, lookups & rollups, lifecycles & approvals, declarative workflows, actions, web endpoints, custom blocks, and workspace privacy shields - each opening a color-coded visual blueprint (such as a 3-Act Action Storyboard, interactive Stage Track, or live Before -> After masking preview) you can edit directly.
+- Floor 3 - Data Vaults: Native, synced, and live tables (with record counts) plus automated Data flows.
+- Floor 4 - External Systems: Connected external systems and databases (Salesforce, Snowflake, Google Sheets, Airtable, Supabase, and custom REST connectors) shown beneath Floor 3 whenever your app connects outside Sharable.
 Turn on Live replay to watch records travel through your app step by step, filter by Stopped only or From AI assistants , search by record title, click See why on any refused save in preview, or click See how this was saved inside any record's history tab.
 #### 3. Self-documenting transparency ("How this app works")
 Open App options (...) -> How this app works on any app to read a plain-English transparency report (for either the live version or unpublished changes) covering data sources, sensitive fields, effective audience per surface, roles, AI confirmation rules, code automations, and every external third-party host contacted.
-#### 4. Audit, Privacy requests (DSAR) & Legal holds
+#### 4. Audit, Privacy requests (DSAR) & Admin Health
 - Data map ( Workspace -> Data map ): See every sensitive column mapped to every live screen exposing it, plus a workspace-wide Activity log filterable by publishing, data changes, design changes, data rules, and automations.
-- Privacy requests ( Workspace -> Privacy requests ): Search a person by email, phone, or full name across all stored tables and environments, then run Access (JSON export including history), Anonymise (scrubs personal fields across rows, history, and trails), or Delete . Place a Legal hold anytime to pause anonymisation or deletion until released.
-#### 5. Enterprise SSO, SCIM & Two-way GitHub sync
-- SSO & SCIM ( Workspace -> Sign-in ): Configure your company's OIDC or SAML identity provider after verifying your domain via a DNS TXT record ( _sharable-verify ), and generate a SCIM 2.0 bearer token for Okta or Entra ID to add, rename, and deactivate workspace members automatically.
-- Two-way GitHub sync ( App options -> Files & GitHub ): Link any app to a GitHub repository in commit mode or pull-request-per-publish mode. Every app exports as clean, open-standard YAML ( sharable.yaml , tables/ , views/ , functions/ ) - and in commit mode, edits made in GitHub sync back into your draft within two minutes with side-by-side conflict resolution.
+- Privacy requests ( Workspace -> Privacy requests ): Search a person by email, phone, or full name across all stored tables and environments, then run Access (JSON export including history), Anonymise (scrubs personal fields across rows, history, and trails), or Delete . Place a Legal hold anytime to pause anonymisation, deletion, or app deletion of held tables until released.
+- Admin Health & telemetry ( Workspace -> Health & telemetry ): Monitor workspace health, outcomes, and headroom rollups locally. Telemetry uses a strict zero-PII allowlist contract (never record values, prompts, or names), lets admins inspect the exact last payload, defaults to off on self-hosted deployments, and honors SHARABLE_TELEMETRY=off and DO_NOT_TRACK=1 . See Admin Health & telemetry .
+#### 5. Enterprise SSO, SCIM Users & Groups, and Two-way GitHub sync
+- SSO & SCIM ( Workspace -> Sign-in ): Configure your company's OIDC or SAML identity provider after verifying your domain via a DNS TXT record ( _sharable-verify ), and generate a SCIM 2.0 bearer token for Okta or Entra ID to sync both Users ( /api/scim/v2/Users ) and Groups ( /api/scim/v2/Groups ) automatically into your workspace roles and group-based row filters.
+- Two-way GitHub sync ( App options -> Files & GitHub ): Link any app to a GitHub repository in commit mode or pull-request-per-publish mode. Every app exports as clean, open-standard YAML ( sharable.yaml , tables/ , record-types/ , views/ , queries/ , pages/ , pipelines/ , functions/ , TRANSPARENCY.md ) - and in commit mode, edits made in GitHub sync back into your draft within two minutes with side-by-side conflict resolution.
 Guide 09 of 09
 #### Ready to mark Guide 09 complete?
 Mark this final guide done to complete the Sharable learning path.
@@ -1630,7 +1644,7 @@ Quick plain-English lookups for every feature, setting, and building block.
 ## Feature Reference - Sharable Documentation
 
 URL: https://sharable.work/docs/reference
-Summary: Plain-English reference documentation for every Sharable feature, field type, view, sharing policy, Data rule, MCP surface, and 3D Inspect tool.
+Summary: Plain-English reference for every Sharable feature: 18 field types, lookups & rollups, 6 list modes, 15 page blocks, 10 charts, workflows, lifecycles, groups, Data rules, and 4-floor 3D Inspect.
 
 ### Feature Reference
 Plain-English explanations for every feature, setting, and building block in Sharable. Every entry has a stable #anchor link so you can bookmark it or link directly from inside your apps.
@@ -1644,40 +1658,57 @@ Workspace -> Appearance
 #workspaces
 A Workspace is the shared home for one team or company - holding its apps, tables, Library building blocks, connections, members, and Data rules. Every user receives a personal workspace automatically on sign-up and can belong to multiple workspaces.
 Under Appearance , rename your workspace, choose a workspace surround backdrop ( Sunset Mist , Plum Mist , Cool Slate , Warm Linen , Sky Wash , or Warm Paper ), and set a workspace brand (default accent color, font, and logo) inherited by new apps.
-##### Environments & sandboxes
-Workspace -> Environments
+##### Environments, sandboxes & promotion
+Workspace -> Environments · Publish -> Promote from sandbox
 #environments-sandboxes
 Every workspace starts with a production environment and can add a sandbox environment. App definitions and code are shared across environments, while records, connections, sync runs, and automation runs stay completely isolated.
-Admins can populate a sandbox with masked sample rows copied from production ( Fill sandbox ) or connect vendor sandbox accounts (such as a Salesforce sandbox). Whenever a workspace has a sandbox, builder previews run against the sandbox automatically.
+Admins can populate a sandbox with masked sample rows copied from production ( Fill sandbox ) or connect vendor sandbox accounts (such as a Salesforce sandbox). Whenever a workspace has a sandbox, builder previews run against the sandbox automatically. When ready to release, click Promote from sandbox... to review a structured Added / Changed / Removed diff, check for missing production connections, and publish an audited production version.
 ##### Members & workspace roles
 Workspace -> Members
 #workspace-roles
 Workspace roles control what someone can build or administer across the workspace. (Individual apps can layer their own fine-grained roles on top.)
 | Role | What they can do |
 | Owner | Full control over the workspace, members, billing/governance settings, and cannot be deactivated by SCIM. |
-| Admin | Manage members, SSO/SCIM, Data rules, Data map, Privacy requests, Sandboxes, Secrets, and Organisation libraries, plus build apps. |
-| Builder | Create, edit, preview, share, and publish apps, tables, views, Data flows, and Library building blocks. |
+| Admin | Manage members, groups, SSO/SCIM, Data rules, Data map, Privacy requests, Sandboxes, Secrets, Telemetry, and Organisation libraries, plus build apps. |
+| Builder | Create, edit, preview, share, and publish apps, tables, views, workflows, Data flows, and Library building blocks. |
 | Member | Open and use workspace apps they have access to; cannot enter the builder or change definitions. |
 | Guest | Limited to specific apps or records explicitly shared with them; subject to stricter default masking Data rules. |
+##### Workspace Groups & teams
+Workspace -> Members -> Groups & teams
+#workspace-groups
+Organize workspace members into reusable teams (such as EMEA Sales or Finance Approvers ) directly in the Groups & teams tab, or sync groups automatically from Okta or Microsoft Entra ID via SCIM /api/scim/v2/Groups . Group slugs populate currentUserGroups in role row filters so access follows team membership automatically.
 ##### Enterprise sign-in (SSO & SCIM)
 Workspace -> Sign-in
 #sso-scim
 Alongside email + password, passwordless magic links (5-minute expiry), and 6-digit email codes, workspace admins can connect an OIDC or SAML 2.0 identity provider after verifying domain ownership with a DNS TXT record ( _sharable-verify ). People signing in through company SSO are provisioned automatically with a chosen default role.
-To sync joiners, name changes, and leavers from Okta or Entra ID, generate a SCIM 2.0 bearer token on the same page and point your identity provider at /api/scim/v2/Users .
+To sync joiners, name changes, team memberships, and leavers from Okta or Entra ID, generate a SCIM 2.0 bearer token on the same page and point your identity provider at /api/scim/v2/Users and /api/scim/v2/Groups .
 ##### Notifications & Shared with you
 Top bar -> Bell · Workspace Home
 #notifications-shared
-The in-app notifications bell alerts you to four events: incoming access requests , apps or records shared with you , accepted invitations , and approved requests . On Workspace Home, the Shared with you shelf gathers every app and individual record teammates have shared with you.
+The in-app notifications bell streams live over real-time SSE and alerts you to incoming access requests , apps or records shared with you , accepted invitations , approved requests , @mentions in Record Comments , approval gate requests , and workflow notifications. On Workspace Home, the Shared with you shelf gathers every app and individual record teammates have shared with you.
+##### Plans, billing & add-ons
+Workspace -> Billing
+#billing-plans
+Manage flat workspace subscriptions powered by Stripe - with a 14-day free trial on Pro and Business, unlimited app users on paid tiers, and zero token math:
+- Free ($0): 1 builder, up to 5 workspace users, up to 3 apps, 1 live or synced connector.
+- Pro ($24/mo annual or $29/mo monthly): 3 builders, unlimited users & apps, custom domains, standard connectors, GitHub sync, webhooks, 1,000 emails/mo.
+- Business ($99/mo annual or $129/mo monthly): 15 builders (+ $10/mo extra), SAML/OIDC SSO & SCIM 2.0, 90-day audit log, Workspace Data rules, PII masking, sandboxes, Salesforce & Snowflake, 1 Local Runtime Agent, Organisation library, 10,000 emails/mo.
+- Enterprise (Custom): Unlimited builders, workspaces, and Local Runtime Agents, SIEM export, custom retention, residency, BAA, and dedicated cells.
+- Fixed-rate add-ons: Extra builders ($10/builder/mo on Business), flat Stripe payments cap ($29/mo for 0% platform fee), extra email packs ($10/25K emails/mo), and SMS Starter ($15/mo for 1,000) or Growth ($49/mo for 5,000).
 #### Building & design
 How apps are assembled, styled, and refined without generating fragile custom code.
 ##### Build with AI
 Workspace Home -> Start building
 #build-with-ai
-The Build screen puts a conversational assistant on the left and a live, resizable preview of your app on the right. The assistant proposes a plain-English step plan ( Build it ) before editing, offers ghost Tab autocomplete suggestions for clarifying questions, accepts attached spreadsheets or text files ( .csv , .tsv , .xlsx , .txt , .md , .json ), and saves past chats under Previous chats on Workspace Home. Every change made in a chat can be undone directly from the conversation.
-##### Templates
-Workspace Home -> Templates
+The Build screen puts a conversational assistant on the left and a live, resizable preview of your app on the right. As the assistant builds, the preview refreshes in place so your current view, filters, peek panel, and open Theme panel stay intact. The assistant proposes a plain-English step plan ( Build it ) before editing, offers ghost Tab autocomplete suggestions for clarifying questions, accepts attached spreadsheets or text files ( .csv , .tsv , .xlsx , .txt , .md , .json ), and saves past chats under Previous chats on Workspace Home. Every change made in a chat can be undone directly from the conversation.
+##### Declarative message & document templates
+App options -> Advanced -> Templates
 #templates
-Seven ready-made starter apps install with realistic sample rows and full views you can customize immediately: Simple CRM , Bookings , Inventory , Project tracker , Client portal , Survey , and Sales dashboard .
+Author reusable, governed templates directly on your app without writing custom code. Three template kinds are supported:
+- Email ( email ): Branded HTML and plain-text emails with optional recipient field ( toField ) and one-click test sends.
+- Slack ( slack ): Slack mrkdwn and Block Kit payloads.
+- Document ( document ): Print and PDF-ready HTML layouts ( @media print ) for quotes, invoices, or summaries.
+Templates use safe Liquid syntax with 8 filters ( date , number , currency , percent , default , truncate , upcase , downcase ), preview live against real records in the Templates Editor, and strictly render through the data plane so roles, row filters, and Data rule masks always apply.
 ##### Spreadsheet import
 Build chat -> Attach file
 #spreadsheet-import
@@ -1685,14 +1716,15 @@ Upload any .csv , .tsv , or Excel .xlsx file up to 20 MB and 10,000 rows . Shara
 ##### Design Mode (Edit)
 Builder bar -> Edit switch
 #design-mode
-Toggle Edit in the top bar above your preview to edit screens directly. Click edit handles on lists, detail sections, forms, or fields; drag dashboard blocks to reorder them; drag corner handles to resize blocks across the 12-column grid; and click any block to tweak settings in an inline popover. All edits save to your unpublished draft.
+Toggle Edit in the top bar above your preview to edit screens directly. Click edit handles on lists, detail sections (including toggling the built-in Comments / Discussion section), forms, or fields; drag dashboard blocks to reorder them; drag corner handles to resize blocks across the 12-column grid; configure cross-filtering and cross-table query joins; and click any block to tweak settings in an inline popover. All edits save to your unpublished draft.
 ##### Look and feel & motion
-App settings -> Look and feel
+Build chat toolbar -> Theme · Preview bar -> Theme
 #look-and-feel
-Style an entire app through curated theme settings - never manual CSS:
-- Personality: Calm , Professional , Playful , or Bold .
-- Colors: 16 built-in accent palettes or any custom #rrggbb hex color, paired with plum , slate , stone , or zinc neutrals. Every generated shade is verified for 4.5:1 text contrast.
-- Typography & layout: Font ( Inter , Geist , Rounded , Serif , Mono ), corner radius ( none to full ), density ( compact , comfortable , spacious ), light/dark/auto scheme, and custom logo upload.
+Style an entire app through curated composable theme settings - never manual CSS:
+- Personality: Calm , Professional (default), Playful , or Bold .
+- Colors: 16 built-in accent palettes (including Sharable's Golden Hour brand palette) or any custom #rrggbb hex color, paired with plum , slate , stone , or zinc neutrals. Every generated shade is verified for 4.5:1 text contrast.
+- 20 web fonts: 5 self-hosted core fonts ( Inter , Geist , Nunito / Rounded , Source Serif 4 , JetBrains Mono ) plus 15 on-demand Google Fonts ( Plus Jakarta Sans , DM Sans , Manrope , Work Sans , IBM Plex Sans , Open Sans , Roboto , Lato , Montserrat , Poppins , Outfit , Space Grotesk , Playfair Display , Lora , Merriweather ).
+- Layout & surfaces: 5 navigation styles ( blended , subtle , tinted , dark , accent ), 3 card surfaces ( flat , bordered , elevated ), corner radius ( none to full ), density ( compact , comfortable , spacious ), light/dark/auto scheme, and custom logo upload.
 - Built-in motion: Subtle , Standard , or Lively springs for gliding rows, cell save confirmations, peek panel transitions, and chart animations - automatically respecting each user's Reduced Motion OS setting.
 ##### Polish this app
 Build chat -> "Polish this app"
@@ -1723,59 +1755,84 @@ Every column uses one of 18 typed field primitives with built-in formatting, val
 | UI Label | Type Key | What it stores & supports |
 | Short text | text | Single-line text with optional max length and regex pattern. |
 | Long text | longText | Multi-line notes and descriptions. |
-| Formatted text | richText | Markdown-formatted text content. |
+| Formatted text | richText | Markdown-formatted content with built-in rich Markdown editor and rendered viewer. |
 | Email | email | Validated email address (auto-suggested as Personal ). |
 | Phone | phone | Phone number (auto-suggested as Personal ; E.164 normalisation in Data flows). |
 | Link | url | Clickable web address. |
 | Number | number | Decimal or integer with min, max, and decimal precision (0&ndash;10). |
 | Money | currency | Currency amount with 3-letter ISO code (e.g. USD, EUR) and precision. |
-| Percent | percent | Percentage value formatted with % . |
-| Date | date | Calendar date with date picker and calendar-view support. |
+| Percent | percent | Percentage value formatted with % and progress bar display. |
+| Date | date | Calendar date with date picker and calendar/timeline support. |
 | Date and time | datetime | Timestamp with timezone awareness. |
 | Time | time | Time of day. |
-| Yes / no | boolean | Toggle / checkbox; can group Board columns. |
-| Choice | select | Single choice with semantic colors and optional cascading dependencies on another field. |
+| Yes / no | boolean | Toggle / checkbox. |
+| Choice | select | Single choice with semantic colors, optional cascading dependencies, and Lifecycle state-machine support. |
 | Multiple choice | multiSelect | Tags / multi-value option list. |
-| Link to another table | reference | One or many links to another table (or to workspace people via @member ), powering searchable pickers and reverse Related lists. |
-| JSON | json | Structured data with optional JSON Schema validation. |
-| File | file | Uploaded file attachment with configurable max size and allowed file types. |
+| Link to another table | reference | One or many links to another table (or to workspace people via @member ), powering searchable pickers, reverse Related lists, Lookups, Rollups, and Tree views. |
+| Structured data | json | Structured JSON data with built-in interactive JSON editor/viewer and optional JSON Schema validation. |
+| File | file | Governed file upload up to 25 MB with byte-sniffed inline image & PDF preview, strict workspace/app access checks, and AI workflow attachment support. |
+##### Lookup & Rollup fields
+Table editor -> Add lookup or rollup · Floor 2 Calculators
+#lookup-rollup
+Pull or summarize related data across tables declaratively (available on native and synced tables):
+- Lookup: Follows a single-link reference field to display a column from the linked parent record (e.g. showing Company -> Tier on every Deal ). Automatically inherits choice option colors and the source field's sensitivity classification.
+- Rollup: Aggregates child records pointing back to a row using count , sum , avg , min , or max with an optional filter (e.g. summing Won deals on each Company ). Computed in a single grouped SQL query with zero N+1 overhead and full sensitivity inheritance.
+A column may be at most one of Calculated formula , Lookup , or Rollup (and cannot be marked required). Lookups and Rollups compute live on read.
 ##### Calculated fields
-App settings -> Calculated fields
+App settings -> Calculated fields · Floor 2 Calculators
 #calculated-fields
-Columns whose values compute automatically from other fields on the same row. Build them using four guided templates ( Add, subtract, multiply or divide , Days between two dates , A value that depends on conditions , Combine text ) or describe the calculation in plain English and let Sharable write it.
-Standard calculated fields save with the row (and recalculate retroactively if you edit the formula), so you can filter, sort, and summarize them. Formulas using today() or now() calculate on read and cannot be filtered on. Sensitivity rules automatically inspect every source column referenced inside a formula.
+Columns whose values compute automatically from other fields on the same row. Build them using four guided templates ( Add, subtract, multiply or divide , Days between two dates , A value that depends on conditions , Combine text ) or describe the calculation in plain English and let Sharable write the CEL formula.
+Standard calculated fields save with the row (and recalculate retroactively if you edit the formula), so you can filter, sort, and summarize them. Formulas using today() or now() calculate on read and cannot be filtered on. Sensitivity rules automatically inspect every source column referenced inside a formula. Liquid text templates across titles and messages support 8 filters: date , number , currency , percent , default , truncate , upcase , and downcase .
 ##### Checks before saving
 App settings -> Checks before saving
 #checks-before-saving
 Business rules that must hold true before a record can be created or updated - complete with your own friendly error message pointing right at the fields to fix. You can also configure conditional visibility (show a field only when another field matches) and conditional required rules. All checks run consistently across the UI, forms, Data API, and AI assistants.
+##### Record lifecycles & Approvals
+Lifecycle & approvals tab · Floor 2
+#lifecycles-approvals
+Turn any select field into a data-plane-enforced state machine (start from scratch or apply the 1-click Linear pipeline preset ). For each transition ( from -> to ), configure allowed roles , required fields , optional CEL conditions ( when ), and optional human-in-the-loop Approval gates (routed to specific roles or a named @member approver field, with optional onReject state).
+Records display an interactive Lifecycle bar at the top of their detail view with one-click stage advancement and inline Approve / Reject / Cancel banners. Gated transitions cannot be bypassed via direct edits, Data API PATCH , or MCP.
 ##### Record history & restore
 Record detail -> History
 #record-history
 Every record keeps a complete change log of who edited which field and when - with a See how this was saved link for builders that opens the exact execution trail in 3D Inspect. Deleting a record soft-deletes (archives) it so it can be viewed in archived lists and restored cleanly without losing history.
 #### Views, summaries & pages
 How people browse, edit, summarize, and submit records across desktop and mobile web.
-##### List views & exports
+##### List views (all 6 modes) & exports
 App settings -> Lists
 #list-views
-Each list view can offer up to four switchable modes: Table (virtualized grid with pinned header and title column, inline editing, spreadsheet multi-cell paste, ⌘Z undo, optimistic conflict resolution via Apply mine , column totals for Total / Average / Lowest / Highest , conditional row highlights, and preset view tabs), Cards (automatic phone layout), Board (drag-and-drop Kanban columns with undo), and Calendar (month/week with drag-to-reschedule, switching to agenda on phones).
+Each list view can offer up to six switchable modes :
+- Table ( table ): Virtualized grid with pinned header and title column, inline editing, spreadsheet multi-cell paste, ⌘Z undo, optimistic conflict resolution via Apply mine , column totals ( Total / Average / Lowest / Highest ), conditional row highlights, grouping, and preset view tabs.
+- Cards ( cards ): Responsive card grid with cover image support and automatic phone layout.
+- Board ( board ): Drag-and-drop Kanban columns over a Choice field with instant optimistic drag-and-drop (no drop snap-back), undo, column header totals ( sum , avg , min , max ), per-column WIP limits , and Done celebration.
+- Calendar ( calendar ): Month/week view with drag-to-reschedule, switching to agenda on phones.
+- Timeline ( timeline ): Gantt-style bars over start and end date fields with optional group swimlanes, 2 weeks / Month / Quarter zoom levels, Today marker & navigation, URL state, and click-to-peek editing.
+- Tree ( tree ): Expandable hierarchy over a self-referencing parent link ( parentField ) with cycle protection, child count badges, up to 3 inline columns, and Expand / Collapse all.
 Every list also includes quick search, user filters, bulk actions, and an Export button generating background CSV or Parquet files governed by your workspace's export Data rules (downloadable only by the requester or a workspace admin).
 ##### Detail views & peek panel
 Click any row in a list
 #detail-peek
-Clicking a row opens the slide-over Peek panel so you can read and edit inline without losing your place in the list (press J and K to step through rows). Expand to a full record page anytime. Detail views combine header badges, action buttons, collapsible 12-column field sections , reverse-linked related lists , history , and optional custom components.
+Clicking a row opens the slide-over Peek panel so you can read and edit inline without losing your place in the list (press J and K to step through rows). Expand to a full record page anytime. Detail views combine the interactive Lifecycle bar (when configured), header badges, action buttons, and five section kinds: collapsible 12-column field sections (with rich Markdown, JSON, and governed File image/PDF viewers), reverse-linked related lists , history , comments , and optional custom components .
+##### Record comments, @mentions & live updates
+Detail view -> Discussion · Design Mode -> Add Comments
+#record-comments
+Native threaded discussion right on any record. Toggle the Comments section on or off (and customize its heading) per Detail view in Design Mode. Typing @email mentions workspace teammates and delivers an instant bell notification; press ⌘Enter to post. Published apps subscribe to live server-sent events (SSE) so record updates, new comments, and notifications appear across open tabs without refreshing.
 ##### Form views & public forms
 App settings -> Pages / Views
 #form-views
 Dedicated create or edit forms with customizable submit labels, optional multi-step wizard sections (Next/Back), and configurable post-submit behavior (open the new record, return to the list, or start another submission with a custom message). Placed on a public page, forms act as rate-limited, write-only intake forms that never leak existing records.
-##### Summaries (Queries)
-Dashboard blocks · Build chat
+##### Summaries & cross-table joins
+Dashboard blocks · Design Mode · Build chat
 #summaries
-Summaries aggregate a Data type using count , distinct count , sum , average , min , or max , grouped by any field or time bucket ( day , week , month , quarter , year ). Summaries honor roles and Data rules, accept dashboard filter parameters, cache cleanly, and push down directly into SQL (or Snowflake GROUP BY on live Snowflake tables).
-##### Pages & dashboards
-App settings -> Pages
+Summaries aggregate a Data type using count , distinct count , sum , average , min , or max , grouped by any field or time bucket ( day , week , month , quarter , year ). Summaries also support declarative cross-table joins ( joins: [{ via, as? }] on native and synced tables) so you can group or summarize by linked-table columns (such as company.tier ) directly from Design Mode's Group by / Summarize dropdowns. Summaries honor roles and Data rules, accept dashboard filter parameters, cache cleanly, and push down directly into SQL (or Snowflake GROUP BY on live Snowflake tables).
+##### Pages, 15 blocks, 10 charts & cross-filtering
+App settings -> Pages · Design Mode
 #pages-dashboards
-Pages arrange up to eight block types on a 12-column grid: Metric tiles (KPI numbers with optional comparisons), Charts ( bar , line , area , pie , donut , scatter ), Summary tables , Embedded list views , Embedded forms , Markdown , Images (PNG, JPEG, GIF, WebP up to 5 MB), and Custom components .
-Pages come in three kinds - App , Dashboard (with shared top filter parameters that update every block together), and Site (with custom SEO title/description and per-page audience).
+Pages arrange up to 15 block types across a 12-column grid (13 leaf blocks plus 2 layout containers):
+- Data & visualizations: Metric tiles ( metric , with period comparisons and goal progress targets ), Charts ( chart , 10 kinds: bar , horizontalBar , stackedBar , line , area , pie , donut , scatter , combo , and funnel , plus reference lines), Summary tables ( table ), and Pivot tables ( pivot , cross-tab matrix with sticky headers, row/column totals, and grand total).
+- Interactive records & actions: Embedded list views ( view ), Inline record details ( detail , master-detail split inspector), Embedded forms ( form ), and Quick actions ( actions , button bar launching views, pages, record creation, declarative Actions/Screen Flows, or links).
+- Content, layout & extensions: Callout banners ( callout , 5 tones), Tabbed sections ( tabs ), Collapsible accordions ( accordion ), Markdown ( markdown ), Images ( image , PNG/JPEG/GIF/WebP), Sandboxed embeds ( embed , restricted to 16 allowlisted HTTPS hosts including YouTube, Vimeo, Loom, Figma, Google Docs/Maps, Calendly, Airtable, Miro, Typeform), and Custom components ( component ).
+Pages come in three kinds - App , Dashboard (with a URL-synced sticky filter bar supporting date range presets & custom ranges , numeric min-max ranges , choices, booleans, and linked records including a Me shortcut), and Site (standalone public pages allow form , markdown , image , and callout blocks with custom SEO metadata). Turning on cross-filtering ( selectParam ) on any chart or list block lets clicking a segment or row filter sibling blocks or drive an inline Detail block.
 ##### Custom renderers & blocks
 Build chat · Files & GitHub
 #custom-components
@@ -1810,7 +1867,12 @@ Define app-specific roles (with one marked default) controlling per-Data-type Se
 ##### Versions, publish & rollback
 Builder bar -> Publish · App options -> Versions
 #versions-publishing
-All edits happen in a private draft until you click Publish . Publishing validates the whole app, evaluates audience caps, saves an immutable numbered version with your release note, and reports any impact on other apps. Click Restore on any earlier version to roll back instantly.
+All edits happen in a private draft until you click Publish (or Promote from sandbox... when releasing from a sandbox). Publishing validates the whole app, evaluates audience caps, saves an immutable numbered version with your release note, and reports any impact on other apps. Click Restore on any earlier version to roll back instantly.
+##### Complete app deletion
+App options -> Delete app · CLI -> sharable delete
+#app-deletion
+Builders and admins can permanently retire an app with built-in dependency protection. Before deleting, Sharable computes a read-only delete plan showing every exclusive table (with per-environment record counts), version, invite, API key, webhook, and domain that will be removed, alongside everything that will be preserved. Deletion requires typing the exact app slug (and optionally lets you keep specific tables).
+Sharable automatically protects Workspace Library shared assets, Organisation Library assets, assets used by any other app (draft or published), active cross-workspace table shares, and transitive dependencies. Tables containing records under an active legal hold block deletion until the hold is released or the table is kept.
 ##### Custom site domains
 App options -> Connect & API -> Custom domain
 #custom-domains
@@ -1821,37 +1883,44 @@ App options -> Connect & API
 Whenever a publish makes a breaking change to an app's Data API or MCP schema, Sharable increments the app's contract major version while keeping the previous contract live for 90 days (extendable up to one year) for integrations requesting it - preventing sudden integration breakage.
 #### Connections, Data flows & automations
 Connect external systems safely, clean and combine data, and run background work without rogue scripts.
-##### Built-in connectors
+##### Built-in connectors (5)
 Workspace -> Connections
 #connectors
-Built-in connectors with encrypted credential storage, automatic OAuth refresh, catalog browsing, daily read-only health monitoring (with on-demand Check now ), and Admin setup requests when IT needs to authorize a system:
+Five official open-source connectors ( @sharablework/connector-* ) with encrypted credential storage, automatic OAuth refresh, catalog browsing, daily read-only health monitoring (with on-demand Check now ), and Admin setup requests when IT needs to authorize a system:
 - Salesforce: Live or synced objects with write-through and My Domain / sandbox support.
 - Google Sheets: Live or synced sheets via OAuth 2.0.
 - Airtable: Live or synced tables via OAuth 2.0.
 - Snowflake: Live read-only tables and views via programmatic access token, with summary pushdown inside Snowflake.
+- Supabase: Live or synced Postgres tables via API key, plus guided Supabase app migration analysis.
 ##### Custom connectors
-Workspace -> Connections · Build chat
+Workspace -> Connections -> Custom connectors
 #custom-connectors
-Connect any HTTPS API not in the built-in list using either a Declarative REST connector (zero code: base URL, auth via none / API key / OAuth 2.0 with PKCE, pagination, JSON field mapping, CRUD endpoints, and incremental sync) or a sandboxed TypeScript Code connector with a declared host allowlist.
+Connect any HTTPS API not in the built-in list using either a Declarative REST connector (zero code: base URL, auth via none / API key / OAuth 2.0 with PKCE, pagination, JSON field mapping, CRUD endpoints, and incremental sync) or a sandboxed TypeScript Code connector with a declared host allowlist. Creating and testing custom connectors is managed inside Sharable Studio (not exposed on external MCP servers).
 ##### Rebinding a Data type
 Build chat · Builder MCP
 #rebind-data-type
 Built an app on a native table first and later connected Salesforce or Airtable? Rebinding maps your existing Data type - and every view and dashboard summary built on it - onto the new table without rebuilding your screens.
+##### Declarative Workflows & Screen Flows
+Studio -> Automations · 3D Inspect -> Engine Room
+#workflows-screen-flows
+Build multi-step automations and guided actions visually without writing code. Capabilities are derived automatically from the steps you add:
+- 9 declarative workflow steps: Update a record ( updateRecord ), Create a record ( createRecord ), Delete a record ( deleteRecord ), Find records ( findRecords ), Ask AI ( ai - multimodal prompt with up to 4 governed image/PDF attachments and structured JSON output fields passed to downstream steps), For each item ( forEach ), If condition matches ( if , rendered as a side-by-side 2-column fork), Send a notification ( sendNotification ), and Show a message ( respond ).
+- Screen Flows: Action buttons can launch either a single input modal or a multi-screen wizard with conditional branching (using Filter AST or CEL) and all 18 field types as typed inputs (including file uploads, linked record pickers, conditional visibility, and conditional requiredness).
 ##### Data flows (Pipelines)
 Workspace -> Data flows
 #data-flows
 Read from one or more native or synced tables and keep a clean, read-only native output table updated automatically when sources change, on a cron schedule, or on demand. Supports seven steps: Normalise , Filter , Dedupe (first / last / most complete), Combine (join by match key with per-column source precedence), Aggregate , Custom step , and Mask (full / partial / hash). Every output column preserves source lineage and inherits the highest sensitivity classification automatically.
-##### Automations
-3D Inspect -> Engine Room · Build chat
+##### Code automations
+3D Inspect -> Engine Room · Studio -> Automations
 #automations
-Governed TypeScript automations run in isolated sandboxes with explicitly declared capabilities (allowed Data types, allowed HTTPS hosts, workspace secrets, and optional governed AI calls). Seven trigger kinds are supported:
-- Action: Button on a record, bulk selection, or standalone (with optional input dialog and App MCP exposure).
+When you need custom logic beyond declarative workflows, governed TypeScript automations run in isolated sandboxes with explicitly declared capabilities (allowed Data types, allowed HTTPS hosts, workspace secrets, governed app files via ctx.files.read() , and multimodal AI via ctx.ai.generate() ). Seven trigger kinds are supported:
+- Action: Button on a record, bulk selection, or standalone (with optional input dialog, multi-step Screen Flow, and App MCP exposure).
 - Hook: Runs before or after creating, updating, or deleting a record (can enrich values or block invalid saves).
 - Schedule: Runs on a cron schedule in your chosen time zone.
 - Event: Reacts to record.created , record.updated , record.deleted , run.completed , or version.published without self-triggering loops.
 - Web endpoint: Custom GET / POST HTTPS endpoint with its own audience setting.
 - Data-flow step: Custom batch transform inside a Data flow.
-- Manual: Run on demand from Studio or Claude.
+- Manual: Run on demand from Studio.
 Scheduled, manual, and event automations can also be configured as long-running tasks (16 minutes up to 4 hours) when enabled for your deployment.
 ##### Outbound webhooks
 App options -> Connect & API -> Webhooks
@@ -1863,10 +1932,10 @@ Workspace -> Secrets
 Encrypted, write-only vault for API keys and OAuth client secrets used by automations and custom connectors. Secret values can never be read back in the UI or by AI assistants - only referenced by name from automations that declare them.
 #### AI & MCP
 Use your favorite AI assistant to build apps - or to operate your published apps with full governance.
-##### Builder MCP & Claude plugin
+##### Builder MCP & AI plugins
 https://app.sharable.work/mcp/builder
 #builder-mcp
-Connect Claude (or any OAuth 2.1 Streamable HTTP MCP host) to build, inspect, polish, share, upgrade, and publish Sharable apps using the exact same 92 building-block tools the Studio assistant uses. The companion Claude plugin adds the /sharable:new , /sharable:upgrade , and /sharable:explain commands.
+Connect ChatGPT, Codex, Claude, or any OAuth 2.1 Streamable HTTP MCP host to build, inspect, polish, share, upgrade, promote, and publish Sharable apps using 100 building-block tools (with 3 additional Studio-only tools for custom connector authoring and manual function runs). Every tool declares MCP safety annotations ( readOnlyHint , destructiveHint , openWorldHint ). The companion Claude plugin bundles the sharable-app-builder skill and the /sharable:new , /sharable:upgrade , and /sharable:explain commands.
 ##### App MCP
 App options -> Connect & API -> AI assistants (MCP)
 #app-mcp
@@ -1916,10 +1985,14 @@ Audience caps automatically lower a surface's effective audience to a safe maxim
 App options -> How this app works
 #how-this-app-works
 An auto-generated, plain-English transparency report (also exported as TRANSPARENCY.md ) for either the Live version or Unpublished changes . Summarizes every table and sensitive column, effective audience and any narrowing reasons per surface, roles and active Data rules, what AI assistants can see and confirm, code automations, and every external third-party host contacted.
-##### 3D Inspect (The Machine)
+##### 4-floor 3D Inspect (The Machine)
 Builder bar -> Inspect switch
 #inspect-machine
-Interactive 3D view of how every piece of your app wires together, organized across three floors: Screens & Summaries (Floor 1: views, pages, dashboards, API & MCP surfaces), Engine Room (Floor 2: validations, calculated fields, automations, webhooks, and privacy shields), and Data Vaults & Docks (Floor 3: native, synced, and live tables plus external connections). Click any layer or block to drill in and adjust settings directly.
+Interactive 3D view of how every piece of your app wires together, organized across four floors :
+- Floor 1 - Screens & Summaries: Views, pages, forms, summaries, API, and MCP surfaces.
+- Floor 2 - Engine Room: Save gates (validation rules), formulas/lookups/rollups, lifecycles & approvals, declarative workflows, action storyboards, web endpoints, custom blocks, and workspace privacy shields. Clicking any node opens a color-coded visual blueprint (8 archetype banners, 3-Act Action Storyboards, interactive Stage Tracks, live calculator sample evaluation, and live Before -> After Data rule masking previews).
+- Floor 3 - Data Vaults: Native, synced, and live tables (with live record counts) plus automated Data flows.
+- Floor 4 - External Systems: Connected external systems and databases (Salesforce, Snowflake, Google Sheets, Airtable, Supabase, and custom REST connectors) shown beneath Floor 3 whenever your app connects outside Sharable.
 ##### Record trails & Live replay
 3D Inspect -> Replay / Live · Record history
 #record-trails
@@ -1927,15 +2000,20 @@ Every data operation records a step-by-step execution trail retained for 7 days 
 ##### Data map & Activity log
 Workspace -> Data map
 #data-map-activity
-The Sensitive data tab maps every sensitive column across all tables to every live app, page, and surface exposing or collecting it - including exposure through formulas - and shows how wide each surface reaches. The Activity tab provides a filterable workspace audit log ( Publishing , Data changes , Design changes , Data rules , Automations ).
+The Sensitive data tab maps every sensitive column across all tables to every live app, page, and surface exposing or collecting it - including exposure through formulas, lookups, and rollups - and shows how wide each surface reaches. The Activity tab provides a filterable workspace audit log ( Publishing , Data changes , Design changes , Data rules , Automations ).
 ##### Privacy requests (DSAR) & legal holds
 Workspace -> Privacy requests
 #privacy-requests
-Admins can search for a person by email, phone, or full name across all stored tables and environments (and see any live external tables where records live elsewhere), then run Access (JSON export including record history), Anonymise (scrubs personal values across rows, history, and trails), or Delete . Legal holds block anonymisation and deletion for a subject until explicitly lifted.
+Admins can search for a person by email, phone, or full name across all stored tables and environments (and see any live external tables where records live elsewhere), then run Access (JSON export including record history), Anonymise (scrubs personal values across rows, history, and trails), or Delete . Legal holds block anonymisation, deletion, and app deletion of held tables for a subject until explicitly lifted.
+##### Admin Health & privacy-first telemetry
+Workspace -> Health & telemetry
+#admin-health-telemetry
+Local-first workspace health dashboard showing outcomes, friction, and headroom rollups over 1h , 24h , or 7d windows. Platform telemetry enforces the strict sharable.telemetry.v1 allowlist contract - never collecting record values, PII, prompts, app/table/field names, formulas, credentials, emails, or IP addresses - and hashes workspace IDs with salted HMAC-SHA256.
+Self-hosted deployments default to off (zero outbound traffic), hosted workspaces can opt down to operational-only metrics and inspect the exact last sanitized payload, cross-workspace cohorts enforce k &ge; 5 anonymity, and both SHARABLE_TELEMETRY=off and DO_NOT_TRACK=1 act as hard kill switches.
 ##### GitHub sync & YAML files
 App options -> Files & GitHub
 #github-sync
-Every Sharable app is backed by a clean, human-readable YAML package ( sharable.yaml , tables/ , record-types/ , views/ , pages/ , functions/ , TRANSPARENCY.md ) downloadable anytime or synced with GitHub in either Commit mode or Pull Request per publish mode. In Commit mode, changes pushed to GitHub sync back into your app draft every 2 minutes (or via Check GitHub now ) with side-by-side conflict resolution.
+Every Sharable app is backed by a clean, human-readable YAML package ( sharable.yaml , tables/ , record-types/ , views/ , queries/ , pages/ , pipelines/ , functions/ , components/ , connectors/ , TRANSPARENCY.md ) downloadable anytime or synced with GitHub in either Commit mode or Pull Request per publish mode. In Commit mode, changes pushed to GitHub sync back into your app draft every 2 minutes (or via Check GitHub now ) with side-by-side conflict resolution.
 Prefer a walkthrough?
 &larr; Step-by-step Guides
 Follow the progressive path from Getting Started to enterprise rollout.
@@ -1948,7 +2026,7 @@ REST endpoints, MCP tools, Standard Webhooks, SCIM 2.0, YAML schemas & SDKs.
 ## API & Developer Reference - Sharable Documentation
 
 URL: https://sharable.work/docs/api
-Summary: Developer reference for Sharable REST Data & Admin APIs, Builder & App MCP servers, Standard Webhooks, SCIM 2.0, YAML specs, CLI, and TypeScript SDKs.
+Summary: Developer reference for Sharable REST Data & Admin APIs, Comments, Approvals, Governed Files, Realtime SSE, 100-tool Builder & App MCP servers, Standard Webhooks, SCIM 2.0 Users & Groups, YAML specs, CLI, and TypeScript SDKs.
 
 ### Sharable API & Developer Reference
 Complete reference for the per-app REST Data API, Admin API, Builder and App MCP servers, Standard Webhooks, SCIM 2.0 provisioning, open-standard YAML packages, CLI, and TypeScript SDKs.
@@ -1968,7 +2046,7 @@ Every Sharable app is governed by a single data plane. Whether a call arrives fr
 Replace :ws with your workspace slug and :app with your app slug. Every published app also serves a live, caller-scoped OpenAPI 3.1.0 document at /api/w/:ws/apps/:app/v1/openapi.json .
 Quick test curl
 ```
-curl -s https://app.sharable.work/api/w/acme/apps/crm/v1/openapi.json \ -H "Authorization: Bearer ulk_0123456789abcdef_..."
+curl -s https://app.sharable.work/api/w/acme/apps/crm/v1/openapi.json \ -H "Authorization: Bearer swk_0123456789abcdef_..."
 ```
 Health check 200 OK
 ```
@@ -1977,20 +2055,20 @@ Health check 200 OK
 #### Authentication
 Sharable issues scoped credentials per surface so integrations only ever hold the minimum access they need.
 | Credential | Header / Format | Accepted On & Scope |
-| Data API Key | Authorization: Bearer ulk_ _ | Single app's /api/w/:ws/apps/:app/v1/* in production only. Acts as creator, always runs on channel api , optional readOnly: true . Rejected on Admin API & MCP. |
+| Data API Key | Authorization: Bearer swk_ _ | Single app's /api/w/:ws/apps/:app/v1/* in production only. Acts as creator, always runs on channel api , optional readOnly: true . Rejected on Admin API, previews, proposals & MCP. |
 | Session / Bearer | Authorization: Bearer or session cookie | Better Auth token (returned in set-auth-token on POST /api/auth/sign-in/email ). Accepted on Admin API, Data API, CLI, and MCP. |
 | MCP OAuth 2.1 JWT | Authorization: Bearer | Issued via Dynamic Client Registration (RFC 7591) & PKCE, resource-bound to /mcp . Scopes: openid profile email offline_access sharable . |
-| SCIM 2.0 Token | Authorization: Bearer ulscim_ _ | Workspace-scoped admin token accepted exclusively on /api/scim/v2/* . |
-| Function Token | Authorization: Bearer ufn. . | Short-lived per-run HMAC token injected into sandboxed functions for /api/fn/v1/{records,fetch,ai} . |
+| SCIM 2.0 Token | Authorization: Bearer ulscim_ _ | Workspace-scoped admin token accepted exclusively on /api/scim/v2/* ( Users & Groups ). |
+| Function Token | Authorization: Bearer sfn. . | Short-lived per-run HMAC token injected into sandboxed functions for /api/fn/v1/{records,fetch,ai,files} . |
 | Anonymous / Visitor | No header | Evaluated against the app's or page's effective audience ( public read-only or write-only public forms). |
-OAuth 2.1 discovery endpoints: /.well-known/oauth-protected-resource (RFC 9728), /.well-known/oauth-authorization-server (RFC 8414), and /.well-known/openid-configuration are served unauthenticated for automatic MCP client configuration.
+OAuth 2.1 & directory discovery endpoints: /.well-known/oauth-protected-resource (RFC 9728), /.well-known/oauth-authorization-server (RFC 8414), /.well-known/openid-configuration , and /.well-known/openai-apps-challenge are served unauthenticated for automatic MCP client configuration.
 Bearer sign-in Better Auth
 ```
 curl -i -X POST https://app.sharable.work/api/auth/sign-in/email \ -H "Content-Type: application/json" \ -d '{"email":"dev@acme.com","password":"••••••••"}' # Read bearer token from response header: # set-auth-token:
 ```
 App Data API key recommended for servers
 ```
-curl https://app.sharable.work/api/w/acme/apps/crm/v1/deal \ -H "Authorization: Bearer ulk_9f2a4c8b1d3e5f70_..."
+curl https://app.sharable.work/api/w/acme/apps/crm/v1/deal \ -H "Authorization: Bearer swk_9f2a4c8b1d3e5f70_..."
 ```
 #### Headers, concurrency & contract versions
 Standard HTTP headers control optimistic concurrency, environment routing, and backward-compatible API contracts.
@@ -2066,7 +2144,7 @@ Returns
 200 OK - { items, nextCursor, total?, totals? } .
 Request curl
 ```
-curl -G "https://app.sharable.work/api/w/acme/apps/crm/v1/deal" \ -H "Authorization: Bearer ulk_..." \ --data-urlencode 'filter={"field":"stage","op":"eq","value":"proposal"}' \ --data-urlencode 'sort=-amount' \ --data-urlencode 'count=true' \ --data-urlencode 'totals=sum:amount' \ --data-urlencode 'limit=25'
+curl -G "https://app.sharable.work/api/w/acme/apps/crm/v1/deal" \ -H "Authorization: Bearer swk_..." \ --data-urlencode 'filter={"field":"stage","op":"eq","value":"proposal"}' \ --data-urlencode 'sort=-amount' \ --data-urlencode 'count=true' \ --data-urlencode 'totals=sum:amount' \ --data-urlencode 'limit=25'
 ```
 Response 200 OK
 ```
@@ -2083,7 +2161,7 @@ Returns
 201 Created with RecordOutput , Location , and ETag: "1" . Returns 422 if a validation rule or hook fails.
 Request curl
 ```
-curl -X POST "https://app.sharable.work/api/w/acme/apps/crm/v1/deal" \ -H "Authorization: Bearer ulk_..." \ -H "Content-Type: application/json" \ -d '{ "title": "Northwind expansion", "stage": "qualified", "amount": 32000, "company": "rec_01jf8001..." }'
+curl -X POST "https://app.sharable.work/api/w/acme/apps/crm/v1/deal" \ -H "Authorization: Bearer swk_..." \ -H "Content-Type: application/json" \ -d '{ "title": "Northwind expansion", "stage": "qualified", "amount": 32000, "company": "rec_01jf8001..." }'
 ```
 Response 201 Created
 ```
@@ -2097,12 +2175,12 @@ Returns
 200 OK with RecordOutput and ETag: "<version>" (or { items: HistoryEntry[] } on /history ). Returns 404 if not found or outside caller's row filter.
 Request Record + History
 ```
-curl "https://app.sharable.work/api/w/acme/apps/crm/v1/deal/rec_01jf9a2b3c4d5e6f" \ -H "Authorization: Bearer ulk_..." curl "https://app.sharable.work/api/w/acme/apps/crm/v1/deal/rec_01jf9a2b3c4d5e6f/history" \ -H "Authorization: Bearer ulk_..."
+curl "https://app.sharable.work/api/w/acme/apps/crm/v1/deal/rec_01jf9a2b3c4d5e6f" \ -H "Authorization: Bearer swk_..." curl "https://app.sharable.work/api/w/acme/apps/crm/v1/deal/rec_01jf9a2b3c4d5e6f/history" \ -H "Authorization: Bearer swk_..."
 ```
-##### Update record
+##### Update record & lifecycle transitions
 PATCH
 /api/w/:ws/apps/:app/v1/:recordType/:id
-Partially updates specified fields on an existing record. Send If-Match: "<version>" to prevent lost updates; if another writer changed the record first, Sharable returns 409 Conflict .
+Partially updates specified fields on an existing record. Send If-Match: "<version>" to prevent lost updates; if another writer changed the record first, Sharable returns 409 Conflict . When RecordTypeDef.lifecycle is configured, allowed stage transitions, role restrictions, requireFields , and CEL when checks are enforced directly here (approval-gated transitions must use /_approvals ).
 Headers & Body
 If-Match header
 Expected record version from prior ETag (e.g. "3" ).
@@ -2112,7 +2190,7 @@ Returns
 200 OK with updated RecordOutput and incremented ETag .
 Request optimistic concurrency
 ```
-curl -X PATCH "https://app.sharable.work/api/w/acme/apps/crm/v1/deal/rec_01jf9a2b3c4d5e6f" \ -H "Authorization: Bearer ulk_..." \ -H "If-Match: \"3\"" \ -H "Content-Type: application/json" \ -d '{"stage": "won", "closed_on": "2026-12-16"}'
+curl -X PATCH "https://app.sharable.work/api/w/acme/apps/crm/v1/deal/rec_01jf9a2b3c4d5e6f" \ -H "Authorization: Bearer swk_..." \ -H "If-Match: \"3\"" \ -H "Content-Type: application/json" \ -d '{"stage": "won", "closed_on": "2026-12-16"}'
 ```
 ##### Delete & restore record
 DELETE
@@ -2120,12 +2198,73 @@ DELETE
 DELETE soft-deletes (archives) the record and returns 204 No Content . To restore a soft-deleted record, call POST /api/w/:ws/apps/:app/v1/:recordType/:id/restore , which returns 200 OK with the restored RecordOutput and emits record.updated .
 Delete & restore curl
 ```
-# Soft-delete (returns 204) curl -X DELETE "https://app.sharable.work/api/w/acme/apps/crm/v1/deal/rec_01jf9a2b" \ -H "Authorization: Bearer ulk_..." # Restore (returns 200) curl -X POST "https://app.sharable.work/api/w/acme/apps/crm/v1/deal/rec_01jf9a2b/restore" \ -H "Authorization: Bearer ulk_..."
+# Soft-delete (returns 204) curl -X DELETE "https://app.sharable.work/api/w/acme/apps/crm/v1/deal/rec_01jf9a2b" \ -H "Authorization: Bearer swk_..." # Restore (returns 200) curl -X POST "https://app.sharable.work/api/w/acme/apps/crm/v1/deal/rec_01jf9a2b/restore" \ -H "Authorization: Bearer swk_..."
+```
+##### Record comments & @mentions
+GET / POST / DEL
+/api/w/:ws/apps/:app/v1/:recordType/:id/_comments
+List, create, or delete threaded comments on a record (up to 200 non-deleted comments returned on GET ). Every call verifies record-level read access first. Mentioning workspace teammates with @email (or passing mentions: string[] member IDs) sends real-time bell notifications and broadcasts comment.created / comment.deleted over /_events .
+POST Body & Delete Path
+body string (&le; 5000 chars) required
+Comment text. Workspace member @email references are detected automatically.
+mentions string[]
+Optional explicit array of workspace member IDs to notify.
+DELETE …/_comments/:commentId 204 No Content
+Soft-deletes a comment (allowed for comment author, app builder, or workspace admin).
+Post comment 201 Created
+```
+curl -X POST "https://app.sharable.work/api/w/acme/apps/crm/v1/deal/rec_01jf9a2b/_comments" \ -H "Authorization: Bearer " \ -H "Content-Type: application/json" \ -d '{"body":"@alex@acme.com Legal signed off on the redlines."}'
+```
+##### Lifecycle approvals
+GET / POST
+/api/w/:ws/apps/:app/v1/_approvals
+Request and resolve human-in-the-loop approval gates defined in RecordTypeDef.lifecycle . Gated transitions cannot be bypassed via direct PATCH :
+- POST …/:recordType/:id/_approvals - Request transition { to, note? } . Pre-checks requireFields and CEL when , rejects duplicate pending requests with 409 , notifies eligible approvers, and returns 201 (ID prefix apr_ ).
+- GET …/_approvals?status=&recordType=&recordId= - Lists up to 100 approvals visible to the caller.
+- POST …/_approvals/:id/{approve,reject,cancel} - Approvers send { note? } to advance the record (or move to onReject ); requesters, builders, or admins may cancel pending requests.
+Request & approve curl
+```
+# Request an approval-gated stage transition curl -X POST "https://app.sharable.work/api/w/acme/apps/expenses/v1/expense/rec_01jf9/_approvals" \ -H "Authorization: Bearer " \ -H "Content-Type: application/json" \ -d '{"to":"approved","note":"Client dinner receipt attached"}' # Approve the pending request (returns { approval, record }) curl -X POST "https://app.sharable.work/api/w/acme/apps/expenses/v1/_approvals/apr_01jf9/approve" \ -H "Authorization: Bearer " \ -H "Content-Type: application/json" \ -d '{"note":"Approved for Q4 budget"}'
+```
+##### Governed record files
+POST / GET
+/api/w/:ws/apps/:app/v1/_files
+Upload and retrieve governed file attachments (up to 25 MB ) scoped strictly to (workspace_id, app_id) with row-level security. Uploaded file IDs ( fil_… ) can be stored in file columns and passed as multimodal attachments into AI workflow steps or ctx.ai.generate() .
+- POST …/_files - Accepts multipart/form-data (field file ) or raw binary body with ?name=<filename> and Content-Type . Byte-sniffs raster images (PNG, JPEG, GIF, WebP) and PDFs before allowing inline rendering. Returns 201 with { id, name, size, mime } .
+- GET …/_files/:id - Verifies workspace/app access; pass ?download=1 to force attachment download. Active formats (HTML, SVG, JS) are always forced to Content-Disposition: attachment with X-Content-Type-Options: nosniff and Content-Security-Policy: default-src 'none'; sandbox .
+Upload file 201 Created
+```
+curl -X POST "https://app.sharable.work/api/w/acme/apps/expenses/v1/_files" \ -H "Authorization: Bearer swk_..." \ -F "file=@receipt.pdf"
+```
+Response FileValue
+```
+{ "id": "fil_01jf9d2e3f4a5b6c", "name": "receipt.pdf", "size": 184320, "mime": "application/pdf" }
+```
+##### Realtime event streams (SSE)
+GET
+/api/w/:ws/apps/:app/v1/_events
+Subscribe to real-time text/event-stream updates (25-second ping heartbeats) so web clients and integrations react immediately without polling:
+- App stream ( GET /api/w/:ws/apps/:app/v1/_events & /preview/v1/_events ): Emits ready , ping , record.changed , comment.created , comment.deleted , and app.deleted .
+- User notifications stream ( GET /api/notifications/:ws/stream ): Workspace-scoped stream for the signed-in user emitting ready , ping , and notification (mentions, access requests, approvals).
+App SSE stream text/event-stream
+```
+event: ready data: {"app":"crm"} event: record.changed data: {"recordType":"deal","id":"rec_01jf9a2b"} event: comment.created data: {"recordType":"deal","recordId":"rec_01jf9a2b","id":"cmt_01jf..."}
+```
+##### Render & send declarative templates
+GET / POST
+/api/w/:ws/apps/:app/v1/_templates
+List, render, or send declarative email , slack , and document Liquid templates defined on AppDef.templates . Rendering always fetches the target record through the caller's data-plane permissions and Data rules:
+- GET …/_templates - Lists available templates on the app.
+- POST …/_templates/:name/render - Body { recordId } ; returns rendered HTML/text/Block Kit output.
+- POST …/_templates/:name/send - Body { recordId, to? } ; sends an email template via the workspace's mail transport (returns 201 ).
+Render & send curl
+```
+curl -X POST "https://app.sharable.work/api/w/acme/apps/crm/v1/_templates/quote_pdf/render" \ -H "Authorization: Bearer swk_..." \ -H "Content-Type: application/json" \ -d '{"recordId":"rec_01jf9a2b"}' curl -X POST "https://app.sharable.work/api/w/acme/apps/crm/v1/_templates/welcome_email/send" \ -H "Authorization: Bearer " \ -H "Content-Type: application/json" \ -d '{"recordId":"rec_01jf9a2b","to":"buyer@northwind.com"}'
 ```
 ##### Run summary query
 GET
 /api/w/:ws/apps/:app/v1/_queries/:query
-Executes a published QueryDef aggregation ( count , countDistinct , sum , avg , min , max ) with optional grouping, date bucketing, and dashboard filter parameters.
+Executes a published QueryDef aggregation ( count , countDistinct , sum , avg , min , max ) with optional grouping, date bucketing ( day , week , month , quarter , year ), cross-table joins ( joins: [{ via, as? }] referencing dotted <alias>.<field> paths on native and synced tables), and dashboard filter parameters.
 Query parameters
 params JSON object
 Named query parameter values (e.g. {"region":"EMEA"} ).
@@ -2137,20 +2276,20 @@ Response 200 OK
 ```
 { "recordType": "deal", "columns": ["stage", "deal_count", "total_amount"], "rows": [ { "stage": "qualified", "deal_count": 14, "total_amount": 310000 }, { "stage": "proposal", "deal_count": 9, "total_amount": 425000 }, { "stage": "won", "deal_count": 6, "total_amount": 288000 } ], "labels": { "stage": "Stage", "total_amount": "Pipeline" } }
 ```
-##### Invoke action
+##### Invoke action or Screen Flow
 POST
 /api/w/:ws/apps/:app/v1/_actions/:name
-Runs a published action automation (record-bound, bulk, or standalone) with typed user inputs.
+Runs a published action automation (declarative workflow steps or TypeScript function - record-bound, bulk, or standalone) with typed inputs covering all 18 field types, including conditional multi-screen Screen Flow inputs.
 Body
 recordId / recordIds string | string[]
 Target record ID (or array of IDs for bulk: true actions).
 input object
-Values matching the action's declared inputs schema.
+Values matching the action's declared inputs or active screens path schema.
 Returns
 200 OK if succeeded, or 422 with { status, output?, error?, run } .
 Request curl
 ```
-curl -X POST "https://app.sharable.work/api/w/acme/apps/crm/v1/_actions/approve_expense" \ -H "Authorization: Bearer ulk_..." \ -H "Content-Type: application/json" \ -d '{"recordId":"rec_01jf9...","input":{"note":"Approved for Q4"}}'
+curl -X POST "https://app.sharable.work/api/w/acme/apps/crm/v1/_actions/approve_expense" \ -H "Authorization: Bearer swk_..." \ -H "Content-Type: application/json" \ -d '{"recordId":"rec_01jf9...","input":{"note":"Approved for Q4"}}'
 ```
 ##### Call HTTP function endpoint
 GET / POST
@@ -2188,12 +2327,12 @@ Returns
 202 Accepted with export job ID and status.
 Queue & download curl
 ```
-curl -X POST "https://app.sharable.work/api/w/acme/apps/crm/v1/_exports" \ -H "Authorization: Bearer ulk_..." \ -H "Content-Type: application/json" \ -d '{"format":"parquet","recordType":"deal","sort":"-amount"}' # Download once status === "ready": curl -o deals.parquet \ "https://app.sharable.work/api/w/acme/apps/crm/v1/_exports/exp_01jf.../file" \ -H "Authorization: Bearer ulk_..."
+curl -X POST "https://app.sharable.work/api/w/acme/apps/crm/v1/_exports" \ -H "Authorization: Bearer swk_..." \ -H "Content-Type: application/json" \ -d '{"format":"parquet","recordType":"deal","sort":"-amount"}' # Download once status === "ready": curl -o deals.parquet \ "https://app.sharable.work/api/w/acme/apps/crm/v1/_exports/exp_01jf.../file" \ -H "Authorization: Bearer swk_..."
 ```
 ##### Draft Preview API, Sharing & Proposals
 GET / POST
 /api/w/:ws/apps/:app/preview/v1/*
-App builders can exercise unpublished drafts at /api/w/:ws/apps/:app/preview/v1/* (exposes _runtime , _actions , fn , _exports , _queries , and full /:recordType CRUD). Preview routes automatically target the workspace's sandbox environment when one exists and support sharable-preview-as: <role-or-member> .
+App builders can exercise unpublished drafts at /api/w/:ws/apps/:app/preview/v1/* (exposes _runtime , _actions , fn , _exports , _queries , _comments , _approvals , _files , _events , _templates , and full /:recordType CRUD). Preview routes automatically target the workspace's sandbox environment when one exists and support sharable-preview-as: <role-or-member> .
 Live human-session endpoints on /v1 also include:
 - GET / POST …/v1/_share - Inspect share policy or invite named emails / grant single-record access.
 - GET …/v1/_proposals/:id and POST …/v1/_proposals/:id/{confirm,dismiss} - Human-only confirmation of MCP write proposals (API keys rejected).
@@ -2205,20 +2344,21 @@ curl "https://app.sharable.work/api/w/acme/apps/crm/preview/v1/deal" \ -H "Autho
 Programmatically manage definitions, publishing, packages, connections, Data flows, governance rules, members, SSO/SCIM, webhooks, and API keys under /api/admin/v1/w/:ws . Requires a Better Auth user session or bearer token (App Data API keys are rejected).
 | Area | Endpoints (under /api/admin/v1/w/:ws ) |
 | Definitions | GET|PUT|DELETE /:kind/:name , GET /:kind/:name/history , POST /changes/:id/undo |
-| Apps & Versions | POST /apps/:app/{publish,validate,rollback} , GET /apps/:app/versions , GET|POST /apps/:app/package , GET /apps/:app/explain |
+| Apps, Versions & Delete | POST /apps/:app/{publish,validate,rollback} , GET /apps/:app/versions , GET|POST /apps/:app/package , GET /apps/:app/explain , GET /apps/:app/delete-plan , DELETE /apps/:app |
+| Environments & Promote | GET|POST /environments , DELETE /environments/:name , POST /environments/:name/fill , GET /apps/:app/promote/diff , POST /apps/:app/promote |
 | Contracts & Types | GET /apps/:app/contracts , POST /apps/:app/contracts/extend , GET /apps/:app/types |
-| Access & Keys | GET|POST /apps/:app/people , PATCH|DELETE /apps/:app/people/:id , GET|POST /apps/:app/api-keys , DELETE /apps/:app/api-keys/:id |
+| Access, Groups & Keys | GET|POST /apps/:app/people , PATCH|DELETE /apps/:app/people/:id , GET|POST /groups , PATCH|DELETE /groups/:id , PUT /groups/:id/members , GET|POST /apps/:app/api-keys , DELETE /apps/:app/api-keys/:id |
 | Webhooks & Domains | GET|POST /apps/:app/webhooks , POST …/webhooks/:id/{test,enable} , GET|POST|DELETE /apps/:app/domains |
-| Connections | GET /connections , POST /connections/start , GET /connections/:id/catalog , POST /connections/:id/{install,check} , POST /tables/:name/{sync,refresh} |
+| Connections | GET /connections , POST /connections/start , GET /connections/:id/catalog , POST /connections/:id/{install,check} , POST /tables/:name/{sync,refresh} , POST /record-types/:name/rebind |
 | Data Flows | GET /pipelines , PUT /pipelines/:name , POST /pipelines/:name/run , GET /pipelines/:name/runs |
-| Environments | GET|POST /environments , DELETE /environments/:name , POST /environments/:name/fill |
-| Governance | GET|PUT /data-rules , POST /data-rules/reset , GET /data-map , GET /activity , PUT|DELETE /secrets/:name |
+| Governance & Health | GET|PUT /data-rules , POST /data-rules/reset , GET /data-map , GET /activity , PUT|DELETE /secrets/:name , GET|PUT /telemetry , GET /telemetry/health , POST /telemetry/feedback |
 | Trails & Machine | GET /apps/:app/machine , GET /apps/:app/trails , GET /apps/:app/activity , GET /trails/:id |
 | Privacy (DSAR) | POST /privacy/{search,access,anonymise,delete} , GET /privacy/requests/:id/file , GET|POST|DELETE /privacy/holds |
 | Members & SSO | GET|POST /members , GET|PUT|DELETE /sso , POST /sso/verify , POST|DELETE /scim-tokens |
 | Library & Orgs | GET /assets , POST /assets/:asset/{share,publish,fork,rebase,deprecate} , GET /upgrades , POST /upgrades/:id/apply , GET|POST /organisations , GET|POST /shares |
-| GitHub Sync | GET|PUT|DELETE /apps/:app/github , POST /apps/:app/github/{import,resolve,sync} |
-| Imports & Templates | POST /imports (multipart), GET /templates , POST /templates/:template/use |
+| GitHub & Migrations | GET|PUT|DELETE /apps/:app/github , POST /apps/:app/github/{import,resolve,sync} , POST /imports (multipart), POST /migrations/{analyze,execute} |
+| Billing (Workspace) | Under /api/w/:ws/billing : GET /billing , POST /billing/{checkout,portal,addons} (plus POST /api/webhooks/stripe ) |
+| Function Gateway | Under /api/fn/v1 (Bearer sfn.... ): /records/:dataType , POST /fetch , POST /ai (multimodal up to 4 attachments), GET /files/:id |
 Definition kinds :kind values
 ```
 [ "tables", "record-types", "views", "queries", "pages", "functions", "pipelines", "components", "connectors", "apps" ]
@@ -2238,22 +2378,21 @@ Request add validation rule
 ```
 curl -X PUT "https://app.sharable.work/api/admin/v1/w/acme/record-types/deal" \ -H "Authorization: Bearer " \ -H "sharable-origin: cli" \ -H "sharable-summary: Require lost reason" \ -H "Content-Type: application/json" \ -d '{ "validations": [ { "rule": "stage != \"lost\" || (lost_reason != null && lost_reason != \"\")", "message": "A deal marked Lost needs a reason.", "fields": ["lost_reason"] } ] }'
 ```
-##### Publish or roll back an app
-POST
+##### Publish, promote, roll back, or delete an app
+POST / DEL
 /api/admin/v1/w/:ws/apps/:app/publish
 Validates the entire draft, evaluates audience caps, snapshots an immutable numbered version, and returns any cross-app impact. Roll back instantly via POST …/apps/:app/rollback with { "number": 2 } .
-Body
-note string
-Optional one-line release note stored on the version and sent in version.published webhooks.
+- Promote from sandbox: Inspect differences and missing production connections via GET …/apps/:app/promote/diff?from=sandbox , then release with POST …/apps/:app/promote ( { from?, note? } ).
+- Complete app deletion: Run read-only preflight GET …/apps/:app/delete-plan?keepTables=a,b , then call DELETE …/apps/:app with { confirm: "<app-slug>", keepTables?: string[] } . Shared Library assets, cross-app dependencies, table shares, and tables under legal hold are automatically protected.
 Returns
-201 Created with { version, assetVersions, impact } .
-Publish curl
+201 Created with { version, assetVersions, impact } on publish/promote.
+Publish & promote curl
 ```
-curl -X POST "https://app.sharable.work/api/admin/v1/w/acme/apps/crm/publish" \ -H "Authorization: Bearer " \ -H "Content-Type: application/json" \ -d '{"note":"Added lost reason validation"}'
+# Publish draft curl -X POST "https://app.sharable.work/api/admin/v1/w/acme/apps/crm/publish" \ -H "Authorization: Bearer " \ -H "Content-Type: application/json" \ -d '{"note":"Added lost reason validation"}' # Promote from sandbox to production curl -X POST "https://app.sharable.work/api/admin/v1/w/acme/apps/crm/promote" \ -H "Authorization: Bearer " \ -H "Content-Type: application/json" \ -d '{"from":"sandbox","note":"Verified in sandbox"}'
 ```
-Rollback instant restore
+Rollback & safe delete curl
 ```
-curl -X POST "https://app.sharable.work/api/admin/v1/w/acme/apps/crm/rollback" \ -H "Authorization: Bearer " \ -H "Content-Type: application/json" \ -d '{"number": 1}'
+# Roll back to Version 1 curl -X POST "https://app.sharable.work/api/admin/v1/w/acme/apps/crm/rollback" \ -H "Authorization: Bearer " \ -H "Content-Type: application/json" \ -d '{"number": 1}' # Preflight & delete app permanently curl "https://app.sharable.work/api/admin/v1/w/acme/apps/old_demo/delete-plan" \ -H "Authorization: Bearer " curl -X DELETE "https://app.sharable.work/api/admin/v1/w/acme/apps/old_demo" \ -H "Authorization: Bearer " \ -H "Content-Type: application/json" \ -d '{"confirm":"old_demo"}'
 ```
 ##### Export or import YAML package
 GET / POST
@@ -2266,7 +2405,7 @@ Response 200 OK
 ##### Create App Data API key
 POST
 /api/admin/v1/w/:ws/apps/:app/api-keys
-Generates a per-app bearer key ( ulk_… ). The raw secret is returned once and stored SHA-256 hashed. Set readOnly: true to reject all non-GET/HEAD requests with 403 .
+Generates a per-app bearer key ( swk_… ). The raw secret is returned once and stored SHA-256 hashed. Set readOnly: true to reject all non-GET/HEAD requests with 403 .
 To manage named app access live (no publish needed), call GET|POST /apps/:app/people with { people: ["alex@acme.com"], level: "editor" } .
 Request curl
 ```
@@ -2274,7 +2413,7 @@ curl -X POST "https://app.sharable.work/api/admin/v1/w/acme/apps/crm/api-keys" \
 ```
 Response 201 Created (shown once)
 ```
-{ "id": "key_01jf9c...", "label": "BI warehouse sync", "readOnly": true, "prefix": "ulk_9f2a4c8b1d3e5f70", "key": "ulk_9f2a4c8b1d3e5f70_8b4e2f..." }
+{ "id": "key_01jf9c...", "label": "BI warehouse sync", "readOnly": true, "prefix": "swk_9f2a4c8b1d3e5f70", "key": "swk_9f2a4c8b1d3e5f70_8b4e2f..." }
 ```
 ##### Studio Assistant stream (SSE)
 POST
@@ -2286,8 +2425,9 @@ event: conversation data: {"type":"conversation","id":"cnv_01jf...","title":"Exp
 ```
 #### MCP Servers (Builder & App)
 Sharable runs two stateless Streamable HTTP Model Context Protocol servers (no stdio or legacy SSE transport), secured with OAuth 2.1 (RFC 7591 Dynamic Client Registration + PKCE) or Better Auth bearer tokens.
-- Builder MCP: POST /mcp/builder (defaults to user's first workspace, or accepts an optional workspace slug on any tool) or POST /mcp/w/:ws/builder . Exposes 100 tools for creating, inspecting, testing, sharing, upgrading, and publishing apps.
-- App MCP: POST /mcp/w/:ws/apps/:app (optional ?contract=<major> ). Dynamically built from the app's live version and caller permissions; exposes only Data types and actions opted in with ai.expose: true .
+- Builder MCP: POST /mcp/builder (defaults to user's first workspace, or accepts an optional workspace slug on any tool) or POST /mcp/w/:ws/builder . Exposes 100 tools for creating, inspecting, testing, sharing, upgrading, promoting, deleting, and publishing apps (plus 3 additional Studio-only tools omitted from external MCP).
+- App MCP: POST /mcp/w/:ws/apps/:app (optional ?contract=<major> ). Dynamically built from the app's live version and caller permissions; exposes 14 base tools plus opted-in Data types ( ai.expose: true ), actions, and MCP widget components, enforcing roles, row filters, Data rules, and lifecycles on every call.
+Every tool carries explicit MCP annotations ( readOnlyHint , destructiveHint , openWorldHint ) and OAuth 2.1 security scheme metadata ( scopes: ['sharable'] ) for full Claude Directory and OpenAI ChatGPT / Codex compatibility.
 Untrusted-Content Guard (D24): App MCP issues a synthetic mcp-session-id on initialize . If any read tool returns non-empty text from a field labeled untrusted (or writable via a public form), all subsequent writes in that conversation automatically become human-confirmed Proposals for 1 hour, and the share tool is blocked.
 Connect Claude Code Builder & App MCP
 ```
@@ -2318,17 +2458,22 @@ Core tools available on every MCP-enabled app. When app.mcp.toolStyle is perReco
 ##### Builder MCP tools (100 tools)
 MCP
 POST /mcp/builder
-The Builder MCP server powers both the Studio Assistant and external AI hosts like Claude. Call get_builder_guide first (or pass reference for topic guides such as cel , views , automations , sensitive-data , custom-connectors ).
+The Builder MCP server powers external OAuth 2.1 AI hosts (ChatGPT, Codex, Claude, and other MCP clients) with 100 tools . Call get_builder_guide first (or pass reference for topic guides such as cel , views , automations , sensitive-data ). Every overwriting upsert_* and set_* tool declares destructiveHint: true .
 | Category | Tool Names |
-| Workspace & Guides (5) | get_workspace , get_app , get_definition , get_history , get_builder_guide |
-| Connections & Sync (12) | list_connections , connect , upsert_connector , test_connector , request_admin_setup , get_admin_request , get_connection , browse_catalog , install_table , sync_status , check_table , run_stream |
-| Data Flows & Sandboxes (7) | create_pipeline , list_pipelines , run_pipeline , list_runs , list_environments , create_sandbox , fill_sandbox |
-| Tables & Imports (8) | create_table , upsert_fields , rebind_record_type , preview_import , import_file , add_sample_rows , clear_sample_rows , browse_records |
-| Views, Code & Theme (16) | upsert_record_type , upsert_view , upsert_query , upsert_page , get_generated_types , write_files , run_checks , upsert_function , upsert_component , list_secrets , run_function , list_function_runs , set_navigation , set_theme , review_design , set_workspace_brand |
-| Record Trails (2) | list_record_trails , get_record_trail |
+| Profile, Workspace & Guides (6) | get_profile , get_workspace , get_app , get_definition , get_history , get_builder_guide |
+| Connections, Catalog & Sync (11) | list_connections , connect , request_admin_setup , get_admin_request , get_connection , browse_catalog , install_table , sync_status , check_table , run_stream , rebind_record_type |
+| Data Flows & Pipelines (4) | create_pipeline , list_pipelines , run_pipeline , list_runs |
+| Environments & Promotion (5) | list_environments , create_sandbox , fill_sandbox , promotion_diff , promote_app |
+| Workspace Groups (3) | list_groups , upsert_group , delete_group |
+| Tables, Imports & Samples (7) | create_table , upsert_fields , preview_import , import_file , add_sample_rows , clear_sample_rows , browse_records |
+| Blocks, Queries & Templates (5) | upsert_record_type , upsert_view , upsert_query , upsert_template , upsert_page |
+| Workflows, Actions & Code (9) | get_generated_types , write_files , run_checks , upsert_action , upsert_workflow , upsert_function , upsert_component , list_secrets , list_function_runs |
 | Orgs & Table Shares (7) | list_org_library , bring_in_org_asset , offer_to_org , share_table , list_table_shares , use_shared_table , stop_sharing_table |
-| Apps, Sharing & Publish (16) | list_templates , use_template , create_app , validate_app , preview_url , show_preview , set_audience , share_app , list_app_people , evaluate_audience , explain_app , set_classification , publish , rollback , diff_draft , export_package |
+| Design, Theme & Trails (6) | set_navigation , set_theme , review_design , list_record_trails , get_record_trail , set_workspace_brand |
+| Apps, Deletion & Publish (16) | create_app , plan_delete_app , delete_app , validate_app , preview_url , show_preview , set_audience , share_app , list_app_people , evaluate_audience , explain_app , set_classification , publish , rollback , diff_draft , export_package |
 | Library & Upgrades (19) | list_assets , get_asset , get_dependents , share_asset , use_asset , preview_asset_change , publish_asset , fork_asset , rebase_fork , set_asset_editors , request_change , list_change_requests , accept_change_request , decline_change_request , deprecate_asset , list_upgrades , plan_upgrade , apply_upgrade , set_update_policy |
+| Supabase Migrations (2) | analyze_supabase_migration , migrate_supabase_app |
+Studio-only tools (3 additional tools, omitted from external Builder MCP): upsert_connector and test_connector (custom connector authoring and testing stay inside Sharable Studio), plus run_function (manual execution stays in Studio).
 #### Standard Webhooks
 Production app events are delivered over HTTPS (raw IPs and private networks rejected) and signed per the Standard Webhooks specification.
 - Events: record.created , record.updated (includes restores), record.deleted , run.completed , version.published , and webhook.test .
@@ -2343,60 +2488,67 @@ Verify signature TypeScript (Node crypto)
 ```
 import crypto from 'node:crypto'; export function verifyWebhook(rawBody: string, headers: Headers, secret: string) { const id = headers.get('webhook-id') ?? ''; const ts = headers.get('webhook-timestamp') ?? ''; const sig = headers.get('webhook-signature') ?? ''; const key = Buffer.from(secret.replace(/^whsec_/, ''), 'base64'); const expected = 'v1,' + crypto .createHmac('sha256', key) .update(`${id}.${ts}.${rawBody}`) .digest('base64'); return crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(expected)); }
 ```
-#### SCIM 2.0 Provisioning
-Automate workspace member lifecycle from Okta, Microsoft Entra ID, or any RFC 7644 client. Authenticate with a workspace SCIM token ( Authorization: Bearer ulscim_… ); responses use application/scim+json .
+#### SCIM 2.0 Provisioning (Users & Groups)
+Automate workspace member and team lifecycle from Okta, Microsoft Entra ID, or any RFC 7644 client. Authenticate with a workspace SCIM token ( Authorization: Bearer ulscim_… ); responses use application/scim+json .
 | Endpoint | Behavior |
 | GET /api/scim/v2/ServiceProviderConfig | Reports capabilities ( patch: true , filter: true max 200, bulk: false ). |
-| GET /api/scim/v2/ResourceTypes | Lists the supported User resource type. |
-| GET /api/scim/v2/Users | Supports filter ( userName eq "…" , externalId eq "…" , emails.value eq "…" ), startIndex (1-based), and count (max 200). |
+| GET /api/scim/v2/ResourceTypes | Lists the supported User and Group resource types. |
+| GET /api/scim/v2/Users | Supports filter ( userName eq "…" , externalId eq "…" , emails eq "…" , emails.value eq "…" ), startIndex (1-based), and count (default 100, max 200). |
 | POST /api/scim/v2/Users | Provisions a workspace member ( userName or emails[].value required). Returns 201 or 409 on duplicate. |
 | GET / PUT / PATCH / DELETE …/Users/:id | Reads, replaces, patches ( active , displayName , name.formatted , externalId , userName ), or removes a member. Refuses deactivating the workspace owner ( 400 ). |
+| GET / POST /api/scim/v2/Groups | Lists groups (supports filter=displayName eq "…" ) or creates a workspace group ( 201 ). Group slugs populate currentUserGroups for role row filters. |
+| GET / PUT / PATCH / DELETE …/Groups/:id | Reads, replaces, deletes ( 204 ), or patches displayName and members ( add , replace , remove , including members[value eq " "] ). |
 Deactivate user SCIM PATCH
 ```
 curl -X PATCH "https://app.sharable.work/api/scim/v2/Users/mem_01j8..." \ -H "Authorization: Bearer ulscim_..." \ -H "Content-Type: application/scim+json" \ -d '{ "schemas": ["urn:ietf:params:scim:api:messages:2.0:PatchOp"], "Operations": [ { "op": "replace", "path": "active", "value": false } ] }'
 ```
+Add member to group SCIM /Groups PATCH
+```
+curl -X PATCH "https://app.sharable.work/api/scim/v2/Groups/grp_01j8..." \ -H "Authorization: Bearer ulscim_..." \ -H "Content-Type: application/scim+json" \ -d '{ "schemas": ["urn:ietf:params:scim:api:messages:2.0:PatchOp"], "Operations": [ { "op": "add", "path": "members", "value": [{ "value": "mem_01j8..." }] } ] }'
+```
 #### YAML package format & Filter AST
 Every Sharable app exports as a canonical, open-standard YAML package - clean enough for GitHub pull requests, CI checks, and Dev/IT handoff. Every YAML file carries $schema: https://schemas.sharable.work/v1/<kind>.json .
 ##### Directory structure
-- sharable.yaml - AppDef (theme, navigation, roles, audience, MCP/API config, uses , updates ).
+- sharable.yaml - AppDef (theme, navigation, roles, audience, MCP/API config, declarative templates , uses , updates ).
 - sharable.lock.yaml - Pinned versions & content hashes of shared Library assets.
-- tables/*.yaml , record-types/*.yaml , views/*.{list,detail,form}.yaml , queries/*.yaml , pages/*.{app,dashboard,site}.yaml , pipelines/*.yaml , connectors/*.yaml .
-- functions/*.{yaml,ts,test.ts} & components/*.{yaml,ts,tsx,test.ts} .
+- tables/*.yaml (columns including formula , lookup , and rollup ), record-types/*.yaml (including lifecycle state machines & approvals), views/*.{list,detail,form}.yaml , queries/*.yaml (including cross-table joins ), pages/*.{app,dashboard,site}.yaml , pipelines/*.yaml , connectors/*.yaml .
+- functions/*.{yaml,ts,test.ts} (both TypeScript functions and declarative workflows/Screen Flows with steps & screens ) & components/*.{yaml,ts,tsx,test.ts} .
 - shared/<kind>/<name>@<semver>.yaml , README.md , and TRANSPARENCY.md (generated, read-only).
 ##### Filter AST operators
-Used identically across Data API ?filter= , row filters, scopes, view filters, and Data flows: boolean combinators and , or , not , plus leaf conditions { field, op, value? } where op is one of eq , neq , contains , startsWith , gt , gte , lt , lte , between , in , notIn , isEmpty , isNotEmpty , lastDays , nextDays . Dynamic values accept { "context": "currentUser" | "today" | "now" } or { "param": "name" } .
+Used identically across Data API ?filter= , row filters, scopes, view filters, workflow if / findRecords steps, and Data flows: boolean combinators and , or , not , plus leaf conditions { field, op, value? } where op is one of 15 operators: eq , neq , contains , startsWith , gt , gte , lt , lte , between , in , notIn , isEmpty , isNotEmpty , lastDays , nextDays . Dynamic values accept { "context": "currentUser" | "currentUserGroups" | "today" | "now" } or { "param": "name" } .
 sharable.yaml AppDef example
 ```
 $schema: https://schemas.sharable.work/v1/app.json slug: crm name: Sales CRM home: pipeline_dashboard updates: compatible audience: kind: workspace api: enabled: true mcp: enabled: true toolStyle: generic sharing: invite: teammates theme: personality: professional accent: sharable density: comfortable roles: - name: rep label: Sales Rep default: true permissions: - recordType: deal operations: { create: true, read: true, update: true, delete: false } rowFilter: field: owner op: eq value: { context: currentUser }
 ```
-#### Sharable CLI
-Pull an app's YAML package to disk, edit in your IDE, push changes back to draft, and publish from your terminal or CI pipeline.
+#### Sharable CLI ( @sharablework/cli )
+Pull an app's YAML package to disk, edit in your IDE, push changes back to draft, publish, or safely retire apps from your terminal or CI pipeline.
 | Command | Description |
 | sharable login [--url] [--email] | Authenticates and stores bearer token in ~/.config/sharable/credentials.json (mode 0600 ). Also reads SHARABLE_TOKEN . |
 | sharable apps | Lists apps in your workspace. |
 | sharable pull [--dir] [--version N] | Downloads YAML definitions and writes .sharable/app.json . |
 | sharable push [--dir] | Pushes local YAML definition changes ( sharable.yaml , tables/ , record-types/ , views/ , queries/ , pages/ ) to the draft. |
 | sharable publish [--note TEXT] | Validates and publishes the draft as a new version. |
+| sharable delete [--dry-run] [--keep-table NAME]... [--yes] | Previews the dependency-safe delete plan ( --dry-run ) or permanently deletes an app while preserving shared Library assets, cross-app tables, and tables under legal hold. |
 | sharable mcp | Prints the ready-to-run claude mcp add --transport http … command. |
 | sharable token | Prints the stored bearer token for scripting. |
 CLI workflow bash
 ```
-sharable login --url https://app.sharable.work sharable pull crm --dir ./crm-app # edit ./crm-app/record-types/deal.yaml sharable push --dir ./crm-app sharable publish crm --note "Tighten discount validation"
+sharable login --url https://app.sharable.work sharable pull crm --dir ./crm-app # edit ./crm-app/record-types/deal.yaml sharable push --dir ./crm-app sharable publish crm --note "Tighten discount validation" # Inspect what deleting an app would remove vs. keep: sharable delete old_demo --dry-run
 ```
 #### Extension SDK & Connector SDK
-Write typed, capability-sandboxed automations, renderers, UI components, and connectors in TypeScript using @sharable/extension-sdk and @sharable/connector-sdk .
-- @sharable/extension-sdk - defineFunction , respond , ValidationError , and Zod ( z ). Sandboxed code has zero host process.env ; ctx.fetch only allows declared HTTPS hosts, ctx.data uses generated @generated/app types, ctx.secrets reads declared secrets, and ctx.ai.generate() runs governed model calls.
-- @sharable/extension-sdk/ui - defineRenderer (Web Worker field formatters returning DisplaySegment[] ) and defineComponent (sandboxed TSX React blocks receiving a capability-scoped Bridge ).
-- @sharable/extension-sdk/connector - defineConnector and ConnectorError for custom code connectors.
-- @sharable/extension-sdk/testing - createTestHost for fast unit tests in Vitest (run automatically on save & publish via run_checks ).
-- @sharable/connector-sdk - Build out-of-process stateless HTTP connectors using connectorRoutes(connector, { authorize }) serving GET /v1/hello , POST /v1/catalog , POST /v1/records/{query,aggregate,changes,get,create,update,delete} , and POST /v1/auth/{check,refresh} .
-Automation function functions/approve-expense.ts
+Write typed, capability-sandboxed automations, renderers, UI components, and connectors in TypeScript using @sharablework/extension-sdk and @sharablework/connector-sdk (both Apache-2.0).
+- @sharablework/extension-sdk - defineFunction , respond , ValidationError , and Zod ( z ). Sandboxed code has zero host process.env ; ctx.fetch only allows declared HTTPS hosts, ctx.data uses generated @generated/app types, ctx.secrets reads declared secrets, ctx.files.read(id) reads governed app files ( { id, name, size, mime, bytes, base64 } ), and ctx.ai.generate({ prompt, attachments?, jsonSchema?, maxTokens? }) runs governed multimodal model calls (up to 4 image/PDF attachments per call, JPEG/PNG/GIF/WebP &le; 5 MB, PDF &le; 10 MB, structured JSON output in response.object , max 50 calls/run).
+- @sharablework/extension-sdk/ui - defineRenderer (Web Worker field formatters returning DisplaySegment[] ) and sandboxed TSX React blocks receiving a capability-scoped Bridge .
+- @sharablework/extension-sdk/connector - defineConnector and ConnectorError for custom code connectors.
+- @sharablework/extension-sdk/testing - createTestHost({ files?, ai?, ... }) for fast unit tests in Vitest (run automatically on save & publish via run_checks ).
+- @sharablework/connector-sdk (v0.2.0) - Build out-of-process stateless HTTP connectors using defineConnector and connectorRoutes(connector, { authorize }) serving GET /v1/hello , POST /v1/catalog , POST /v1/records/{query,aggregate,changes,get,create,update,delete} , and POST /v1/auth/{check,refresh} . Official packages: @sharablework/connector-{salesforce,google-sheets,airtable,snowflake,supabase} .
+Multimodal AI & governed file functions/parse-receipt.ts
 ```
-import { defineFunction, ValidationError } from '@sharable/extension-sdk'; import type { AppData } from '@generated/app'; export default defineFunction ({ async run({ recordId, input, data }) { const expense = await data.expense.get(recordId!); if (expense.values.amount > 500 && !input?.note) { throw new ValidationError('Manager note required above $500', 'note'); } return data.expense.update(recordId!, { status: 'approved', approval_note: input?.note ?? 'Auto-approved', }); }, });
+import { defineFunction, ValidationError } from '@sharablework/extension-sdk'; import type { AppData } from '@generated/app'; export default defineFunction ({ async run({ recordId, data, ai }) { const expense = await data.expense.get(recordId!); if (!expense.values.receipt) { throw new ValidationError('Attach a receipt first.', 'receipt'); } const res = await ai.generate({ prompt: 'Extract vendor, total amount, and date from this receipt.', attachments: [expense.values.receipt], jsonSchema: { type: 'object', properties: { vendor: { type: 'string' }, amount: { type: 'number' }, date: { type: 'string' }, }, required: ['vendor', 'amount'], }, }); return data.expense.update(recordId!, res.object ?? {}); }, });
 ```
 HTTP endpoint response functions/health-ping.ts
 ```
-import { defineFunction, respond } from '@sharable/extension-sdk'; export default defineFunction({ async run({ request }) { return respond(200, { ok: true, method: request?.method }, { 'cache-control': 'no-store', }); }, });
+import { defineFunction, respond } from '@sharablework/extension-sdk'; export default defineFunction({ async run({ request }) { return respond(200, { ok: true, method: request?.method }, { 'cache-control': 'no-store', }); }, });
 ```
 
 ---

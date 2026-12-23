@@ -24,14 +24,14 @@
 <!-- @meta -->
 <title>03. Organizing Data, Formulas &amp; Rules - Sharable Guides</title>
 <link rel="canonical" href="https://sharable.work/docs/guides/data-and-rules"/>
-<meta name="description" content="Understand Tables vs. Data types, link records together, build Calculated fields without formula syntax, and add Checks before saving."/>
+<meta name="description" content="Understand Tables vs. Data types, build Lookup, Rollup, and Calculated fields, enforce Checks before saving, and configure Record Lifecycles &amp; Approvals."/>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"/>
 <meta property="og:locale" content="en_US"/>
 <meta property="og:site_name" content="Sharable"/>
 <meta property="og:type" content="article"/>
 <meta property="og:url" content="https://sharable.work/docs/guides/data-and-rules"/>
 <meta property="og:title" content="03. Organizing Data, Formulas &amp; Rules - Sharable Guides"/>
-<meta property="og:description" content="Understand Tables vs. Data types, link records together, build Calculated fields without formula syntax, and add Checks before saving."/>
+<meta property="og:description" content="Understand Tables vs. Data types, build Lookup, Rollup, and Calculated fields, enforce Checks before saving, and configure Record Lifecycles &amp; Approvals."/>
 <meta property="og:image" content="https://sharable.work/og/docs.png"/>
 <meta property="og:image:secure_url" content="https://sharable.work/og/docs.png"/>
 <meta property="og:image:type" content="image/png"/>
@@ -41,10 +41,10 @@
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:site" content="@sharablework"/>
 <meta name="twitter:title" content="03. Organizing Data, Formulas &amp; Rules - Sharable Guides"/>
-<meta name="twitter:description" content="Understand Tables vs. Data types, link records together, build Calculated fields without formula syntax, and add Checks before saving."/>
+<meta name="twitter:description" content="Understand Tables vs. Data types, build Lookup, Rollup, and Calculated fields, enforce Checks before saving, and configure Record Lifecycles &amp; Approvals."/>
 <meta name="twitter:image" content="https://sharable.work/og/docs.png"/>
 <meta name="twitter:image:alt" content="Sharable Guide 03 - Organizing Data, Formulas &amp; Rules."/>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://sharable.work/docs/guides/data-and-rules#webpage","url":"https://sharable.work/docs/guides/data-and-rules","name":"03. Organizing Data, Formulas & Rules - Sharable Guides","description":"Understand Tables vs. Data types, link records together, build Calculated fields without formula syntax, and add Checks before saving.","inLanguage":"en-US","isPartOf":{"@id":"https://sharable.work/#website"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://sharable.work/og/docs.png","width":1200,"height":630},"dateModified":"2026-12-21"},{"@type":"BreadcrumbList","@id":"https://sharable.work/docs/guides/data-and-rules#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sharable.work/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://sharable.work/docs"},{"@type":"ListItem","position":3,"name":"Guides","item":"https://sharable.work/docs/guides"},{"@type":"ListItem","position":4,"name":"03. Organizing Data, Formulas & Rules","item":"https://sharable.work/docs/guides/data-and-rules"}]},{"@type":"TechArticle","@id":"https://sharable.work/docs/guides/data-and-rules#article","headline":"03. Organizing Data, Formulas & Rules - Sharable Guides","description":"Understand Tables vs. Data types, link records together, build Calculated fields without formula syntax, and add Checks before saving.","url":"https://sharable.work/docs/guides/data-and-rules","image":"https://sharable.work/og/docs.png","dateModified":"2026-12-21","inLanguage":"en-US","author":{"@type":"Organization","name":"Sharable","url":"https://sharable.work/"},"publisher":{"@type":"Organization","name":"Sharable","url":"https://sharable.work/","logo":{"@type":"ImageObject","url":"https://sharable.work/images/icon-512.png","width":512,"height":512}},"mainEntityOfPage":{"@id":"https://sharable.work/docs/guides/data-and-rules#webpage"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://sharable.work/docs/guides/data-and-rules#webpage","url":"https://sharable.work/docs/guides/data-and-rules","name":"03. Organizing Data, Formulas & Rules - Sharable Guides","description":"Understand Tables vs. Data types, build Lookup, Rollup, and Calculated fields, enforce Checks before saving, and configure Record Lifecycles & Approvals.","inLanguage":"en-US","isPartOf":{"@id":"https://sharable.work/#website"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://sharable.work/og/docs.png","width":1200,"height":630},"dateModified":"2026-12-22"},{"@type":"BreadcrumbList","@id":"https://sharable.work/docs/guides/data-and-rules#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sharable.work/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://sharable.work/docs"},{"@type":"ListItem","position":3,"name":"Guides","item":"https://sharable.work/docs/guides"},{"@type":"ListItem","position":4,"name":"03. Organizing Data, Formulas & Rules","item":"https://sharable.work/docs/guides/data-and-rules"}]},{"@type":"TechArticle","@id":"https://sharable.work/docs/guides/data-and-rules#article","headline":"03. Organizing Data, Formulas & Rules - Sharable Guides","description":"Understand Tables vs. Data types, build Lookup, Rollup, and Calculated fields, enforce Checks before saving, and configure Record Lifecycles & Approvals.","url":"https://sharable.work/docs/guides/data-and-rules","image":"https://sharable.work/og/docs.png","dateModified":"2026-12-22","inLanguage":"en-US","author":{"@type":"Organization","name":"Sharable","url":"https://sharable.work/"},"publisher":{"@type":"Organization","name":"Sharable","url":"https://sharable.work/","logo":{"@type":"ImageObject","url":"https://sharable.work/images/icon-512.png","width":512,"height":512}},"mainEntityOfPage":{"@id":"https://sharable.work/docs/guides/data-and-rules#webpage"}}]}</script>
 <!-- /@meta -->
 <!-- @partial:head-common -->
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
@@ -179,7 +179,7 @@
         <h1>Organizing data, formulas &amp; rules</h1>
         <p class="doc-lead">Understanding two simple concepts - Tables and Data types - unlocks the real power of Sharable&rsquo;s building blocks, keeping your records clean across every screen.</p>
         <div class="doc-meta-strip">
-          <span class="doc-pill"><strong>Time:</strong> ~6 min</span>
+          <span class="doc-pill"><strong>Time:</strong> ~7 min</span>
           <span class="doc-pill"><strong>Level:</strong> Core</span>
           <span class="doc-pill is-done-pill" id="guideDonePill" hidden>Completed &check;</span>
         </div>
@@ -189,41 +189,39 @@
         <h2>What you&rsquo;ll cover</h2>
         <ul>
           <li>Why Sharable separates <strong>Tables</strong> from <strong>Data types</strong></li>
-          <li>Linking tables together and assigning records to workspace teammates</li>
+          <li>Linking tables together with rich editors, <strong>Lookup</strong> fields, and <strong>Rollup</strong> summaries</li>
           <li>Creating <strong>Calculated fields</strong> from guided templates or plain English</li>
-          <li>Enforcing business logic with <strong>Checks before saving</strong> and conditional fields</li>
+          <li>Enforcing <strong>Checks before saving</strong> and governed <strong>Record Lifecycles &amp; Approvals</strong></li>
         </ul>
       </div>
 
       <div class="guide-body">
         <h2>1. Tables vs. Data types</h2>
-        <p>A <strong>Table</strong> is where rows actually live (inside Sharable, synced from another system, or read live from Salesforce or Snowflake). A <strong>Data type</strong> is how an app sees and governs that table - which columns are visible, which checks run before saving, how each record&rsquo;s title reads, and what AI assistants are allowed to do with it.</p>
+        <p>A <strong>Table</strong> is where rows actually live (inside Sharable, synced from another system, or read live from Salesforce, Snowflake, or Supabase). A <strong>Data type</strong> is how an app sees and governs that table - which columns are visible, which checks run before saving, how each record&rsquo;s title reads, what status lifecycle it follows, and what AI assistants are allowed to do with it.</p>
         <p>Why separate them? Because your Sales app and your Finance app can both work on the same <em>Accounts</em> table while showing different columns, applying different rules, and hiding fields that do not belong on the other team&rsquo;s screen. Even better: renaming a column updates formulas and rules automatically without migrating or losing stored values.</p>
 
-        <h2>2. Choosing field types and linking tables</h2>
-        <p>Sharable gives you <a href="/docs/reference#field-types">18 typed field primitives</a> - including Short text, Long text, Formatted text, Email, Phone, Link, Number, Money, Percent, Date, Date and time, Time, Yes / no, Choice (with cascading options), Multiple choice, File attachments, JSON, and <strong>Link to another table</strong>.</p>
+        <h2>2. Choosing field types, rich editors &amp; linked tables</h2>
+        <p>Sharable gives you <a href="/docs/reference#field-types">18 typed field primitives</a> - including Short text, Long text, Formatted text (with a rich Markdown editor and viewer), Email, Phone, Link, Number, Money, Percent (with progress bars), Date, Date and time, Time, Yes / no, Choice (with cascading options), Multiple choice, File attachments (governed uploads up to 25 MB with inline image and PDF preview), Structured data (with an interactive JSON editor/viewer), and <strong>Link to another table</strong>.</p>
         <p>To relate two tables - say, linking every <em>Deal</em> to a <em>Company</em>, or assigning every <em>Task</em> to a teammate - add a <strong>Link to another table</strong> field (or point it at workspace people). Sharable automatically renders searchable pickers on forms, clickable badges in tables, and reverse <strong>Related</strong> lists inside each record&rsquo;s detail view.</p>
 
-        <h2>3. Adding Calculated fields (no formula syntax required)</h2>
-        <p>Open <strong>App settings &rarr; Calculated fields</strong> (or ask the assistant) to add columns that compute themselves whenever a row changes - like <em>Net total</em> after discount, <em>Days until renewal</em>, or a <em>Priority tier</em> label. You have two effortless ways to build them:</p>
+        <h2>3. Adding Lookups, Rollups &amp; Calculated fields</h2>
+        <p>Instead of copying data across tables or maintaining brittle spreadsheet formulas, Sharable offers three declarative computed column types - each inheriting sensitivity rules from every column it reads:</p>
         <ul>
-          <li><strong>Guided templates:</strong> Pick from <em>Add, subtract, multiply or divide</em>, <em>Days between two dates</em>, <em>A value that depends on conditions</em>, or <em>Combine text</em>.</li>
-          <li><strong>Plain-English AI formula:</strong> Describe what you want (&ldquo;10% commission if the deal is over $25,000, otherwise 5%&rdquo;) and Sharable generates and checks the formula for you.</li>
+          <li><strong>Lookup fields:</strong> Pull a column from a linked record automatically (for example, show a <em>Company&rsquo;s Tier</em> right on every <em>Deal</em>). Choice colors and sensitivity labels inherit automatically from the parent column.</li>
+          <li><strong>Rollup fields:</strong> Summarize child records linked back to a parent row using <em>count</em>, <em>sum</em>, <em>average</em>, <em>min</em>, or <em>max</em> with an optional filter (for example, <em>Total won deal value</em> on each <em>Company</em>). Add both visually via <strong>Add lookup or rollup</strong> in the Table editor or Floor 2 Calculators - see <a href="/docs/reference#lookup-rollup">Lookup &amp; Rollup fields</a>.</li>
+          <li><strong>Calculated fields:</strong> Open <strong>App settings &rarr; Calculated fields</strong> to compute values on the same row using 4 guided templates (<em>Add, subtract, multiply or divide</em>, <em>Days between two dates</em>, <em>A value that depends on conditions</em>, <em>Combine text</em>) or a plain-English AI formula. Standard formulas save with the row (and recalculate retroactively when edited) so you can filter, sort, and chart them; date-relative formulas using <code>today()</code> compute live on read. See <a href="/docs/reference#calculated-fields">Calculated fields</a>.</li>
         </ul>
-        <p>Standard calculated fields save with the row (and recalculate retroactively if you tweak the formula), so you can sort, filter, and chart them just like normal columns. Date-relative formulas using &ldquo;today&rdquo; recalculate on the fly every time you open the screen.</p>
 
         <div class="callout tip">
-          <p><strong>Governance follows your formulas:</strong> If a calculated field references a sensitive column, Sharable&rsquo;s Data rules automatically treat the calculated output with the same care. See <a href="/docs/reference#calculated-fields">Calculated fields</a> in the Reference.</p>
+          <p><strong>Governance follows your formulas and links:</strong> If a Lookup, Rollup, or Calculated field reads a sensitive column, Sharable&rsquo;s Data rules automatically protect the derived output with the same care.</p>
         </div>
 
-        <h2>4. Adding Checks before saving</h2>
-        <p>Spreadsheets let anyone type anything anywhere. Sharable lets you enforce business rules right at the moment someone hits Save. Under <strong>App settings &rarr; Checks before saving</strong>, add plain-English rules like:</p>
+        <h2>4. Checks before saving &amp; Record Lifecycles</h2>
+        <p>Spreadsheets let anyone type anything anywhere. Sharable enforces your business rules right in the data plane - identically across the web app, public forms, Data API, automations, and AI assistants:</p>
         <ul>
-          <li>&ldquo;A deal marked <em>Lost</em> must include a <em>Lost reason</em>.&rdquo;</li>
-          <li>&ldquo;End date cannot be earlier than start date.&rdquo;</li>
-          <li>&ldquo;Discount cannot exceed 30% unless approved.&rdquo;</li>
+          <li><strong>Checks before saving (<code>App settings &rarr; Checks before saving</code>):</strong> Add plain-English validation rules (such as &ldquo;A deal marked <em>Lost</em> must include a <em>Lost reason</em>&rdquo; or &ldquo;End date cannot be earlier than start date&rdquo;) plus conditional field visibility and conditional required rules.</li>
+          <li><strong>Record Lifecycles &amp; Approvals (<code>Lifecycle &amp; approvals</code> tab):</strong> Turn any Choice status field into an enforced state machine - complete with a 1-click <strong>Linear pipeline preset</strong>. Define valid transitions, which roles can move a record forward, required fields per transition, and optional <strong>human-in-the-loop Approval gates</strong>. Records display an interactive stage bar with inline Approve, Reject, and Cancel actions, and gated transitions cannot be bypassed by direct edits or API calls. See <a href="/docs/reference#lifecycles-approvals">Record lifecycles &amp; Approvals</a>.</li>
         </ul>
-        <p>You can also show or require fields conditionally - for example, only showing the <em>Reason</em> field once <em>Status</em> changes to <em>Rejected</em>. And because checks live on the Data type, they are enforced everywhere: in the web app, in public forms, in the Data API, and when an AI assistant tries to save a record.</p>
       </div>
 
       <section class="guide-complete-card" id="guideCompleteCard"
