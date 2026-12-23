@@ -249,7 +249,6 @@ Software should not be fragile.
 Sharing should not be expensive.
 Safety should not be slow.
 #### Build it. Share it.
-Describe it at 10:00. Share it in Slack at 10:05. Your work, sharable.
 Start building free
 Open workspace ->
 Read on GitHub
