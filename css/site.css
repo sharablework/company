@@ -4882,6 +4882,9 @@ html[data-authed="true"] .auth-in { display: inline-flex !important; }
   color: rgb(255 255 255 / 0.94);
   letter-spacing: -0.015em;
 }
+.manifesto-closing .cta-actions {
+  margin-top: 28px;
+}
 
 @media (max-width: 720px) {
   .manifesto-card {
