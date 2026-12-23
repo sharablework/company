@@ -310,13 +310,15 @@ html {
 .doc-shell {
   display: grid;
   grid-template-columns: 268px minmax(0, 1fr);
-  max-width: 1320px;
+  max-width: 1200px;
   margin: 0 auto;
+  padding: 0 clamp(16px, 4vw, 32px);
   align-items: start;
 }
 
 .doc-shell--api {
   max-width: 1520px;
+  padding: 0;
 }
 
 nav.doc-sidenav {
@@ -325,9 +327,13 @@ nav.doc-sidenav {
   height: calc(100vh - 112px);
   overflow-y: auto;
   border-right: 1px solid var(--border);
-  padding: 22px 16px 56px 22px;
+  padding: 22px 20px 56px 0;
   font-size: 0.86rem;
   scrollbar-width: thin;
+}
+
+.doc-shell--api nav.doc-sidenav {
+  padding: 22px 16px 56px 22px;
 }
 
 .doc-nav-search {
@@ -432,12 +438,21 @@ nav.doc-sidenav a[hidden] { display: none; }
 /* ---- Main Content Area */
 main.doc-main {
   min-width: 0;
+  padding: 36px 0 104px clamp(24px, 4.5vw, 56px);
+}
+
+.doc-shell--api main.doc-main {
   padding: 36px clamp(20px, 4.5vw, 56px) 104px;
 }
 
 .doc-hero {
   max-width: 72ch;
   padding-bottom: 24px;
+}
+
+.doc-shell:not(.doc-shell--api) .doc-hero,
+.doc-shell:not(.doc-shell--api) .doc-prose {
+  max-width: none;
 }
 
 .doc-hero h1 {
@@ -1115,7 +1130,8 @@ h3.op-name {
   .doc-shell {
     grid-template-columns: 1fr;
   }
-  nav.doc-sidenav {
+  nav.doc-sidenav,
+  .doc-shell--api nav.doc-sidenav {
     display: none;
     position: fixed;
     top: 112px;
@@ -1132,7 +1148,10 @@ h3.op-name {
     display: block;
   }
   main.doc-main {
-    padding: 28px 20px 84px;
+    padding: 28px 0 84px;
+  }
+  .doc-shell--api main.doc-main {
+    padding: 28px clamp(16px, 4vw, 32px) 84px;
   }
   .next-cards { grid-template-columns: 1fr; }
 }
