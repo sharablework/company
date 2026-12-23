@@ -38,7 +38,7 @@
     "image": "/og/platform.png",
     "image_alt": "Sharable Platform - Open standards, governed REST APIs, MCP servers, and YAML.",
     "sitemap": true,
-    "lastmod": "2026-12-21"
+    "lastmod": "2026-12-22"
   },
   {
     "path": "/security",
@@ -143,87 +143,87 @@
     "image": "/og/docs.png",
     "image_alt": "Sharable Documentation - Learning guides, feature reference, and REST & MCP APIs.",
     "sitemap": true,
-    "lastmod": "2026-12-21"
+    "lastmod": "2026-12-22"
   },
   {
     "path": "/docs/guides",
     "title": "Learning Path & Guides - Sharable Documentation",
     "og_title": "Sharable Learning Path & Guides",
-    "description": "Nine self-contained, non-technical guides with progress tracking - from Getting Started to connected systems, shared libraries, and enterprise governance.",
+    "description": "Nine self-contained, non-technical guides with progress tracking - from Getting Started to connected systems, workflows, shared libraries, and enterprise governance.",
     "image": "/og/docs.png",
     "image_alt": "Sharable Learning Path - Nine plain-English guides from first app to enterprise governance.",
     "sitemap": true,
-    "lastmod": "2026-12-21"
+    "lastmod": "2026-12-22"
   },
   {
     "path": "/docs/guides/getting-started",
     "title": "01. Getting Started - Sharable Guides",
     "og_type": "article",
-    "description": "Set up your Sharable workspace, build your first app from a prompt, template, or spreadsheet, test in live preview, and publish Version 1.",
+    "description": "Set up your Sharable workspace, build your first app from a prompt, spreadsheet, or connected system, test in live preview, and publish Version 1.",
     "image": "/og/docs.png",
     "image_alt": "Sharable Guide 01 - Getting Started.",
     "sitemap": true,
-    "lastmod": "2026-12-21"
+    "lastmod": "2026-12-22"
   },
   {
     "path": "/docs/guides/design-mode",
     "title": "02. Shaping Your App in Design Mode - Sharable Guides",
     "og_type": "article",
-    "description": "Edit screens directly with Design Mode, style your app with Look and feel themes and motion, choose list modes, and run Polish this app.",
+    "description": "Edit screens directly with Design Mode, style your app with 20 web fonts and Golden Hour palettes, choose from 6 list modes, and run Polish this app.",
     "image": "/og/docs.png",
     "image_alt": "Sharable Guide 02 - Shaping Your App in Design Mode.",
     "sitemap": true,
-    "lastmod": "2026-12-21"
+    "lastmod": "2026-12-22"
   },
   {
     "path": "/docs/guides/data-and-rules",
     "title": "03. Organizing Data, Formulas & Rules - Sharable Guides",
     "og_type": "article",
-    "description": "Understand Tables vs. Data types, link records together, build Calculated fields without formula syntax, and add Checks before saving.",
+    "description": "Understand Tables vs. Data types, build Lookup, Rollup, and Calculated fields, enforce Checks before saving, and configure Record Lifecycles & Approvals.",
     "image": "/og/docs.png",
     "image_alt": "Sharable Guide 03 - Organizing Data, Formulas & Rules.",
     "sitemap": true,
-    "lastmod": "2026-12-21"
+    "lastmod": "2026-12-22"
   },
   {
     "path": "/docs/guides/dashboards-and-forms",
     "title": "04. Dashboards, Forms & Public Pages - Sharable Guides",
     "og_type": "article",
-    "description": "Turn lists into live KPI dashboards with shared filter bars, collect submissions with write-only public forms, and publish on a custom domain.",
+    "description": "Build dashboards with 15 block types, 10 charts, cross-table joins, and cross-filtering, create email/Slack/PDF templates, and publish public forms.",
     "image": "/og/docs.png",
     "image_alt": "Sharable Guide 04 - Dashboards, Forms & Public Pages.",
     "sitemap": true,
-    "lastmod": "2026-12-21"
+    "lastmod": "2026-12-22"
   },
   {
     "path": "/docs/guides/sharing-and-roles",
     "title": "05. Sharing, Roles & Team Access - Sharable Guides",
     "og_type": "article",
-    "description": "Invite teammates and guests live without passwords, understand audiences, configure Who can do what with Preview as, and share single records.",
+    "description": "Invite teammates and guests live without passwords, manage Workspace Groups, collaborate with Record Comments & @mentions, and test roles with Preview as.",
     "image": "/og/docs.png",
     "image_alt": "Sharable Guide 05 - Sharing, Roles & Team Access.",
     "sitemap": true,
-    "lastmod": "2026-12-21"
+    "lastmod": "2026-12-22"
   },
   {
     "path": "/docs/guides/ai-and-mcp",
     "title": "06. Working with AI Assistants (MCP) - Sharable Guides",
     "og_type": "article",
-    "description": "Connect ChatGPT, Codex, Claude, or any OAuth 2.1 MCP host to Sharable's Builder MCP and per-app App MCP, and keep AI writes safe with Confirmation Proposals.",
+    "description": "Connect ChatGPT, Codex, Claude, or any OAuth 2.1 MCP host to Sharable's 100-tool Builder MCP and per-app App MCP, use Confirmation Proposals, and add Ask AI workflow steps.",
     "image": "/og/docs.png",
     "image_alt": "Sharable Guide 06 - Working with AI Assistants via MCP.",
     "sitemap": true,
-    "lastmod": "2026-12-21"
+    "lastmod": "2026-12-22"
   },
   {
     "path": "/docs/guides/connections-and-flows",
     "title": "07. Connected Systems & Data Flows - Sharable Guides",
     "og_type": "article",
-    "description": "Connect Salesforce, Google Sheets, Airtable, Snowflake, or REST APIs, test safely in a Sandbox, and automate Data flows.",
+    "description": "Connect Salesforce, Google Sheets, Airtable, Snowflake, Supabase, or REST APIs, promote from Sandbox to Production, and automate Workflows, Screen Flows & Data flows.",
     "image": "/og/docs.png",
     "image_alt": "Sharable Guide 07 - Connected Systems & Data Flows.",
     "sitemap": true,
-    "lastmod": "2026-12-21"
+    "lastmod": "2026-12-22"
   },
   {
     "path": "/docs/guides/library-and-reuse",
@@ -233,35 +233,35 @@
     "image": "/og/docs.png",
     "image_alt": "Sharable Guide 08 - Shared Building Blocks & Scaling.",
     "sitemap": true,
-    "lastmod": "2026-12-21"
+    "lastmod": "2026-12-22"
   },
   {
     "path": "/docs/guides/governance-and-inspect",
-    "title": "09. Governance, 3D Inspect & Enterprise Setup - Guides",
+    "title": "09. Governance, 3D Inspect & Enterprise Setup - Sharable Guides",
     "og_type": "article",
-    "description": "Set plain-English Data rules and audience caps, trace saves in 3D Inspect, handle Privacy requests, and configure SSO, SCIM, and GitHub sync.",
+    "description": "Set plain-English Data rules and audience caps, trace saves in 4-floor 3D Inspect, handle Privacy requests & Admin Health, and configure SSO, SCIM Users & Groups, and GitHub sync.",
     "image": "/og/docs.png",
     "image_alt": "Sharable Guide 09 - Governance, 3D Inspect & Enterprise Setup.",
     "sitemap": true,
-    "lastmod": "2026-12-21"
+    "lastmod": "2026-12-22"
   },
   {
     "path": "/docs/reference",
     "title": "Feature Reference - Sharable Documentation",
-    "description": "Plain-English reference documentation for every Sharable feature, field type, view, sharing policy, Data rule, MCP surface, and 3D Inspect tool.",
+    "description": "Plain-English reference for every Sharable feature: 18 field types, lookups & rollups, 6 list modes, 15 page blocks, 10 charts, workflows, lifecycles, groups, Data rules, and 4-floor 3D Inspect.",
     "image": "/og/docs.png",
     "image_alt": "Sharable Feature Reference Documentation.",
     "sitemap": true,
-    "lastmod": "2026-12-21"
+    "lastmod": "2026-12-22"
   },
   {
     "path": "/docs/api",
     "title": "API & Developer Reference - Sharable Documentation",
-    "description": "Developer reference for Sharable REST Data & Admin APIs, Builder & App MCP servers, Standard Webhooks, SCIM 2.0, YAML specs, CLI, and TypeScript SDKs.",
+    "description": "Developer reference for Sharable REST Data & Admin APIs, Comments, Approvals, Governed Files, Realtime SSE, 100-tool Builder & App MCP servers, Standard Webhooks, SCIM 2.0 Users & Groups, YAML specs, CLI, and TypeScript SDKs.",
     "image": "/og/platform.png",
     "image_alt": "Sharable API & Developer Reference - REST, MCP, Webhooks, SCIM, YAML & SDKs.",
     "sitemap": true,
-    "lastmod": "2026-12-21"
+    "lastmod": "2026-12-22"
   },
   {
     "path": "/privacy",
