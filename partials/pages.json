@@ -10,6 +10,17 @@
     "lastmod": "2026-12-21"
   },
   {
+    "path": "/manifesto",
+    "title": "The Sharable Manifesto - Why We Exist - Sharable",
+    "og_title": "The Sharable Manifesto",
+    "og_type": "article",
+    "description": "Why Sharable exists, our mission, and the eight beliefs behind reusable building blocks, radical transparency, guardrails without bottlenecks, and zero lock-in.",
+    "image": "/og/manifesto.png",
+    "image_alt": "The Sharable Manifesto - Your work, sharable. Reusable building blocks, guardrails without bottlenecks, and zero lock-in.",
+    "sitemap": true,
+    "lastmod": "2026-12-22"
+  },
+  {
     "path": "/product",
     "title": "How Sharable Works - Reusable, Governed Apps - Sharable",
     "og_title": "Product - How Sharable Works",

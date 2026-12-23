@@ -4649,6 +4649,257 @@ html[data-authed="true"] .auth-in { display: inline-flex !important; }
 }
 
 /* ==========================================================================
+   Manifesto Page (/manifesto)
+   ========================================================================== */
+.manifesto-opening {
+  padding-top: clamp(32px, 5vw, 56px);
+  padding-bottom: clamp(24px, 4vw, 44px);
+}
+.manifesto-essay {
+  max-width: 760px;
+  margin: 0 auto;
+}
+.manifesto-essay h2 {
+  margin: 0 0 18px;
+  font-size: clamp(1.7rem, 3.2vw, 2.35rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.manifesto-essay p {
+  margin: 0 0 18px;
+  font-size: clamp(1.02rem, 1.25vw, 1.12rem);
+  line-height: 1.68;
+  color: var(--secondary);
+}
+.manifesto-essay .manifesto-lead {
+  font-size: clamp(1.2rem, 1.8vw, 1.42rem);
+  line-height: 1.45;
+  font-weight: 700;
+  color: var(--fg);
+  letter-spacing: -0.015em;
+}
+.manifesto-essay .manifesto-turn {
+  margin-top: 26px;
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  font-size: clamp(1.22rem, 1.8vw, 1.4rem);
+  font-weight: 800;
+  color: var(--fg);
+  letter-spacing: -0.02em;
+}
+.manifesto-quote {
+  margin: 22px 0 0;
+  padding: clamp(20px, 3vw, 28px) clamp(22px, 3.4vw, 32px);
+  border-radius: 22px;
+  background: linear-gradient(135deg, #fff4e8 0%, #fff0f7 55%, #f3ebff 100%);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--berry);
+  box-shadow: var(--shadow-card);
+}
+.manifesto-quote p {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  font-size: clamp(1.12rem, 1.65vw, 1.32rem);
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--fg);
+  letter-spacing: -0.015em;
+}
+:root[data-theme="dark"] .manifesto-quote {
+  background: linear-gradient(135deg, #2d192b 0%, #26162d 55%, #201733 100%);
+  border-color: var(--border);
+  border-left-color: var(--crimson);
+}
+
+.manifesto-mission .stage-copy {
+  max-width: 780px;
+}
+.manifesto-mission .manifesto-mission-text {
+  margin-top: 20px;
+  max-width: 58ch;
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  font-size: clamp(1.22rem, 2.1vw, 1.6rem);
+  font-weight: 700;
+  line-height: 1.38;
+  letter-spacing: -0.02em;
+  opacity: 1;
+}
+
+.manifesto-section-head {
+  max-width: 860px;
+  margin-left: auto;
+  margin-right: auto;
+  justify-content: center;
+  text-align: center;
+}
+.manifesto-section-head h2 {
+  max-width: none;
+}
+
+.manifesto-list {
+  max-width: 860px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.manifesto-card {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(16px, 2.5vw, 28px);
+  align-items: start;
+  padding: clamp(22px, 3.2vw, 32px) clamp(20px, 3.2vw, 32px);
+  border-radius: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+.manifesto-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: var(--m-bar, linear-gradient(90deg, #a8329b, #ff5c8a));
+}
+.manifesto-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+}
+.manifesto-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--berry);
+  background: var(--subtle);
+  border: 1px solid var(--border);
+}
+.manifesto-card-body h3 {
+  margin: 2px 0 10px;
+  font-size: clamp(1.18rem, 1.8vw, 1.42rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.22;
+  color: var(--fg);
+}
+.manifesto-card-body p {
+  margin: 0;
+  font-size: 0.99rem;
+  line-height: 1.66;
+  color: var(--secondary);
+}
+.manifesto-card-body p + p {
+  margin-top: 12px;
+}
+.manifesto-inline-link {
+  color: var(--berry);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgb(168 50 155 / 0.35);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 150ms ease;
+}
+.manifesto-inline-link:hover {
+  text-decoration-color: var(--berry);
+}
+
+.manifesto-pledges {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.manifesto-pledge {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: var(--subtle);
+  border: 1px solid var(--border);
+}
+.manifesto-pledge strong {
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--fg);
+  letter-spacing: -0.015em;
+}
+.manifesto-pledge span {
+  font-size: 0.92rem;
+  line-height: 1.56;
+  color: var(--secondary);
+}
+.manifesto-pledge code {
+  font-size: 0.84rem;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--fg);
+}
+
+.manifesto-honest .stage-copy {
+  max-width: 720px;
+}
+.manifesto-honest .stage-copy p {
+  max-width: 60ch;
+  font-size: 1.04rem;
+  line-height: 1.64;
+}
+.manifesto-honest .stage-copy p + p {
+  margin-top: 14px;
+}
+.manifesto-honest .stage-copy strong {
+  color: var(--fg);
+}
+.manifesto-honest-links {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px 24px;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.manifesto-closing .manifesto-cadence {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 24px;
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  font-size: clamp(1.06rem, 1.8vw, 1.32rem);
+  font-weight: 700;
+  line-height: 1.4;
+  color: rgb(255 255 255 / 0.94);
+  letter-spacing: -0.015em;
+}
+
+@media (max-width: 720px) {
+  .manifesto-card {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .manifesto-num {
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+    font-size: 0.86rem;
+  }
+  .manifesto-pledges {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
    Reduced motion
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {

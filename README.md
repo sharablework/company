@@ -11,6 +11,7 @@
 
   <p>
     <a href="https://sharable.work"><img alt="Website" src="https://img.shields.io/badge/sharable.work-a8329b?style=for-the-badge&logoColor=white"/></a>
+    <a href="https://sharable.work/manifesto"><img alt="Manifesto" src="https://img.shields.io/badge/Manifesto-ff5c8a?style=for-the-badge&logoColor=white"/></a>
     <a href="https://sharable.work/docs"><img alt="Docs" src="https://img.shields.io/badge/Docs-2ccdf5?style=for-the-badge&logoColor=280f32"/></a>
     <a href="https://sharable.work/compare"><img alt="Compare" src="https://img.shields.io/badge/Compare-ffc45e?style=for-the-badge&logoColor=280f32"/></a>
     <a href="https://github.com/sharablework/platform"><img alt="Platform Repo" src="https://img.shields.io/badge/Platform_Core-5d2182?style=for-the-badge&logo=github&logoColor=white"/></a>
@@ -21,6 +22,7 @@
 
 ## What is in this repository
 
+- **`manifesto/`** - [The Sharable Manifesto](https://sharable.work/manifesto) (also published as [`MANIFESTO.md`](https://github.com/sharablework/.github/blob/main/MANIFESTO.md) in `sharablework/.github`): why we exist, our mission, and what makes Sharable, Sharable.
 - **`docs/`** - Nine non-technical learning guides, a deep-linkable Feature Reference, and the REST, MCP, Webhook, SCIM 2.0, YAML, and TypeScript SDK developer reference (`sharable.work/docs`).
 - **`compare/`** - Honest, side-by-side comparisons against [Lovable](https://sharable.work/compare/lovable), [Base44](https://sharable.work/compare/base44), [v0](https://sharable.work/compare/v0), [Retool](https://sharable.work/compare/retool), and [Replit](https://sharable.work/compare/replit).
 - **`product/`, `platform/`, `security/`, `integrations/`, `pricing/`** - Static HTML marketing pages built with pure HTML/CSS/SVG animations (no PNG screenshots, full `prefers-reduced-motion` support).
