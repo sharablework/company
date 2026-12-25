@@ -25,6 +25,7 @@ For the complete single-file Markdown digest of all product, pricing, comparison
 - [Platform & Developers](https://sharable.work/platform): Technical overview for developers and architects: governed REST Data & Admin APIs, Builder & App MCP servers, Connector & Extension TypeScript SDKs, behind-the-firewall Local Runtime Agent, YAML specs, and open-source core.
 - [Security & IT](https://sharable.work/security): Guardrails without bottlenecks: shared blocks (no mystery code), SAML/OIDC SSO & SCIM 2.0, policy-based publishing & automatic PII masking, 3D Inspect lineage & `TRANSPARENCY.md`, self-hosting, and free Apache-2.0 Lovable/Supabase risk scanner.
 - [Integrations](https://sharable.work/integrations): Two-way live connectors for Salesforce, Google Sheets, Airtable, Snowflake, Slack, Stripe, Shopify, HubSpot, AI assistants via MCP, HTTPS REST APIs, and on-prem databases.
+- [Sharable for Slack](https://sharable.work/integrations/slack): Install Sharable in Slack for rich Work Object unfurls, inline side-panel editing, live dashboards, form modals, App Home, and Slackbot MCP.
 - [Pricing](https://sharable.work/pricing): Flat workspace plans ($0 Free, $24/mo Pro, $99/mo Business, Custom Enterprise) with 14-day free trials, unlimited app users, built-in SSO & SCIM, zero token math, and fixed-rate services.
 
 ## Comparisons

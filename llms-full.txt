@@ -543,8 +543,8 @@ Live · Summary pushdown
 SL
 ##### Slack
 Native
-Automatic rich record unfurls, interactive action buttons, Slack Lists sync, and Slackbot workflows out of the box.
-Unfurls · Actions · Slack Lists
+Rich Work Object unfurls, inline side-panel editing, live dashboards, form modals, shortcuts, App Home, and Slackbot MCP out of the box.
+Install & learn more ->
 ST
 ##### Stripe
 API & Built-in
@@ -605,6 +605,73 @@ Click Ask an admin on any connector to send a secure link so your admin authoriz
 We add new native integrations every week - and our team prioritizes what customers ask for. Submit your tool through our Sharable public form, or connect any HTTPS API today.
 Request an integration ->
 Custom REST & SDK docs
+
+---
+
+## Sharable for Slack - Work Objects, Dashboards & MCP - Sharable
+
+URL: https://sharable.work/integrations/slack
+Summary: Install Sharable for Slack for rich Work Object unfurls, inline side-panel editing, live dashboards, governed form modals, App Home, and Slackbot MCP.
+
+### Use every Sharable app right inside Slack.
+Paste any Sharable record, dashboard, list view, or form link in Slack for rich Work Objects, inline side-panel editing, native charts, form modals, and Slackbot MCP - honoring every person's roles and PII rules.
+Add to Slack ->
+Create free Sharable account
+Open workspace ->
+#### Install in sixty seconds.
+Works with every Sharable workspace, including the Free plan - no credit card required to get started.
+1
+##### Add Sharable to Slack
+Click Add to Slack and approve workspace installation through Slack's OAuth flow. Once installed, you will land on a confirmation page with next steps.
+2
+##### Connect your Sharable account
+Open the Sharable app in Slack's sidebar and click Connect on the App Home tab. Sign in to link your account, or start a free workspace first if you are new.
+3
+##### Paste a link or run a shortcut
+Drop any Sharable record, dashboard, list, or form URL into a channel to see live previews immediately - or use Save to Sharable and Open Sharable App from Slack's shortcut menu.
+#### What Sharable does inside Slack.
+Every published Sharable app works in Slack automatically - zero webhook wiring or custom Block Kit code required.
+##### Rich unfurls & Work Objects
+Paste a link to any Sharable record, dashboard, list view, or form. Slack renders live summaries, status tags, and action buttons scoped to each viewer's permissions.
+##### Inline side-panel editing
+Open any record Work Object in Slack's side panel (Flexpane) to inspect related records and edit fields inline - with server-side validation, Row-Level Security, and PII masking enforced.
+##### Live dashboards & charts
+Share dashboards with real-time KPI strips, native Slack charts, and sortable data tables. Refresh metrics, apply filters from a modal, or pin dashboards to channel bookmarks.
+##### Actions, modals & shortcuts
+Approve requests right from cards, complete single- or multi-step forms in native Slack modals, and turn any Slack message into a record with Save to Sharable or Open Sharable App .
+##### App Home Workspace Hub
+Open the Sharable Home tab to manage your account connection, browse your Sharable workspaces and published apps, and preview live dashboards in one place.
+##### Slackbot + Sharable MCP
+Ask Slackbot to list your apps, search records into interactive tables, render live dashboards, or run governed app tools strictly with your own Sharable permissions.
+#### See what your team gets after installing.
+Clean Work Objects, native charts, governed modals, and Slackbot MCP built directly on your Sharable apps.
+##### Work Object unfurls & inline approvals
+Paste a record link in any channel for live fields, status badges, and one-click approvals synced straight back to your app.
+##### Inspect & edit in Slack's side panel
+View linked records and update fields in the Flexpane while Restricted PII fields stay masked automatically.
+##### Live dashboards, charts & tables
+Share real-time KPIs, native Slack charts, and sortable tables with Refresh, Filter, and Pin to Channel actions.
+##### App Home Hub & Slackbot MCP
+Browse published apps from App Home or ask Slackbot to search records and render dashboards with your permissions.
+#### Privacy, pricing & support.
+Straight answers for workspace admins, security teams, and first-time installers.
+Do I need a paid Sharable plan?
+No. A Sharable account is required, and our Free plan ($0/month, no credit card needed) includes up to 3 apps on web and Slack. Paid workspace plans add unlimited apps, unlimited app users, SSO/SCIM, and enterprise connectors.
+View pricing ->
+How does Sharable protect sensitive data in Slack?
+Every link preview, side-panel edit, form modal, and Slackbot MCP query runs through Sharable's governed data plane with per-user roles, PostgreSQL Row-Level Security, and automatic PII masking. OAuth tokens are encrypted with AWS KMS.
+Read our Privacy Policy ->
+Can IT review security and governance controls?
+Yes. Workspace Data rules, audit trails, SAML/OIDC SSO, SCIM 2.0, and our Fair Source self-hostable core are documented openly for IT and security teams.
+Security & IT overview ->
+How do I disconnect or get support?
+Disconnect your personal account anytime from the Sharable App Home tab, or uninstall the app from Slack workspace settings. Need help without creating an account? Email hello@sharable.work or visit our Support page.
+Visit Support ->
+#### Bring your apps into Slack.
+Install Sharable in your Slack workspace in under a minute - free to start, governed by design.
+Add to Slack ->
+Privacy Policy
+Support
 
 ---
 
@@ -2556,26 +2623,26 @@ import { defineFunction, respond } from '@sharablework/extension-sdk'; export de
 ## Privacy Policy - Sharable
 
 URL: https://sharable.work/privacy
-Summary: How Sharable collects, uses, retains, and protects personal data across sharable.work, app.sharable.work, and AI assistant (MCP) integrations.
+Summary: How Sharable collects, uses, retains, and protects personal data across sharable.work, app.sharable.work, our Slack app, and AI assistant (MCP) integrations.
 
 ### Privacy Policy
-How Sharable collects, uses, retains, and protects personal data across sharable.work , app.sharable.work , and our AI assistant (MCP) integrations.
-Effective date: December 22, 2026 · Contact: privacy@sharable.work
+How Sharable collects, uses, retains, and protects personal data across sharable.work , app.sharable.work , our Slack app, and our AI assistant (MCP) integrations.
+Effective date: December 24, 2026 · Contact: privacy@sharable.work
 #### 1. Who we are and scope
-This Privacy Policy explains how Sharable ("Sharable", "we", "us") handles personal data when you visit sharable.work , use our hosted app platform at app.sharable.work , or connect Sharable to AI assistants such as ChatGPT, Codex, Claude, or Gemini via the Model Context Protocol (MCP).
+This Privacy Policy explains how Sharable ("Sharable", "we", "us") handles personal data when you visit sharable.work , use our hosted app platform at app.sharable.work , install and use the Sharable app for Slack, or connect Sharable to AI assistants such as ChatGPT, Codex, Claude, or Gemini via the Model Context Protocol (MCP).
 When your organization uses Sharable for its workspace, your organization is the controller of the business records stored in its workspace apps, and Sharable acts as a processor following workspace permissions, Row-Level Security, and configured Data rules.
 #### 2. Categories of personal data we collect
 - Account and identity information: Name, email address, password hash (when password sign-in is used), single sign-on (SSO) identity attributes, workspace memberships, and roles.
 - Workspace and app data you create: App definitions (tables, data types, views, dashboards, automations), records, uploaded files, comments, and sharing lists you explicitly store in your workspace.
 - Connected service tokens: OAuth tokens or API keys you configure in Sharable Workspace settings to connect third-party systems (such as Salesforce, Google Sheets, Airtable, Snowflake, Slack, or Supabase). Credentials are encrypted with AWS KMS and are never exposed to AI models or chat transcripts.
-- AI assistant (MCP) integration data: OAuth 2.1 tokens and scopes you approve when connecting an AI client (such as ChatGPT or Codex), plus the specific tool inputs and outputs required to carry out your requests inside your authorized workspace.
+- AI assistant (MCP) and Slack app integration data: OAuth tokens and scopes you approve when connecting an AI client (such as ChatGPT or Codex) or installing the Sharable app for Slack, plus your Slack team/user link and the specific tool or preview inputs and outputs required to carry out your requests inside your authorized workspace.
 - Billing information: Subscription plan, workspace billing status, and invoice records processed through Stripe. Sharable does not store full payment card numbers or CVV codes.
 - Structural telemetry and operational logs: API latency, error status counts, rate-limit headroom, and anonymized hourly platform health rollups as documented openly in our Telemetry Contract . Record values, table rows, app names, prompts, user emails, and raw IP addresses never leave your tenant boundary in telemetry.
 - Marketing website analytics ( sharable.work only): When you visit our public marketing and documentation site at sharable.work , we collect page views, referrer/UTM attribution (via a first-party sharable_attr cookie), Core Web Vitals performance metrics, and usability interaction events using PostHog and Microsoft Clarity. These marketing analytics scripts do not run inside your hosted workspace apps on app.sharable.work or during AI assistant (MCP) tool calls.
 #### 3. How we use personal data
 - Provide and operate the platform: Authenticate you, render your apps, execute workflows and connectors, and process requests sent through web, API, Slack, and MCP clients.
 - Enforce security and governance: Apply PostgreSQL Row-Level Security, field sensitivity classifications, masking rules, human-in-the-loop Confirmation Proposals, and per-workspace audit trails.
-- Maintain reliability and support: Monitor platform uptime, prevent abuse, troubleshoot reported issues, and respond to support requests sent to support@sharable.work .
+- Maintain reliability and support: Monitor platform uptime, prevent abuse, troubleshoot reported issues, and respond to support requests sent to hello@sharable.work .
 - Manage billing and accounts: Process subscriptions, send transactional emails (such as sign-in links, invitations, and access requests), and fulfill legal obligations.
 No AI model training on your data: Sharable does not sell your personal data, does not serve third-party advertisements, and does not use your workspace records, app definitions, or prompts to train foundation AI models.
 #### 4. AI assistant and MCP privacy commitments
@@ -2600,7 +2667,7 @@ We share personal data only with service providers needed to operate Sharable, o
 - Billing and tax records: Retained as required by applicable accounting and tax laws.
 #### 7. Your privacy controls and rights
 - Access, export, and deletion: Workspace admins can inspect data maps, export records, and fulfill subject access or deletion requests directly in Workspace -> Privacy . Any user may also email privacy@sharable.work to request access, correction, export, or deletion of personal data.
-- Disconnect AI assistants: You can revoke Sharable's OAuth connection at any time from your ChatGPT, Codex, or other AI client settings, or by signing out and revoking sessions in Sharable.
+- Disconnect AI assistants and Slack: You can revoke Sharable's OAuth connection at any time from your ChatGPT, Codex, or other AI client settings, disconnect your personal Slack link from the Sharable App Home tab, uninstall the Sharable app from your Slack workspace settings, or sign out and revoke sessions in Sharable.
 - Telemetry controls: Workspace admins can inspect the last sanitized telemetry payload and opt out of product outcome rollups down to reliability-only operational mode in Admin -> Health & telemetry . Self-hosted installs default to telemetry off .
 - Marketing website analytics opt-out: You can disable analytics on sharable.work in your browser at any time by setting localStorage.setItem('sharable_telemetry_optout', '1') or using your browser's cookie and tracking controls.
 #### 8. Children's privacy
@@ -2659,28 +2726,34 @@ We may update these Terms from time to time by posting a revised version with an
 ## Support - Sharable
 
 URL: https://sharable.work/support
-Summary: Customer support contact details, response expectations, security reporting, and troubleshooting for Sharable apps and ChatGPT, Codex, and Claude plugins.
+Summary: Customer support contact details (hello@sharable.work), response expectations, security reporting, and troubleshooting for Sharable apps, Slack, and AI/MCP plugins.
 
 ### Support
 Real help for building, sharing, and connecting Sharable apps - including ChatGPT, Codex, Claude, Slack, and enterprise workspaces.
-Email support@sharable.work
+Email hello@sharable.work
 Read the guides ->
 #### How to reach Sharable
 ##### Customer Support
-Questions about your workspace, billing, app permissions, or the ChatGPT and Codex plugin? Email our support team directly.
-Email: support@sharable.work Response target: Within 1 business day (priority response for Business & Enterprise).
+Questions about your workspace, billing, app permissions, Slack integration, or the ChatGPT and Codex plugin? Email us directly - no account required.
+Email: hello@sharable.work Response target: Within 1 business day (priority response for Business & Enterprise).
 ##### Security & Privacy
 Need to report a security vulnerability, ask an IT governance question, or submit a privacy data request?
 Security: security@sharable.work (48h ack) Privacy: privacy@sharable.work
 ##### Community & Docs
 Explore step-by-step guides, API references, or share feedback and feature ideas with the Sharable community on GitHub.
 GitHub Discussions -> Browse documentation ->
+#### Slack App Setup & Troubleshooting
+- Installing Sharable in Slack: Visit sharable.work/integrations/slack or click Add to Slack to authorize your Slack workspace.
+- Connecting or reconnecting your account: Open the Sharable app in Slack's sidebar and select the Home tab to connect your Sharable account or refresh an expired session.
+- Link previews or inline edits not showing: Confirm your Sharable account is connected in App Home and that you have access to the workspace and app referenced by the link. Sharable enforces each viewer's roles, Row-Level Security, and PII masking inside Slack.
+- Disconnecting or uninstalling: Disconnect your individual account anytime from the Sharable App Home tab, or remove the app for your workspace in Slack's Manage Apps settings.
 #### ChatGPT, Codex & AI Assistant (MCP) Troubleshooting
 - Connecting your workspace: When you install the Sharable plugin in ChatGPT or Codex, sign in with your Sharable account and approve OAuth access. You can disconnect or reconnect anytime from your AI client's plugin settings.
 - Switching or verifying accounts: Ask "What apps are in my Sharable workspace?" to confirm the active workspace. Sharable only exposes workspaces and apps your signed-in account can access.
 - Connecting external tools (Salesforce, Google Sheets, Airtable, Snowflake, Supabase): Always sign in using the secure Sharable link provided by the assistant - never paste passwords, API keys, or service role secrets into chat.
 - Full AI & MCP guide: See Guide 06: Working with AI assistants (MCP) and our API & Developer Reference .
 #### Helpful links
+- Sharable for Slack (Install & Overview)
 - Privacy Policy
 - Terms of Service
 - Security & IT
