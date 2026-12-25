@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- @partial:head-start -->
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('sharable-theme');
+    if (t !== 'light' && t !== 'dark') {
+      t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+    if (/(?:^|;\s*)sharable_authed=1(?:;|$)/.test(document.cookie)) {
+      document.documentElement.setAttribute('data-authed', 'true');
+    }
+  } catch (e) {
+    document.documentElement.setAttribute('data-theme', 'light');
+  }
+})();
+</script>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<!-- /@partial:head-start -->
+<!-- @meta -->
+<title>Prompt Vocabulary - What You Can Ask the AI to Build - Sharable</title>
+<link rel="canonical" href="https://sharable.work/docs/prompts"/>
+<meta name="description" content="Plain-English vocabulary of every Sharable building block you can prompt into your app: tables, 18 field types, validations, lifecycles, 6 views, 15 page blocks, workflows, and themes."/>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"/>
+<meta property="og:locale" content="en_US"/>
+<meta property="og:site_name" content="Sharable"/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://sharable.work/docs/prompts"/>
+<meta property="og:title" content="Builder&#x27;s Prompt Vocabulary - Sharable Documentation"/>
+<meta property="og:description" content="Plain-English vocabulary of every Sharable building block you can prompt into your app: tables, 18 field types, validations, lifecycles, 6 views, 15 page blocks, workflows, and themes."/>
+<meta property="og:image" content="https://sharable.work/og/docs.png"/>
+<meta property="og:image:secure_url" content="https://sharable.work/og/docs.png"/>
+<meta property="og:image:type" content="image/png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="Sharable Builder&#x27;s Prompt Vocabulary - Copy-pasteable phrases for every UI block, rule, view, and workflow."/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:site" content="@sharablework"/>
+<meta name="twitter:title" content="Builder&#x27;s Prompt Vocabulary - Sharable Documentation"/>
+<meta name="twitter:description" content="Plain-English vocabulary of every Sharable building block you can prompt into your app: tables, 18 field types, validations, lifecycles, 6 views, 15 page blocks, workflows, and themes."/>
+<meta name="twitter:image" content="https://sharable.work/og/docs.png"/>
+<meta name="twitter:image:alt" content="Sharable Builder&#x27;s Prompt Vocabulary - Copy-pasteable phrases for every UI block, rule, view, and workflow."/>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://sharable.work/docs/prompts#webpage","url":"https://sharable.work/docs/prompts","name":"Prompt Vocabulary - What You Can Ask the AI to Build - Sharable","description":"Plain-English vocabulary of every Sharable building block you can prompt into your app: tables, 18 field types, validations, lifecycles, 6 views, 15 page blocks, workflows, and themes.","inLanguage":"en-US","isPartOf":{"@id":"https://sharable.work/#website"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://sharable.work/og/docs.png","width":1200,"height":630},"dateModified":"2026-12-24"},{"@type":"BreadcrumbList","@id":"https://sharable.work/docs/prompts#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sharable.work/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://sharable.work/docs"},{"@type":"ListItem","position":3,"name":"Prompt Vocabulary","item":"https://sharable.work/docs/prompts"}]},{"@type":"TechArticle","@id":"https://sharable.work/docs/prompts#article","headline":"Builder's Prompt Vocabulary - Sharable Documentation","description":"Plain-English vocabulary of every Sharable building block you can prompt into your app: tables, 18 field types, validations, lifecycles, 6 views, 15 page blocks, workflows, and themes.","url":"https://sharable.work/docs/prompts","image":"https://sharable.work/og/docs.png","dateModified":"2026-12-24","inLanguage":"en-US","author":{"@type":"Organization","name":"Sharable","url":"https://sharable.work/"},"publisher":{"@type":"Organization","name":"Sharable","url":"https://sharable.work/","logo":{"@type":"ImageObject","url":"https://sharable.work/images/icon-512.png","width":512,"height":512}},"mainEntityOfPage":{"@id":"https://sharable.work/docs/prompts#webpage"}}]}</script>
+<!-- /@meta -->
+<!-- @partial:head-common -->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<link rel="icon" href="/favicon.ico" sizes="48x48"/>
+<link rel="icon" href="/images/favicon-48.png" type="image/png" sizes="48x48"/>
+<link rel="icon" href="/images/favicon-96.png" type="image/png" sizes="96x96"/>
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png" sizes="180x180"/>
+<link rel="manifest" href="/site.webmanifest"/>
+<link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt"/>
+<link rel="alternate" type="text/plain" href="/llms-full.txt" title="LLMs Full Documentation"/>
+<meta name="theme-color" content="#fffbf8" media="(prefers-color-scheme: light)"/>
+<meta name="theme-color" content="#160c1a" media="(prefers-color-scheme: dark)"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/css/site.css?v=6a2f12b5"/>
+<!-- @telemetry-config -->
+<script>window.SHARABLE_TELEMETRY={"posthogKey":"phc_xKSgdMT2zY5W8qBHCTpjee7HfKhHBjNFRPew765zqiYZ","posthogHost":"https://us.i.posthog.com","clarityId":"zwx2lq4cx2","ga4Id":"","endpoint":"","cookieDomain":".sharable.work","debug":false};</script>
+<!-- /@telemetry-config -->
+<script defer src="/js/telemetry.js?v=f6cd5d41"></script>
+<!-- /@partial:head-common -->
+<link rel="stylesheet" href="/css/docs.css?v=fd9695bd"/>
+</head>
+<body>
+<!-- @partial:header -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="/" class="brand-link" aria-label="Sharable home">
+      <img class="brand-logo brand-logo-light" src="/images/sharable-lockup-light.svg" alt="Sharable" height="28" width="128"/>
+      <img class="brand-logo brand-logo-dark" src="/images/sharable-lockup-dark.svg" alt="Sharable" height="28" width="128"/>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="/product">Product</a>
+      <a href="/platform">Platform</a>
+      <a href="/integrations">Integrations</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/docs" aria-current="page">Docs</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle light or dark mode">
+        <svg class="ic-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="ic-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M2.5 12h2.2M19.3 12h2.2M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56"/></svg>
+      </button>
+      <a href="https://app.sharable.work/sign-in" class="btn btn-default auth-out">Log in</a>
+      <a href="https://app.sharable.work/sign-up" class="btn btn-primary auth-out">Get started</a>
+      <a href="https://app.sharable.work/" class="btn btn-primary auth-in">Open workspace <span aria-hidden="true">&rarr;</span></a>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="drawer" id="mobileDrawer" hidden>
+  <div class="drawer-panel" role="dialog" aria-label="Navigation menu">
+    <nav class="drawer-nav" aria-label="Mobile navigation">
+      <a href="/product">Product</a>
+      <a href="/platform">Platform</a>
+      <a href="/integrations">Integrations</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/docs" aria-current="page">Docs</a>
+    </nav>
+    <div class="drawer-actions">
+      <a href="https://app.sharable.work/sign-in" class="btn btn-default auth-out">Log in</a>
+      <a href="https://app.sharable.work/sign-up" class="btn btn-primary auth-out">Get started</a>
+      <a href="https://app.sharable.work/" class="btn btn-primary auth-in">Open workspace &rarr;</a>
+    </div>
+  </div>
+</div>
+<!-- /@partial:header -->
+
+<div class="docs-subbar">
+  <div class="docs-subbar-inner">
+    <nav class="docs-tracks" aria-label="Documentation sections">
+      <a href="/docs">Overview</a>
+      <a href="/docs/guides">Guides</a>
+      <a href="/docs/prompts" aria-current="page">Prompt Vocabulary</a>
+      <a href="/docs/reference">Feature Reference</a>
+      <a href="/docs/api">API &amp; Developers</a>
+    </nav>
+    <button class="docs-toc-toggle" id="docTocToggle" type="button" aria-expanded="false">On this page</button>
+  </div>
+</div>
+
+<div class="doc-shell">
+  <nav class="doc-sidenav" aria-label="Prompt vocabulary contents">
+    <div class="doc-nav-search">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="docNavSearch" type="search" placeholder="Search blocks &amp; prompts..." aria-label="Search blocks and prompts"/>
+    </div>
+
+    <div class="doc-nav-group">
+      <h4>Tables &amp; data</h4>
+      <a href="#new-table">Create &amp; link tables</a>
+      <a href="#import-connect">Spreadsheets &amp; live systems</a>
+      <a href="#edit-columns">Add, rename &amp; change columns</a>
+      <a href="#sample-rows">Sample rows</a>
+      <a href="#library-reuse">Library reuse &amp; impact checks</a>
+    </div>
+
+    <div class="doc-nav-group">
+      <h4>Fields &amp; calculations</h4>
+      <a href="#field-types">All 18 field types</a>
+      <a href="#which-calculation">Chooser: formula vs. rollup vs. flow</a>
+      <a href="#calculated-fields">Calculated fields (formulas)</a>
+      <a href="#lookup-rollup">Lookup &amp; Rollup fields</a>
+    </div>
+
+    <div class="doc-nav-group">
+      <h4>Rules &amp; approvals</h4>
+      <a href="#validations">Checks before saving</a>
+      <a href="#conditional-fields">Conditional visibility &amp; required</a>
+      <a href="#lifecycles">Lifecycles &amp; Approval gates</a>
+      <a href="#sensitive-data">Sensitive data labels</a>
+    </div>
+
+    <div class="doc-nav-group">
+      <h4>Views, details &amp; forms</h4>
+      <a href="#which-view">Chooser: which list mode?</a>
+      <a href="#list-modes">All 6 list modes &amp; options</a>
+      <a href="#detail-views">Detail views, Peek &amp; Comments</a>
+      <a href="#forms">Forms, wizards &amp; public intake</a>
+    </div>
+
+    <div class="doc-nav-group">
+      <h4>Dashboards &amp; pages</h4>
+      <a href="#page-blocks">All 15 page blocks &amp; 10 charts</a>
+      <a href="#summaries-joins">Summaries &amp; cross-table joins</a>
+      <a href="#filters-crossfilter">Filter bars &amp; cross-filtering</a>
+    </div>
+
+    <div class="doc-nav-group">
+      <h4>Actions &amp; workflows</h4>
+      <a href="#which-automation">Chooser: button vs. workflow vs. code</a>
+      <a href="#actions-screen-flows">Buttons &amp; Screen Flow wizards</a>
+      <a href="#workflows">Declarative Workflows (9 steps)</a>
+      <a href="#templates">Email, Slack &amp; PDF templates</a>
+      <a href="#data-flows">Data flows (Pipelines)</a>
+      <a href="#code-automations">Code automations &amp; APIs</a>
+    </div>
+
+    <div class="doc-nav-group">
+      <h4>Look &amp; feel</h4>
+      <a href="#themes">Themes, fonts, colors &amp; motion</a>
+      <a href="#navigation-polish">Navigation &amp; Polish this app</a>
+    </div>
+
+    <div class="doc-nav-group">
+      <h4>Sharing, AI &amp; publish</h4>
+      <a href="#sharing-roles">Audiences, roles &amp; Preview as</a>
+      <a href="#app-mcp">Exposing apps to AI (MCP)</a>
+      <a href="#publish-rollback">Publish, explain &amp; rollback</a>
+    </div>
+
+    <div class="doc-nav-group">
+      <h4>Steering the AI</h4>
+      <a href="#steering-phrases">When the AI misses the mark</a>
+    </div>
+  </nav>
+
+  <main class="doc-main" id="main">
+    <div class="doc-hero">
+      <h1>Builder&rsquo;s Prompt Vocabulary</h1>
+      <p class="doc-lead">A plain-English catalog of every Sharable building block you can ask the AI to add, change, or fix. You never have to memorize special syntax - use these words to see what the platform can do, or to steer the AI directly onto the exact block you want.</p>
+      <div class="doc-meta-strip">
+        <span class="doc-pill"><strong>Works in:</strong> Build chat, Claude, ChatGPT &amp; Codex (MCP)</span>
+        <span class="doc-pill"><strong>Action:</strong> Click <code>Copy</code> on any prompt</span>
+        <span class="doc-pill"><strong>Full specs:</strong> <a href="/docs/reference">Feature Reference</a></span>
+      </div>
+    </div>
+
+    <div class="doc-prose">
+      <div class="callout tip">
+        <p><strong>How to get exact results on the first try:</strong> Name the <strong>table and column</strong>, name the <strong>building block</strong> you want (for example, <em>Lookup</em>, <em>Board view</em>, <em>Check before saving</em>, or <em>Approval gate</em>), and state any rule in the exact words you want teammates to see. For quick visual tweaks like reordering columns or switching palettes, flipping on <a href="/docs/guides/design-mode">Design Mode (Edit)</a> is even faster than prompting.</p>
+      </div>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- 1. TABLES & DATA CHANGES                                           -->
+    <!-- ================================================================== -->
+    <section class="doc-sect" id="sec-tables">
+      <div class="doc-prose">
+        <h2>Tables &amp; data changes</h2>
+        <p class="sect-intro">Create tables, bring in existing spreadsheets or live systems, evolve columns safely, and manage sample data.</p>
+
+        <article class="ref-entry" id="new-table">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Create &amp; link tables</h3>
+            </div>
+            <div class="ref-head-links">
+              <a class="ref-link" href="/docs/reference#tables">Reference &rarr;</a>
+              <a class="anchor-btn" href="#new-table">#new-table</a>
+            </div>
+          </div>
+          <p>Every new table automatically gets its Data type plus default List, Detail, and Form views. Link tables together by naming the parent table, or link to teammates in your workspace (people fields).</p>
+          <div class="prompt-list">
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">Create linked tables</span>
+                <p class="prompt-text">&ldquo;Create a Companies table (name, industry, tier, account owner) and a Deals table linked to Companies with stage, amount, close date, and owner linked to workspace members.&rdquo;</p>
+              </div>
+            </div>
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">Add a child table</span>
+                <p class="prompt-text">&ldquo;Add an Expense Line Items table linked to Expenses so each expense can have multiple line items, and show them as a Related list on the Expense detail view.&rdquo;</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="ref-entry" id="import-connect">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Start from a spreadsheet or connected system</h3>
+            </div>
+            <div class="ref-head-links">
+              <a class="ref-link" href="/docs/reference#connectors">Reference &rarr;</a>
+              <a class="anchor-btn" href="#import-connect">#import-connect</a>
+            </div>
+          </div>
+          <p>Attach a <code>.csv</code>, <code>.tsv</code>, or <code>.xlsx</code> file directly in chat, or point at an already-connected system (Salesforce, Google Sheets, Airtable, Snowflake, Supabase, or a custom connector) and choose <strong>live</strong> (read/write in place) or <strong>synced</strong> (copied on a schedule for rollups and Data flows).</p>
+          <div class="prompt-list">
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">Spreadsheet import</span>
+                <p class="prompt-text">&ldquo;Import this spreadsheet as a Vendors table. Rename 'Col_4' to Renewal Date, skip the empty Notes_Old column, and keep my real rows without adding sample data.&rdquo;</p>
+              </div>
+            </div>
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">Live connected table</span>
+                <p class="prompt-text">&ldquo;Connect to our Salesforce Opportunities as a live table instead of copying the data, and build a pipeline board over it.&rdquo;</p>
+              </div>
+            </div>
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">Synced table for analytics</span>
+                <p class="prompt-text">&ldquo;Add our Airtable Inventory base as a synced table so we can run rollups and Data flows against it.&rdquo;</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="ref-entry" id="edit-columns">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Add, rename &amp; change columns safely</h3>
+            </div>
+            <div class="ref-head-links">
+              <a class="ref-link" href="/docs/reference#data-types">Reference &rarr;</a>
+              <a class="anchor-btn" href="#edit-columns">#edit-columns</a>
+            </div>
+          </div>
+          <p>Sharable separates the underlying <strong>Table</strong> from the <strong>Data type</strong> each app sees. Renaming a column updates views and rules automatically, and hiding a column from an app keeps the stored values intact.</p>
+          <div class="prompt-list">
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">Add columns with constraints</span>
+                <p class="prompt-text">&ldquo;On the Deals table, add a required PO Number short text column that must be unique, and a Discount percent column between 0 and 50.&rdquo;</p>
+              </div>
+            </div>
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">Rename &amp; hide safely</span>
+                <p class="prompt-text">&ldquo;Rename 'Expected Close' to 'Target Close Date' on Deals, and hide the Internal Margin column from the Customer Portal app without deleting the stored data.&rdquo;</p>
+              </div>
+            </div>
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">Update choice options</span>
+                <p class="prompt-text">&ldquo;Add 'Legal Review' between 'Proposal' and 'Won' on the Deal Stage choice field, colored purple.&rdquo;</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="ref-entry" id="sample-rows">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Sample rows</h3>
+            </div>
+            <div class="ref-head-links">
+              <a class="ref-link" href="/docs/reference#build-with-ai">Reference &rarr;</a>
+              <a class="anchor-btn" href="#sample-rows">#sample-rows</a>
+            </div>
+          </div>
+          <p>New native tables start with tagged sample rows so you can test views, filters, and charts right away, then clear them cleanly when real data arrives.</p>
+          <div class="prompt-list">
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">Seed realistic examples</span>
+                <p class="prompt-text">&ldquo;Add 12 realistic sample rows to Projects spread across the next two months, with at least two overdue items so I can test the red highlight rule.&rdquo;</p>
+              </div>
+            </div>
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">Clear before launch</span>
+                <p class="prompt-text">&ldquo;Remove all sample rows from every table in this app so it is clean for real data.&rdquo;</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="ref-entry" id="library-reuse">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Workspace Library reuse &amp; impact checks</h3>
+            </div>
+            <div class="ref-head-links">
+              <a class="ref-link" href="/docs/reference#workspace-library">Reference &rarr;</a>
+              <a class="anchor-btn" href="#library-reuse">#library-reuse</a>
+            </div>
+          </div>
+          <p>Share a Data type into the Workspace Library so multiple apps build on one maintained definition. Always preview impact before removing or changing a shared column.</p>
+          <div class="prompt-list">
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">Share for reuse</span>
+                <p class="prompt-text">&ldquo;Share the Accounts data type to the Workspace Library so our Support and Finance apps can reuse it.&rdquo;</p>
+              </div>
+            </div>
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">Reuse an existing block</span>
+                <p class="prompt-text">&ldquo;Reuse the shared Employees data type from the Library instead of creating a new People table.&rdquo;</p>
+              </div>
+            </div>
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">Check impact before breaking edits</span>
+                <p class="prompt-text">&ldquo;Before removing the Region column from shared Accounts, check which other apps would be affected.&rdquo;</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- 2. FIELDS & CALCULATED VALUES                                      -->
+    <!-- ================================================================== -->
+    <section class="doc-sect" id="sec-fields">
+      <div class="doc-prose">
+        <h2>Fields &amp; calculated values</h2>
+        <p class="sect-intro">All 18 native field primitives plus how to pick between a Calculated field, Lookup, Rollup, Summary, or Data flow.</p>
+
+        <article class="ref-entry" id="field-types">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>All 18 field types</h3>
+            </div>
+            <div class="ref-head-links">
+              <a class="ref-link" href="/docs/reference#field-types">Reference &rarr;</a>
+              <a class="anchor-btn" href="#field-types">#field-types</a>
+            </div>
+          </div>
+          <p>If the AI picks plain text when you wanted a typed control, name the field type directly. Any field can also be marked <strong>required</strong> or <strong>unique</strong>.</p>
+          <div class="tbl-scroll">
+            <table>
+              <thead><tr><th>Say this in chat</th><th>Field type</th><th>What it gives you</th></tr></thead>
+              <tbody>
+                <tr><td>Short text</td><td><code>text</code></td><td>Single-line input with optional max length or regex pattern (e.g. SKU format).</td></tr>
+                <tr><td>Long text</td><td><code>longText</code></td><td>Multi-line plain notes or descriptions.</td></tr>
+                <tr><td>Formatted text / Markdown</td><td><code>richText</code></td><td>Built-in Markdown editor and formatted viewer for specs, updates, or playbooks.</td></tr>
+                <tr><td>Email</td><td><code>email</code></td><td>Validated email address (auto-labeled <em>Personal</em>).</td></tr>
+                <tr><td>Phone</td><td><code>phone</code></td><td>Phone number (auto-labeled <em>Personal</em>).</td></tr>
+                <tr><td>Link / URL</td><td><code>url</code></td><td>Clickable web address.</td></tr>
+                <tr><td>Number</td><td><code>number</code></td><td>Integer or decimal with min, max, and precision.</td></tr>
+                <tr><td>Money / Currency</td><td><code>currency</code></td><td>Formatted amount with ISO currency code (USD, EUR, GBP, etc.).</td></tr>
+                <tr><td>Percent</td><td><code>percent</code></td><td>Percentage value rendered with <code>%</code> and a progress bar.</td></tr>
+                <tr><td>Date</td><td><code>date</code></td><td>Date picker that powers Calendar and Timeline views.</td></tr>
+                <tr><td>Date and time</td><td><code>datetime</code></td><td>Timezone-aware timestamp.</td></tr>
+                <tr><td>Time</td><td><code>time</code></td><td>Time of day (opening hours, appointment slots).</td></tr>
+                <tr><td>Yes / no (checkbox)</td><td><code>boolean</code></td><td>Toggle or checkbox.</td></tr>
+                <tr><td>Choice (single select)</td><td><code>select</code></td><td>Colored pills, optional cascading options, and Kanban / Lifecycle support.</td></tr>
+                <tr><td>Multiple choice (tags)</td><td><code>multiSelect</code></td><td>Multi-value tag picker.</td></tr>
+                <tr><td>Link to another table / workspace people</td><td><code>reference</code></td><td>One or many links to another table (or <code>@member</code> for workspace teammates), with searchable pickers and reverse Related lists.</td></tr>
+                <tr><td>File attachment</td><td><code>file</code></td><td>Governed upload up to 25 MB with inline image &amp; PDF preview and AI attachment support.</td></tr>
+                <tr><td>Structured data (JSON)</td><td><code>json</code></td><td>Interactive JSON editor/viewer with optional JSON Schema validation.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="prompt-list">
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">Rich fields &amp; cascading choices</span>
+                <p class="prompt-text">&ldquo;On Support Tickets, add a Formatted text column for Troubleshooting Steps, a File attachment column for Screenshots, a Percent column for SLA Progress, and a Subcategory choice field that cascades from Category.&rdquo;</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="ref-entry" id="which-calculation">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Which calculation block should I ask for?</h3>
+            </div>
+            <div class="ref-head-links">
+              <a class="anchor-btn" href="#which-calculation">#which-calculation</a>
+            </div>
+          </div>
+          <p>Casual phrases like &ldquo;calculate the total&rdquo; can mean five different things. Naming the right block stops the AI from building an unnecessary automation or extra table.</p>
+          <div class="tbl-scroll">
+            <table>
+              <thead><tr><th>What you want</th><th>Ask for this block</th><th>Why</th></tr></thead>
+              <tbody>
+                <tr><td>Math or text from columns on the <strong>same row</strong> (e.g. <code>amount * (1 - discount)</code>)</td><td><strong>Calculated field</strong></td><td>Saved with the row so you can filter, sort, and chart it.</td></tr>
+                <tr><td>Display one column from a <strong>linked parent</strong> row (e.g. Company Tier on each Deal)</td><td><strong>Lookup field</strong></td><td>Computes live on read, inherits choice colors and sensitivity.</td></tr>
+                <tr><td>Count, sum, avg, min, or max across <strong>linked child</strong> rows (e.g. Total Won Deals on each Company)</td><td><strong>Rollup field</strong></td><td>Computed live in SQL with optional filter - zero automations needed.</td></tr>
+                <tr><td>Totals or trends shown in a <strong>dashboard tile, chart, or pivot</strong></td><td><strong>Summary</strong></td><td>Aggregates on the fly as the viewer, including cross-table joins.</td></tr>
+                <tr><td>A <strong>new clean or combined table</strong> kept up to date from multiple sources (dedupe, merge, mask)</td><td><strong>Data flow</strong></td><td>Materializes a read-only output table on change or schedule.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="ref-entry" id="calculated-fields">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Calculated fields (same-row formulas)</h3>
+            </div>
+            <div class="ref-head-links">
+              <a class="ref-link" href="/docs/reference#calculated-fields">Reference &rarr;</a>
+              <a class="anchor-btn" href="#calculated-fields">#calculated-fields</a>
+            </div>
+          </div>
+          <p>Compute values from other columns on the same row. Standard formulas store their result so you can filter and chart them; formulas using today&rsquo;s date compute live when viewed.</p>
+          <div class="prompt-list">
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">Stored math formula</span>
+                <p class="prompt-text">&ldquo;Add a Net Amount calculated money column on Deals that multiplies Amount by (1 minus Discount percent), treating an empty discount as 0.&rdquo;</p>
+              </div>
+            </div>
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">Date-relative formula</span>
+                <p class="prompt-text">&ldquo;Add a Days Until Renewal calculated column on Contracts showing the days between today and Renewal Date.&rdquo;</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="ref-entry" id="lookup-rollup">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Lookup &amp; Rollup fields</h3>
+            </div>
+            <div class="ref-head-links">
+              <a class="ref-link" href="/docs/reference#lookup-rollup">Reference &rarr;</a>
+              <a class="anchor-btn" href="#lookup-rollup">#lookup-rollup</a>
+            </div>
+          </div>
+          <p>Prefer Lookups and Rollups over automations whenever you want parent or child values visible directly on a table.</p>
+          <div class="prompt-list">
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">Lookup from parent</span>
+                <p class="prompt-text">&ldquo;Add a Lookup column on Deals that pulls Tier from the linked Company.&rdquo;</p>
+              </div>
+            </div>
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">Filtered Rollup from children</span>
+                <p class="prompt-text">&ldquo;Add a Rollup column on Companies called Won Revenue that sums Amount across linked Deals where Stage is Won, and another Rollup counting open Deals.&rdquo;</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- 3. RULES, VALIDATIONS & APPROVALS                                  -->
+    <!-- ================================================================== -->
+    <section class="doc-sect" id="sec-rules">
+      <div class="doc-prose">
+        <h2>Rules, validations &amp; approvals</h2>
+        <p class="sect-intro">Enforce business rules in the data plane so they hold identically across the web app, forms, Slack, REST API, and AI assistants.</p>
+
+        <article class="ref-entry" id="validations">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Checks before saving (validations)</h3>
+            </div>
+            <div class="ref-head-links">
+              <a class="ref-link" href="/docs/reference#checks-before-saving">Reference &rarr;</a>
+              <a class="anchor-btn" href="#validations">#validations</a>
+            </div>
+          </div>
+          <p>State the condition that must be true to save, plus the friendly message people should see if it fails.</p>
+          <div class="prompt-list">
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">Conditional validation rule</span>
+                <p class="prompt-text">&ldquo;Add a check before saving on Deals: if Stage is Lost, Lost Reason cannot be empty. Show the message: 'Please pick a Lost Reason before closing a deal as Lost.'&rdquo;</p>
+              </div>
+            </div>
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">Cross-field comparison</span>
+                <p class="prompt-text">&ldquo;Add a check before saving on Projects so End Date cannot be earlier than Start Date, pointing at the End Date field.&rdquo;</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="ref-entry" id="conditional-fields">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Conditional visibility &amp; conditional required</h3>
+            </div>
+            <div class="ref-head-links">
+              <a class="ref-link" href="/docs/reference#checks-before-saving">Reference &rarr;</a>
+              <a class="anchor-btn" href="#conditional-fields">#conditional-fields</a>
+            </div>
+          </div>
+          <p>Keep forms uncluttered by showing or requiring columns only when another column matches.</p>
+          <div class="prompt-list">
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">Show &amp; require conditionally</span>
+                <p class="prompt-text">&ldquo;On Expenses, only show Receipt File when Amount is over $25, and make it required when Amount is over $50.&rdquo;</p>
+              </div>
+            </div>
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">Default to current user</span>
+                <p class="prompt-text">&ldquo;Default the Submitted By field on Expenses to the signed-in user, and default Submitted Date to today.&rdquo;</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="ref-entry" id="lifecycles">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Record Lifecycles &amp; Approval gates</h3>
+            </div>
+            <div class="ref-head-links">
+              <a class="ref-link" href="/docs/reference#lifecycles-approvals">Reference &rarr;</a>
+              <a class="anchor-btn" href="#lifecycles">#lifecycles</a>
+            </div>
+          </div>
+          <p>Turn any Choice status column into an enforced state machine with a stage bar on every record, role restrictions, required fields per step, and human-in-the-loop Approve / Reject banners.</p>
+          <div class="prompt-list">
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">Lifecycle with approval gate</span>
+                <p class="prompt-text">&ldquo;Set up a Record Lifecycle on Expense Status: Draft -> Submitted -> Approved -> Paid (with Rejected as a terminal state). Moving from Submitted to Approved requires Manager approval when Amount is over $500; if rejected, move it to Rejected.&rdquo;</p>
+              </div>
+            </div>
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">Named approver field &amp; required fields</span>
+                <p class="prompt-text">&ldquo;Add a Lifecycle on Time Off Requests where moving from Pending to Approved requires approval from the record's Approver field, and moving to Rejected requires a Manager Note.&rdquo;</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="ref-entry" id="sensitive-data">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Sensitive data labels &amp; Data rules</h3>
+            </div>
+            <div class="ref-head-links">
+              <a class="ref-link" href="/docs/reference#data-classification">Reference &rarr;</a>
+              <a class="anchor-btn" href="#sensitive-data">#sensitive-data</a>
+            </div>
+          </div>
+          <p>Sharable auto-detects Personal, Financial, Health, and Restricted columns. You can mark additional columns as sensitive or clear false positives in chat.</p>
+          <div class="prompt-list">
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">Mark a sensitive column</span>
+                <p class="prompt-text">&ldquo;Mark the Bank Account Number column on Vendors as Restricted Financial so it is hidden from AI assistants and masked from guests.&rdquo;</p>
+              </div>
+            </div>
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">Clear a false-positive label</span>
+                <p class="prompt-text">&ldquo;Public Support Email on Help Topics is a shared company inbox, not personal data - change its sensitivity label to internal.&rdquo;</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- 4. VIEWS, DETAILS & FORMS                                          -->
+    <!-- ================================================================== -->
+    <section class="doc-sect" id="sec-views">
+      <div class="doc-prose">
+        <h2>Views, details &amp; forms</h2>
+        <p class="sect-intro">Control how people scan, drag, schedule, inspect, comment on, and submit records.</p>
+
+        <article class="ref-entry" id="which-view">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Which of the 6 list modes should I ask for?</h3>
+            </div>
+            <div class="ref-head-links">
+              <a class="ref-link" href="/docs/reference#list-views">Reference &rarr;</a>
+              <a class="anchor-btn" href="#which-view">#which-view</a>
+            </div>
+          </div>
+          <p>A single list view can enable multiple modes so teammates switch freely, with one chosen as the default.</p>
+          <div class="tbl-scroll">
+            <table>
+              <thead><tr><th>Mode</th><th>Best for</th><th>Key setting to mention</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Table</strong></td><td>Many columns, inline edits, bulk paste, column totals</td><td>Columns (up to 7 visible first), pinned column, totals, row highlights</td></tr>
+                <tr><td><strong>Board</strong></td><td>Status or stage pipelines (Kanban drag-and-drop)</td><td>Choice field to group by, column header totals, per-column WIP limits</td></tr>
+                <tr><td><strong>Calendar</strong></td><td>Bookings, events, deadlines on a single date</td><td>Start date field (month/week on desktop, agenda on mobile)</td></tr>
+                <tr><td><strong>Cards</strong></td><td>Catalogs, directories, listings with images</td><td>Cover image field and key card fields</td></tr>
+                <tr><td><strong>Timeline</strong></td><td>Project schedules and Gantt bars across dates</td><td>Start date + end date fields, optional swimlane group, zoom (2 weeks / Month / Quarter)</td></tr>
+                <tr><td><strong>Tree</strong></td><td>Org charts, nested tasks, categories with sub-items</td><td>Self-referencing parent link field + up to 3 inline columns</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="ref-entry" id="list-modes">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>All 6 list modes &amp; list options</h3>
+            </div>
+            <div class="ref-head-links">
+              <a class="ref-link" href="/docs/reference#list-views">Reference &rarr;</a>
+              <a class="anchor-btn" href="#list-modes">#list-modes</a>
+            </div>
+          </div>
+          <div class="prompt-list">
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">Board with totals &amp; WIP limits</span>
+                <p class="prompt-text">&ldquo;Make the Deals list default to Board view grouped by Stage, with Table as a second mode. Show the sum of Amount in each column header and set a WIP limit of 8 on Proposal.&rdquo;</p>
+              </div>
+            </div>
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">Table totals, highlights &amp; quick filters</span>
+                <p class="prompt-text">&ldquo;On the Invoices table, show Invoice #, Company, Status, Due Date, and Amount first. Add a Total at the bottom of Amount, highlight overdue unpaid rows in red, and add quick filters for Status and Owner.&rdquo;</p>
+              </div>
+            </div>
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">Timeline (Gantt) with swimlanes</span>
+                <p class="prompt-text">&ldquo;Add a Timeline mode to Projects using Start Date and End Date, grouped into swimlanes by Team, defaulting to Month zoom.&rdquo;</p>
+              </div>
+            </div>
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">Calendar &amp; Cards</span>
+                <p class="prompt-text">&ldquo;Switch Bookings to default to Calendar view on Session Date, and switch Products to Cards view using Product Photo as the cover image.&rdquo;</p>
+              </div>
+            </div>
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">Tree hierarchy</span>
+                <p class="prompt-text">&ldquo;Add a Parent Task link on Tasks pointing to Tasks itself, and enable Tree view showing Assignee, Status, and Due Date inline.&rdquo;</p>
+              </div>
+            </div>
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">Preset tabs &amp; custom empty state</span>
+                <p class="prompt-text">&ldquo;Add preset tabs on Tickets for 'My Open Tickets' (assigned to current user, status not Closed) and 'Unassigned', and set the empty state message to 'All caught up - no open tickets.'&rdquo;</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="ref-entry" id="detail-views">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Detail views, Peek panel, Related lists &amp; Comments</h3>
+            </div>
+            <div class="ref-head-links">
+              <a class="ref-link" href="/docs/reference#detail-peek">Reference &rarr;</a>
+              <a class="anchor-btn" href="#detail-views">#detail-views</a>
+            </div>
+          </div>
+          <p>Detail views open in the slide-over Peek panel (or full page) and combine field sections, reverse-linked Related lists, History, built-in Comments with <code>@email</code> mentions, and Lifecycle bars.</p>
+          <div class="prompt-list">
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">Organize sections + discussion</span>
+                <p class="prompt-text">&ldquo;On the Company detail view, put Overview fields in the top two-column section, Billing details in a collapsible section below, show Related lists for Contacts and Deals, and turn on the Comments section titled 'Account Discussion'.&rdquo;</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="ref-entry" id="forms">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Forms, multi-step wizards &amp; public intake forms</h3>
+            </div>
+            <div class="ref-head-links">
+              <a class="ref-link" href="/docs/reference#form-views">Reference &rarr;</a>
+              <a class="anchor-btn" href="#forms">#forms</a>
+            </div>
+          </div>
+          <p>Forms work inside your app or on standalone public pages as rate-limited, write-only intake forms that never expose existing records.</p>
+          <div class="prompt-list">
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">Multi-step intake form</span>
+                <p class="prompt-text">&ldquo;Turn the Vendor Onboarding form into a 3-step wizard (Company Details, Security Questionnaire, Tax Documents), label the submit button 'Submit Application', and show a thank-you confirmation afterward.&rdquo;</p>
+              </div>
+            </div>
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">Public write-only form page</span>
+                <p class="prompt-text">&ldquo;Create a public intake page anyone with the link can submit to create a Support Request (name, email, issue summary, screenshot attachment) while keeping the rest of the app private to our workspace.&rdquo;</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- 5. DASHBOARDS & PAGE BLOCKS                                        -->
+    <!-- ================================================================== -->
+    <section class="doc-sect" id="sec-pages">
+      <div class="doc-prose">
+        <h2>Dashboards &amp; page blocks</h2>
+        <p class="sect-intro">Pages arrange up to 15 built-in blocks across a 12-column grid, powered by live Summaries, 10 chart types, filter bars, and cross-filtering.</p>
+
+        <article class="ref-entry" id="page-blocks">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>All 15 page blocks &amp; 10 chart types</h3>
+            </div>
+            <div class="ref-head-links">
+              <a class="ref-link" href="/docs/reference#pages-dashboards">Reference &rarr;</a>
+              <a class="anchor-btn" href="#page-blocks">#page-blocks</a>
+            </div>
+          </div>
+          <p>Tell the AI the exact block names and layout rhythm (for example, KPI tiles in Row 1, charts in Row 2, a pivot or focused list in Row 3).</p>
+          <div class="tbl-scroll">
+            <table>
+              <thead><tr><th>Category</th><th>Block name</th><th>What you can ask for</th></tr></thead>
+              <tbody>
+                <tr><td>Data &amp; KPIs</td><td><strong>Metric tile</strong> (<code>metric</code>)</td><td>Single KPI number with optional previous-period comparison and goal progress target.</td></tr>
+                <tr><td>Data &amp; KPIs</td><td><strong>Chart</strong> (<code>chart</code>)</td><td>All 10 kinds: <em>bar</em>, <em>horizontal bar</em>, <em>stacked bar</em>, <em>line</em>, <em>area</em>, <em>pie</em>, <em>donut</em>, <em>scatter</em>, <em>combo</em>, and <em>funnel</em>, plus optional reference/target lines.</td></tr>
+                <tr><td>Data &amp; KPIs</td><td><strong>Summary table</strong> (<code>table</code>)</td><td>Grouped aggregate table (e.g. Rep, Deal Count, Total Value, Avg Deal Size).</td></tr>
+                <tr><td>Data &amp; KPIs</td><td><strong>Pivot table</strong> (<code>pivot</code>)</td><td>Cross-tab matrix (rows x columns) with sticky headers, row/column totals, and grand total.</td></tr>
+                <tr><td>Interactive</td><td><strong>Embedded list</strong> (<code>view</code>)</td><td>A filtered list view on a page (use full width, or pair with a Detail block for master-detail).</td></tr>
+                <tr><td>Interactive</td><td><strong>Inline record detail</strong> (<code>detail</code>)</td><td>Side-by-side record inspector driven by clicking a row in a list on the same page.</td></tr>
+                <tr><td>Interactive</td><td><strong>Embedded form</strong> (<code>form</code>)</td><td>Live create/submit form right inside a page (also used on public pages).</td></tr>
+                <tr><td>Interactive</td><td><strong>Quick actions</strong> (<code>actions</code>)</td><td>Row of buttons launching views, pages, new records, Screen Flows, or external links.</td></tr>
+                <tr><td>Layout &amp; content</td><td><strong>Callout banner</strong> (<code>callout</code>)</td><td>Highlighted notice box in 5 tones (info, tip, warning, danger, neutral).</td></tr>
+                <tr><td>Layout &amp; content</td><td><strong>Tabs</strong> (<code>tabs</code>)</td><td>Tabbed container organizing multiple sub-views or chart groups without crowding one screen.</td></tr>
+                <tr><td>Layout &amp; content</td><td><strong>Accordion</strong> (<code>accordion</code>)</td><td>Collapsible sections for FAQs, guidelines, or secondary tables.</td></tr>
+                <tr><td>Layout &amp; content</td><td><strong>Markdown</strong> (<code>markdown</code>)</td><td>Formatted headings, notes, bullet checklists, or instructions.</td></tr>
+                <tr><td>Layout &amp; content</td><td><strong>Image</strong> (<code>image</code>)</td><td>Uploaded PNG, JPEG, GIF, or WebP banner or diagram.</td></tr>
+                <tr><td>Layout &amp; content</td><td><strong>Embed</strong> (<code>embed</code>)</td><td>Sandboxed embed from 16 allowlisted hosts (YouTube, Vimeo, Loom, Figma, Google Docs/Maps, Calendly, Airtable, Miro, Typeform, etc.).</td></tr>
+                <tr><td>Extension</td><td><strong>Custom component</strong> (<code>component</code>)</td><td>Sandboxed interactive TSX widget only when none of the 14 built-in blocks fit.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="prompt-list">
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">Executive dashboard with targets &amp; pivot</span>
+                <p class="prompt-text">&ldquo;Build an Overview dashboard as the home page. Row 1: three Metric tiles (Open Pipeline against a $500K target, Won This Month compared to last month, Average Deal Size). Row 2: a Funnel chart of Deals by Stage next to a Combo chart of monthly revenue and deal count with a $100K reference line. Row 3: a Pivot table of Won Revenue by Region and Quarter.&rdquo;</p>
+              </div>
+            </div>
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">Master-detail workspace &amp; quick actions</span>
+                <p class="prompt-text">&ldquo;Create an Account Workspace page with a Quick Actions bar at the top ('New Deal', 'Log Expense'), a Companies list on the left that drives an inline Record Detail block on the right, and a Loom onboarding video embed inside a collapsible Accordion at the bottom.&rdquo;</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="ref-entry" id="summaries-joins">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Summaries &amp; cross-table joins</h3>
+            </div>
+            <div class="ref-head-links">
+              <a class="ref-link" href="/docs/reference#summaries">Reference &rarr;</a>
+              <a class="anchor-btn" href="#summaries-joins">#summaries-joins</a>
+            </div>
+          </div>
+          <p>Summaries support <em>count</em>, <em>distinct count</em>, <em>sum</em>, <em>average</em>, <em>min</em>, and <em>max</em>, date buckets (<em>day</em>, <em>week</em>, <em>month</em>, <em>quarter</em>, <em>year</em>), and declarative <strong>cross-table joins</strong> over linked records.</p>
+          <div class="prompt-list">
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">Cross-table join chart</span>
+                <p class="prompt-text">&ldquo;Add a Stacked Bar chart of Deal Amount by Close Date (bucketed by month) grouped by the linked Company's Tier using a cross-table join on the summary - no new table needed.&rdquo;</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="ref-entry" id="filters-crossfilter">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Dashboard filter bars &amp; cross-filtering</h3>
+            </div>
+            <div class="ref-head-links">
+              <a class="ref-link" href="/docs/reference#pages-dashboards">Reference &rarr;</a>
+              <a class="anchor-btn" href="#filters-crossfilter">#filters-crossfilter</a>
+            </div>
+          </div>
+          <p>Add a sticky URL-synced filter bar to any dashboard, and wire charts or lists to cross-filter sibling blocks when clicked.</p>
+          <div class="prompt-list">
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">Filter bar + interactive cross-filter</span>
+                <p class="prompt-text">&ldquo;Add a dashboard filter bar with Close Date (date range), Amount (numeric min-max range), Stage, and Owner (with a 'Me' shortcut). Turn on cross-filtering on the Stage funnel chart so clicking a stage filters the Deals list and KPI tiles below.&rdquo;</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- 6. BUTTONS, WORKFLOWS & DATA FLOWS                                 -->
+    <!-- ================================================================== -->
+    <section class="doc-sect" id="sec-automations">
+      <div class="doc-prose">
+        <h2>Buttons, workflows &amp; data flows</h2>
+        <p class="sect-intro">Follow &ldquo;least power first&rdquo;: ask for declarative buttons, Screen Flows, workflows, and Data flows before dropping to TypeScript code.</p>
+
+        <article class="ref-entry" id="which-automation">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Which automation block should I ask for?</h3>
+            </div>
+            <div class="ref-head-links">
+              <a class="anchor-btn" href="#which-automation">#which-automation</a>
+            </div>
+          </div>
+          <div class="tbl-scroll">
+            <table>
+              <thead><tr><th>What you want</th><th>Ask for this block</th><th>Notes</th></tr></thead>
+              <tbody>
+                <tr><td>A button on a record (or bulk selection) that updates fields or creates linked rows</td><td><strong>Declarative action button</strong></td><td>Optional input dialog; can be exposed to AI via App MCP.</td></tr>
+                <tr><td>A multi-screen guided button wizard with branching paths</td><td><strong>Screen Flow</strong></td><td>Supports all 18 field types, conditional branching, and Back history.</td></tr>
+                <tr><td>React to record changes, run on a schedule, stamp fields before save, or ask AI to extract from a receipt/PDF</td><td><strong>Declarative workflow</strong></td><td>9 visual steps, no code, automatic capability derivation.</td></tr>
+                <tr><td>Clean, dedupe, combine, aggregate, or mask tables into a maintained output table</td><td><strong>Data flow (Pipeline)</strong></td><td>Runs on source change, schedule, or on demand with full lineage.</td></tr>
+                <tr><td>Call an external REST API, use Workspace Secrets, or expose a custom HTTPS webhook endpoint</td><td><strong>Code automation</strong></td><td>Sandboxed TypeScript with declared network/secret/data capabilities and tests.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="ref-entry" id="actions-screen-flows">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Action buttons &amp; Screen Flow wizards</h3>
+            </div>
+            <div class="ref-head-links">
+              <a class="ref-link" href="/docs/reference#workflows-screen-flows">Reference &rarr;</a>
+              <a class="anchor-btn" href="#actions-screen-flows">#actions-screen-flows</a>
+            </div>
+          </div>
+          <div class="prompt-list">
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">One-click record button</span>
+                <p class="prompt-text">&ldquo;Add a declarative action button called 'Escalate Ticket' on Tickets that prompts for an Escalation Reason and Assignee, sets Priority to Urgent, updates the Assignee, and sends them a notification.&rdquo;</p>
+              </div>
+            </div>
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">Bulk action on selected rows</span>
+                <p class="prompt-text">&ldquo;Add a bulk action called 'Assign Sprint' on Tasks that asks for a Sprint and updates every checked row in one go.&rdquo;</p>
+              </div>
+            </div>
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">Branching Screen Flow wizard</span>
+                <p class="prompt-text">&ldquo;Build a Screen Flow button called 'Log Customer Issue' on Accounts. Screen 1 asks Issue Type (Billing or Technical). If Billing, branch to Screen 2 asking Invoice # and Refund Amount; if Technical, branch to a screen asking Severity and Screenshot File. On submit, create the linked Ticket.&rdquo;</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="ref-entry" id="workflows">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Declarative Workflows (all 9 steps)</h3>
+            </div>
+            <div class="ref-head-links">
+              <a class="ref-link" href="/docs/reference#workflows-screen-flows">Reference &rarr;</a>
+              <a class="anchor-btn" href="#workflows">#workflows</a>
+            </div>
+          </div>
+          <p>Declarative workflows combine 9 steps visually without code: <strong>Update a record</strong>, <strong>Create a record</strong>, <strong>Delete a record</strong>, <strong>Find records</strong>, <strong>Ask AI</strong> (with up to 4 image/PDF attachments and structured output), <strong>For each item</strong>, <strong>If condition matches</strong>, <strong>Send a notification</strong>, and <strong>Show a message</strong>.</p>
+          <div class="prompt-list">
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">Event trigger on specific field change</span>
+                <p class="prompt-text">&ldquo;Create a declarative workflow that runs only when a Deal's Stage changes to Won: create an Onboarding Project linked to the Company, create 3 kickoff Tasks, and send a notification to the Account Owner.&rdquo;</p>
+              </div>
+            </div>
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">Scheduled sweep</span>
+                <p class="prompt-text">&ldquo;Create a scheduled workflow every weekday at 8:00 AM that finds open Invoices past Due Date, marks Status as Overdue for each one, and notifies the Owner.&rdquo;</p>
+              </div>
+            </div>
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">Ask AI step on uploaded files</span>
+                <p class="prompt-text">&ldquo;Create a workflow when an Expense is created with a Receipt File: use an Ask AI step to read the receipt image or PDF and extract Vendor, Date, and Total Amount, then update those fields on the Expense.&rdquo;</p>
+              </div>
+            </div>
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">Before-save stamp hook</span>
+                <p class="prompt-text">&ldquo;Add a before-save workflow hook on Deals that automatically stamps Closed At with today's date whenever Stage becomes Won or Lost.&rdquo;</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="ref-entry" id="templates">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Email, Slack &amp; PDF Document templates</h3>
+            </div>
+            <div class="ref-head-links">
+              <a class="ref-link" href="/docs/reference#templates">Reference &rarr;</a>
+              <a class="anchor-btn" href="#templates">#templates</a>
+            </div>
+          </div>
+          <p>Author declarative <code>email</code>, <code>slack</code> (mrkdwn &amp; Block Kit), and print/PDF <code>document</code> templates using safe Liquid formatting (<code>date</code>, <code>number</code>, <code>currency</code>, <code>percent</code>, <code>default</code>, <code>truncate</code>, <code>upcase</code>, <code>downcase</code>).</p>
+          <div class="prompt-list">
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">Printable quote / invoice PDF</span>
+                <p class="prompt-text">&ldquo;Create a Document template on Quotes for a printable PDF showing our company header, Customer Name, formatted Quote Date, line items table, and Total formatted as currency.&rdquo;</p>
+              </div>
+            </div>
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">Branded email or Slack template</span>
+                <p class="prompt-text">&ldquo;Create an Email template on Deals addressed to the Contact Email confirming approval, and a Slack Block Kit template summarizing Deal Title, Company, Amount, and Owner.&rdquo;</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="ref-entry" id="data-flows">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Data flows (Pipelines)</h3>
+            </div>
+            <div class="ref-head-links">
+              <a class="ref-link" href="/docs/reference#data-flows">Reference &rarr;</a>
+              <a class="anchor-btn" href="#data-flows">#data-flows</a>
+            </div>
+          </div>
+          <p>Keep a clean, read-only native table up to date from one or more native or synced tables using 7 steps: <strong>Normalise</strong>, <strong>Filter</strong>, <strong>Dedupe</strong>, <strong>Combine</strong>, <strong>Aggregate</strong>, <strong>Mask</strong>, and <strong>Custom step</strong>.</p>
+          <div class="prompt-list">
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">Clean &amp; combine two sources</span>
+                <p class="prompt-text">&ldquo;Create a Data flow that combines our synced Salesforce Accounts and Shopify Customers matched by lowercase email, normalises phone numbers, deduplicates keeping the most complete row, and outputs a clean Master Customers table.&rdquo;</p>
+              </div>
+            </div>
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">Masked reporting copy</span>
+                <p class="prompt-text">&ldquo;Create a Data flow from Employees that masks Email partially and hides Salary completely, outputting an Employee Directory table safe to share with the whole workspace.&rdquo;</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="ref-entry" id="code-automations">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Code automations, external APIs &amp; webhooks</h3>
+            </div>
+            <div class="ref-head-links">
+              <a class="ref-link" href="/docs/reference#automations">Reference &rarr;</a>
+              <a class="anchor-btn" href="#code-automations">#code-automations</a>
+            </div>
+          </div>
+          <p>Ask for a Code automation when you need an external HTTPS call, a secret stored in Workspace Secrets, or a custom web endpoint. Never paste secret keys into chat - name the secret and add its value under <strong>Workspace &rarr; Secrets</strong>.</p>
+          <div class="prompt-list">
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">External HTTPS API call</span>
+                <p class="prompt-text">&ldquo;Create a code automation that fires when a P1 Incident is created and posts to events.pagerduty.com using the PAGERDUTY_ROUTING_KEY workspace secret. Include unit tests.&rdquo;</p>
+              </div>
+            </div>
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">Custom HTTPS endpoint</span>
+                <p class="prompt-text">&ldquo;Add a POST web endpoint automation that accepts incoming lead JSON from our website, validates the payload, and creates a new row in Leads.&rdquo;</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- 7. LOOK, FEEL & NAVIGATION                                         -->
+    <!-- ================================================================== -->
+    <section class="doc-sect" id="sec-design">
+      <div class="doc-prose">
+        <h2>Look, feel &amp; navigation</h2>
+        <p class="sect-intro">Styling comes from Sharable&rsquo;s composable theme system - never custom CSS. Name the personality, color, font, density, or motion you want.</p>
+
+        <article class="ref-entry" id="themes">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Themes, palettes, 20 fonts &amp; motion</h3>
+            </div>
+            <div class="ref-head-links">
+              <a class="ref-link" href="/docs/reference#look-and-feel">Reference &rarr;</a>
+              <a class="anchor-btn" href="#themes">#themes</a>
+            </div>
+          </div>
+          <ul>
+            <li><strong>Personalities:</strong> <code>calm</code>, <code>professional</code> (default), <code>playful</code>, <code>bold</code>.</li>
+            <li><strong>Accent colors:</strong> 16 built-in palettes (<code>sharable</code>, <code>indigo</code>, <code>blue</code>, <code>sky</code>, <code>cyan</code>, <code>teal</code>, <code>green</code>, <code>lime</code>, <code>amber</code>, <code>orange</code>, <code>red</code>, <code>rose</code>, <code>pink</code>, <code>purple</code>, <code>violet</code>, <code>slate</code>) or any brand <code>#rrggbb</code> hex color, with <code>plum</code>, <code>slate</code>, <code>stone</code>, or <code>zinc</code> neutrals.</li>
+            <li><strong>20 curated fonts:</strong> 5 core (<em>Inter</em>, <em>Geist</em>, <em>Nunito / Rounded</em>, <em>Source Serif 4</em>, <em>JetBrains Mono</em>) + 15 web fonts (<em>Plus Jakarta Sans</em>, <em>DM Sans</em>, <em>Manrope</em>, <em>Work Sans</em>, <em>IBM Plex Sans</em>, <em>Open Sans</em>, <em>Roboto</em>, <em>Lato</em>, <em>Montserrat</em>, <em>Poppins</em>, <em>Outfit</em>, <em>Space Grotesk</em>, <em>Playfair Display</em>, <em>Lora</em>, <em>Merriweather</em>).</li>
+            <li><strong>Surfaces &amp; feel:</strong> Nav style (<code>blended</code>, <code>subtle</code>, <code>tinted</code>, <code>dark</code>, <code>accent</code>), cards (<code>flat</code>, <code>bordered</code>, <code>elevated</code>), corner radius (<code>none</code> to <code>full</code>), density (<code>compact</code>, <code>comfortable</code>, <code>spacious</code>), scheme (<code>light</code>, <code>dark</code>, <code>auto</code>), motion (<code>subtle</code>, <code>standard</code>, <code>lively</code>).</li>
+          </ul>
+          <div class="prompt-list">
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">Brand theme composition</span>
+                <p class="prompt-text">&ldquo;Set the theme to Calm personality with our brand accent #1E6B52, stone neutrals, DM Sans font, spacious density, elevated cards, and a tinted sidebar.&rdquo;</p>
+              </div>
+            </div>
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">Compact ops style</span>
+                <p class="prompt-text">&ldquo;Switch to Professional personality, compact density, Inter font, bordered cards, subtle motion, and a dark sidebar.&rdquo;</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="ref-entry" id="navigation-polish">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Navigation menu &amp; &ldquo;Polish this app&rdquo;</h3>
+            </div>
+            <div class="ref-head-links">
+              <a class="ref-link" href="/docs/reference#polish-app">Reference &rarr;</a>
+              <a class="anchor-btn" href="#navigation-polish">#navigation-polish</a>
+            </div>
+          </div>
+          <p>Ask to reorder sidebar items, add icons, set your home page, or run Sharable&rsquo;s built-in automated design review.</p>
+          <div class="prompt-list">
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">Organize sidebar navigation</span>
+                <p class="prompt-text">&ldquo;Order the sidebar as Overview (home), Pipeline, Companies, Contacts, and Invoices, with a clean icon on every item.&rdquo;</p>
+              </div>
+            </div>
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">Automated design pass</span>
+                <p class="prompt-text">&ldquo;Polish this app - check column counts, status colors, empty states, icons, and dashboard layout, and fix everything you find.&rdquo;</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- 8. SHARING, AI & PUBLISHING                                        -->
+    <!-- ================================================================== -->
+    <section class="doc-sect" id="sec-sharing">
+      <div class="doc-prose">
+        <h2>Sharing, AI &amp; publishing</h2>
+        <p class="sect-intro">Control who can open your app, what each role can see or edit, how AI assistants interact with it, and when versions go live.</p>
+
+        <article class="ref-entry" id="sharing-roles">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Audiences, app roles &amp; row filters</h3>
+            </div>
+            <div class="ref-head-links">
+              <a class="ref-link" href="/docs/reference#app-roles">Reference &rarr;</a>
+              <a class="anchor-btn" href="#sharing-roles">#sharing-roles</a>
+            </div>
+          </div>
+          <p>Apps start private (<em>only you</em>). You can invite named teammates or external guests immediately, widen the audience, or define roles with row-level filters.</p>
+          <div class="prompt-list">
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">Roles with row-level filtering</span>
+                <p class="prompt-text">&ldquo;Add two roles: 'Sales Rep' who can create and edit only Deals where Owner is the current user, and 'Sales Manager' who can view, edit, and approve all Deals.&rdquo;</p>
+              </div>
+            </div>
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">Share &amp; widen audience</span>
+                <p class="prompt-text">&ldquo;Share this app with alex@acme.com as a Sales Manager, and set the general audience to everyone in the workspace.&rdquo;</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="ref-entry" id="app-mcp">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Exposing your app to AI assistants (App MCP)</h3>
+            </div>
+            <div class="ref-head-links">
+              <a class="ref-link" href="/docs/reference#app-mcp">Reference &rarr;</a>
+              <a class="anchor-btn" href="#app-mcp">#app-mcp</a>
+            </div>
+          </div>
+          <p>Choose which Data types and Action buttons AI assistants can use via App MCP, and require click-to-confirm proposals on sensitive writes.</p>
+          <div class="prompt-list">
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">Expose safely with write confirmations</span>
+                <p class="prompt-text">&ldquo;Expose Deals and the 'Escalate Ticket' action to AI assistants via App MCP with clear guidance, and require user confirmation before AI can delete records or change a Deal's Stage.&rdquo;</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="ref-entry" id="publish-rollback">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>Publish, explain &amp; rollback</h3>
+            </div>
+            <div class="ref-head-links">
+              <a class="ref-link" href="/docs/reference#versions-publishing">Reference &rarr;</a>
+              <a class="anchor-btn" href="#publish-rollback">#publish-rollback</a>
+            </div>
+          </div>
+          <div class="prompt-list">
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">Check audience before publishing</span>
+                <p class="prompt-text">&ldquo;Check who will be able to open this app and whether any sensitive data narrows the audience, then publish with the note 'Added approval gate and Q4 dashboard'.&rdquo;</p>
+              </div>
+            </div>
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">Plain-English transparency report</span>
+                <p class="prompt-text">&ldquo;Explain how this app works: what data it reads, who can open it, what rules apply, and what AI assistants can see.&rdquo;</p>
+              </div>
+            </div>
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">Instant rollback</span>
+                <p class="prompt-text">&ldquo;Roll back the live app to Version 2.&rdquo;</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- 9. STEERING WHEN THE AI MISSES                                     -->
+    <!-- ================================================================== -->
+    <section class="doc-sect" id="sec-steering">
+      <div class="doc-prose">
+        <h2>Steering when the AI misses the mark</h2>
+        <p class="sect-intro">If the assistant builds the wrong kind of block, overcomplicates something with code, or refuses a save unexpectedly, use these short course-correction prompts.</p>
+
+        <article class="ref-entry" id="steering-phrases">
+          <div class="ref-head">
+            <div class="ref-title-wrap">
+              <h3>High-leverage recovery prompts</h3>
+            </div>
+            <div class="ref-head-links">
+              <a class="ref-link" href="/docs/reference#record-trails">Reference &rarr;</a>
+              <a class="anchor-btn" href="#steering-phrases">#steering-phrases</a>
+            </div>
+          </div>
+          <div class="prompt-list">
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">Replace custom code with a built-in block</span>
+                <p class="prompt-text">&ldquo;Remove that custom component and use a built-in Pivot table block and Summary query instead.&rdquo;</p>
+              </div>
+            </div>
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">Replace a code automation with a declarative block</span>
+                <p class="prompt-text">&ldquo;Replace that TypeScript automation with a Rollup field (or a declarative workflow) so there is no custom code to maintain.&rdquo;</p>
+              </div>
+            </div>
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">Fix dashboard clutter</span>
+                <p class="prompt-text">&ldquo;Clean up this dashboard: put 3 Metric tiles in Row 1, 2 Charts in Row 2, remove duplicate unfiltered lists that are already in the sidebar, and remove the duplicate top heading.&rdquo;</p>
+              </div>
+            </div>
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">Inspect why a save or transition failed</span>
+                <p class="prompt-text">&ldquo;Check the recent record trail for Expense #104 and explain in plain English why the save was refused.&rdquo;</p>
+              </div>
+            </div>
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">Inspect before editing</span>
+                <p class="prompt-text">&ldquo;Read the current Deals table and views first, tell me the exact column names and rules already there, and propose a short plan before changing anything.&rdquo;</p>
+              </div>
+            </div>
+            <div class="prompt-card">
+              <div class="prompt-card-body">
+                <span class="prompt-tag">Revert an experiment</span>
+                <p class="prompt-text">&ldquo;Undo the last change and keep the earlier version of the Deals board.&rdquo;</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="callout">
+            <p><strong>Tip: Know when Design Mode is faster.</strong> Reordering table columns, dragging dashboard blocks across the 12-column grid, toggling Comments on a Detail view, or testing fonts and accent colors takes one click with <strong>Edit</strong> turned on - no chat round-trip needed. See <a href="/docs/guides/design-mode">Guide 02: Shaping your app in Design Mode</a>.</p>
+          </div>
+        </article>
+
+        <div class="next-cards">
+          <a class="next-card" href="/docs/guides">
+            <span>New to Sharable?</span>
+            <b>&larr; Step-by-step Guides</b>
+            <small>Follow the 9-part learning path from first prompt to enterprise governance.</small>
+          </a>
+          <a class="next-card" href="/docs/reference">
+            <span>Need exact specs?</span>
+            <b>Feature Reference &rarr;</b>
+            <small>Full settings, UI paths, limits, and deep-linkable anchors for every feature.</small>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- @partial:footer -->
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a href="/" class="brand-link" aria-label="Sharable home">
+        <img class="brand-logo brand-logo-light" src="/images/sharable-lockup-light.svg" alt="Sharable" height="24" width="110"/>
+        <img class="brand-logo brand-logo-dark" src="/images/sharable-lockup-dark.svg" alt="Sharable" height="24" width="110"/>
+      </a>
+      <p class="footer-tagline">Your work, sharable.</p>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h3>Product</h3>
+        <a href="/manifesto">Manifesto</a>
+        <a href="/product">How it works</a>
+        <a href="/integrations">Integrations</a>
+        <a href="/pricing">Pricing</a>
+        <a href="https://app.sharable.work/sign-up">Start free</a>
+      </div>
+      <div class="footer-col">
+        <h3>Platform &amp; IT</h3>
+        <a href="/platform">Platform &amp; Developers</a>
+        <a href="/security">Security &amp; IT</a>
+        <a href="/platform#open-source">Open-source core</a>
+        <a href="https://github.com/sharablework" rel="me noopener">GitHub</a>
+      </div>
+      <div class="footer-col">
+        <h3>Compare</h3>
+        <a href="/compare/lovable">Sharable vs. Lovable</a>
+        <a href="/compare/base44">Sharable vs. Base44</a>
+        <a href="/compare/v0">Sharable vs. v0</a>
+        <a href="/compare/retool">Sharable vs. Retool</a>
+        <a href="/compare/replit">Sharable vs. Replit</a>
+        <a href="/compare">All comparisons</a>
+      </div>
+      <div class="footer-col">
+        <h3>Documentation</h3>
+        <a href="/docs/guides">Guides</a>
+        <a href="/docs/prompts" aria-current="page">Prompt Vocabulary</a>
+        <a href="/docs/reference">Feature Reference</a>
+        <a href="/docs/api">API &amp; Developers</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>&copy; 2026 Sharable</span>
+    <span style="display:flex;gap:16px;flex-wrap:wrap">
+      <a href="/support">Support</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+      <span>sharable.work</span>
+    </span>
+  </div>
+</footer>
+<!-- /@partial:footer -->
+<script src="/js/site.js?v=be221a9c" defer></script>
+<script src="/js/docs.js?v=e13a05bb" defer></script>
+</body>
+</html>

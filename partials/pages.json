@@ -256,6 +256,16 @@
     "lastmod": "2026-12-22"
   },
   {
+    "path": "/docs/prompts",
+    "title": "Prompt Vocabulary - What You Can Ask the AI to Build - Sharable",
+    "og_title": "Builder's Prompt Vocabulary - Sharable Documentation",
+    "description": "Plain-English vocabulary of every Sharable building block you can prompt into your app: tables, 18 field types, validations, lifecycles, 6 views, 15 page blocks, workflows, and themes.",
+    "image": "/og/docs.png",
+    "image_alt": "Sharable Builder's Prompt Vocabulary - Copy-pasteable phrases for every UI block, rule, view, and workflow.",
+    "sitemap": true,
+    "lastmod": "2026-12-24"
+  },
+  {
     "path": "/docs/reference",
     "title": "Feature Reference - Sharable Documentation",
     "description": "Plain-English reference for every Sharable feature: 18 field types, lookups & rollups, 6 list modes, 15 page blocks, 10 charts, workflows, lifecycles, groups, Data rules, and 4-floor 3D Inspect.",

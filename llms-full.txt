@@ -1098,6 +1098,14 @@ A clear progression from your very first prompt to connected systems, shared lib
 - Sharing, roles & AI assistants
 - Connectors, Data flows & governance
 Start with Getting Started ->
+What you can ask for
+#### Prompt Vocabulary
+Copy-pasteable phrases for every Sharable building block - so you can explore what the platform can do or steer the AI onto the exact block you want.
+- Tables, column edits, Lookups & Rollups
+- Validations, Lifecycles & Approval gates
+- 6 views, 15 page blocks & 10 charts
+- Workflows, Screen Flows, themes & recovery prompts
+Browse the prompt vocabulary ->
 Product handbook
 #### Feature Reference
 Straightforward explanations of every Sharable feature, setting, and building block - organized so you (and the app itself) can jump straight to the answer.
@@ -1705,6 +1713,359 @@ Workspace Library, Upgrade notices, forks, Organisations, and Shared tables.
 Keep handy
 Feature Reference ->
 Quick plain-English lookups for every feature, setting, and building block.
+
+---
+
+## Prompt Vocabulary - What You Can Ask the AI to Build - Sharable
+
+URL: https://sharable.work/docs/prompts
+Summary: Plain-English vocabulary of every Sharable building block you can prompt into your app: tables, 18 field types, validations, lifecycles, 6 views, 15 page blocks, workflows, and themes.
+
+### Builder's Prompt Vocabulary
+A plain-English catalog of every Sharable building block you can ask the AI to add, change, or fix. You never have to memorize special syntax - use these words to see what the platform can do, or to steer the AI directly onto the exact block you want.
+Works in: Build chat, Claude, ChatGPT & Codex (MCP)
+Action: Click Copy on any prompt
+Full specs: Feature Reference
+How to get exact results on the first try: Name the table and column , name the building block you want (for example, Lookup , Board view , Check before saving , or Approval gate ), and state any rule in the exact words you want teammates to see. For quick visual tweaks like reordering columns or switching palettes, flipping on Design Mode (Edit) is even faster than prompting.
+#### Tables & data changes
+Create tables, bring in existing spreadsheets or live systems, evolve columns safely, and manage sample data.
+##### Create & link tables
+Reference ->
+#new-table
+Every new table automatically gets its Data type plus default List, Detail, and Form views. Link tables together by naming the parent table, or link to teammates in your workspace (people fields).
+Create linked tables
+"Create a Companies table (name, industry, tier, account owner) and a Deals table linked to Companies with stage, amount, close date, and owner linked to workspace members."
+Add a child table
+"Add an Expense Line Items table linked to Expenses so each expense can have multiple line items, and show them as a Related list on the Expense detail view."
+##### Start from a spreadsheet or connected system
+Reference ->
+#import-connect
+Attach a .csv , .tsv , or .xlsx file directly in chat, or point at an already-connected system (Salesforce, Google Sheets, Airtable, Snowflake, Supabase, or a custom connector) and choose live (read/write in place) or synced (copied on a schedule for rollups and Data flows).
+Spreadsheet import
+"Import this spreadsheet as a Vendors table. Rename 'Col_4' to Renewal Date, skip the empty Notes_Old column, and keep my real rows without adding sample data."
+Live connected table
+"Connect to our Salesforce Opportunities as a live table instead of copying the data, and build a pipeline board over it."
+Synced table for analytics
+"Add our Airtable Inventory base as a synced table so we can run rollups and Data flows against it."
+##### Add, rename & change columns safely
+Reference ->
+#edit-columns
+Sharable separates the underlying Table from the Data type each app sees. Renaming a column updates views and rules automatically, and hiding a column from an app keeps the stored values intact.
+Add columns with constraints
+"On the Deals table, add a required PO Number short text column that must be unique, and a Discount percent column between 0 and 50."
+Rename & hide safely
+"Rename 'Expected Close' to 'Target Close Date' on Deals, and hide the Internal Margin column from the Customer Portal app without deleting the stored data."
+Update choice options
+"Add 'Legal Review' between 'Proposal' and 'Won' on the Deal Stage choice field, colored purple."
+##### Sample rows
+Reference ->
+#sample-rows
+New native tables start with tagged sample rows so you can test views, filters, and charts right away, then clear them cleanly when real data arrives.
+Seed realistic examples
+"Add 12 realistic sample rows to Projects spread across the next two months, with at least two overdue items so I can test the red highlight rule."
+Clear before launch
+"Remove all sample rows from every table in this app so it is clean for real data."
+##### Workspace Library reuse & impact checks
+Reference ->
+#library-reuse
+Share a Data type into the Workspace Library so multiple apps build on one maintained definition. Always preview impact before removing or changing a shared column.
+Share for reuse
+"Share the Accounts data type to the Workspace Library so our Support and Finance apps can reuse it."
+Reuse an existing block
+"Reuse the shared Employees data type from the Library instead of creating a new People table."
+Check impact before breaking edits
+"Before removing the Region column from shared Accounts, check which other apps would be affected."
+#### Fields & calculated values
+All 18 native field primitives plus how to pick between a Calculated field, Lookup, Rollup, Summary, or Data flow.
+##### All 18 field types
+Reference ->
+#field-types
+If the AI picks plain text when you wanted a typed control, name the field type directly. Any field can also be marked required or unique .
+| Say this in chat | Field type | What it gives you |
+| Short text | text | Single-line input with optional max length or regex pattern (e.g. SKU format). |
+| Long text | longText | Multi-line plain notes or descriptions. |
+| Formatted text / Markdown | richText | Built-in Markdown editor and formatted viewer for specs, updates, or playbooks. |
+| Email | email | Validated email address (auto-labeled Personal ). |
+| Phone | phone | Phone number (auto-labeled Personal ). |
+| Link / URL | url | Clickable web address. |
+| Number | number | Integer or decimal with min, max, and precision. |
+| Money / Currency | currency | Formatted amount with ISO currency code (USD, EUR, GBP, etc.). |
+| Percent | percent | Percentage value rendered with % and a progress bar. |
+| Date | date | Date picker that powers Calendar and Timeline views. |
+| Date and time | datetime | Timezone-aware timestamp. |
+| Time | time | Time of day (opening hours, appointment slots). |
+| Yes / no (checkbox) | boolean | Toggle or checkbox. |
+| Choice (single select) | select | Colored pills, optional cascading options, and Kanban / Lifecycle support. |
+| Multiple choice (tags) | multiSelect | Multi-value tag picker. |
+| Link to another table / workspace people | reference | One or many links to another table (or @member for workspace teammates), with searchable pickers and reverse Related lists. |
+| File attachment | file | Governed upload up to 25 MB with inline image & PDF preview and AI attachment support. |
+| Structured data (JSON) | json | Interactive JSON editor/viewer with optional JSON Schema validation. |
+Rich fields & cascading choices
+"On Support Tickets, add a Formatted text column for Troubleshooting Steps, a File attachment column for Screenshots, a Percent column for SLA Progress, and a Subcategory choice field that cascades from Category."
+##### Which calculation block should I ask for?
+#which-calculation
+Casual phrases like "calculate the total" can mean five different things. Naming the right block stops the AI from building an unnecessary automation or extra table.
+| What you want | Ask for this block | Why |
+| Math or text from columns on the same row (e.g. amount * (1 - discount) ) | Calculated field | Saved with the row so you can filter, sort, and chart it. |
+| Display one column from a linked parent row (e.g. Company Tier on each Deal) | Lookup field | Computes live on read, inherits choice colors and sensitivity. |
+| Count, sum, avg, min, or max across linked child rows (e.g. Total Won Deals on each Company) | Rollup field | Computed live in SQL with optional filter - zero automations needed. |
+| Totals or trends shown in a dashboard tile, chart, or pivot | Summary | Aggregates on the fly as the viewer, including cross-table joins. |
+| A new clean or combined table kept up to date from multiple sources (dedupe, merge, mask) | Data flow | Materializes a read-only output table on change or schedule. |
+##### Calculated fields (same-row formulas)
+Reference ->
+#calculated-fields
+Compute values from other columns on the same row. Standard formulas store their result so you can filter and chart them; formulas using today's date compute live when viewed.
+Stored math formula
+"Add a Net Amount calculated money column on Deals that multiplies Amount by (1 minus Discount percent), treating an empty discount as 0."
+Date-relative formula
+"Add a Days Until Renewal calculated column on Contracts showing the days between today and Renewal Date."
+##### Lookup & Rollup fields
+Reference ->
+#lookup-rollup
+Prefer Lookups and Rollups over automations whenever you want parent or child values visible directly on a table.
+Lookup from parent
+"Add a Lookup column on Deals that pulls Tier from the linked Company."
+Filtered Rollup from children
+"Add a Rollup column on Companies called Won Revenue that sums Amount across linked Deals where Stage is Won, and another Rollup counting open Deals."
+#### Rules, validations & approvals
+Enforce business rules in the data plane so they hold identically across the web app, forms, Slack, REST API, and AI assistants.
+##### Checks before saving (validations)
+Reference ->
+#validations
+State the condition that must be true to save, plus the friendly message people should see if it fails.
+Conditional validation rule
+"Add a check before saving on Deals: if Stage is Lost, Lost Reason cannot be empty. Show the message: 'Please pick a Lost Reason before closing a deal as Lost.'"
+Cross-field comparison
+"Add a check before saving on Projects so End Date cannot be earlier than Start Date, pointing at the End Date field."
+##### Conditional visibility & conditional required
+Reference ->
+#conditional-fields
+Keep forms uncluttered by showing or requiring columns only when another column matches.
+Show & require conditionally
+"On Expenses, only show Receipt File when Amount is over $25, and make it required when Amount is over $50."
+Default to current user
+"Default the Submitted By field on Expenses to the signed-in user, and default Submitted Date to today."
+##### Record Lifecycles & Approval gates
+Reference ->
+#lifecycles
+Turn any Choice status column into an enforced state machine with a stage bar on every record, role restrictions, required fields per step, and human-in-the-loop Approve / Reject banners.
+Lifecycle with approval gate
+"Set up a Record Lifecycle on Expense Status: Draft -> Submitted -> Approved -> Paid (with Rejected as a terminal state). Moving from Submitted to Approved requires Manager approval when Amount is over $500; if rejected, move it to Rejected."
+Named approver field & required fields
+"Add a Lifecycle on Time Off Requests where moving from Pending to Approved requires approval from the record's Approver field, and moving to Rejected requires a Manager Note."
+##### Sensitive data labels & Data rules
+Reference ->
+#sensitive-data
+Sharable auto-detects Personal, Financial, Health, and Restricted columns. You can mark additional columns as sensitive or clear false positives in chat.
+Mark a sensitive column
+"Mark the Bank Account Number column on Vendors as Restricted Financial so it is hidden from AI assistants and masked from guests."
+Clear a false-positive label
+"Public Support Email on Help Topics is a shared company inbox, not personal data - change its sensitivity label to internal."
+#### Views, details & forms
+Control how people scan, drag, schedule, inspect, comment on, and submit records.
+##### Which of the 6 list modes should I ask for?
+Reference ->
+#which-view
+A single list view can enable multiple modes so teammates switch freely, with one chosen as the default.
+| Mode | Best for | Key setting to mention |
+| Table | Many columns, inline edits, bulk paste, column totals | Columns (up to 7 visible first), pinned column, totals, row highlights |
+| Board | Status or stage pipelines (Kanban drag-and-drop) | Choice field to group by, column header totals, per-column WIP limits |
+| Calendar | Bookings, events, deadlines on a single date | Start date field (month/week on desktop, agenda on mobile) |
+| Cards | Catalogs, directories, listings with images | Cover image field and key card fields |
+| Timeline | Project schedules and Gantt bars across dates | Start date + end date fields, optional swimlane group, zoom (2 weeks / Month / Quarter) |
+| Tree | Org charts, nested tasks, categories with sub-items | Self-referencing parent link field + up to 3 inline columns |
+##### All 6 list modes & list options
+Reference ->
+#list-modes
+Board with totals & WIP limits
+"Make the Deals list default to Board view grouped by Stage, with Table as a second mode. Show the sum of Amount in each column header and set a WIP limit of 8 on Proposal."
+Table totals, highlights & quick filters
+"On the Invoices table, show Invoice #, Company, Status, Due Date, and Amount first. Add a Total at the bottom of Amount, highlight overdue unpaid rows in red, and add quick filters for Status and Owner."
+Timeline (Gantt) with swimlanes
+"Add a Timeline mode to Projects using Start Date and End Date, grouped into swimlanes by Team, defaulting to Month zoom."
+Calendar & Cards
+"Switch Bookings to default to Calendar view on Session Date, and switch Products to Cards view using Product Photo as the cover image."
+Tree hierarchy
+"Add a Parent Task link on Tasks pointing to Tasks itself, and enable Tree view showing Assignee, Status, and Due Date inline."
+Preset tabs & custom empty state
+"Add preset tabs on Tickets for 'My Open Tickets' (assigned to current user, status not Closed) and 'Unassigned', and set the empty state message to 'All caught up - no open tickets.'"
+##### Detail views, Peek panel, Related lists & Comments
+Reference ->
+#detail-views
+Detail views open in the slide-over Peek panel (or full page) and combine field sections, reverse-linked Related lists, History, built-in Comments with @email mentions, and Lifecycle bars.
+Organize sections + discussion
+"On the Company detail view, put Overview fields in the top two-column section, Billing details in a collapsible section below, show Related lists for Contacts and Deals, and turn on the Comments section titled 'Account Discussion'."
+##### Forms, multi-step wizards & public intake forms
+Reference ->
+#forms
+Forms work inside your app or on standalone public pages as rate-limited, write-only intake forms that never expose existing records.
+Multi-step intake form
+"Turn the Vendor Onboarding form into a 3-step wizard (Company Details, Security Questionnaire, Tax Documents), label the submit button 'Submit Application', and show a thank-you confirmation afterward."
+Public write-only form page
+"Create a public intake page anyone with the link can submit to create a Support Request (name, email, issue summary, screenshot attachment) while keeping the rest of the app private to our workspace."
+#### Dashboards & page blocks
+Pages arrange up to 15 built-in blocks across a 12-column grid, powered by live Summaries, 10 chart types, filter bars, and cross-filtering.
+##### All 15 page blocks & 10 chart types
+Reference ->
+#page-blocks
+Tell the AI the exact block names and layout rhythm (for example, KPI tiles in Row 1, charts in Row 2, a pivot or focused list in Row 3).
+| Category | Block name | What you can ask for |
+| Data & KPIs | Metric tile ( metric ) | Single KPI number with optional previous-period comparison and goal progress target. |
+| Data & KPIs | Chart ( chart ) | All 10 kinds: bar , horizontal bar , stacked bar , line , area , pie , donut , scatter , combo , and funnel , plus optional reference/target lines. |
+| Data & KPIs | Summary table ( table ) | Grouped aggregate table (e.g. Rep, Deal Count, Total Value, Avg Deal Size). |
+| Data & KPIs | Pivot table ( pivot ) | Cross-tab matrix (rows x columns) with sticky headers, row/column totals, and grand total. |
+| Interactive | Embedded list ( view ) | A filtered list view on a page (use full width, or pair with a Detail block for master-detail). |
+| Interactive | Inline record detail ( detail ) | Side-by-side record inspector driven by clicking a row in a list on the same page. |
+| Interactive | Embedded form ( form ) | Live create/submit form right inside a page (also used on public pages). |
+| Interactive | Quick actions ( actions ) | Row of buttons launching views, pages, new records, Screen Flows, or external links. |
+| Layout & content | Callout banner ( callout ) | Highlighted notice box in 5 tones (info, tip, warning, danger, neutral). |
+| Layout & content | Tabs ( tabs ) | Tabbed container organizing multiple sub-views or chart groups without crowding one screen. |
+| Layout & content | Accordion ( accordion ) | Collapsible sections for FAQs, guidelines, or secondary tables. |
+| Layout & content | Markdown ( markdown ) | Formatted headings, notes, bullet checklists, or instructions. |
+| Layout & content | Image ( image ) | Uploaded PNG, JPEG, GIF, or WebP banner or diagram. |
+| Layout & content | Embed ( embed ) | Sandboxed embed from 16 allowlisted hosts (YouTube, Vimeo, Loom, Figma, Google Docs/Maps, Calendly, Airtable, Miro, Typeform, etc.). |
+| Extension | Custom component ( component ) | Sandboxed interactive TSX widget only when none of the 14 built-in blocks fit. |
+Executive dashboard with targets & pivot
+"Build an Overview dashboard as the home page. Row 1: three Metric tiles (Open Pipeline against a $500K target, Won This Month compared to last month, Average Deal Size). Row 2: a Funnel chart of Deals by Stage next to a Combo chart of monthly revenue and deal count with a $100K reference line. Row 3: a Pivot table of Won Revenue by Region and Quarter."
+Master-detail workspace & quick actions
+"Create an Account Workspace page with a Quick Actions bar at the top ('New Deal', 'Log Expense'), a Companies list on the left that drives an inline Record Detail block on the right, and a Loom onboarding video embed inside a collapsible Accordion at the bottom."
+##### Summaries & cross-table joins
+Reference ->
+#summaries-joins
+Summaries support count , distinct count , sum , average , min , and max , date buckets ( day , week , month , quarter , year ), and declarative cross-table joins over linked records.
+Cross-table join chart
+"Add a Stacked Bar chart of Deal Amount by Close Date (bucketed by month) grouped by the linked Company's Tier using a cross-table join on the summary - no new table needed."
+##### Dashboard filter bars & cross-filtering
+Reference ->
+#filters-crossfilter
+Add a sticky URL-synced filter bar to any dashboard, and wire charts or lists to cross-filter sibling blocks when clicked.
+Filter bar + interactive cross-filter
+"Add a dashboard filter bar with Close Date (date range), Amount (numeric min-max range), Stage, and Owner (with a 'Me' shortcut). Turn on cross-filtering on the Stage funnel chart so clicking a stage filters the Deals list and KPI tiles below."
+#### Buttons, workflows & data flows
+Follow "least power first": ask for declarative buttons, Screen Flows, workflows, and Data flows before dropping to TypeScript code.
+##### Which automation block should I ask for?
+#which-automation
+| What you want | Ask for this block | Notes |
+| A button on a record (or bulk selection) that updates fields or creates linked rows | Declarative action button | Optional input dialog; can be exposed to AI via App MCP. |
+| A multi-screen guided button wizard with branching paths | Screen Flow | Supports all 18 field types, conditional branching, and Back history. |
+| React to record changes, run on a schedule, stamp fields before save, or ask AI to extract from a receipt/PDF | Declarative workflow | 9 visual steps, no code, automatic capability derivation. |
+| Clean, dedupe, combine, aggregate, or mask tables into a maintained output table | Data flow (Pipeline) | Runs on source change, schedule, or on demand with full lineage. |
+| Call an external REST API, use Workspace Secrets, or expose a custom HTTPS webhook endpoint | Code automation | Sandboxed TypeScript with declared network/secret/data capabilities and tests. |
+##### Action buttons & Screen Flow wizards
+Reference ->
+#actions-screen-flows
+One-click record button
+"Add a declarative action button called 'Escalate Ticket' on Tickets that prompts for an Escalation Reason and Assignee, sets Priority to Urgent, updates the Assignee, and sends them a notification."
+Bulk action on selected rows
+"Add a bulk action called 'Assign Sprint' on Tasks that asks for a Sprint and updates every checked row in one go."
+Branching Screen Flow wizard
+"Build a Screen Flow button called 'Log Customer Issue' on Accounts. Screen 1 asks Issue Type (Billing or Technical). If Billing, branch to Screen 2 asking Invoice # and Refund Amount; if Technical, branch to a screen asking Severity and Screenshot File. On submit, create the linked Ticket."
+##### Declarative Workflows (all 9 steps)
+Reference ->
+#workflows
+Declarative workflows combine 9 steps visually without code: Update a record , Create a record , Delete a record , Find records , Ask AI (with up to 4 image/PDF attachments and structured output), For each item , If condition matches , Send a notification , and Show a message .
+Event trigger on specific field change
+"Create a declarative workflow that runs only when a Deal's Stage changes to Won: create an Onboarding Project linked to the Company, create 3 kickoff Tasks, and send a notification to the Account Owner."
+Scheduled sweep
+"Create a scheduled workflow every weekday at 8:00 AM that finds open Invoices past Due Date, marks Status as Overdue for each one, and notifies the Owner."
+Ask AI step on uploaded files
+"Create a workflow when an Expense is created with a Receipt File: use an Ask AI step to read the receipt image or PDF and extract Vendor, Date, and Total Amount, then update those fields on the Expense."
+Before-save stamp hook
+"Add a before-save workflow hook on Deals that automatically stamps Closed At with today's date whenever Stage becomes Won or Lost."
+##### Email, Slack & PDF Document templates
+Reference ->
+#templates
+Author declarative email , slack (mrkdwn & Block Kit), and print/PDF document templates using safe Liquid formatting ( date , number , currency , percent , default , truncate , upcase , downcase ).
+Printable quote / invoice PDF
+"Create a Document template on Quotes for a printable PDF showing our company header, Customer Name, formatted Quote Date, line items table, and Total formatted as currency."
+Branded email or Slack template
+"Create an Email template on Deals addressed to the Contact Email confirming approval, and a Slack Block Kit template summarizing Deal Title, Company, Amount, and Owner."
+##### Data flows (Pipelines)
+Reference ->
+#data-flows
+Keep a clean, read-only native table up to date from one or more native or synced tables using 7 steps: Normalise , Filter , Dedupe , Combine , Aggregate , Mask , and Custom step .
+Clean & combine two sources
+"Create a Data flow that combines our synced Salesforce Accounts and Shopify Customers matched by lowercase email, normalises phone numbers, deduplicates keeping the most complete row, and outputs a clean Master Customers table."
+Masked reporting copy
+"Create a Data flow from Employees that masks Email partially and hides Salary completely, outputting an Employee Directory table safe to share with the whole workspace."
+##### Code automations, external APIs & webhooks
+Reference ->
+#code-automations
+Ask for a Code automation when you need an external HTTPS call, a secret stored in Workspace Secrets, or a custom web endpoint. Never paste secret keys into chat - name the secret and add its value under Workspace -> Secrets .
+External HTTPS API call
+"Create a code automation that fires when a P1 Incident is created and posts to events.pagerduty.com using the PAGERDUTY_ROUTING_KEY workspace secret. Include unit tests."
+Custom HTTPS endpoint
+"Add a POST web endpoint automation that accepts incoming lead JSON from our website, validates the payload, and creates a new row in Leads."
+#### Look, feel & navigation
+Styling comes from Sharable's composable theme system - never custom CSS. Name the personality, color, font, density, or motion you want.
+##### Themes, palettes, 20 fonts & motion
+Reference ->
+#themes
+- Personalities: calm , professional (default), playful , bold .
+- Accent colors: 16 built-in palettes ( sharable , indigo , blue , sky , cyan , teal , green , lime , amber , orange , red , rose , pink , purple , violet , slate ) or any brand #rrggbb hex color, with plum , slate , stone , or zinc neutrals.
+- 20 curated fonts: 5 core ( Inter , Geist , Nunito / Rounded , Source Serif 4 , JetBrains Mono ) + 15 web fonts ( Plus Jakarta Sans , DM Sans , Manrope , Work Sans , IBM Plex Sans , Open Sans , Roboto , Lato , Montserrat , Poppins , Outfit , Space Grotesk , Playfair Display , Lora , Merriweather ).
+- Surfaces & feel: Nav style ( blended , subtle , tinted , dark , accent ), cards ( flat , bordered , elevated ), corner radius ( none to full ), density ( compact , comfortable , spacious ), scheme ( light , dark , auto ), motion ( subtle , standard , lively ).
+Brand theme composition
+"Set the theme to Calm personality with our brand accent #1E6B52, stone neutrals, DM Sans font, spacious density, elevated cards, and a tinted sidebar."
+Compact ops style
+"Switch to Professional personality, compact density, Inter font, bordered cards, subtle motion, and a dark sidebar."
+##### Navigation menu & "Polish this app"
+Reference ->
+#navigation-polish
+Ask to reorder sidebar items, add icons, set your home page, or run Sharable's built-in automated design review.
+Organize sidebar navigation
+"Order the sidebar as Overview (home), Pipeline, Companies, Contacts, and Invoices, with a clean icon on every item."
+Automated design pass
+"Polish this app - check column counts, status colors, empty states, icons, and dashboard layout, and fix everything you find."
+#### Sharing, AI & publishing
+Control who can open your app, what each role can see or edit, how AI assistants interact with it, and when versions go live.
+##### Audiences, app roles & row filters
+Reference ->
+#sharing-roles
+Apps start private ( only you ). You can invite named teammates or external guests immediately, widen the audience, or define roles with row-level filters.
+Roles with row-level filtering
+"Add two roles: 'Sales Rep' who can create and edit only Deals where Owner is the current user, and 'Sales Manager' who can view, edit, and approve all Deals."
+Share & widen audience
+"Share this app with alex@acme.com as a Sales Manager, and set the general audience to everyone in the workspace."
+##### Exposing your app to AI assistants (App MCP)
+Reference ->
+#app-mcp
+Choose which Data types and Action buttons AI assistants can use via App MCP, and require click-to-confirm proposals on sensitive writes.
+Expose safely with write confirmations
+"Expose Deals and the 'Escalate Ticket' action to AI assistants via App MCP with clear guidance, and require user confirmation before AI can delete records or change a Deal's Stage."
+##### Publish, explain & rollback
+Reference ->
+#publish-rollback
+Check audience before publishing
+"Check who will be able to open this app and whether any sensitive data narrows the audience, then publish with the note 'Added approval gate and Q4 dashboard'."
+Plain-English transparency report
+"Explain how this app works: what data it reads, who can open it, what rules apply, and what AI assistants can see."
+Instant rollback
+"Roll back the live app to Version 2."
+#### Steering when the AI misses the mark
+If the assistant builds the wrong kind of block, overcomplicates something with code, or refuses a save unexpectedly, use these short course-correction prompts.
+##### High-leverage recovery prompts
+Reference ->
+#steering-phrases
+Replace custom code with a built-in block
+"Remove that custom component and use a built-in Pivot table block and Summary query instead."
+Replace a code automation with a declarative block
+"Replace that TypeScript automation with a Rollup field (or a declarative workflow) so there is no custom code to maintain."
+Fix dashboard clutter
+"Clean up this dashboard: put 3 Metric tiles in Row 1, 2 Charts in Row 2, remove duplicate unfiltered lists that are already in the sidebar, and remove the duplicate top heading."
+Inspect why a save or transition failed
+"Check the recent record trail for Expense #104 and explain in plain English why the save was refused."
+Inspect before editing
+"Read the current Deals table and views first, tell me the exact column names and rules already there, and propose a short plan before changing anything."
+Revert an experiment
+"Undo the last change and keep the earlier version of the Deals board."
+Tip: Know when Design Mode is faster. Reordering table columns, dragging dashboard blocks across the 12-column grid, toggling Comments on a Detail view, or testing fonts and accent colors takes one click with Edit turned on - no chat round-trip needed. See Guide 02: Shaping your app in Design Mode .
+New to Sharable?
+&larr; Step-by-step Guides
+Follow the 9-part learning path from first prompt to enterprise governance.
+Need exact specs?
+Feature Reference ->
+Full settings, UI paths, limits, and deep-linkable anchors for every feature.
 
 ---
 

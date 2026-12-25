@@ -126,6 +126,38 @@
     bar.appendChild(btn);
   });
 
+  // ---- 2b. Copy button on every .prompt-card (/docs/prompts)
+  document.querySelectorAll('.prompt-card').forEach(function (card) {
+    var textEl = card.querySelector('.prompt-text');
+    if (!textEl || card.querySelector('.prompt-copy')) return;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'prompt-copy';
+    btn.textContent = 'Copy';
+    btn.setAttribute('aria-label', 'Copy prompt');
+    btn.addEventListener('click', function () {
+      var raw = (textEl.getAttribute('data-prompt') || textEl.textContent || '')
+        .trim()
+        .replace(/^[\u201c"]|[\u201d"]$/g, '');
+      if (!navigator.clipboard || !raw) return;
+      navigator.clipboard.writeText(raw).then(function () {
+        if (typeof window.sharableTrack === 'function') {
+          var entry = card.closest('article.ref-entry');
+          window.sharableTrack('docs_prompt_copied', {
+            section: entry ? entry.id : 'prompts',
+          });
+        }
+        btn.textContent = 'Copied';
+        btn.classList.add('copied');
+        setTimeout(function () {
+          btn.textContent = 'Copy';
+          btn.classList.remove('copied');
+        }, 1600);
+      }).catch(function () {});
+    });
+    card.appendChild(btn);
+  });
+
   // ---- 3. Copy deep-link anchor on Reference entries
   document.querySelectorAll('.anchor-btn').forEach(function (link) {
     link.addEventListener('click', function (e) {
