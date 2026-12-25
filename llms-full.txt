@@ -613,8 +613,8 @@ Custom REST & SDK docs
 URL: https://sharable.work/integrations/slack
 Summary: Install Sharable for Slack for rich Work Object unfurls, inline side-panel editing, live dashboards, governed form modals, App Home, and Slackbot MCP.
 
-### Use every Sharable app right inside Slack.
-Paste any Sharable record, dashboard, list view, or form link in Slack for rich Work Objects, inline side-panel editing, native charts, form modals, and Slackbot MCP - honoring every person's roles and PII rules.
+### Build business apps that live right inside Slack.
+Describe an app in plain English, connect Sheets or Salesforce, or build with AI - then bring every Sharable app natively into Slack with Work Objects, side-panel editing, live dashboards, form modals, and Slackbot MCP.
 Add to Slack ->
 Create free Sharable account
 Open workspace ->
@@ -645,14 +645,14 @@ Open the Sharable Home tab to manage your account connection, browse your Sharab
 Ask Slackbot to list your apps, search records into interactive tables, render live dashboards, or run governed app tools strictly with your own Sharable permissions.
 #### See what your team gets after installing.
 Clean Work Objects, native charts, governed modals, and Slackbot MCP built directly on your Sharable apps.
+##### Build business apps that live in Slack
+Assemble apps from plain English, Sheets, Salesforce, or AI - every published Sharable app works natively in Slack automatically.
 ##### Work Object unfurls & inline approvals
 Paste a record link in any channel for live fields, status badges, and one-click approvals synced straight back to your app.
-##### Inspect & edit in Slack's side panel
-View linked records and update fields in the Flexpane while Restricted PII fields stay masked automatically.
 ##### Live dashboards, charts & tables
 Share real-time KPIs, native Slack charts, and sortable tables with Refresh, Filter, and Pin to Channel actions.
 ##### App Home Hub & Slackbot MCP
-Browse published apps from App Home or ask Slackbot to search records and render dashboards with your permissions.
+Bring every Sharable app into App Home or ask Slackbot to search records and render dashboards with your permissions.
 #### Privacy, pricing & support.
 Straight answers for workspace admins, security teams, and first-time installers.
 Do I need a paid Sharable plan?
