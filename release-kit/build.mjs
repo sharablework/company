@@ -76,6 +76,7 @@ const SEGMENT_LABELS = {
   replit: 'Sharable vs. Replit',
   docs: 'Documentation',
   guides: 'Guides',
+  prompts: 'Prompt Vocabulary',
   reference: 'Feature Reference',
   api: 'API & Developer Reference',
   'getting-started': '01. Getting Started',
@@ -348,6 +349,7 @@ function buildJsonLd(rec, html, pages) {
   if (
     (rec.path.startsWith('/compare/') && rec.path !== '/compare') ||
     rec.path.startsWith('/docs/guides/') ||
+    rec.path === '/docs/prompts' ||
     rec.path === '/docs/reference' ||
     rec.path === '/docs/api'
   ) {

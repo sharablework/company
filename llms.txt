@@ -50,6 +50,7 @@ For the complete single-file Markdown digest of all product, pricing, comparison
   - [07. Connected Systems & Data Flows](https://sharable.work/docs/guides/connections-and-flows)
   - [08. Shared Building Blocks & Scaling](https://sharable.work/docs/guides/library-and-reuse)
   - [09. Governance, 3D Inspect & Enterprise Setup](https://sharable.work/docs/guides/governance-and-inspect)
+- [Prompt Vocabulary](https://sharable.work/docs/prompts): Copy-pasteable plain-English vocabulary of every Sharable building block you can prompt into your app - tables, 18 field types, validations, lifecycles, 6 list modes, 15 page blocks, 10 charts, workflows, themes, and steering phrases when the AI misses.
 - [Feature Reference](https://sharable.work/docs/reference): Deep-linkable plain-English explanations for every Sharable feature, field type, view, sharing policy, Data rule, MCP surface, and 3D Inspect tool.
 - [API & Developer Reference](https://sharable.work/docs/api): Per-app REST Data API, Admin API, Builder and App MCP servers, Standard Webhooks, SCIM 2.0, YAML package format, CLI, and TypeScript SDKs.
 
