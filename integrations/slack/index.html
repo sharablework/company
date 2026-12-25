@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- @partial:head-start -->
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('sharable-theme');
+    if (t !== 'light' && t !== 'dark') {
+      t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+    if (/(?:^|;\s*)sharable_authed=1(?:;|$)/.test(document.cookie)) {
+      document.documentElement.setAttribute('data-authed', 'true');
+    }
+  } catch (e) {
+    document.documentElement.setAttribute('data-theme', 'light');
+  }
+})();
+</script>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<!-- /@partial:head-start -->
+<!-- @meta -->
+<title>Sharable for Slack - Work Objects, Dashboards &amp; MCP - Sharable</title>
+<link rel="canonical" href="https://sharable.work/integrations/slack"/>
+<meta name="description" content="Install Sharable for Slack for rich Work Object unfurls, inline side-panel editing, live dashboards, governed form modals, App Home, and Slackbot MCP."/>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"/>
+<meta property="og:locale" content="en_US"/>
+<meta property="og:site_name" content="Sharable"/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://sharable.work/integrations/slack"/>
+<meta property="og:title" content="Sharable for Slack"/>
+<meta property="og:description" content="Install Sharable for Slack for rich Work Object unfurls, inline side-panel editing, live dashboards, governed form modals, App Home, and Slackbot MCP."/>
+<meta property="og:image" content="https://sharable.work/og/integrations.png"/>
+<meta property="og:image:secure_url" content="https://sharable.work/og/integrations.png"/>
+<meta property="og:image:type" content="image/png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="Sharable for Slack - Work Objects, live dashboards, form modals, App Home, and Slackbot MCP."/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:site" content="@sharablework"/>
+<meta name="twitter:title" content="Sharable for Slack"/>
+<meta name="twitter:description" content="Install Sharable for Slack for rich Work Object unfurls, inline side-panel editing, live dashboards, governed form modals, App Home, and Slackbot MCP."/>
+<meta name="twitter:image" content="https://sharable.work/og/integrations.png"/>
+<meta name="twitter:image:alt" content="Sharable for Slack - Work Objects, live dashboards, form modals, App Home, and Slackbot MCP."/>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://sharable.work/integrations/slack#webpage","url":"https://sharable.work/integrations/slack","name":"Sharable for Slack - Work Objects, Dashboards & MCP - Sharable","description":"Install Sharable for Slack for rich Work Object unfurls, inline side-panel editing, live dashboards, governed form modals, App Home, and Slackbot MCP.","inLanguage":"en-US","isPartOf":{"@id":"https://sharable.work/#website"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://sharable.work/og/integrations.png","width":1200,"height":630},"dateModified":"2026-12-24"},{"@type":"BreadcrumbList","@id":"https://sharable.work/integrations/slack#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sharable.work/"},{"@type":"ListItem","position":2,"name":"Integrations","item":"https://sharable.work/integrations"},{"@type":"ListItem","position":3,"name":"Slack","item":"https://sharable.work/integrations/slack"}]},{"@type":"FAQPage","@id":"https://sharable.work/integrations/slack#faq","mainEntity":[{"@type":"Question","name":"Do I need a paid Sharable plan?","acceptedAnswer":{"@type":"Answer","text":"No. A Sharable account is required, and our Free plan ($0/month, no credit card needed) includes up to 3 apps on web and Slack. Paid workspace plans add unlimited apps, unlimited app users, SSO/SCIM, and enterprise connectors."}},{"@type":"Question","name":"How does Sharable protect sensitive data in Slack?","acceptedAnswer":{"@type":"Answer","text":"Every link preview, side-panel edit, form modal, and Slackbot MCP query runs through Sharable's governed data plane with per-user roles, PostgreSQL Row-Level Security, and automatic PII masking. OAuth tokens are encrypted with AWS KMS."}},{"@type":"Question","name":"Can IT review security and governance controls?","acceptedAnswer":{"@type":"Answer","text":"Yes. Workspace Data rules, audit trails, SAML/OIDC SSO, SCIM 2.0, and our Fair Source self-hostable core are documented openly for IT and security teams."}},{"@type":"Question","name":"How do I disconnect or get support?","acceptedAnswer":{"@type":"Answer","text":"Disconnect your personal account anytime from the Sharable App Home tab, or uninstall the app from Slack workspace settings. Need help without creating an account? Email hello@sharable.work or visit our Support page."}}]}]}</script>
+<!-- /@meta -->
+<!-- @partial:head-common -->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<link rel="icon" href="/favicon.ico" sizes="48x48"/>
+<link rel="icon" href="/images/favicon-48.png" type="image/png" sizes="48x48"/>
+<link rel="icon" href="/images/favicon-96.png" type="image/png" sizes="96x96"/>
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png" sizes="180x180"/>
+<link rel="manifest" href="/site.webmanifest"/>
+<link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt"/>
+<link rel="alternate" type="text/plain" href="/llms-full.txt" title="LLMs Full Documentation"/>
+<meta name="theme-color" content="#fffbf8" media="(prefers-color-scheme: light)"/>
+<meta name="theme-color" content="#160c1a" media="(prefers-color-scheme: dark)"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/css/site.css?v=6a2f12b5"/>
+<!-- @telemetry-config -->
+<script>window.SHARABLE_TELEMETRY={"posthogKey":"phc_xKSgdMT2zY5W8qBHCTpjee7HfKhHBjNFRPew765zqiYZ","posthogHost":"https://us.i.posthog.com","clarityId":"zwx2lq4cx2","ga4Id":"","endpoint":"","cookieDomain":".sharable.work","debug":false};</script>
+<!-- /@telemetry-config -->
+<script defer src="/js/telemetry.js?v=f6cd5d41"></script>
+<!-- /@partial:head-common -->
+<style>
+  .slack-shot-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .slack-shot {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    flex-direction: column;
+  }
+  .slack-shot img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    display: block;
+  }
+  .slack-shot-cap {
+    padding: 16px 20px 18px;
+  }
+  .slack-shot-cap h3 {
+    font-size: 1.05rem;
+    margin: 0 0 6px;
+  }
+  .slack-shot-cap p {
+    margin: 0;
+    font-size: 0.94rem;
+    color: var(--secondary);
+  }
+  .step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    background: var(--subtle);
+    border: 1px solid var(--border-strong);
+    color: var(--fg);
+    margin-bottom: 10px;
+  }
+  @media (max-width: 780px) {
+    .slack-shot-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+<!-- @partial:header -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="/" class="brand-link" aria-label="Sharable home">
+      <img class="brand-logo brand-logo-light" src="/images/sharable-lockup-light.svg" alt="Sharable" height="28" width="128"/>
+      <img class="brand-logo brand-logo-dark" src="/images/sharable-lockup-dark.svg" alt="Sharable" height="28" width="128"/>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="/product">Product</a>
+      <a href="/platform">Platform</a>
+      <a href="/integrations" aria-current="page">Integrations</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/docs">Docs</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle light or dark mode">
+        <svg class="ic-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="ic-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M2.5 12h2.2M19.3 12h2.2M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56"/></svg>
+      </button>
+      <a href="https://app.sharable.work/sign-in" class="btn btn-default auth-out">Log in</a>
+      <a href="https://app.sharable.work/sign-up" class="btn btn-primary auth-out">Get started</a>
+      <a href="https://app.sharable.work/" class="btn btn-primary auth-in">Open workspace <span aria-hidden="true">&rarr;</span></a>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="drawer" id="mobileDrawer" hidden>
+  <div class="drawer-panel" role="dialog" aria-label="Navigation menu">
+    <nav class="drawer-nav" aria-label="Mobile navigation">
+      <a href="/product">Product</a>
+      <a href="/platform">Platform</a>
+      <a href="/integrations" aria-current="page">Integrations</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/docs">Docs</a>
+    </nav>
+    <div class="drawer-actions">
+      <a href="https://app.sharable.work/sign-in" class="btn btn-default auth-out">Log in</a>
+      <a href="https://app.sharable.work/sign-up" class="btn btn-primary auth-out">Get started</a>
+      <a href="https://app.sharable.work/" class="btn btn-primary auth-in">Open workspace &rarr;</a>
+    </div>
+  </div>
+</div>
+<!-- /@partial:header -->
+
+<main id="main">
+  <div class="sub-hero-wrap">
+    <section class="sub-hero t-plum">
+      <h1>Use every Sharable app right inside <span class="hl-keep"><span class="hl-pill p-mint">Slack.</span></span></h1>
+      <p>Paste any Sharable record, dashboard, list view, or form link in Slack for rich Work Objects, inline side-panel editing, native charts, form modals, and Slackbot MCP - honoring every person&rsquo;s roles and PII rules.</p>
+      <div class="sub-hero-actions">
+        <a href="https://app.sharable.work/api/slack/install" class="btn btn-primary btn-lg">Add to Slack &rarr;</a>
+        <a href="https://app.sharable.work/sign-up" class="btn btn-default btn-lg auth-out">Create free Sharable account</a>
+        <a href="https://app.sharable.work/" class="btn btn-default btn-lg auth-in">Open workspace &rarr;</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- 3-Step Install & Onboarding -->
+  <section class="beat" id="install">
+    <div class="container">
+      <div class="beat-head">
+        <h2>Install in sixty seconds.</h2>
+        <div class="beat-sub">
+          <p>Works with every Sharable workspace, including the Free plan - no credit card required to get started.</p>
+        </div>
+      </div>
+
+      <div class="tier-grid">
+        <article class="tier-card" style="--bar:linear-gradient(90deg,#a8329b,#ff5c8a)">
+          <span class="step-num">1</span>
+          <h3>Add Sharable to Slack</h3>
+          <p>Click <a href="https://app.sharable.work/api/slack/install"><strong>Add to Slack</strong></a> and approve workspace installation through Slack&rsquo;s OAuth flow. Once installed, you will land on a confirmation page with next steps.</p>
+        </article>
+
+        <article class="tier-card" style="--bar:linear-gradient(90deg,#2ccdf5,#22d98a)">
+          <span class="step-num">2</span>
+          <h3>Connect your Sharable account</h3>
+          <p>Open the <strong>Sharable</strong> app in Slack&rsquo;s sidebar and click <strong>Connect</strong> on the App Home tab. Sign in to link your account, or <a href="https://app.sharable.work/sign-up">start a free workspace</a> first if you are new.</p>
+        </article>
+
+        <article class="tier-card" style="--bar:linear-gradient(90deg,#ffc45e,#ff5c8a)">
+          <span class="step-num">3</span>
+          <h3>Paste a link or run a shortcut</h3>
+          <p>Drop any Sharable record, dashboard, list, or form URL into a channel to see live previews immediately - or use <strong>Save to Sharable</strong> and <strong>Open Sharable App</strong> from Slack&rsquo;s shortcut menu.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature Breakdown -->
+  <section class="beat" id="features" style="padding-top:0">
+    <div class="container">
+      <div class="beat-head">
+        <h2>What Sharable does inside Slack.</h2>
+        <div class="beat-sub">
+          <p>Every published Sharable app works in Slack automatically - zero webhook wiring or custom Block Kit code required.</p>
+        </div>
+      </div>
+
+      <div class="tier-grid">
+        <article class="tier-card" style="--bar:linear-gradient(90deg,#a8329b,#ff5c8a)">
+          <h3>Rich unfurls &amp; Work Objects</h3>
+          <p>Paste a link to any Sharable record, dashboard, list view, or form. Slack renders live summaries, status tags, and action buttons scoped to each viewer&rsquo;s permissions.</p>
+        </article>
+
+        <article class="tier-card" style="--bar:linear-gradient(90deg,#2ccdf5,#a8329b)">
+          <h3>Inline side-panel editing</h3>
+          <p>Open any record Work Object in Slack&rsquo;s side panel (Flexpane) to inspect related records and edit fields inline - with server-side validation, Row-Level Security, and PII masking enforced.</p>
+        </article>
+
+        <article class="tier-card" style="--bar:linear-gradient(90deg,#ffc45e,#ff5c8a)">
+          <h3>Live dashboards &amp; charts</h3>
+          <p>Share dashboards with real-time KPI strips, native Slack charts, and sortable data tables. Refresh metrics, apply filters from a modal, or pin dashboards to channel bookmarks.</p>
+        </article>
+
+        <article class="tier-card" style="--bar:linear-gradient(90deg,#22d98a,#2ccdf5)">
+          <h3>Actions, modals &amp; shortcuts</h3>
+          <p>Approve requests right from cards, complete single- or multi-step forms in native Slack modals, and turn any Slack message into a record with <strong>Save to Sharable</strong> or <strong>Open Sharable App</strong>.</p>
+        </article>
+
+        <article class="tier-card" style="--bar:linear-gradient(90deg,#a8329b,#2ccdf5)">
+          <h3>App Home Workspace Hub</h3>
+          <p>Open the Sharable Home tab to manage your account connection, browse your Sharable workspaces and published apps, and preview live dashboards in one place.</p>
+        </article>
+
+        <article class="tier-card" style="--bar:linear-gradient(90deg,#22d98a,#ffc45e)">
+          <h3>Slackbot + Sharable MCP</h3>
+          <p>Ask Slackbot to list your apps, search records into interactive tables, render live dashboards, or run governed app tools strictly with your own Sharable permissions.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visual Walkthrough -->
+  <section class="beat" id="preview" style="padding-top:0">
+    <div class="container">
+      <div class="beat-head">
+        <h2>See what your team gets after installing.</h2>
+        <div class="beat-sub">
+          <p>Clean Work Objects, native charts, governed modals, and Slackbot MCP built directly on your Sharable apps.</p>
+        </div>
+      </div>
+
+      <div class="slack-shot-grid">
+        <figure class="slack-shot">
+          <img src="/images/slack/01-unfurls-and-approvals.png" alt="Sharable record unfurled in Slack with live fields and an inline approval button" width="1600" height="1000" loading="lazy"/>
+          <figcaption class="slack-shot-cap">
+            <h3>Work Object unfurls &amp; inline approvals</h3>
+            <p>Paste a record link in any channel for live fields, status badges, and one-click approvals synced straight back to your app.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="slack-shot">
+          <img src="/images/slack/02-side-panel-inline-edit.png" alt="Editing a Sharable deal record inline inside Slack's side panel with masked PII fields" width="1600" height="1000" loading="lazy"/>
+          <figcaption class="slack-shot-cap">
+            <h3>Inspect &amp; edit in Slack&rsquo;s side panel</h3>
+            <p>View linked records and update fields in the Flexpane while Restricted PII fields stay masked automatically.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="slack-shot">
+          <img src="/images/slack/03-live-dashboards.png" alt="Sharable live dashboard inside Slack with KPI strip, bar chart, and sortable data table" width="1600" height="1000" loading="lazy"/>
+          <figcaption class="slack-shot-cap">
+            <h3>Live dashboards, charts &amp; tables</h3>
+            <p>Share real-time KPIs, native Slack charts, and sortable tables with Refresh, Filter, and Pin to Channel actions.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="slack-shot">
+          <img src="/images/slack/05-app-home-and-slackbot-mcp.png" alt="Sharable App Home workspace hub and Slackbot querying Sharable records via MCP" width="1600" height="1000" loading="lazy"/>
+          <figcaption class="slack-shot-cap">
+            <h3>App Home Hub &amp; Slackbot MCP</h3>
+            <p>Browse published apps from App Home or ask Slackbot to search records and render dashboards with your permissions.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fair Questions / Governance, Privacy & Support -->
+  <section class="beat" id="faq" style="padding-top:0">
+    <div class="container">
+      <div class="beat-head">
+        <h2>Privacy, pricing &amp; support.</h2>
+        <div class="beat-sub">
+          <p>Straight answers for workspace admins, security teams, and first-time installers.</p>
+        </div>
+      </div>
+
+      <div class="confidence-strip">
+        <div class="conf-item">
+          <span class="conf-dot" style="--dot-c:var(--mint)" aria-hidden="true"></span>
+          <strong>Do I need a paid Sharable plan?</strong>
+          <span>No. A Sharable account is required, and our Free plan ($0/month, no credit card needed) includes up to 3 apps on web and Slack. Paid workspace plans add unlimited apps, unlimited app users, SSO/SCIM, and enterprise connectors.</span>
+          <a class="conf-link" href="/pricing">View pricing &rarr;</a>
+        </div>
+
+        <div class="conf-item">
+          <span class="conf-dot" style="--dot-c:var(--sky)" aria-hidden="true"></span>
+          <strong>How does Sharable protect sensitive data in Slack?</strong>
+          <span>Every link preview, side-panel edit, form modal, and Slackbot MCP query runs through Sharable&rsquo;s governed data plane with per-user roles, PostgreSQL Row-Level Security, and automatic PII masking. OAuth tokens are encrypted with AWS KMS.</span>
+          <a class="conf-link" href="/privacy">Read our Privacy Policy &rarr;</a>
+        </div>
+
+        <div class="conf-item">
+          <span class="conf-dot" style="--dot-c:var(--marigold)" aria-hidden="true"></span>
+          <strong>Can IT review security and governance controls?</strong>
+          <span>Yes. Workspace Data rules, audit trails, SAML/OIDC SSO, SCIM 2.0, and our Fair Source self-hostable core are documented openly for IT and security teams.</span>
+          <a class="conf-link" href="/security">Security &amp; IT overview &rarr;</a>
+        </div>
+
+        <div class="conf-item">
+          <span class="conf-dot" style="--dot-c:var(--crimson)" aria-hidden="true"></span>
+          <strong>How do I disconnect or get support?</strong>
+          <span>Disconnect your personal account anytime from the Sharable App Home tab, or uninstall the app from Slack workspace settings. Need help without creating an account? Email <a href="mailto:hello@sharable.work">hello@sharable.work</a> or visit our Support page.</span>
+          <a class="conf-link" href="/support">Visit Support &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="cta-card">
+      <h2>Bring your apps into Slack.</h2>
+      <p>Install Sharable in your Slack workspace in under a minute - free to start, governed by design.</p>
+      <div class="cta-actions">
+        <a href="https://app.sharable.work/api/slack/install" class="btn btn-light btn-lg">Add to Slack &rarr;</a>
+        <a href="/privacy" class="btn btn-ghost-light btn-lg">Privacy Policy</a>
+        <a href="/support" class="btn btn-ghost-light btn-lg">Support</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- @partial:footer -->
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a href="/" class="brand-link" aria-label="Sharable home">
+        <img class="brand-logo brand-logo-light" src="/images/sharable-lockup-light.svg" alt="Sharable" height="24" width="110"/>
+        <img class="brand-logo brand-logo-dark" src="/images/sharable-lockup-dark.svg" alt="Sharable" height="24" width="110"/>
+      </a>
+      <p class="footer-tagline">Your work, sharable.</p>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h3>Product</h3>
+        <a href="/manifesto">Manifesto</a>
+        <a href="/product">How it works</a>
+        <a href="/integrations" aria-current="page">Integrations</a>
+        <a href="/pricing">Pricing</a>
+        <a href="https://app.sharable.work/sign-up">Start free</a>
+      </div>
+      <div class="footer-col">
+        <h3>Platform &amp; IT</h3>
+        <a href="/platform">Platform &amp; Developers</a>
+        <a href="/security">Security &amp; IT</a>
+        <a href="/platform#open-source">Open-source core</a>
+        <a href="https://github.com/sharablework" rel="me noopener">GitHub</a>
+      </div>
+      <div class="footer-col">
+        <h3>Compare</h3>
+        <a href="/compare/lovable">Sharable vs. Lovable</a>
+        <a href="/compare/base44">Sharable vs. Base44</a>
+        <a href="/compare/v0">Sharable vs. v0</a>
+        <a href="/compare/retool">Sharable vs. Retool</a>
+        <a href="/compare/replit">Sharable vs. Replit</a>
+        <a href="/compare">All comparisons</a>
+      </div>
+      <div class="footer-col">
+        <h3>Documentation</h3>
+        <a href="/docs/guides">Guides</a>
+        <a href="/docs/reference">Feature Reference</a>
+        <a href="/docs/api">API &amp; Developers</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>&copy; 2026 Sharable</span>
+    <span style="display:flex;gap:16px;flex-wrap:wrap">
+      <a href="/support">Support</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+      <span>sharable.work</span>
+    </span>
+  </div>
+</footer>
+<!-- /@partial:footer -->
+<script defer src="/js/site.js?v=be221a9c"></script>
+</body>
+</html>

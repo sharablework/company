@@ -66,6 +66,7 @@ const SEGMENT_LABELS = {
   platform: 'Platform & Developers',
   security: 'Security & IT',
   integrations: 'Integrations',
+  slack: 'Slack',
   pricing: 'Pricing',
   compare: 'Compare',
   lovable: 'Sharable vs. Lovable',
@@ -387,7 +388,7 @@ function buildJsonLd(rec, html, pages) {
   }
 
   // FAQPage schema extracted strictly from visible on-page Q&As
-  if (rec.path === '/' || rec.path === '/pricing') {
+  if (rec.path === '/' || rec.path === '/pricing' || rec.path === '/integrations/slack') {
     const faqs = extractVisibleFaqs(html);
     if (faqs.length) {
       graph.push({

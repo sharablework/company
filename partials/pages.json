@@ -58,7 +58,17 @@
     "image": "/og/integrations.png",
     "image_alt": "Sharable Integrations - Salesforce, Google Sheets, Airtable, Stripe, Shopify, Slack, and MCP.",
     "sitemap": true,
-    "lastmod": "2026-12-21"
+    "lastmod": "2026-12-24"
+  },
+  {
+    "path": "/integrations/slack",
+    "title": "Sharable for Slack - Work Objects, Dashboards & MCP - Sharable",
+    "og_title": "Sharable for Slack",
+    "description": "Install Sharable for Slack for rich Work Object unfurls, inline side-panel editing, live dashboards, governed form modals, App Home, and Slackbot MCP.",
+    "image": "/og/integrations.png",
+    "image_alt": "Sharable for Slack - Work Objects, live dashboards, form modals, App Home, and Slackbot MCP.",
+    "sitemap": true,
+    "lastmod": "2026-12-24"
   },
   {
     "path": "/pricing",
@@ -266,11 +276,11 @@
   {
     "path": "/privacy",
     "title": "Privacy Policy - Sharable",
-    "description": "How Sharable collects, uses, retains, and protects personal data across sharable.work, app.sharable.work, and AI assistant (MCP) integrations.",
+    "description": "How Sharable collects, uses, retains, and protects personal data across sharable.work, app.sharable.work, our Slack app, and AI assistant (MCP) integrations.",
     "image": "/og/security.png",
-    "image_alt": "Sharable Privacy Policy - Data handling and protection across Sharable and MCP.",
+    "image_alt": "Sharable Privacy Policy - Data handling and protection across Sharable, Slack, and MCP.",
     "sitemap": true,
-    "lastmod": "2026-12-22"
+    "lastmod": "2026-12-24"
   },
   {
     "path": "/terms",
@@ -284,10 +294,10 @@
   {
     "path": "/support",
     "title": "Support - Sharable",
-    "description": "Customer support contact details, response expectations, security reporting, and troubleshooting for Sharable apps and ChatGPT, Codex, and Claude plugins.",
+    "description": "Customer support contact details (hello@sharable.work), response expectations, security reporting, and troubleshooting for Sharable apps, Slack, and AI/MCP plugins.",
     "image": "/og/default.png",
-    "image_alt": "Sharable Support - Contact, security reporting, and AI/MCP troubleshooting.",
+    "image_alt": "Sharable Support - Contact hello@sharable.work, Slack setup, security reporting, and AI/MCP troubleshooting.",
     "sitemap": true,
-    "lastmod": "2026-12-21"
+    "lastmod": "2026-12-24"
   }
 ]
