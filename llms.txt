@@ -31,6 +31,7 @@ For the complete single-file Markdown digest of all product, pricing, comparison
 ## Comparisons
 
 - [Compare Overview](https://sharable.work/compare): Side-by-side comparison hub for AI app builders and internal tool platforms.
+- [12-Month TCO Calculator](https://sharable.work/compare/calculator): Interactive annual cost calculator comparing Sharable flat plans against Retool per-seat pricing and Lovable/Base44 credit meters.
 - [Sharable vs. Lovable](https://sharable.work/compare/lovable): Maintained building blocks, platform-enforced roles, Slack, MCP, and fixed pricing vs. raw generated code and build/run credit billing.
 - [Sharable vs. Base44](https://sharable.work/compare/base44): Live apps on Salesforce, Sheets, Airtable, and tools your team already runs at flat rates vs. an all-in-one hosted builder billed by message and integration credits.
 - [Sharable vs. v0](https://sharable.work/compare/v0): Governed business apps assembled from reusable blocks for non-developers vs. a Next.js codebase on Vercel requiring developer upkeep and token billing.

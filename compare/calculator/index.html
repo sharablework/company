@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- @partial:head-start -->
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('sharable-theme');
+    if (t !== 'light' && t !== 'dark') {
+      t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+    if (/(?:^|;\s*)sharable_authed=1(?:;|$)/.test(document.cookie)) {
+      document.documentElement.setAttribute('data-authed', 'true');
+    }
+  } catch (e) {
+    document.documentElement.setAttribute('data-theme', 'light');
+  }
+})();
+</script>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<!-- /@partial:head-start -->
+<!-- @meta -->
+<title>12-Month TCO Calculator - Sharable vs. Retool, Lovable &amp; Base44</title>
+<link rel="canonical" href="https://sharable.work/compare/calculator"/>
+<meta name="description" content="Compare 12-month real costs across Sharable, Retool, Lovable, and Base44 by team size, builders, monthly AI edits, and SAML SSO requirements."/>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"/>
+<meta property="og:locale" content="en_US"/>
+<meta property="og:site_name" content="Sharable"/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://sharable.work/compare/calculator"/>
+<meta property="og:title" content="12-Month TCO Calculator - Sharable vs. Retool, Lovable &amp; Base44"/>
+<meta property="og:description" content="Compare 12-month real costs across Sharable, Retool, Lovable, and Base44 by team size, builders, monthly AI edits, and SAML SSO requirements."/>
+<meta property="og:image" content="https://sharable.work/og/pricing.png"/>
+<meta property="og:image:secure_url" content="https://sharable.work/og/pricing.png"/>
+<meta property="og:image:type" content="image/png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="Interactive 12-month cost calculator comparing Sharable flat pricing against per-seat and credit-metered builders."/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:site" content="@sharablework"/>
+<meta name="twitter:title" content="12-Month TCO Calculator - Sharable vs. Retool, Lovable &amp; Base44"/>
+<meta name="twitter:description" content="Compare 12-month real costs across Sharable, Retool, Lovable, and Base44 by team size, builders, monthly AI edits, and SAML SSO requirements."/>
+<meta name="twitter:image" content="https://sharable.work/og/pricing.png"/>
+<meta name="twitter:image:alt" content="Interactive 12-month cost calculator comparing Sharable flat pricing against per-seat and credit-metered builders."/>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://sharable.work/compare/calculator#webpage","url":"https://sharable.work/compare/calculator","name":"12-Month TCO Calculator - Sharable vs. Retool, Lovable & Base44","description":"Compare 12-month real costs across Sharable, Retool, Lovable, and Base44 by team size, builders, monthly AI edits, and SAML SSO requirements.","inLanguage":"en-US","isPartOf":{"@id":"https://sharable.work/#website"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://sharable.work/og/pricing.png","width":1200,"height":630},"dateModified":"2026-12-26"},{"@type":"BreadcrumbList","@id":"https://sharable.work/compare/calculator#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sharable.work/"},{"@type":"ListItem","position":2,"name":"Compare","item":"https://sharable.work/compare"},{"@type":"ListItem","position":3,"name":"calculator","item":"https://sharable.work/compare/calculator"}]},{"@type":"TechArticle","@id":"https://sharable.work/compare/calculator#article","headline":"12-Month TCO Calculator - Sharable vs. Retool, Lovable & Base44","description":"Compare 12-month real costs across Sharable, Retool, Lovable, and Base44 by team size, builders, monthly AI edits, and SAML SSO requirements.","url":"https://sharable.work/compare/calculator","image":"https://sharable.work/og/pricing.png","dateModified":"2026-12-26","inLanguage":"en-US","author":{"@type":"Organization","name":"Sharable","url":"https://sharable.work/"},"publisher":{"@type":"Organization","name":"Sharable","url":"https://sharable.work/","logo":{"@type":"ImageObject","url":"https://sharable.work/images/icon-512.png","width":512,"height":512}},"mainEntityOfPage":{"@id":"https://sharable.work/compare/calculator#webpage"}}]}</script>
+<!-- /@meta -->
+<!-- @partial:head-common -->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<link rel="icon" href="/favicon.ico" sizes="48x48"/>
+<link rel="icon" href="/images/favicon-48.png" type="image/png" sizes="48x48"/>
+<link rel="icon" href="/images/favicon-96.png" type="image/png" sizes="96x96"/>
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png" sizes="180x180"/>
+<link rel="manifest" href="/site.webmanifest"/>
+<link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt"/>
+<link rel="alternate" type="text/plain" href="/llms-full.txt" title="LLMs Full Documentation"/>
+<meta name="theme-color" content="#fffbf8" media="(prefers-color-scheme: light)"/>
+<meta name="theme-color" content="#160c1a" media="(prefers-color-scheme: dark)"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/css/site.css?v=6a2f12b5"/>
+<!-- @telemetry-config -->
+<script>window.SHARABLE_TELEMETRY={"posthogKey":"phc_xKSgdMT2zY5W8qBHCTpjee7HfKhHBjNFRPew765zqiYZ","posthogHost":"https://t.sharable.work","clarityId":"zwx2lq4cx2","ga4Id":"","endpoint":"","cookieDomain":".sharable.work","debug":false};</script>
+<!-- /@telemetry-config -->
+<script defer src="/js/telemetry.js?v=782a09a4"></script>
+<!-- /@partial:head-common -->
+<style>
+  .tco-shell {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .tco-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 24px;
+    justify-content: center;
+  }
+  .tco-preset {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    font: 600 0.88rem/1.2 var(--font-sans);
+    padding: 10px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform .16s ease, border-color .16s ease, background .16s ease, box-shadow .16s ease;
+  }
+  .tco-preset:hover {
+    border-color: var(--berry);
+    transform: translateY(-1px);
+  }
+  .tco-preset[aria-pressed="true"] {
+    background: var(--berry);
+    border-color: var(--berry);
+    color: #fff;
+    box-shadow: 0 8px 22px rgba(168, 50, 155, 0.24);
+  }
+  .tco-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    gap: 24px;
+    align-items: start;
+  }
+  @media (max-width: 880px) {
+    .tco-grid { grid-template-columns: 1fr; }
+  }
+  .tco-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 28px;
+    box-shadow: var(--shadow-soft, 0 18px 46px rgba(40, 15, 50, 0.08));
+  }
+  .tco-panel h2 {
+    font-size: 1.25rem;
+    margin: 0 0 18px;
+  }
+  .tco-control {
+    margin-bottom: 20px;
+  }
+  .tco-control-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+  .tco-control label {
+    font-weight: 600;
+    font-size: 0.94rem;
+    color: var(--ink);
+  }
+  .tco-val {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--berry);
+    font-variant-numeric: tabular-nums;
+  }
+  .tco-range {
+    width: 100%;
+    accent-color: var(--berry);
+    cursor: pointer;
+    height: 6px;
+  }
+  .tco-hint {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin: 5px 0 0;
+    line-height: 1.4;
+  }
+  .tco-switches {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .tco-switch-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .tco-switch-label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--ink);
+  }
+  .tco-switch-sub {
+    display: block;
+    font-weight: 400;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .tco-seg {
+    display: inline-flex;
+    background: var(--surface-2, rgba(40, 15, 50, 0.05));
+    padding: 3px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+  }
+  .tco-seg button {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font: 600 0.8rem/1 var(--font-sans);
+    padding: 7px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .tco-seg button[aria-pressed="true"] {
+    background: var(--berry);
+    color: #fff;
+  }
+  .tco-checkbox {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--berry);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .tco-summary-banner {
+    background: linear-gradient(135deg, rgba(168, 50, 155, 0.12), rgba(255, 92, 138, 0.1), rgba(255, 196, 94, 0.12));
+    border: 1px solid rgba(168, 50, 155, 0.25);
+    border-radius: 18px;
+    padding: 18px 20px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .tco-summary-kicker {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--berry);
+    margin-bottom: 4px;
+  }
+  .tco-summary-headline {
+    font-family: var(--font-display, "Plus Jakarta Sans", sans-serif);
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--ink);
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+  }
+  .tco-share-btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    font: 600 0.84rem/1 var(--font-sans);
+    padding: 10px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .tco-share-btn:hover {
+    border-color: var(--berry);
+  }
+  .tco-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .tco-row {
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 16px 18px;
+    background: var(--paper, var(--surface));
+    transition: border-color .16s ease;
+  }
+  .tco-row.is-sharable {
+    border-color: var(--berry);
+    box-shadow: 0 10px 28px rgba(168, 50, 155, 0.14);
+    background: linear-gradient(135deg, rgba(168, 50, 155, 0.07), rgba(44, 205, 245, 0.05));
+  }
+  .tco-row-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+  .tco-vendor {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .tco-vendor strong {
+    font-size: 1.05rem;
+    color: var(--ink);
+  }
+  .tco-price-pair {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .tco-annual {
+    font-family: var(--font-display, "Plus Jakarta Sans", sans-serif);
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .tco-row.is-sharable .tco-annual {
+    color: var(--berry);
+  }
+  .tco-monthly {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-left: 6px;
+  }
+  .tco-bar-track {
+    height: 10px;
+    border-radius: 999px;
+    background: rgba(40, 15, 50, 0.08);
+    overflow: hidden;
+    margin: 10px 0 8px;
+  }
+  [data-theme="dark"] .tco-bar-track {
+    background: rgba(255, 255, 255, 0.1);
+  }
+  .tco-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width .24s cubic-bezier(0.22, 1, 0.36, 1);
+    min-width: 10px;
+  }
+  .tco-row-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+  .tco-flag {
+    font-weight: 600;
+    color: var(--crimson, #d6336c);
+  }
+  .tco-row.is-sharable .tco-flag {
+    color: var(--mint-ink, #0f8a58);
+  }
+  [data-theme="dark"] .tco-row.is-sharable .tco-flag {
+    color: #22d98a;
+  }
+  .tco-notes {
+    margin-top: 22px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 16px 20px;
+    background: var(--surface);
+  }
+  .tco-notes summary {
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--ink);
+    font-size: 0.94rem;
+  }
+  .tco-notes ul {
+    margin: 12px 0 0;
+    padding-left: 20px;
+    color: var(--muted);
+    font-size: 0.86rem;
+    line-height: 1.55;
+  }
+  .tco-notes li { margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<!-- @partial:header -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="/" class="brand-link" aria-label="Sharable home">
+      <img class="brand-logo brand-logo-light" src="/images/sharable-lockup-light.svg" alt="Sharable" height="28" width="128"/>
+      <img class="brand-logo brand-logo-dark" src="/images/sharable-lockup-dark.svg" alt="Sharable" height="28" width="128"/>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="/product">Product</a>
+      <a href="/platform">Platform</a>
+      <a href="/integrations">Integrations</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/docs">Docs</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle light or dark mode">
+        <svg class="ic-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="ic-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M2.5 12h2.2M19.3 12h2.2M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56"/></svg>
+      </button>
+      <a href="https://app.sharable.work/sign-in" class="btn btn-default auth-out">Log in</a>
+      <a href="https://app.sharable.work/sign-up" class="btn btn-primary auth-out">Get started</a>
+      <a href="https://app.sharable.work/" class="btn btn-primary auth-in">Open workspace <span aria-hidden="true">&rarr;</span></a>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="drawer" id="mobileDrawer" hidden>
+  <div class="drawer-panel" role="dialog" aria-label="Navigation menu">
+    <nav class="drawer-nav" aria-label="Mobile navigation">
+      <a href="/product">Product</a>
+      <a href="/platform">Platform</a>
+      <a href="/integrations">Integrations</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/docs">Docs</a>
+    </nav>
+    <div class="drawer-actions">
+      <a href="https://app.sharable.work/sign-in" class="btn btn-default auth-out">Log in</a>
+      <a href="https://app.sharable.work/sign-up" class="btn btn-primary auth-out">Get started</a>
+      <a href="https://app.sharable.work/" class="btn btn-primary auth-in">Open workspace &rarr;</a>
+    </div>
+  </div>
+</div>
+<!-- /@partial:header -->
+
+<main id="main">
+  <div class="sub-hero-wrap">
+    <section class="sub-hero t-sunset">
+      <h1>Calculate your real <span class="hl-keep"><span class="hl-pill p-paper">12-month cost</span>.</span></h1>
+      <p>Per-viewer seat multipliers and AI credit meters look small on day one. Slide your team size and monthly edits to see what a full year actually costs.</p>
+    </section>
+  </div>
+
+  <section class="beat" style="padding-top:28px">
+    <div class="tco-shell">
+      <div class="tco-presets" role="group" aria-label="Team presets">
+        <button type="button" class="tco-preset" data-preset="ops" aria-pressed="true">Ops team (3 builders &middot; 25 users)</button>
+        <button type="button" class="tco-preset" data-preset="smb-sso" aria-pressed="false">Growing SMB + SSO (6 builders &middot; 60 users)</button>
+        <button type="button" class="tco-preset" data-preset="agency" aria-pressed="false">Agency &amp; client portals (4 builders &middot; 100 users)</button>
+        <button type="button" class="tco-preset" data-preset="solo" aria-pressed="false">Solo founder (1 builder &middot; 15 users)</button>
+      </div>
+
+      <div class="tco-grid">
+        <div class="tco-panel">
+          <h2>Your team &amp; workflow</h2>
+
+          <div class="tco-control">
+            <div class="tco-control-head">
+              <label for="tcoBuilders">Builders creating &amp; editing apps</label>
+              <span class="tco-val" id="tcoBuildersVal">3</span>
+            </div>
+            <input class="tco-range" id="tcoBuilders" type="range" min="1" max="25" step="1" value="3"/>
+            <p class="tco-hint">Sharable Pro includes 3 builders; Business includes 15 builders (+$10/mo each extra).</p>
+          </div>
+
+          <div class="tco-control">
+            <div class="tco-control-head">
+              <label for="tcoUsers">Internal team &amp; app users</label>
+              <span class="tco-val" id="tcoUsersVal">25</span>
+            </div>
+            <input class="tco-range" id="tcoUsers" type="range" min="5" max="250" step="5" value="25"/>
+            <p class="tco-hint">People opening dashboards, approving requests in Slack, or submitting forms. Unlimited on all Sharable paid plans.</p>
+          </div>
+
+          <div class="tco-control">
+            <div class="tco-control-head">
+              <label for="tcoEdits">Monthly AI prompts, tweaks &amp; fixes</label>
+              <span class="tco-val" id="tcoEditsVal">180</span>
+            </div>
+            <input class="tco-range" id="tcoEdits" type="range" min="20" max="1000" step="20" value="180"/>
+            <p class="tco-hint">New screens, column changes, bug fixes, and iteration across all builders each month. Zero credit burn in Sharable.</p>
+          </div>
+
+          <div class="tco-switches">
+            <div class="tco-switch-row">
+              <div class="tco-switch-label">
+                Billing cycle
+                <span class="tco-switch-sub">Most vendors discount annual plans ~20%</span>
+              </div>
+              <div class="tco-seg" role="group" aria-label="Billing cycle">
+                <button type="button" id="tcoBillAnnual" aria-pressed="true">Annual</button>
+                <button type="button" id="tcoBillMonthly" aria-pressed="false">Monthly</button>
+              </div>
+            </div>
+
+            <label class="tco-switch-row" for="tcoSso" style="cursor:pointer">
+              <span class="tco-switch-label">
+                Require SAML SSO, SCIM &amp; audit logs
+                <span class="tco-switch-sub">Included on Sharable Business ($99/mo) with no SSO tax</span>
+              </span>
+              <input class="tco-checkbox" id="tcoSso" type="checkbox" aria-label="Require SAML SSO, SCIM and audit logs"/>
+            </label>
+          </div>
+        </div>
+
+        <div class="tco-panel">
+          <div class="tco-summary-banner">
+            <div>
+              <div class="tco-summary-kicker" id="tcoSavingsKicker">12-month estimate</div>
+              <p class="tco-summary-headline" id="tcoSavingsHeadline">Save $6,012/yr vs. Retool Business</p>
+            </div>
+            <button type="button" class="tco-share-btn" id="tcoCopyLink">Copy scenario link</button>
+          </div>
+
+          <div class="tco-cards" id="tcoCards" aria-live="polite"></div>
+
+          <details class="tco-notes">
+            <summary>How we calculate this (transparent public list prices, Dec 2026)</summary>
+            <ul>
+              <li><strong>Sharable:</strong> Flat workspace pricing with unlimited app users and zero token math. Pro is $24/mo annual ($29/mo monthly) for up to 3 builders. Business is $99/mo annual ($129/mo monthly) for up to 15 builders (+$10/mo per extra builder) and includes SAML/OIDC SSO, SCIM 2.0, audit logs, PII masking, and Salesforce/Snowflake connectors.</li>
+              <li><strong>Retool:</strong> Public list pricing for internal seats: Team is $10/builder + $5/internal user annual ($12 + $7 monthly). Business (required for audit logs &amp; granular permissions) is $50/builder + $15/internal user annual ($65 + $18 monthly). SAML SSO and SCIM require a custom Enterprise contract, so when SSO is checked we show the Business floor and flag Enterprise.</li>
+              <li><strong>Lovable:</strong> Public credit ladder starting at 100 monthly credits on Pro ($21/mo annual, $25/mo monthly) or Business with SSO/RBAC ($42/mo annual, $50/mo monthly). Additional monthly build/iteration credits are modeled at ~0.75 credits per prompt/edit at public tier/top-up rates (~$0.25/credit Pro, ~$0.50/credit Business), excluding separate Cloud/backend overages.</li>
+              <li><strong>Base44:</strong> Public two-meter credit plans (Starter $16/$20 for 100 msg credits, Builder $40/$50 for 250, Pro $80/$100 for 500, Elite $160/$200 for 1,200, scaling linearly above 1,200), excluding integration-credit overages and Enterprise SSO fees.</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="cta-card">
+      <h2>Predictable on day one and month twelve.</h2>
+      <p>Start free with up to 5 users and 3 apps, or launch a 14-day Pro or Business trial with zero token math.</p>
+      <div class="cta-actions">
+        <a href="https://app.sharable.work/sign-up" class="btn btn-light btn-lg auth-out">Start building free</a>
+        <a href="https://app.sharable.work/" class="btn btn-light btn-lg auth-in">Open workspace &rarr;</a>
+        <a href="/pricing" class="btn btn-ghost-light btn-lg">See full pricing</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- @partial:footer -->
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a href="/" class="brand-link" aria-label="Sharable home">
+        <img class="brand-logo brand-logo-light" src="/images/sharable-lockup-light.svg" alt="Sharable" height="24" width="110"/>
+        <img class="brand-logo brand-logo-dark" src="/images/sharable-lockup-dark.svg" alt="Sharable" height="24" width="110"/>
+      </a>
+      <p class="footer-tagline">Your work, sharable.</p>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h3>Product</h3>
+        <a href="/manifesto">Manifesto</a>
+        <a href="/product">How it works</a>
+        <a href="/integrations">Integrations</a>
+        <a href="/pricing">Pricing</a>
+        <a href="https://app.sharable.work/sign-up">Start free</a>
+      </div>
+      <div class="footer-col">
+        <h3>Platform &amp; IT</h3>
+        <a href="/platform">Platform &amp; Developers</a>
+        <a href="/security">Security &amp; IT</a>
+        <a href="/platform#open-source">Open-source core</a>
+        <a href="https://github.com/sharablework" rel="me noopener">GitHub</a>
+      </div>
+      <div class="footer-col">
+        <h3>Compare</h3>
+        <a href="/compare/lovable">Sharable vs. Lovable</a>
+        <a href="/compare/base44">Sharable vs. Base44</a>
+        <a href="/compare/v0">Sharable vs. v0</a>
+        <a href="/compare/retool">Sharable vs. Retool</a>
+        <a href="/compare/replit">Sharable vs. Replit</a>
+        <a href="/compare" aria-current="page">All comparisons</a>
+      </div>
+      <div class="footer-col">
+        <h3>Documentation</h3>
+        <a href="/docs/guides">Guides</a>
+        <a href="/docs/prompts">Prompt Vocabulary</a>
+        <a href="/docs/reference">Feature Reference</a>
+        <a href="/docs/api">API &amp; Developers</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>&copy; 2026 Sharable</span>
+    <span style="display:flex;gap:16px;flex-wrap:wrap">
+      <a href="/support">Support</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+      <span>sharable.work</span>
+    </span>
+  </div>
+</footer>
+<!-- /@partial:footer -->
+<script defer src="/js/site.js?v=be221a9c"></script>
+<script>
+(function () {
+  var buildersEl = document.getElementById('tcoBuilders');
+  var usersEl = document.getElementById('tcoUsers');
+  var editsEl = document.getElementById('tcoEdits');
+  var ssoEl = document.getElementById('tcoSso');
+  var annualBtn = document.getElementById('tcoBillAnnual');
+  var monthlyBtn = document.getElementById('tcoBillMonthly');
+  var buildersVal = document.getElementById('tcoBuildersVal');
+  var usersVal = document.getElementById('tcoUsersVal');
+  var editsVal = document.getElementById('tcoEditsVal');
+  var cardsEl = document.getElementById('tcoCards');
+  var savingsHeadline = document.getElementById('tcoSavingsHeadline');
+  var savingsKicker = document.getElementById('tcoSavingsKicker');
+  var copyBtn = document.getElementById('tcoCopyLink');
+  var presetBtns = document.querySelectorAll('[data-preset]');
+
+  var billing = 'annual';
+
+  var PRESETS = {
+    ops: { builders: 3, users: 25, edits: 180, sso: false },
+    'smb-sso': { builders: 6, users: 60, edits: 300, sso: true },
+    agency: { builders: 4, users: 100, edits: 460, sso: false },
+    solo: { builders: 1, users: 15, edits: 80, sso: false }
+  };
+
+  function fmtMoney(n) {
+    return '$' + Math.round(n).toLocaleString('en-US');
+  }
+
+  function track(action, extra) {
+    if (typeof window.sharableTrack === 'function') {
+      window.sharableTrack('tco_calculator_interacted', Object.assign({ action: action }, extra || {}));
+    }
+  }
+
+  function calcSharable(builders, sso, isAnnual) {
+    var needBiz = sso || builders > 3;
+    if (!needBiz) {
+      var m = isAnnual ? 24 : 29;
+      return {
+        key: 'sharable',
+        name: 'Sharable',
+        tier: 'Pro plan',
+        monthly: m,
+        annual: m * 12,
+        color: 'linear-gradient(90deg, #a8329b, #ff5c8a)',
+        note: 'Includes 3 builders, unlimited app users, Slack, MCP & zero token math.',
+        flag: 'Flat workspace price'
+      };
+    }
+    var base = isAnnual ? 99 : 129;
+    var extraBuilders = Math.max(0, builders - 15);
+    var mBiz = base + extraBuilders * 10;
+    return {
+      key: 'sharable',
+      name: 'Sharable',
+      tier: extraBuilders > 0 ? 'Business + ' + extraBuilders + ' builders' : 'Business plan',
+      monthly: mBiz,
+      annual: mBiz * 12,
+      color: 'linear-gradient(90deg, #a8329b, #ff5c8a)',
+      note: 'Includes SAML/OIDC SSO, SCIM 2.0, audit logs, 15 builders & unlimited app users.',
+      flag: sso ? 'SSO & SCIM included (no SSO tax)' : 'Unlimited app users'
+    };
+  }
+
+  function calcRetool(builders, users, sso, isAnnual) {
+    var bRate = isAnnual ? 50 : 65;
+    var uRate = isAnnual ? 15 : 18;
+    var tier = 'Business (floor)';
+    if (!sso && users <= 20 && builders <= 3) {
+      bRate = isAnnual ? 10 : 12;
+      uRate = isAnnual ? 5 : 7;
+      tier = 'Team plan';
+    }
+    var m = builders * bRate + users * uRate;
+    return {
+      key: 'retool',
+      name: 'Retool',
+      tier: tier,
+      monthly: m,
+      annual: m * 12,
+      color: '#5d2182',
+      note: builders + ' builders x $' + bRate + ' + ' + users + ' users x $' + uRate + '/mo (plus AI credits & workflow overages).',
+      flag: sso ? 'SAML SSO & SCIM require custom Enterprise quote' : 'Per-viewer seat multiplier'
+    };
+  }
+
+  function calcLovable(edits, sso, isAnnual) {
+    var creditsNeeded = Math.max(100, Math.round(edits * 0.75));
+    var basePrice = sso ? (isAnnual ? 42 : 50) : (isAnnual ? 21 : 25);
+    var extraCredits = Math.max(0, creditsNeeded - 100);
+    var perCredit = sso ? (isAnnual ? 0.45 : 0.52) : (isAnnual ? 0.23 : 0.27);
+    var m = Math.round(basePrice + extraCredits * perCredit);
+    return {
+      key: 'lovable',
+      name: 'Lovable',
+      tier: (sso ? 'Business' : 'Pro') + ' (~' + creditsNeeded + ' credits/mo)',
+      monthly: m,
+      annual: m * 12,
+      color: '#ff5c8a',
+      note: 'Est. ~0.75 credits per prompt/edit across team (excludes extra Cloud & AI runtime credits).',
+      flag: sso ? 'Business credits cost ~2x Pro; no SCIM' : 'Metered by build & run credits'
+    };
+  }
+
+  function calcBase44(edits, sso, isAnnual) {
+    var tiers = [
+      { name: 'Starter', msg: 100, a: 16, m: 20 },
+      { name: 'Builder', msg: 250, a: 40, m: 50 },
+      { name: 'Pro', msg: 500, a: 80, m: 100 },
+      { name: 'Elite', msg: 1200, a: 160, m: 200 }
+    ];
+    var chosen = tiers[tiers.length - 1];
+    for (var i = 0; i < tiers.length; i++) {
+      if (edits <= tiers[i].msg) { chosen = tiers[i]; break; }
+    }
+    var monthly = isAnnual ? chosen.a : chosen.m;
+    var label = chosen.name + ' (' + chosen.msg + ' msg credits)';
+    if (edits > 1200) {
+      var scale = Math.ceil(edits / 1200);
+      monthly = monthly * scale;
+      label = 'Elite scaled (~' + edits + ' msg credits)';
+    }
+    return {
+      key: 'base44',
+      name: 'Base44',
+      tier: label,
+      monthly: monthly,
+      annual: monthly * 12,
+      color: '#2ccdf5',
+      note: 'Two meters: message credits for edits plus separate integration credits for live usage.',
+      flag: sso ? 'SSO requires Business / Enterprise tier' : 'Two separate credit meters'
+    };
+  }
+
+  function render() {
+    var builders = Number(buildersEl.value);
+    var users = Number(usersEl.value);
+    var edits = Number(editsEl.value);
+    var sso = Boolean(ssoEl.checked);
+    var isAnnual = billing === 'annual';
+
+    buildersVal.textContent = String(builders);
+    usersVal.textContent = String(users);
+    editsVal.textContent = String(edits);
+
+    var rows = [
+      calcSharable(builders, sso, isAnnual),
+      calcRetool(builders, users, sso, isAnnual),
+      calcLovable(edits, sso, isAnnual),
+      calcBase44(edits, sso, isAnnual)
+    ];
+
+    var maxAnnual = Math.max.apply(null, rows.map(function (r) { return r.annual; }).concat([1]));
+    var sharable = rows[0];
+    var highest = rows.slice(1).reduce(function (best, r) { return r.annual > best.annual ? r : best; }, rows[1]);
+    var diff = highest.annual - sharable.annual;
+
+    savingsKicker.textContent = (isAnnual ? 'Annual billing' : 'Monthly billing') + ' · ' + builders + ' builders · ' + users + ' users';
+    if (diff > 0) {
+      savingsHeadline.textContent = 'Save up to ' + fmtMoney(diff) + '/yr vs. ' + highest.name;
+    } else {
+      savingsHeadline.textContent = 'Flat ' + fmtMoney(sharable.annual) + '/yr with zero token surprises';
+    }
+
+    cardsEl.innerHTML = rows.map(function (r) {
+      var pct = Math.max(4, Math.round((r.annual / maxAnnual) * 100));
+      var cls = r.key === 'sharable' ? 'tco-row is-sharable' : 'tco-row';
+      return (
+        '<div class="' + cls + '">' +
+          '<div class="tco-row-top">' +
+            '<div class="tco-vendor">' +
+              '<strong>' + r.name + '</strong>' +
+              '<span class="pill ' + (r.key === 'sharable' ? 'pill-good' : 'pill-sky') + '">' + r.tier + '</span>' +
+            '</div>' +
+            '<div class="tco-price-pair">' +
+              '<span class="tco-annual">' + fmtMoney(r.annual) + '/yr</span>' +
+              '<span class="tco-monthly">(' + fmtMoney(r.monthly) + '/mo)</span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="tco-bar-track"><div class="tco-bar-fill" style="width:' + pct + '%;background:' + r.color + '"></div></div>' +
+          '<div class="tco-row-meta">' +
+            '<span>' + r.note + '</span>' +
+            '<span class="tco-flag">' + r.flag + '</span>' +
+          '</div>' +
+        '</div>'
+      );
+    }).join('');
+  }
+
+  function applyPreset(name, shouldTrack) {
+    var p = PRESETS[name];
+    if (!p) return;
+    buildersEl.value = String(p.builders);
+    usersEl.value = String(p.users);
+    editsEl.value = String(p.edits);
+    ssoEl.checked = p.sso;
+    presetBtns.forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-preset') === name ? 'true' : 'false');
+    });
+    render();
+    if (shouldTrack) track('preset', { preset: name });
+  }
+
+  function clearPresets() {
+    presetBtns.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+  }
+
+  presetBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      applyPreset(btn.getAttribute('data-preset'), true);
+    });
+  });
+
+  [buildersEl, usersEl, editsEl].forEach(function (el) {
+    el.addEventListener('input', function () { clearPresets(); render(); });
+  });
+
+  ssoEl.addEventListener('change', function () {
+    clearPresets();
+    render();
+    track('sso_toggle', { sso: ssoEl.checked });
+  });
+
+  annualBtn.addEventListener('click', function () {
+    billing = 'annual';
+    annualBtn.setAttribute('aria-pressed', 'true');
+    monthlyBtn.setAttribute('aria-pressed', 'false');
+    render();
+    track('billing_toggle', { billing: 'annual' });
+  });
+
+  monthlyBtn.addEventListener('click', function () {
+    billing = 'monthly';
+    annualBtn.setAttribute('aria-pressed', 'false');
+    monthlyBtn.setAttribute('aria-pressed', 'true');
+    render();
+    track('billing_toggle', { billing: 'monthly' });
+  });
+
+  copyBtn.addEventListener('click', function () {
+    var qs = new URLSearchParams({
+      builders: buildersEl.value,
+      users: usersEl.value,
+      edits: editsEl.value,
+      billing: billing,
+      sso: ssoEl.checked ? '1' : '0'
+    });
+    var shareUrl = location.origin + '/compare/calculator?' + qs.toString();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(shareUrl).catch(function () {});
+    }
+    copyBtn.textContent = 'Link copied!';
+    setTimeout(function () { copyBtn.textContent = 'Copy scenario link'; }, 2000);
+    track('copy_scenario_link', {
+      builders: Number(buildersEl.value),
+      users: Number(usersEl.value),
+      edits: Number(editsEl.value),
+      sso: ssoEl.checked
+    });
+  });
+
+  // Hydrate scenario from query params when shared (e.g. ?builders=6&users=60&edits=300&sso=1)
+  var params = new URLSearchParams(location.search);
+  var hasCustom = false;
+  if (params.has('builders')) { buildersEl.value = String(Math.min(25, Math.max(1, Number(params.get('builders')) || 3))); hasCustom = true; }
+  if (params.has('users')) { usersEl.value = String(Math.min(250, Math.max(5, Number(params.get('users')) || 25))); hasCustom = true; }
+  if (params.has('edits')) { editsEl.value = String(Math.min(1000, Math.max(20, Number(params.get('edits')) || 180))); hasCustom = true; }
+  if (params.has('sso')) { ssoEl.checked = params.get('sso') === '1' || params.get('sso') === 'true'; hasCustom = true; }
+  if (params.get('billing') === 'monthly') {
+    billing = 'monthly';
+    annualBtn.setAttribute('aria-pressed', 'false');
+    monthlyBtn.setAttribute('aria-pressed', 'true');
+  }
+  if (hasCustom) clearPresets();
+  render();
+})();
+</script>
+</body>
+</html>

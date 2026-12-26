@@ -91,6 +91,16 @@
     "lastmod": "2026-12-21"
   },
   {
+    "path": "/compare/calculator",
+    "title": "12-Month TCO Calculator - Sharable vs. Retool, Lovable & Base44",
+    "og_title": "12-Month TCO Calculator - Sharable vs. Retool, Lovable & Base44",
+    "description": "Compare 12-month real costs across Sharable, Retool, Lovable, and Base44 by team size, builders, monthly AI edits, and SAML SSO requirements.",
+    "image": "/og/pricing.png",
+    "image_alt": "Interactive 12-month cost calculator comparing Sharable flat pricing against per-seat and credit-metered builders.",
+    "sitemap": true,
+    "lastmod": "2026-12-26"
+  },
+  {
     "path": "/compare/lovable",
     "title": "Sharable vs. Lovable - Governed Apps vs. AI Code - Sharable",
     "og_title": "Sharable vs. Lovable",
