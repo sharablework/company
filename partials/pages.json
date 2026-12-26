@@ -32,13 +32,13 @@
   },
   {
     "path": "/platform",
-    "title": "Platform & Developers - REST API, MCP & YAML - Sharable",
-    "og_title": "Platform & Developers - Sharable",
-    "description": "For developers and architects: governed REST & Admin APIs, Builder & App MCP servers, TypeScript SDKs, behind-the-firewall runtime, and YAML core.",
+    "title": "Platform, Open Core & Developers - API, MCP, YAML & Self-Host - Sharable",
+    "og_title": "Platform, Open Core & Developers - Sharable",
+    "description": "For architects, developers, and IT: Fair Source core (FSL-1.1-ALv2), Apache-2.0 SDKs, CLI, connectors and scanner, governed REST & MCP APIs, YAML, and $0 self-hosting.",
     "image": "/og/platform.png",
-    "image_alt": "Sharable Platform - Open standards, governed REST APIs, MCP servers, and YAML.",
+    "image_alt": "Sharable Platform - Fair Source core, Apache-2.0 SDKs and scanner, governed REST APIs, MCP servers, and $0 internal self-hosting.",
     "sitemap": true,
-    "lastmod": "2026-12-22"
+    "lastmod": "2026-12-25"
   },
   {
     "path": "/security",

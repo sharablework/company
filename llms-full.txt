@@ -401,59 +401,129 @@ Platform for developers
 
 ---
 
-## Platform & Developers - REST API, MCP & YAML - Sharable
+## Platform, Open Core & Developers - API, MCP, YAML & Self-Host - Sharable
 
 URL: https://sharable.work/platform
-Summary: For developers and architects: governed REST & Admin APIs, Builder & App MCP servers, TypeScript SDKs, behind-the-firewall runtime, and YAML core.
+Summary: For architects, developers, and IT: Fair Source core (FSL-1.1-ALv2), Apache-2.0 SDKs, CLI, connectors and scanner, governed REST & MCP APIs, YAML, and $0 self-hosting.
 
-### Open standards, governed APIs , and an extensible runtime.
-Built for developers and architects. One governed data plane powering REST APIs, MCP servers, TypeScript SDKs, behind-the-firewall runtimes, and an inspectable open-source core.
+### Open foundations. Governed by design.
+Built for architects, developers, and IT. One governed data plane powering REST APIs, MCP servers, sandboxed TypeScript SDKs, canonical YAML, and a Fair Source core you can audit or self-host for $0.
+Inspect on GitHub
 Read API & SDK docs
-Security & IT overview ->
-#### Real engineering underneath business-built apps.
-Web UI, REST client, webhook or AI agent - every call hits the exact same permissions, validations and Data rules.
-##### Governed Data & Admin APIs
-Every published app ships with a typed REST Data API - OpenAPI, ETags, RFC 9457 errors and Standard Webhooks included.
-- Per-app Data API ( /api/w/:ws/apps/:app/v1/* )
-- Draft Preview API & Workspace Admin API
-- CSV / Parquet exports & signed webhooks
-Explore REST APIs ->
-##### Builder MCP & App MCP
-First-class Model Context Protocol over Streamable HTTP with OAuth 2.1 - for building apps and running them headlessly.
-- 100 Builder MCP tools for Claude, ChatGPT, Codex & MCP hosts
-- Per-app governed MCP server with role & row filters
-- Interactive MCP widgets & Confirmation Proposals
-Inspect MCP spec ->
-##### Connector & Extension SDKs
-Bridge bespoke internal systems or ship custom UI blocks and background automations right inside Sharable.
-- Declarative REST & sandboxed TypeScript Connectors
-- Extension SDK for custom renderers & blocks
-- Governed TypeScript Automations (7 triggers) & CLI
-View SDK reference ->
-Surfaces Mini-Movie -->
-#### Open-standard YAML. Open-source core.
-Every app exports to deterministic YAML synced with GitHub - and runs on an open-source engine you can audit, contribute to, or self-host.
-View on GitHub ->
-YAML spec ->
+Security & IT ->
+#### Four public repos. Honest licenses.
+We do not hide behind vague "open-core" labels. Inspect every line, ship your own Apache-2.0 connectors, or self-host the entire engine inside your company for $0.
+sharablework/platform
+FSL-1.1-ALv2 -> Apache-2.0
+The full Hono + Postgres RLS engine, 100-tool Builder & App MCP servers, Slack Work Objects extension, 4-floor 3D Inspect runtime, and OpenTofu AWS deploy. Free to audit and self-host internally; converts to Apache-2.0 after two years. SDKs, schemas, expressions, and CLI are Apache-2.0 today.
+Browse platform repo ->
+Fair Source core + Apache-2.0 SDKs
+sharablework/scanner
+Apache-2.0
+Free standalone CLI, zero-signup Web UI, API, and GitHub Marketplace Action (SARIF 2.1.0 + PR Security Scorecard) that audits Lovable, Bolt, v0, Replit, Base44, and Supabase apps for missing RLS, open tables, and leaked keys. Zero PII stored - use it forever without touching Sharable.
+View scanner on GitHub ->
+Try web scanner ->
+sharablework/connectors
+Apache-2.0
+Official open-source data connectors for Salesforce, Google Sheets, Airtable, Snowflake, and Supabase, built on @sharablework/connector-sdk . Fork one, contribute a new system, or deploy stateless HTTP connectors to your own internal APIs.
+Explore connectors ->
+All integrations ->
+sharablework/company
+CC BY-SA 4.0 · MIT
+Our public Manifesto, nine plain-English learning guides, Prompt Vocabulary, Feature Reference, and API documentation (CC BY-SA 4.0), plus our zero-dependency static site build and check toolkit (MIT).
+Read docs repo ->
+Read Manifesto ->
+#### One governed door for every surface .
+Web UI, Slack button, REST client, signed webhook, Parquet export, or AI agent - every call hits the exact same Postgres RLS, role filters, CEL validations, and workspace Data rules.
+Click any surface to trace it
+governed-data-plane · acme/crm
+Postgres RLS
+Identity [ok] Scoped
+Postgres RLS [ok] Row filter
+Data Rules [ok] PII mask
+3D Trail [ok] Logged
+MCP update_record (OAuth 2.1)
+Confirm held
+Untrusted-Content Guard (D24) armed · write routed to Human Confirmation Proposal
+trl_01jf8x6q · channel: mcp
+1 enforced door
+#### APIs, agent security, and sandboxed code.
+Integrate, automate, and extend business-built apps with real contracts and zero blast radius.
+##### Governed REST & Admin APIs
+Every published app ships with a typed REST Data API ( /api/w/:ws/apps/:app/v1/* ) alongside a full Workspace Admin API.
+- Caller-scoped OpenAPI 3.1.0, ETag / If-Match & RFC 9457 errors
+- Versioned Sharable-Contract headers (90-day to 1-yr deprecation)
+- Realtime SSE, Standard Webhooks, Draft Preview ( sharable-preview-as ) & CSV/Parquet exports
+Explore REST & Admin APIs ->
+##### Agent-Safe MCP Servers
+Stateless Streamable HTTP MCP secured with OAuth 2.1 (RFC 7591 DCR + PKCE) - built for Claude, ChatGPT, Codex, and custom agents.
+- 100 Builder MCP tools + per-app App MCP with interactive UI widgets
+- Human Confirmation Proposals with widget-only confirm tokens hidden from the LLM
+- Built-in Untrusted-Content Guard (D24) defending against prompt injection
+Inspect MCP architecture ->
+##### Sandboxed TypeScript SDKs
+Ship custom automations, field renderers, TSX blocks, and connectors with Apache-2.0 SDKs - without handing untrusted code the keys to your host.
+- Zero host process.env , enforced HTTPS host allowlists & AWS KMS vault
+- Generated @generated/app types + governed multimodal ctx.ai.generate()
+- Built-in Vitest suite ( @sharablework/extension-sdk/testing ) on save & publish
+View Extension & Connector SDKs ->
+#### Real YAML. Two-way GitHub. Real CLI .
+Every app exports as schema-validated YAML with pinned lockfiles and an auto-generated TRANSPARENCY.md - synced two ways with GitHub in commit or PR-per-publish mode.
+YAML package spec ->
 Sharable CLI ->
-app.sharable.yaml
-Open Standard
-app: vendor-approvals dataTypes: VendorRequest: source: salesforce.Vendor__c taxId: { labels: [ pii ], external: mask } surfaces: slack: { unfurl: true , actions: [ approve ] } mcp: { enabled: true , confirmWrites: true }
-##### Behind-the-firewall runtime.
-Reach on-prem databases, internal APIs and local files without opening a single inbound port - deploy our lightweight Local Runtime Agent inside your VPC.
-Your VPC DB
+sharable.yaml · crm
+JSON Schema v1
+$schema: https://schemas.sharable.work/v1/app.json slug: crm # + sharable.lock.yaml & TRANSPARENCY.md audience: { kind: workspace } api: { enabled: true } mcp: { enabled: true , toolStyle: generic } roles: - name: rep rowFilter: { field: owner , op: eq , value: { context: currentUser } }
+Declarative rowFilter compiles straight to Postgres RLS across web UI, Slack, REST, exports, and AI.
+$ sharable pull crm && sharable push && sharable publish crm
+Apache-2.0 CLI
+#### Self-host for $0. Zero phone-home .
+Run on Sharable Cloud, self-host the Fair Source core on your own infrastructure with OpenTofu, or bridge on-prem databases through our zero-inbound-port Local Runtime Agent.
+Self-host on GitHub ->
+Telemetry contract ->
+Deployment & Sovereignty
+OpenTofu Ready
+Your VPC / On-Prem DB
 Outbound TLS · 0 ports
-Host allowlist & credentials Enforced locally
-##### Enterprise identity, SCIM & 3D Inspect.
-Built for real directories and security reviews: SAML/OIDC SSO, SCIM 2.0 provisioning, workspace Data rules, and live execution tracing.
-SSO (SAML 2.0 & OIDC) Docs ->
-SCIM 2.0 provisioning API ->
-3D Inspect & Data lineage Docs ->
+Internal company self-host $0 · FSL-1.1-ALv2
+Self-hosted outbound telemetry Off by default
+Cloud telemetry contract Zero PII · Inspectable
+Training AI on customer data Never
+Honors SHARABLE_TELEMETRY=off & DO_NOT_TRACK=1 · Local host allowlist enforced
+#### Enterprise IT controls. No SSO tax.
+Identity, release management, shared libraries, and privacy tooling belong in normal plans - not behind a five-figure sales call.
+##### Identity, environments & shared libraries.
+SAML 2.0 / OIDC SSO and SCIM 2.0 Users & Groups are built straight into Business ($99/mo) - plus Sandboxes with promote diffs, instant rollback, and semver Org Libraries.
+SSO (SAML / OIDC) & SCIM Users/Groups Docs ->
+Sandboxes, promote/diff & rollback API ->
+Shared Org Library & upgrade notices Guide ->
+See flat workspace pricing ->
+##### Radical visibility, DSAR & vibe-code audits.
+Trace any save floor-by-floor in 4-floor 3D Inspect, handle DSAR Access/Anonymise/Delete requests with Legal Hold, and audit existing Lovable or Supabase apps before migrating.
+4-floor 3D Inspect & Record trails Docs ->
+Data Map & DSAR (Access / Legal Hold) Guide ->
+Apache-2.0 Lovable & Supabase Scanner Scan ->
 Read the full Security & IT guide ->
-#### Inspect the docs - or spin up a workspace.
-Dive straight into the API reference, review our governance model, or build in minutes.
+#### Fair questions from IT.
+Straight answers on licensing, governance, Git workflows, and shadow AI apps.
+Is it really open source, or open-core with a catch?
+Straight answer: our core platform is Fair Source (FSL-1.1-ALv2, converting to Apache-2.0 after two years) - free to inspect and self-host internally for $0. Our SDKs, CLI, official connectors, and security scanner are pure Apache-2.0 today.
+Read the Manifesto ->
+What happens if a team tries to share sensitive PII externally?
+Guardrails without bottlenecks. Workspace Data rules automatically mask sensitive fields and cap the effective audience, then explain why in one sentence - without stalling teams in an IT ticket queue.
+Security & IT ->
+Can engineering review changes in GitHub before they ship?
+Yes. Connect any app with two-way GitHub sync in pull-request-per-publish mode, or use the Apache-2.0 Sharable CLI to pull, diff, test, and publish canonical YAML packages through normal CI.
+CLI & GitHub docs ->
+What about the Lovable or Supabase apps teams already built?
+Audit them first with zero strings attached. Our Apache-2.0 scanner runs in the browser, locally via CLI, or in GitHub Actions with SARIF 2.1.0 and automatic PR security scorecards.
+Try the free scanner ->
+#### Audit the code. Self-host it. Or start in five minutes.
+Inspect all four public repos, read the REST and MCP reference, or spin up a workspace on our cloud.
+Inspect on GitHub
 API & Developer Docs
-Security & IT
+Start building free
+Open workspace ->
 
 ---
 
@@ -484,9 +554,9 @@ SSO & SCIM docs ->
 ##### Lineage & 3D Inspect
 Every read, write and AI action is logged. Trace any field back to its source and export plain-English TRANSPARENCY.md reports.
 Governance guide ->
-##### Open-source & behind the firewall
-Audit the source code on GitHub, self-host locally, or bridge on-prem databases with our zero-inbound-port Local Runtime Agent.
-Inspect source on GitHub ->
+##### Fair Source core & behind the firewall
+Audit every line on GitHub (Fair Source FSL-1.1-ALv2 core + Apache-2.0 SDKs, connectors & CLI), self-host internally for $0 with zero phone-home, or bridge on-prem databases via our Local Runtime Agent.
+Explore the open ecosystem ->
 #### Teams already using Lovable? Scan first .
 Spot exposed routes, missing access rules and orphan code before shadow prototypes become incidents - and map a clean move onto governed blocks.
 Run an app security scan

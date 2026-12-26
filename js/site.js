@@ -1560,12 +1560,114 @@
     );
   }
 
+  // ---- /platform: One Governed Door interactive surface tracer
+  var movieGate = document.getElementById('movieGate');
+  if (movieGate) {
+    var gateTabs = movieGate.querySelectorAll('[data-gate-surface]');
+    var gateReq = document.getElementById('gateReq');
+    var gateBadge = document.getElementById('gateBadge');
+    var gateRule = document.getElementById('gateRule');
+    var gateTrail = document.getElementById('gateTrail');
+    var gateTrace = document.getElementById('gateTrace');
+    var gateData = {
+      web: {
+        req: 'GET /apps/crm/deal',
+        badge: '200 OK',
+        tone: 'pill pill-good',
+        rule: 'Role: sales_rep · Postgres RLS owner == currentUser · internal view allowed',
+        trail: 'trl_01jf8x3k · channel: ui'
+      },
+      slack: {
+        req: 'POST /slack/actions/approve',
+        badge: 'Approved',
+        tone: 'pill pill-good',
+        rule: 'Verified Slack identity mapped to workspace role · lifecycle approval gate passed',
+        trail: 'trl_01jf8x4m · channel: slack'
+      },
+      rest: {
+        req: 'PATCH /v1/deal/rec_01jf',
+        badge: 'ETag "5"',
+        tone: 'pill pill-sky',
+        rule: 'Bearer swk_… · If-Match "4" · Sharable-Contract: 1 · CEL validations passed',
+        trail: 'trl_01jf8x5p · channel: api'
+      },
+      mcp: {
+        req: 'MCP update_record (OAuth 2.1)',
+        badge: 'Confirm held',
+        tone: 'pill pill-gold',
+        rule: 'Untrusted-Content Guard (D24) armed · write routed to Human Confirmation Proposal',
+        trail: 'trl_01jf8x6q · channel: mcp'
+      },
+      export: {
+        req: 'POST /v1/_exports (Parquet)',
+        badge: 'PII masked',
+        tone: 'pill pill-sky',
+        rule: 'Export Data rule applied · tax_id masked automatically · logged in workspace audit',
+        trail: 'trl_01jf8x7r · channel: export'
+      }
+    };
+    var gateKeys = ['web', 'slack', 'rest', 'mcp', 'export'];
+    var gateIdx = 0;
+    var gateTimer = null;
+    var gateManual = false;
+
+    function setGateSurface(key) {
+      var d = gateData[key];
+      if (!d) return;
+      gateTabs.forEach(function (btn) {
+        btn.setAttribute('aria-pressed', btn.getAttribute('data-gate-surface') === key ? 'true' : 'false');
+      });
+      if (gateReq) gateReq.textContent = d.req;
+      if (gateBadge) {
+        gateBadge.textContent = d.badge;
+        gateBadge.className = d.tone;
+      }
+      if (gateRule) gateRule.textContent = d.rule;
+      if (gateTrail) gateTrail.textContent = d.trail;
+      if (gateTrace) {
+        gateTrace.classList.remove('is-pulse');
+        void gateTrace.offsetWidth;
+        gateTrace.classList.add('is-pulse');
+      }
+    }
+
+    gateTabs.forEach(function (btn, i) {
+      btn.addEventListener('click', function () {
+        gateManual = true;
+        if (gateTimer) { clearInterval(gateTimer); gateTimer = null; }
+        gateIdx = i;
+        setGateSurface(btn.getAttribute('data-gate-surface'));
+      });
+    });
+
+    observeMovie(
+      movieGate,
+      function () {
+        if (gateManual) return;
+        setGateSurface(gateKeys[gateIdx]);
+        gateTimer = setInterval(function () {
+          gateIdx = (gateIdx + 1) % gateKeys.length;
+          setGateSurface(gateKeys[gateIdx]);
+        }, 2800);
+      },
+      function () { if (gateTimer) { clearInterval(gateTimer); gateTimer = null; } }
+    );
+  }
+
   // ---- /platform: Live YAML -> Surfaces highlighter
   var movieYaml = document.getElementById('movieYaml');
   if (movieYaml) {
     var yLines = movieYaml.querySelectorAll('[data-yaml-group]');
     var yChips = movieYaml.querySelectorAll('[data-yaml-chip]');
-    var yGroups = ['pii', 'slack', 'mcp'];
+    var yNote = document.getElementById('yamlNote');
+    var yNotes = {
+      schema: 'Validated against schemas.sharable.work/v1 with pinned sharable.lock.yaml and generated TRANSPARENCY.md.',
+      mcp: 'One flag turns on caller-scoped OpenAPI 3.1 REST endpoints and an OAuth 2.1 App MCP server.',
+      rls: 'Declarative rowFilter compiles straight to Postgres RLS across web UI, Slack, REST, exports, and AI.'
+    };
+    var yGroups = Array.prototype.map.call(yChips, function (c) {
+      return c.getAttribute('data-yaml-chip');
+    }).filter(Boolean);
     var yIdx = 0;
     var yTimer = null;
 
@@ -1576,6 +1678,9 @@
       yChips.forEach(function (c) {
         c.classList.toggle('is-on', c.getAttribute('data-yaml-chip') === name);
       });
+      if (yNote && yNotes[name]) {
+        yNote.textContent = yNotes[name];
+      }
     }
     yChips.forEach(function (c, i) {
       c.addEventListener('click', function () {
@@ -1587,11 +1692,12 @@
     observeMovie(
       movieYaml,
       function () {
+        if (!yGroups.length) return;
         setYamlGroup(yGroups[0]);
         yTimer = setInterval(function () {
           yIdx = (yIdx + 1) % yGroups.length;
           setYamlGroup(yGroups[yIdx]);
-        }, 2200);
+        }, 2600);
       },
       function () { if (yTimer) { clearInterval(yTimer); yTimer = null; } }
     );
