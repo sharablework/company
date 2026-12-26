@@ -4903,6 +4903,224 @@ html[data-authed="true"] .auth-in { display: inline-flex !important; }
 }
 
 /* ==========================================================================
+   Platform Page: Open Ecosystem, One Governed Door & Self-Host Sovereignty
+   ========================================================================== */
+.oss-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.oss-card {
+  background: linear-gradient(155deg, var(--surface) 0%, var(--subtle) 100%);
+  border: 1px solid var(--border);
+  border-radius: 26px;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1), border-color 160ms ease, box-shadow 220ms ease;
+}
+.oss-card:hover {
+  transform: translateY(-3px);
+  border-color: rgb(168 50 155 / 0.25);
+  box-shadow: var(--shadow-card-hover);
+}
+.oss-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: var(--bar, linear-gradient(90deg, var(--sky), var(--mint)));
+}
+.oss-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.oss-repo {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--fg);
+  letter-spacing: -0.01em;
+}
+.oss-card p {
+  margin: 0;
+  color: var(--secondary);
+  font-size: 0.94rem;
+  line-height: 1.58;
+}
+.oss-foot {
+  margin-top: auto;
+  padding-top: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.oss-foot .accent-link { margin-top: 0; }
+.oss-note {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* Platform: One Governed Door Interactive Mini-Movie */
+.mm-gate-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.mm-gate-tab {
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  background: var(--subtle);
+  border: 1.5px solid var(--border);
+  color: var(--secondary);
+  cursor: pointer;
+  transition: all 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.mm-gate-tab:hover {
+  border-color: var(--border-strong);
+  color: var(--fg);
+}
+.mm-gate-tab[aria-pressed="true"] {
+  background: linear-gradient(135deg, var(--berry) 0%, #c83e9e 100%);
+  border-color: transparent;
+  color: #ffffff;
+  transform: scale(1.03);
+}
+.mm-gate-shield {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  padding: 10px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgb(44 205 245 / 0.12) 0%, rgb(34 217 138 / 0.12) 100%);
+  border: 1.5px solid rgb(44 205 245 / 0.32);
+}
+.mm-gate-check {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--fg);
+  text-align: center;
+}
+.mm-gate-check small {
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: #147a4c;
+}
+:root[data-theme="dark"] .mm-gate-check small {
+  color: var(--mint);
+}
+.mm-gate-trace {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--subtle);
+  border: 1.5px solid var(--border);
+  font-size: 0.78rem;
+  transition: border-color 240ms ease, background-color 240ms ease;
+}
+.mm-gate-trace.is-pulse {
+  border-color: var(--mint);
+}
+.mm-gate-req {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.mm-gate-req code {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--fg);
+}
+.mm-gate-rule {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--secondary);
+  line-height: 1.45;
+}
+.mm-gate-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+/* Platform: Upgraded YAML + CLI readout */
+.yaml-note {
+  padding: 8px 11px;
+  border-radius: 10px;
+  background: var(--subtle);
+  border: 1px solid var(--border);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--secondary);
+}
+.yaml-cli {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 9px 12px;
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--fg) 5%, var(--canvas));
+  border: 1px solid var(--border);
+  font-size: 0.72rem;
+  color: var(--fg);
+}
+.yaml-cli .c-prompt {
+  color: var(--berry);
+  font-weight: 700;
+}
+:root[data-theme="dark"] .yaml-cli .c-prompt {
+  color: var(--orchid);
+}
+
+/* Platform: Self-Host & Sovereignty card on Sunset Plum Anchor */
+.sovereign-foot {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--muted);
+  padding-top: 4px;
+}
+
+@media (max-width: 780px) {
+  .oss-grid {
+    grid-template-columns: 1fr;
+  }
+  .mm-gate-shield {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ==========================================================================
    Reduced motion
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
