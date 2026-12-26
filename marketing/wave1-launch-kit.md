@@ -1,0 +1,231 @@
+# Wave 1 Launch Kit: Scanner, PR Scorecard & Community Rollout
+
+Ready-to-paste copy, timing schedule, F5Bot pain-sniper setup, and verified awesome-list gates for **Phase 1 (Wave 1)** of [`marketing/launch-execution-plan.md`](./launch-execution-plan.md).
+
+All live URLs are verified and instrumented in PostHog (`sharable.work` -> `t.sharable.work`, `scan.sharable.work`, `app.sharable.work`, and GitHub daily metrics cron):
+- **Hosted Web Scanner:** `https://scan.sharable.work`
+- **GitHub Repo & Marketplace Action (`v0.2.0`):** `https://github.com/sharablework/scanner`
+- **Platform Repo:** `https://github.com/sharablework/platform`
+- **Security & IT Page:** `https://sharable.work/security`
+
+---
+
+## 1. Wave 1 Posting Schedule (Staggered Over 5 Days)
+
+Stagger posts by 24-48 hours so you can reply thoughtfully to every single comment (comment velocity drives HN and Reddit ranking) without tripping Reddit spam filters.
+
+| Day | Time (PT) | Channel | Goal |
+| :--- | :--- | :--- | :--- |
+| **Day 1 (Tue/Wed)** | 8:30 AM | **Show HN** + **X Launch Thread** | Technical feedback, GitHub stars, live scans |
+| **Day 2** | 9:00 AM | **r/Supabase** | Value-first RLS/PostgREST scanner adoption + real user testimonials |
+| **Day 3** | 9:30 AM | **r/lovable** + **X Opt-In "Vibe-Code ER" Thread** | High-volume opt-in scans, viral replies, demo conversions |
+| **Day 4** | 9:00 AM | **r/vibecoding** (or **r/webdev**) | GitHub Action PR Scorecard & README badge installs |
+| **Day 5** | 10:00 AM | **Reddit Opt-In Audit Thread** + **Awesome-List PRs** | Use Day 1-4 user testimonials to unlock awesome-list submissions |
+
+*Also set up **F5Bot** (Section 4) on Day 1 and spend 15 minutes/day answering live alerts.*
+
+---
+
+## 2. Ready-to-Paste Community Launch Posts
+
+### 2A. Show HN (Technical, Architectural, Zero Hype)
+
+- **URL:** `https://github.com/sharablework/scanner` *(or submit as a text post with both links)*
+- **Title:**
+  > Show HN: Open-source (Apache-2.0) security scanner + PR scorecard for Lovable/Supabase apps
+- **First Comment (post immediately after submitting):**
+  > Hi HN - I'm Steve, founder of Sharable (`https://sharable.work`).
+  >
+  > Over the last few months we kept watching the same failure mode repeat at companies trying AI app builders (Lovable, Bolt, v0, Replit, Base44): an ops lead builds a genuinely useful internal tool in an afternoon, then IT shuts it down because it shipped with an exposed Supabase PostgREST table, missing Postgres RLS, a client-only admin check, or a leaked key.
+  >
+  > We open-sourced our standalone security scanner under **Apache-2.0** so anyone can audit a live URL, local directory, ZIP export, GitHub repo, or Lovable workspace (works on Lovable Free & Pro via localhost OAuth, no enterprise key required) before sharing an app with real users:
+  >
+  > - Live zero-signup web scanner (with built-in vulnerable demo app): https://scan.sharable.work?utm_source=hn&utm_medium=community&utm_campaign=wave1_showhn
+  > - GitHub repo, CLI & Marketplace Action (`v0.2.0`): https://github.com/sharablework/scanner
+  >
+  > Technical details:
+  > - **Zero PII stored:** Live probes are strictly read-only/passive against PostgREST & GoTrue metadata/headers; we never dump customer rows or store credentials.
+  > - **3 inspection layers:** Passive live probes + static SQL/RLS/Edge Function/client-bundle/sourcemap parsing + optional read-only live DB drift checks via Lovable MCP.
+  > - **CI native:** Emits SARIF 2.1.0 for GitHub Code Scanning and posts an update-in-place Pull Request Security Scorecard comment (`comment-on-pr: "true"`).
+  >
+  > (Context on why we built it: our core product, https://github.com/sharablework/platform, takes the opposite approach to code-generating builders - assembling internal apps from maintained, YAML-backed building blocks with platform-enforced RLS, Slack unfurls, and MCP built in. You can use the scanner forever without touching Sharable.)
+  >
+  > Would love candid feedback from AppSec / Postgres folks here: what Supabase or AI-generated failure modes are we missing that we should add as rules next?
+
+---
+
+### 2B. r/Supabase (Value-First, Zero Pitchiness)
+
+- **Title:**
+  > I open-sourced a free (Apache-2.0) security scanner & GitHub Action for Supabase / Lovable / Bolt apps (RLS, PostgREST, SARIF + PR scorecard)
+- **Body:**
+  > A lot of Supabase-backed apps built with Lovable, Bolt, v0, or Replit ship fast with the anon key in the browser and a missing RLS policy, an overly permissive `USING (true)` rule, or an unauthenticated Edge Function.
+  >
+  > We open-sourced our standalone scanner under **Apache-2.0** so you can audit a live URL, local folder, ZIP, or GitHub repo in seconds - locally via CLI, in CI via GitHub Actions, or in the browser:
+  >
+  > - **GitHub (Apache-2.0 CLI & Action `v0.2.0`):** https://github.com/sharablework/scanner
+  > - **Try in browser (includes a demo vulnerable app):** https://scan.sharable.work?utm_source=reddit&utm_medium=community&utm_campaign=wave1_supabase
+  >
+  > What it checks:
+  > - Passive zero-PII PostgREST & GoTrue checks (never reads or stores user rows)
+  > - Static SQL migration, RLS policy, `config.toml`, Edge Function, and client bundle/sourcemap analysis
+  > - Outputs terminal table, JSON, Markdown, **SARIF 2.1.0** (GitHub Code Scanning), and an optional update-in-place **PR Security Scorecard comment**
+  >
+  > Happy to add rules for any Postgres/RLS/Edge Function footguns you have hit in production - issues and PRs welcome.
+
+---
+
+### 2C. r/lovable (Helpful, Non-Adversarial, Free & Pro Friendly)
+
+- **Title:**
+  > Free open-source security check for Lovable apps before you share them (works on Free & Pro, zero PII stored)
+- **Body:**
+  > Shipping fast in Lovable is awesome, right up until you realize a Supabase table didn't get an RLS policy or a client-side admin check can be bypassed before you share the URL with real users.
+  >
+  > We built and open-sourced (Apache-2.0) a quick passive scanner specifically for Lovable / Bolt / v0 / Supabase apps:
+  >
+  > - **Web scanner (paste a live URL, ZIP, or GitHub repo):** https://scan.sharable.work?utm_source=reddit&utm_medium=community&utm_campaign=wave1_lovable
+  > - **Open-source CLI + GitHub Action:** https://github.com/sharablework/scanner
+  >
+  > It gives you a plain-English A-F security grade, explains each risk in normal language (plus technical evidence if you toggle it on), and gives exact SQL/code fixes you can copy right back into your project. The CLI also supports `--lovable` via localhost OAuth so it works on **Lovable Free & Pro**, not just Business/Enterprise.
+  >
+  > Nothing is stored and no customer rows are ever read. Hope it saves a few people from an ugly launch-day surprise - let me know if it flags anything confusing on your app!
+
+---
+
+### 2D. r/vibecoding & r/webdev (PR Scorecard & CI Angle)
+
+- **Title:**
+  > Built an open-source GitHub Action that drops an A-F Security Scorecard comment on every PR for vibe-coded / Supabase apps (Apache-2.0)
+- **Body:**
+  > If you are shipping AI-assisted web apps (Lovable, Bolt, v0, Replit, Cursor + Supabase), the scariest part is accidentally pushing a migration without Row Level Security or exposing a key in a client bundle.
+  >
+  > We just published **`sharablework/scanner@v0.2.0`** on GitHub Marketplace (Apache-2.0):
+  >
+  > - Drop it into `.github/workflows/` with `comment-on-pr: "true"` and it posts (and updates in-place on new commits) an A-F Security Scorecard with severity counts, file/line locations, and copy-paste remediation steps.
+  > - Also uploads SARIF 2.1.0 straight to GitHub Code Scanning.
+  > - Or test any URL/repo in 10 seconds with zero setup at https://scan.sharable.work?utm_source=reddit&utm_medium=community&utm_campaign=wave1_vibecoding
+  >
+  > Repo: https://github.com/sharablework/scanner
+  >
+  > Curious what other automated guardrails people are running in CI for AI-generated codebases?
+
+---
+
+### 2E. X (`@sharablework`) 5-Post Launch Thread
+
+- **Post 1 (Hook + screenshot/GIF of the `scan.sharable.work` Grade F demo card):**
+  > Vibe-coding an internal app takes 20 minutes.
+  >
+  > Realizing you left a Postgres table wide open with missing RLS takes one angry Slack message from IT.
+  >
+  > Today we're launching the **Sharable Security Scanner** (Apache-2.0) - live in your browser, CLI, and GitHub Marketplace.
+  >
+  > Try it free (no login): https://scan.sharable.work?utm_source=x&utm_medium=social&utm_campaign=wave1_launch
+
+- **Post 2 (What it catches):**
+  > Paste any Lovable, Bolt, v0, Replit, Base44, or Supabase URL, ZIP, or GitHub repo.
+  >
+  > In ~10 seconds it checks:
+  > - Exposed PostgREST tables & missing RLS
+  > - Permissive `USING (true)` policies
+  > - Client-side-only admin/auth checks
+  > - Leaked API keys & unauthenticated Edge Functions
+  >
+  > Strictly passive & read-only. Zero PII stored.
+
+- **Post 3 (PR Scorecard viral loop + screenshot of a Grade A / Grade F PR comment):**
+  > Even better: drop `sharablework/scanner@v0.2.0` into GitHub Actions with `comment-on-pr: "true"`.
+  >
+  > Every pull request gets a clean, updated-in-place A-F Security Scorecard + SARIF alerts in GitHub Code Scanning + an optional README badge.
+  >
+  > Repo (Apache-2.0): https://github.com/sharablework/scanner
+
+- **Post 4 (Works on Lovable Free & Pro):**
+  > On Lovable Free or Pro?
+  >
+  > The CLI supports `--lovable` via localhost OAuth so you can run full static + read-only RLS introspection locally without needing an enterprise API key.
+
+- **Post 5 (Soft bridge to Sharable):**
+  > You can use the scanner forever for free, zero strings attached.
+  >
+  > And when you're tired of babysitting 40,000 lines of generated code, check out Sharable (`https://sharable.work`) - governed, reusable building blocks with RLS, Slack approvals, and MCP built in.
+  >
+  > No mystery code. No token anxiety.
+
+---
+
+## 3. Two Opt-In "Vibe-Code ER" Live Audit Threads
+
+### 3A. X Opt-In Thread (High Reply Volume)
+> Built a Lovable, Bolt, v0, Replit, or Supabase app and want a second pair of eyes before sharing it with users?
+>
+> Drop your public URL below. I'll run a free passive security & shareability audit on the first 25 apps right now and reply with your A-F grade + exact SQL/auth fixes.
+>
+> (Strictly read-only passive checks via our Apache-2.0 scanner - if I spot anything sensitive I'll DM it privately instead of replying publicly.)
+
+### 3B. Reddit Opt-In Thread (r/lovable or r/vibecoding)
+- **Title:**
+  > Free passive security & RLS audits for the first 20 apps dropped in this thread (Lovable / Bolt / v0 / Supabase)
+- **Body:**
+  > Offering to run quick, read-only passive security checks (exposed PostgREST tables, missing RLS, leaked client keys, auth checks) on the first 20 live public URLs people drop here using our open-source Apache-2.0 scanner (`https://scan.sharable.work?utm_source=reddit&utm_medium=community&utm_campaign=vibe_er`).
+  >
+  > Rules so everyone stays safe:
+  > - Only drop **your own** public demo/staging/live URL.
+  > - If I find anything critical or potentially exposing real user data, I will **DM you privately** instead of posting details publicly.
+  > - For clean or non-sensitive findings, I'll reply with your grade and the exact SQL/code fix to harden it.
+
+### 3C. Opt-In Reply Template
+- **Clean / Minor Findings (Public Reply):**
+  > Audited! **Grade [B / A] ([Score]/100)** - no open tables or leaked keys spotted on the public surface.
+  > One small hardening tweak: [1-sentence concrete tip].
+  > Full breakdown you can re-run anytime: `https://scan.sharable.work`
+- **Critical / High Exposure (PRIVATE DM ONLY - never post publicly):**
+  > Hey! Ran the passive check from the thread and spotted a **[Critical/High]** issue on `[table/endpoint]` - keeping this in DM so nobody else sees it.
+  > **What's exposed:** [1 concise sentence, zero user data accessed]
+  > **Quick SQL fix:** `ALTER TABLE ... ENABLE ROW LEVEL SECURITY; ...`
+  > Happy to re-check once you apply that so you know it's locked down!
+
+---
+
+## 4. F5Bot Pain-Sniper Setup (5 Minutes, $0)
+
+Sign up free at **https://f5bot.com** (monitors Reddit, Hacker News, and Lobsters in real time and emails you within minutes - optionally forward to a dedicated Slack channel email).
+
+### Exact 12 Keywords to Add in F5Bot
+1. `lovable security`
+2. `lovable rls`
+3. `lovable token`
+4. `lovable credits`
+5. `lovable broke`
+6. `supabase rls leaked`
+7. `supabase exposed`
+8. `retool pricing`
+9. `retool alternative`
+10. `airtable interfaces limit`
+11. `vibe code security`
+12. `mcp dashboard`
+
+### Golden Rules for Pain-Sniper Replies
+- Reply within 15-30 minutes while the thread is hot.
+- Answer the person's actual technical question completely in 3-5 sentences **first** (so the comment stands on its own even without a link).
+- Disclose you built it (`"Full disclosure: I built..."`). Never pretend to be a random user.
+- Lead with the free Apache-2.0 scanner (`scan.sharable.work`) on security threads, and Sharable (`sharable.work/compare/retool` or `/compare/lovable`) only when someone explicitly asks for an alternative.
+
+---
+
+## 5. Verified Awesome-List & Directory Queue (Eligibility Audited)
+
+We checked live repo status and `CONTRIBUTING.md` rules across every target so zero PRs get auto-closed:
+
+| Target Repository | Stars | Active? | Exact Gate / Requirement | When to Submit |
+| :--- | ---: | :--- | :--- | :--- |
+| **`sbilly/awesome-security`** | 15,290 | Yes | Clean Markdown entry under AppSec / Static Analysis (`sharablework/scanner`, Apache-2.0) | **Ready Now (Wave 1)** |
+| **`hesreallyhim/awesome-claude-code`** | 60,761 | Yes | Repo >=14 days old with active commits (`sharablework/platform` qualifies!) - **submit via GitHub Issue**, 1 resource only | **Ready Now (Wave 1/3)** |
+| **`lyqht/awesome-supabase`** | 490 | Yes | Requires **real user testimonial links** (X/Reddit/LinkedIn from non-creators) + `npx awesome-lint` pass | **Right after Day 2 r/Supabase replies** |
+| **`punkpeye/awesome-mcp-servers`** | 99,594 | Yes | Requires **`glama.ai/mcp/servers` listing + backlink badge** in `README.md` first (remote-only -> `awesome-remote-mcp-servers`) | **Wave 3 (after Glama listing)** |
+| **`modelcontextprotocol/servers`** | 93,183 | Yes | Community server PR under official MCP format | **Wave 3** |
+| **`analysis-tools-dev/static-analysis`** | 14,980 | Yes | Auto-closes unless >=6 months old, **20+ stars**, and **>1 human contributor** (YAML in `data/tools/`) | **Post-Launch (after 20+ stars & 2nd contributor)** |
+| ~~`paragonie/awesome-appsec`~~ | 7,175 | **Archived** | Skip (read-only) | Skipped |
+| ~~`appcypher/awesome-mcp-servers`~~ | 5,870 | **Archived** | Skip (read-only) | Skipped |
+| ~~`open-source-labs/awesome-low-code`~~ | - | **404** | Skip (removed) | Skipped |
