@@ -768,6 +768,7 @@ Prompt 37: Still tweaking UI
 Sharable
 $0 tokens
 Flat workspace plans [ok]
+Calculate your 12-month TCO vs. Retool & Lovable ->
 ##### Self-host the core for free.
 Inspect the engine on GitHub or run it on your own infrastructure for internal company use at $0 - or let us host it for less than an hour of DevOps time.
 Internal company self-host $0 · FSL-1.1-ALv2
@@ -837,11 +838,54 @@ Replit builds almost any software and hands you the code. Sharable does one job:
 - Roles and Data rules enforced by the platform
 - Fixed service rates and zero token math
 Read Sharable vs. Replit ->
+Interactive Tool
+##### 12-Month TCO Calculator
+Plug in your builders, team size, monthly AI edits, and SSO needs to compare a full year on Sharable vs. Retool, Lovable, and Base44.
+- Transparent late-2026 public list prices
+- Instant savings & SSO tax check
+- Shareable URL for any team scenario
+Open TCO calculator ->
 #### See the difference in five minutes.
 Describe a workflow your team actually runs and share a working app today.
 Start building free
 Open workspace ->
-How Sharable works
+Compare 12-month TCO ->
+
+---
+
+## 12-Month TCO Calculator - Sharable vs. Retool, Lovable & Base44
+
+URL: https://sharable.work/compare/calculator
+Summary: Compare 12-month real costs across Sharable, Retool, Lovable, and Base44 by team size, builders, monthly AI edits, and SAML SSO requirements.
+
+### Calculate your real 12-month cost .
+Per-viewer seat multipliers and AI credit meters look small on day one. Slide your team size and monthly edits to see what a full year actually costs.
+#### Your team & workflow
+Builders creating & editing apps
+3
+Sharable Pro includes 3 builders; Business includes 15 builders (+$10/mo each extra).
+Internal team & app users
+25
+People opening dashboards, approving requests in Slack, or submitting forms. Unlimited on all Sharable paid plans.
+Monthly AI prompts, tweaks & fixes
+180
+New screens, column changes, bug fixes, and iteration across all builders each month. Zero credit burn in Sharable.
+Billing cycle
+Most vendors discount annual plans ~20%
+Require SAML SSO, SCIM & audit logs
+Included on Sharable Business ($99/mo) with no SSO tax
+12-month estimate
+Save $6,012/yr vs. Retool Business
+How we calculate this (transparent public list prices, Dec 2026)
+- Sharable: Flat workspace pricing with unlimited app users and zero token math. Pro is $24/mo annual ($29/mo monthly) for up to 3 builders. Business is $99/mo annual ($129/mo monthly) for up to 15 builders (+$10/mo per extra builder) and includes SAML/OIDC SSO, SCIM 2.0, audit logs, PII masking, and Salesforce/Snowflake connectors.
+- Retool: Public list pricing for internal seats: Team is $10/builder + $5/internal user annual ($12 + $7 monthly). Business (required for audit logs & granular permissions) is $50/builder + $15/internal user annual ($65 + $18 monthly). SAML SSO and SCIM require a custom Enterprise contract, so when SSO is checked we show the Business floor and flag Enterprise.
+- Lovable: Public credit ladder starting at 100 monthly credits on Pro ($21/mo annual, $25/mo monthly) or Business with SSO/RBAC ($42/mo annual, $50/mo monthly). Additional monthly build/iteration credits are modeled at ~0.75 credits per prompt/edit at public tier/top-up rates (~$0.25/credit Pro, ~$0.50/credit Business), excluding separate Cloud/backend overages.
+- Base44: Public two-meter credit plans (Starter $16/$20 for 100 msg credits, Builder $40/$50 for 250, Pro $80/$100 for 500, Elite $160/$200 for 1,200, scaling linearly above 1,200), excluding integration-credit overages and Enterprise SSO fees.
+#### Predictable on day one and month twelve.
+Start free with up to 5 users and 3 apps, or launch a 14-day Pro or Business trial with zero token math.
+Start building free
+Open workspace ->
+See full pricing
 
 ---
 
