@@ -29,7 +29,7 @@ const REPOS = (process.env.GH_REPOS || 'platform,scanner,connectors,company')
   .filter(Boolean);
 const NPM_PACKAGES = (
   process.env.NPM_PACKAGES ||
-  '@sharablework/scanner,@sharablework/cli,@sharablework/sdk,@sharablework/connectors'
+  '@sharablework/expressions,@sharablework/metadata,@sharablework/connector-sdk,@sharablework/extension-sdk,@sharablework/cli,@sharablework/connector-salesforce,@sharablework/connector-google-sheets,@sharablework/connector-airtable,@sharablework/connector-snowflake,@sharablework/connector-supabase'
 )
   .split(',')
   .map((s) => s.trim())
