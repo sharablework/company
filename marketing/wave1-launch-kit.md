@@ -188,33 +188,60 @@ Do not launch into the Dec 25 - Jan 2 holiday dead zone. Use Dec 26 - Jan 4 to b
 
 ---
 
-## 4. Syften Pain-Sniper Configuration (High-Signal, Zero Noise)
+## 4. Syften Pain-Sniper Configuration (Exact Native Syften Syntax)
 
-Connect Syften to a dedicated `#pain-sniper` Slack channel so high-intent threads arrive in real time across **Reddit, Hacker News, Lobsters, IndieHackers, GitHub Discussions, and X/Bluesky**.
+Connect Syften to your Slack channel, open **Setup -> Communities** (or your Filters editor), paste the block below directly into the filter box, and click **Save Filters**.
 
-### Exact Syften Filters to Add (Copy-Paste)
+> **Syften syntax notes:** Each line is a separate filter (`OR`). Spaces on a line mean `AND`. Quotes match exact phrases. `NOT` excludes words. `*` is a prefix/suffix wildcard. `//` lines are comments. `$accept: "..."` runs Syften's AI noise filter before pinging Slack.
 
-Use one filter per pain wedge so alerts stay clean and scannable:
+```text
+// --- 1. BRAND & REPO WATCH (always notify, no AI filter) ---
+sharable.work
+shareable.work
+sharablework
 
-1. **Vibe-Code & Supabase Security Pain (Lead with `scan.sharable.work`):**
-   - `lovable (security OR rls OR leaked OR exposed OR vulnerable OR audit)`
-   - `supabase (rls OR "row level security" OR postgrest) (exposed OR leaked OR hacked OR bypass OR audit)`
-   - `("vibe coding" OR "vibe coded") (security OR production OR "IT blocked" OR "shadow IT")`
-2. **Lovable / Bolt / v0 Token & Maintenance Wall (Lead with `sharable.work/compare/lovable`):**
-   - `lovable (tokens OR credits OR broke OR unmaintainable OR "stopped working" OR expensive) -hiring`
-   - `(bolt.new OR base44 OR "v0.dev") (broke OR credits OR tokens OR alternative OR "internal tool")`
-3. **Retool / Airtable Pricing & Seat Tax Pain (Lead with `sharable.work/compare/retool`):**
-   - `retool (pricing OR expensive OR "per user" OR "per seat" OR alternative)`
-   - `"airtable interfaces" (limit OR pricing OR alternative OR permissions)`
-   - `"sso tax" OR ("internal tool" "saml" pricing)`
-4. **MCP & Agent UI Demand (Lead with Sharable MCP / Slack unfurls):**
-   - `(claude OR chatgpt OR mcp) ("build an app" OR "dashboard" OR "slack app" OR "internal tool")`
-   - `"mcp server" ("internal tools" OR "business apps" OR "crud" OR "human in the loop")`
-5. **Brand & Competitor Mention Watch:**
-   - `"sharable.work" OR "sharablework"`
+// --- 2. VIBE-CODE & SUPABASE SECURITY PAIN (lead with scan.sharable.work) ---
+lovable rls NOT hiring
+lovable security NOT hiring $accept: "true if someone is asking about or complaining about security, auth, leaked keys, or data exposure in a Lovable app"
+lovable expos* NOT hiring $accept: "true if discussing exposed database tables, API keys, or security risks in Lovable"
+lovable leak* NOT hiring $accept: "true if discussing leaked keys, PII, or security issues in Lovable"
+supabase rls leak* NOT hiring
+supabase rls expos* NOT hiring
+supabase "row level security" bypass*
+supabase postgrest expos*
+"vibe cod*" security NOT hiring $accept: "true if someone is concerned about shipping vibe-coded apps safely at work or passing IT/security review"
+"vibe cod*" "shadow IT"
 
-### Recommended Syften Noise Exclusions
-Add these negative keywords on broad filters if noise creeps in: `-hiring -job -crypto -nft -airdrop -giveaway`.
+// --- 3. LOVABLE / BOLT / V0 / BASE44 TOKEN & MAINTENANCE WALL ---
+lovable token* NOT hiring $accept: "true if someone is frustrated with Lovable token/credit burn, unpredictable bills, or maintenance"
+lovable credit* expensive NOT hiring
+lovable broke* NOT hiring $accept: "true if someone says their Lovable app broke in production or is hard to maintain for a team"
+lovable alternative* NOT hiring
+base44 alternative* NOT hiring
+base44 credit* NOT hiring
+bolt.new alternative* "internal tool*"
+v0.dev "internal tool*" NOT hiring
+
+// --- 4. RETOOL / AIRTABLE SEAT TAX & SSO TAX PAIN ---
+retool alternative* NOT hiring
+retool pricing NOT hiring $accept: "true if someone is complaining about Retool pricing or per-user/viewer seat costs"
+retool "per user" NOT hiring
+"airtable interfaces" alternative*
+"airtable interfaces" pricing
+"airtable interfaces" limit*
+"sso tax" "internal tool*"
+
+// --- 5. MCP & AGENT UI / SLACK APP DEMAND ---
+mcp "internal tool*" NOT hiring
+mcp "slack app" NOT hiring
+"mcp server" dashboard NOT hiring $accept: "true if someone wants a UI, dashboard, or business app that Claude/ChatGPT/agents can operate via MCP"
+claude "internal tool*" slack NOT hiring
+```
+
+### Quick Setup Tips in Syften
+- **Exclude yourself:** Add `NOT author:your_reddit_username` on any line (or globally in Syften settings) so your own replies don't trigger alerts.
+- **Slack routing:** If you only have one `#pain-sniper` Slack channel connected, leave `$tag:` off so every filter routes to that channel. If you later split into `#pain-security` and `#pain-competitors`, append `$tag: security` or `$tag: competitors` to the end of each line and bind tags to channels in Syften's Slack settings.
+- **Tuning week (Dec 26 - Jan 4):** Watch alerts for 3-4 days; if any line gets noisy, tighten its `$accept: "true if ..."` rule or add `NOT <noisyword>`.
 
 ### Golden Rules for Pain-Sniper Replies
 - Reply within 15-30 minutes while the thread is hot.
