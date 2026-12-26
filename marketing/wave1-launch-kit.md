@@ -10,19 +10,19 @@ All live URLs are verified and instrumented in PostHog (`sharable.work` -> `t.sh
 
 ---
 
-## 1. Wave 1 Posting Schedule (Staggered Over 5 Days)
+## 1. Wave 1 Posting Schedule (Launching Tuesday, Jan 5, 2027)
 
-Stagger posts by 24-48 hours so you can reply thoughtfully to every single comment (comment velocity drives HN and Reddit ranking) without tripping Reddit spam filters.
+Do not launch into the Dec 25 - Jan 2 holiday dead zone. Use Dec 26 - Jan 4 to build and verify every pre-launch asset, then kick off **Tuesday, Jan 5, 2027** when engineers, ops leads, and IT buyers return with Q1 focus. Stagger posts by 24-48 hours so you can reply fast to every comment without tripping Reddit spam filters.
 
-| Day | Time (PT) | Channel | Goal |
+| Date | Time (PT) | Channel | Goal |
 | :--- | :--- | :--- | :--- |
-| **Day 1 (Tue/Wed)** | 8:30 AM | **Show HN** + **X Launch Thread** | Technical feedback, GitHub stars, live scans |
-| **Day 2** | 9:00 AM | **r/Supabase** | Value-first RLS/PostgREST scanner adoption + real user testimonials |
-| **Day 3** | 9:30 AM | **r/lovable** + **X Opt-In "Vibe-Code ER" Thread** | High-volume opt-in scans, viral replies, demo conversions |
-| **Day 4** | 9:00 AM | **r/vibecoding** (or **r/webdev**) | GitHub Action PR Scorecard & README badge installs |
-| **Day 5** | 10:00 AM | **Reddit Opt-In Audit Thread** + **Awesome-List PRs** | Use Day 1-4 user testimonials to unlock awesome-list submissions |
+| **Tue, Jan 5** | 8:30 AM | **Show HN** + **X Launch Thread** | Technical feedback, GitHub stars, live scans |
+| **Wed, Jan 6** | 9:00 AM | **r/Supabase** | Value-first RLS/PostgREST scanner adoption + real user testimonials |
+| **Thu, Jan 7** | 9:30 AM | **r/lovable** + **X Opt-In "Vibe-Code ER" Thread** | High-volume opt-in scans, viral replies, demo conversions |
+| **Fri, Jan 8** | 9:00 AM | **r/vibecoding** (or **r/webdev**) | GitHub Action PR Scorecard & README badge installs |
+| **Mon, Jan 11** | 10:00 AM | **Reddit Opt-In Audit Thread** + **Awesome-List PRs** | Use Jan 5-8 user testimonials to unlock `awesome-supabase` & other lists |
 
-*Also set up **F5Bot** (Section 4) on Day 1 and spend 15 minutes/day answering live alerts.*
+*Turn on **Syften** (Section 4) right now during the holiday week so you can tune out noise and catch early January complaints the moment people return to work.*
 
 ---
 
@@ -188,29 +188,52 @@ Stagger posts by 24-48 hours so you can reply thoughtfully to every single comme
 
 ---
 
-## 4. F5Bot Pain-Sniper Setup (5 Minutes, $0)
+## 4. Syften Pain-Sniper Configuration (High-Signal, Zero Noise)
 
-Sign up free at **https://f5bot.com** (monitors Reddit, Hacker News, and Lobsters in real time and emails you within minutes - optionally forward to a dedicated Slack channel email).
+Connect Syften to a dedicated `#pain-sniper` Slack channel so high-intent threads arrive in real time across **Reddit, Hacker News, Lobsters, IndieHackers, GitHub Discussions, and X/Bluesky**.
 
-### Exact 12 Keywords to Add in F5Bot
-1. `lovable security`
-2. `lovable rls`
-3. `lovable token`
-4. `lovable credits`
-5. `lovable broke`
-6. `supabase rls leaked`
-7. `supabase exposed`
-8. `retool pricing`
-9. `retool alternative`
-10. `airtable interfaces limit`
-11. `vibe code security`
-12. `mcp dashboard`
+### Exact Syften Filters to Add (Copy-Paste)
+
+Use one filter per pain wedge so alerts stay clean and scannable:
+
+1. **Vibe-Code & Supabase Security Pain (Lead with `scan.sharable.work`):**
+   - `lovable (security OR rls OR leaked OR exposed OR vulnerable OR audit)`
+   - `supabase (rls OR "row level security" OR postgrest) (exposed OR leaked OR hacked OR bypass OR audit)`
+   - `("vibe coding" OR "vibe coded") (security OR production OR "IT blocked" OR "shadow IT")`
+2. **Lovable / Bolt / v0 Token & Maintenance Wall (Lead with `sharable.work/compare/lovable`):**
+   - `lovable (tokens OR credits OR broke OR unmaintainable OR "stopped working" OR expensive) -hiring`
+   - `(bolt.new OR base44 OR "v0.dev") (broke OR credits OR tokens OR alternative OR "internal tool")`
+3. **Retool / Airtable Pricing & Seat Tax Pain (Lead with `sharable.work/compare/retool`):**
+   - `retool (pricing OR expensive OR "per user" OR "per seat" OR alternative)`
+   - `"airtable interfaces" (limit OR pricing OR alternative OR permissions)`
+   - `"sso tax" OR ("internal tool" "saml" pricing)`
+4. **MCP & Agent UI Demand (Lead with Sharable MCP / Slack unfurls):**
+   - `(claude OR chatgpt OR mcp) ("build an app" OR "dashboard" OR "slack app" OR "internal tool")`
+   - `"mcp server" ("internal tools" OR "business apps" OR "crud" OR "human in the loop")`
+5. **Brand & Competitor Mention Watch:**
+   - `"sharable.work" OR "sharablework"`
+
+### Recommended Syften Noise Exclusions
+Add these negative keywords on broad filters if noise creeps in: `-hiring -job -crypto -nft -airdrop -giveaway`.
 
 ### Golden Rules for Pain-Sniper Replies
 - Reply within 15-30 minutes while the thread is hot.
 - Answer the person's actual technical question completely in 3-5 sentences **first** (so the comment stands on its own even without a link).
 - Disclose you built it (`"Full disclosure: I built..."`). Never pretend to be a random user.
 - Lead with the free Apache-2.0 scanner (`scan.sharable.work`) on security threads, and Sharable (`sharable.work/compare/retool` or `/compare/lovable`) only when someone explicitly asks for an alternative.
+
+---
+
+## 4B. Pre-Launch Holiday Build-Ahead Sprint (Dec 26 - Jan 4)
+
+Use the quiet holiday week to ship all high-leverage engineering, directory, and creative assets ahead of **Tue, Jan 5** so launch week is 100% execution and conversation:
+
+- [ ] **Build Interactive TCO Calculator (`/tools/tco-calculator` on `sharable.work`)** - Lovable credit burn + Retool per-viewer seats vs. Sharable flat $24/mo Pro, with screenshot-ready summary card.
+- [ ] **Upgrade Free-Tier Badge (`sharablework/platform`)** - Change passive Free badge into `Built with Sharable · Remix this app in 10s ->`.
+- [ ] **Pre-Register Silent Directories (Safe Before Jan 5):** Submit `sharable.work` & MCP listings to **Glama** (unlocks `awesome-mcp-servers`!), **Smithery**, **mcp.so**, **PulseMCP**, **AlternativeTo**, **SaaSHub**, **StackShare**, and **G2** so review queues clear before launch week.
+- [ ] **Build Wave 2 Passive Study Runner & Report Page Skeleton** - Prepare the strictly passive, zero-PII batch audit script and `/security/report-2026` page template so Wave 2 drops cleanly on **Tue, Jan 12**.
+- [ ] **Draft Creative Pack:** Lock the 45-second founder launch video script, 8-slide `sharable.work/manifesto` carousel copy, 5 short (3-min) YouTube scripts, and Agency/Cold-DM outreach templates.
+- [ ] **Tune Syften Alerts:** Watch `#pain-sniper` for 3-5 days and trim any noisy keywords before Jan 5.
 
 ---
 
