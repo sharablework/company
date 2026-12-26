@@ -9,6 +9,7 @@
     "stamp": "node release-kit/build.mjs",
     "check": "node release-kit/build.mjs --check",
     "assets": "node release-kit/generate-assets.mjs",
-    "indexnow": "node release-kit/submit-indexnow.mjs"
+    "indexnow": "node release-kit/submit-indexnow.mjs",
+    "metrics": "node release-kit/collect-metrics.mjs"
   }
 }

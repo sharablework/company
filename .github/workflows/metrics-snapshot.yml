@@ -1,0 +1,45 @@
+name: Daily GitHub & npm Metrics Snapshot
+
+on:
+  schedule:
+    # Run daily at 06:00 UTC to archive yesterday's UTC traffic bucket before GitHub's 14-day purge
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Collect metrics and print summary without sending to PostHog'
+        required: false
+        default: 'false'
+        type: choice
+        options:
+          - 'false'
+          - 'true'
+
+permissions:
+  contents: read
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Collect GitHub & npm metrics and send to PostHog
+        env:
+          # Set GH_METRICS_TOKEN (fine-grained PAT with Administration: read on sharablework repos)
+          # so GitHub's /traffic/* endpoints are included across platform, scanner, connectors & company.
+          GH_METRICS_TOKEN: ${{ secrets.GH_METRICS_TOKEN || secrets.GITHUB_TOKEN }}
+          POSTHOG_API_KEY: ${{ secrets.POSTHOG_API_KEY }}
+          POSTHOG_HOST: https://us.i.posthog.com
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            node release-kit/collect-metrics.mjs --dry-run
+          else
+            node release-kit/collect-metrics.mjs
+          fi

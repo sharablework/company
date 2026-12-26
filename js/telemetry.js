@@ -59,7 +59,7 @@
     if (p.indexOf('/compare') === 0) return 'compare';
     if (p.indexOf('/docs') === 0) return 'docs';
     var seg = p.split('/')[1] || 'other';
-    if (['product', 'platform', 'security', 'integrations', 'pricing'].indexOf(seg) !== -1) return seg;
+    if (['product', 'platform', 'security', 'integrations', 'pricing', 'manifesto'].indexOf(seg) !== -1) return seg;
     return 'other';
   }
 
@@ -117,9 +117,15 @@
     'search.brave.com', 'startpage.com', 'yandex.', 'baidu.com', 'qwant.com',
   ];
   var DEV_HOSTS = [
-    'github.com', 'news.ycombinator.com', 'lobste.rs', 'dev.to', 'stackoverflow.com',
-    'npmjs.com', 'producthunt.com', 'reddit.com', 'old.reddit.com', 'indiehackers.com',
-    'alternativeto.net', 'mcp.so', 'smithery.ai', 'glama.ai',
+    'github.com', 'news.ycombinator.com', 'lobste.rs', 'dev.to', 'hashnode.com',
+    'hackernoon.com', 'stackoverflow.com', 'npmjs.com', 'producthunt.com',
+    'reddit.com', 'old.reddit.com', 'indiehackers.com', 'alternativeto.net',
+    'saashub.com', 'stackshare.io', 'g2.com', 'mcp.so', 'smithery.ai',
+    'glama.ai', 'pulsemcp.com', 'cursor.directory', 'raycast.com',
+    'theresanaiforthat.com', 'toolify.ai',
+  ];
+  var INTERNAL_HOSTS = [
+    'sharable.work', 'app.sharable.work', 'scan.sharable.work', 'shareable.work',
   ];
   var SOCIAL_HOSTS = [
     't.co', 'x.com', 'twitter.com', 'linkedin.com', 'lnkd.in', 'bsky.app',
@@ -156,7 +162,10 @@
     if (med === 'email' || med === 'newsletter' || src === 'newsletter') {
       return { channel: 'email', detail: src || 'email' };
     }
-    if (hostMatches(refHost, DEV_HOSTS) || /^(github|hackernews|hn|reddit|producthunt|npm|mcp)$/.test(src)) {
+    if (
+      hostMatches(refHost, DEV_HOSTS) ||
+      /^(github|hackernews|hn|reddit|producthunt|npm|mcp|pulsemcp|smithery|glama|cursor|raycast|alternativeto|saashub|devto|hashnode|hackernoon|scanner_cli|scanner_action|scanner_web)$/.test(src)
+    ) {
       return { channel: 'developer_community', detail: refHost || src };
     }
     if (hostMatches(refHost, SOCIAL_HOSTS) || /^(twitter|x|linkedin|bluesky|youtube|slack|discord|social)$/.test(src) || med === 'social') {
@@ -165,7 +174,7 @@
     if (hostMatches(refHost, SEARCH_HOSTS) || med === 'organic') {
       return { channel: 'organic_search', detail: refHost || src || 'search' };
     }
-    if (refHost && refHost !== 'sharable.work' && refHost !== 'app.sharable.work' && refHost !== 'shareable.work') {
+    if (refHost && INTERNAL_HOSTS.indexOf(refHost) === -1) {
       return { channel: 'referral', detail: refHost };
     }
     if (src) {
@@ -229,7 +238,7 @@
   };
   var hasClickId = Boolean(clickIds.gclid || clickIds.fbclid || clickIds.msclkid || clickIds.li_fat_id);
   var refHost = parseHost(document.referrer);
-  var isExternalRef = Boolean(refHost && refHost !== 'sharable.work' && refHost !== 'app.sharable.work' && refHost !== 'shareable.work');
+  var isExternalRef = Boolean(refHost && INTERNAL_HOSTS.indexOf(refHost) === -1);
   var classified = classifyChannel(utmNow, refHost, clickIds);
 
   var savedAttr = null;
@@ -518,10 +527,10 @@
     return 'content';
   }
 
-  function appendAttributionToAppUrl(href) {
+  function appendAttributionToSharableUrl(href) {
     try {
       var u = new URL(href);
-      if (u.hostname !== 'app.sharable.work') return href;
+      if (u.hostname !== 'app.sharable.work' && u.hostname !== 'scan.sharable.work') return href;
       var srcUtm = attr.last_utm || attr.first_utm || {};
       var keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'ref'];
       for (var i = 0; i < keys.length; i++) {
@@ -569,15 +578,16 @@
     var text = (link.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80);
     var placement = detectPlacement(link);
 
-    if (href.indexOf('https://app.sharable.work') === 0) {
-      var enriched = appendAttributionToAppUrl(href);
+    if (href.indexOf('https://app.sharable.work') === 0 || href.indexOf('https://scan.sharable.work') === 0) {
+      var enriched = appendAttributionToSharableUrl(href);
       if (enriched !== href) link.setAttribute('href', enriched);
       var plan = link.getAttribute('data-plan-cta') || '';
+      var dest = href.indexOf('https://scan.sharable.work') === 0 ? 'scanner' : 'app';
       track('cta_clicked', {
         cta_text: text,
         cta_href: href.split('?')[0],
         placement: placement,
-        destination: 'app',
+        destination: dest,
         plan: plan || undefined,
         journey_trail: trail.join(' > '),
       });
