@@ -199,13 +199,13 @@ Every page on `sharable.work` speaks to **one primary persona** so visitors neve
 
 | Page | Primary Persona | Core Job of the Page |
 | :--- | :--- | :--- |
-| **`/` (Homepage)** | First-time business user (assume zero prior app-builder experience) | Create desire with concrete example apps, automatic polish, and dedicated panels showing how effortlessly apps share with teammates, Slack, AI agents, mobile, and live business data. Weave reliability, safety, and zero maintenance subtly - never lead with fear or competitors. |
-| **`/product`** | Curious / evaluative business user | Answer *"How can you make those claims?"* positively: built-in design best practices, reusable building blocks (plus custom code when needed), auto-maintenance, dedicated data governance layer, BYO-LLM & MCP, publishing tiers, and Surround & Replace. |
-| **`/platform`** | Developer / technical architect (shared by business user) | Answer *"How is it architected and extended?"*: REST & Admin APIs, Builder & App MCP servers, Declarative REST & TypeScript Connector/Extension SDKs, deployable behind-the-firewall Local Runtime Agent, open-standard YAML, and inspectable open-source core. |
-| **`/security`** | IT & Security leader | Answer *"Can we say yes safely?"*: no mountains of mystery code, secure by default, SSO & SCIM 2.0, policy-based publishing without bottlenecks, predictable cost with no token surprises, 3D Inspect & lineage, open-source code review / self-hosting, and the Lovable-app risk scanner. |
-| **`/integrations`** | Business user or ops lead checking stack fit | Show connected tools across CRM, data warehouses, commerce, messaging, AI assistants, and on-prem systems - plus continuous additions and a Sharable public form to request new integrations. |
-| **`/pricing`** | Ready-to-try builder, founder, or budget owner | Clear, predictable fixed service pricing with zero token math and turnkey App Store tiers. |
-| **`/compare/*`** | Existing Lovable, Base44, v0, Retool, or Replit users (ads, search, referrals) | Dedicated campaign & honest comparison pages tailored to each tool's distinct trade-offs. |
+| **`/` (Homepage)** | Non-technical business user / novice | Sell the symbiotic story in warm plain English (zero developer acronyms like RLS, PKCE, SDK, or D24): keep the Lovable, v0, or Bolt screens you love and let Sharable handle sign-in, live data, Slack, and safe sharing underneath - or start fresh in plain English with ready-made blocks. Route visitors naturally to persona pages. |
+| **`/product`** | Curious / evaluative business user | Answer *"How does one engine power both paths?"* positively: custom Lovable/v0 front ends + reusable auto-upgraded blocks, Visual Design Mode, 4-floor Inspect, dedicated data governance vault, BYO-AI, upcoming mobile tiers, and Surround & Replace. |
+| **`/platform`** | Developer / technical architect (shared by business user) | Answer *"How is it architected and extended?"*: `@sharablework/client` browser SDK, OAuth 2.1 PKCE, REST & Admin APIs, Builder & App MCP servers, Declarative REST & TypeScript Connector/Extension SDKs, canonical YAML & GitHub sync, and Fair Source $0 self-hosting. |
+| **`/security`** | IT & Security leader | Answer *"How do we let teams vibe-code safely?"*: one Postgres RLS data plane underneath Lovable, v0, Bolt, Cursor, and zero-code blocks, SAML SSO & SCIM 2.0, policy-based publishing & PII masking, 3D Inspect & lineage, Fair Source self-hosting, and the Apache-2.0 Lovable/Supabase scanner. |
+| **`/integrations`** | Business user or ops lead checking stack fit | Show how Sharable pairs with Lovable/v0/Bolt/Cursor, locks down Supabase in-place, and connects CRM, warehouses, commerce, Slack, AI assistants, and private services - plus a public form to request new integrations. |
+| **`/pricing`** | Ready-to-try builder, founder, or budget owner | Clear, predictable flat workspace plans ($0 / $24 / $99 / Enterprise Governance) with unlimited internal users, built-in SSO & SCIM, zero token math, and fixed-rate services. |
+| **`/compare/*`** | Existing Lovable, v0, Replit, Retool, or Base44 users (ads, search, referrals) | Symbiotic pairing guides (`Sharable + Lovable`, `Sharable + v0`, `Sharable + Replit`) plus honest head-to-head comparisons (`Sharable vs. Retool`, `Sharable vs. Base44`) and the 12-Month TCO Calculator. |
 
 | Persona | Core Pain | Lead Hook | Proof Points to Highlight | Primary CTA |
 | :--- | :--- | :--- | :--- | :--- |
@@ -219,33 +219,37 @@ Every page on `sharable.work` speaks to **one primary persona** so visitors neve
 
 ### Level 5: Website Copy Blueprint (Homepage)
 
-The Homepage speaks directly to a **first-time business user** who heard about Sharable and wants to try it. Assume they have never built an app before and may never have used Lovable, Base44, or v0. Focus on **what makes Sharable amazing**, not what makes competitors bad.
+The Homepage speaks directly to a **non-technical business user / novice**. Assume zero developer background - never lead with acronyms like RLS, PKCE, SCIM, or npm package names on `/`. Sell the symbiotic idea simply and warmly: keep the Lovable, v0, or Bolt screens you love and let Sharable handle the hard parts underneath, or start fresh in plain English with ready-made blocks.
 
 #### 1. Hero Section
-* **Headline:** **Build it. Share it.**
+* **Headline:** **Supercharge your AI apps.**
 * **Subheadline:** Create remarkable apps for your favorite humans and friendly agents.
-* **Interactive Prompt Box:** Single focused call to action with cycling plain-English app ideas (`Tab` to accept, `Enter` to start building on `app.sharable.work`).
+* **Interactive Prompt Box:** Single focused call to action with cycling plain-English app ideas (`Tab` to accept, `Enter` to start on `app.sharable.work`), plus a warm link below to check an existing Lovable app in 10 seconds (`scan.sharable.work`).
 
-#### 2. Dedicated Golden Hour Story Stages (5 Looping + Clickable Mini-Movies)
+#### 2. Two Simple Ways to Start (Below the Fold)
+* **Headline:** **Keep the tools you love. Or start right here.**
+* **Two Bento Tiles:** Left tile (*Already built in Lovable, v0, or Bolt?*) routes to `/compare/lovable`; right tile (*Starting fresh? Skip the code.*) routes to `/product`.
+
+#### 3. Dedicated Golden Hour Story Stages (5 Looping + Clickable Mini-Movies)
 Each superpower gets its own sunlit gradient stage (breaking layout rhythm between centered showcase and alternating splits, with Slack as the glowing magenta-sunset anchor):
-1. **Use it. Tweak it. Peek inside (`Sky -> Mint` centered):** Interactive View / Edit / 4-floor Inspect studio stage.
+1. **Use it. Tweak it. Peek inside (`Sky -> Mint` centered):** Interactive View / Edit / 4-floor Inspect studio stage - explaining in plain English that both connected Lovable screens and ready-made Sharable blocks share the same calm foundation.
 2. **Your AI gets a seat at the table (`Warm Paper`):** User asks AI for help tracking customers and following up on Rukmini's deal next week -> AI builds a shared CRM -> drops in Rukmini's live Contact + Opportunity card -> user celebrates with raised hands (`🙌`).
 3. **Native iOS & Android - Coming soon (`Mint -> Sky`):** Preview of upcoming native mobile check-in with push notification + branded App Store / Google Play listing (`GET -> OPEN`).
-4. **Paste it in Slack. Approve right there (`Glowing Sunset Anchor`):** Maya pastes a link -> card springs open -> cursor clicks **Approve** -> flips to `Approved` with Slack List sync and party reaction.
-5. **Plays nice with your live data (`Orchid -> Sky -> Peach`):** Two-way data ping-pong showing a Salesforce deal closing live and edits writing straight back.
+4. **Paste it in Slack. Approve right there (`Glowing Sunset Anchor`):** Maya pastes a link -> card springs open -> cursor clicks **Approve** -> flips to `Approved` with Slack List sync and party reaction (works for Lovable and Sharable apps alike).
+5. **Plays nice with your live data (`Orchid -> Sky -> Peach`):** Two-way data ping-pong showing Salesforce, Sheets, Airtable, Stripe, or the database behind a Lovable app staying in sync both ways.
 
-#### 3. What You Can Build (Animated Example Apps Showcase)
+#### 4. What You Can Build (Animated Example Apps Showcase)
 * **Headline:** **Apps your team will actually open.**
 * **Subheadline:** Start with a sentence. Steal one of these.
 * **Visuals:** 5 bright Golden Hour pure HTML/CSS/SVG animated mini-story cards (live Salesforce pipeline close, client booking slot + SMS confirmation, one-tap expense approval -> Finance sync, Harbor branded client portal sign-off, 12oz mug low-stock alert -> auto vendor PO) with one-click prompt launch. Positioned right above Fair Questions as a concrete inspiration helper before visitors scroll off the page.
 
-#### 4. Fair Questions Strip (Short Answers, Human Wit)
-* **Role:** Quietly answer the four practical questions (*Will it break in six months?*, *Is our data safe?*, *What does it cost?*, *Do I need IT to start?*) in one reassuring line each, with links to `/product`, `/security`, and `/pricing`.
+#### 5. Fair Questions Strip (Short Answers, Human Wit)
+* **Role:** Quietly answer the four practical novice questions (*Can I keep my Lovable or v0 app?*, *Is our data safe for IT?*, *What does it cost?*, *Do I need IT to start?*) in warm plain English, routing visitors to `/compare/lovable`, `/security`, `/pricing`, and `scan.sharable.work`.
 
-#### 5. Final CTA Band (Glowing Sunset Anchor)
+#### 6. Final CTA Band (Glowing Sunset Anchor)
 * **Headline:** **Your work, sharable.**
-* **Subheadline:** Describe it at 10:00. Share it in Slack at 10:05.
-* **Primary CTA:** `Start building free` · **Secondary CTA:** `See how it works` (`/product`)
+* **Subheadline:** Make your Lovable or v0 app ready for the whole company - or build a new one in five minutes.
+* **Primary CTA:** `Start free` · **Secondary CTA:** `Check an existing app` (`https://scan.sharable.work`)
 
 ---
 

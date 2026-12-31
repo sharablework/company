@@ -1,11 +1,11 @@
 [
   {
     "path": "/",
-    "title": "Sharable - The Enterprise Layer for AI-Built Apps",
+    "title": "Sharable - Supercharge Your AI Apps for Work",
     "og_title": "Sharable - Supercharge Your AI Apps",
-    "description": "The governed enterprise backend for Lovable, v0, Bolt, and Cursor apps. Cut half the generated code, add SSO, PII masking, Slack, and MCP - or build on zero-code blocks.",
+    "description": "Make Lovable, v0, and Bolt apps ready for work with company sign-in, live business data, Slack, and safe AI sharing - or build a new app right here in plain English.",
     "image": "/og/default.png",
-    "image_alt": "Sharable - The enterprise layer for Lovable, v0, Bolt, and Cursor apps. One governed data plane for web, Slack, and MCP.",
+    "image_alt": "Sharable - Make Lovable, v0, and Bolt apps ready for work, or build a new team app in plain English.",
     "sitemap": true,
     "lastmod": "2026-12-30"
   },
@@ -14,21 +14,21 @@
     "title": "The Sharable Manifesto - Why We Exist - Sharable",
     "og_title": "The Sharable Manifesto",
     "og_type": "article",
-    "description": "Why Sharable exists, our mission, and the eight beliefs behind reusable building blocks, radical transparency, guardrails without bottlenecks, and zero lock-in.",
+    "description": "Why Sharable exists: keep your favorite AI frontend builder and put one safe, connected, zero-lock-in foundation underneath - or build with maintained blocks directly.",
     "image": "/og/manifesto.png",
-    "image_alt": "The Sharable Manifesto - Your work, sharable. Reusable building blocks, guardrails without bottlenecks, and zero lock-in.",
+    "image_alt": "The Sharable Manifesto - Your work, sharable. Safe foundations for AI-built apps, guardrails without bottlenecks, and zero lock-in.",
     "sitemap": true,
-    "lastmod": "2026-12-22"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/product",
-    "title": "How Sharable Works - Reusable, Governed Apps - Sharable",
+    "title": "How Sharable Works - Two Ways to Build, One Safe Engine - Sharable",
     "og_title": "Product - How Sharable Works",
-    "description": "See how Sharable builds polished, secure, maintained apps from reusable building blocks - with Design Mode, 4-floor Inspect, Slack, and MCP.",
+    "description": "Plug Sharable underneath a Lovable, v0, or Bolt app - or snap together maintained building blocks. Same governance vault, 4-floor Inspect, Slack, and AI safety.",
     "image": "/og/product.png",
-    "image_alt": "Sharable Product - Reusable building blocks, Design Mode, and 4-floor Inspect.",
+    "image_alt": "Sharable Product - One safe engine for Lovable, v0, and Bolt front ends or reusable building blocks.",
     "sitemap": true,
-    "lastmod": "2026-12-21"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/platform",
@@ -52,23 +52,23 @@
   },
   {
     "path": "/integrations",
-    "title": "Integrations - Salesforce, Slack, Sheets & MCP - Sharable",
+    "title": "Integrations - Lovable, Supabase, Salesforce, Slack & MCP - Sharable",
     "og_title": "Integrations - Sharable",
-    "description": "Connect Salesforce, Google Sheets, Airtable, Snowflake, Slack, Stripe, Shopify, AI assistants via MCP, and on-prem databases with two-way live sync.",
+    "description": "Power Lovable, v0, Bolt, and Sharable apps with in-place Supabase lockdown, Salesforce, Google Sheets, Airtable, Snowflake, Slack, Stripe, Shopify, and MCP.",
     "image": "/og/integrations.png",
-    "image_alt": "Sharable Integrations - Salesforce, Google Sheets, Airtable, Stripe, Shopify, Slack, and MCP.",
+    "image_alt": "Sharable Integrations - Lovable, Supabase, Salesforce, Google Sheets, Airtable, Stripe, Shopify, Slack, and MCP.",
     "sitemap": true,
-    "lastmod": "2026-12-24"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/integrations/slack",
     "title": "Sharable for Slack - Work Objects, Dashboards & MCP - Sharable",
     "og_title": "Sharable for Slack",
-    "description": "Install Sharable for Slack for rich Work Object unfurls, inline side-panel editing, live dashboards, governed form modals, App Home, and Slackbot MCP.",
+    "description": "Bring Lovable, v0, and Sharable apps natively into Slack with Work Object unfurls, inline side-panel editing, live dashboards, form modals, and Slackbot MCP.",
     "image": "/og/integrations.png",
-    "image_alt": "Sharable for Slack - Work Objects, live dashboards, form modals, App Home, and Slackbot MCP.",
+    "image_alt": "Sharable for Slack - Native Slack Work Objects, live dashboards, form modals, and Slackbot MCP for AI apps.",
     "sitemap": true,
-    "lastmod": "2026-12-24"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/pricing",
@@ -113,14 +113,14 @@
   },
   {
     "path": "/compare/base44",
-    "title": "Sharable vs. Base44 - Your Data & Fixed Pricing - Sharable",
+    "title": "Sharable vs. Base44 - Open Data, AI Frontends & Fixed Pricing - Sharable",
     "og_title": "Sharable vs. Base44",
     "og_type": "article",
-    "description": "Base44 bundles screens and hosting billed by credits. Sharable works on the live Salesforce, Sheets, and Airtable data you already have at flat rates.",
+    "description": "Base44 bundles screens and hosting billed by credits. Sharable works with Lovable/v0 frontends or zero-code blocks on your live Salesforce, Sheets, and Airtable data.",
     "image": "/og/compare-base44.png",
-    "image_alt": "Sharable vs. Base44 - Live business data, Slack and MCP, with flat pricing.",
+    "image_alt": "Sharable vs. Base44 - Live business data, AI frontends, Slack, and MCP at flat pricing.",
     "sitemap": true,
-    "lastmod": "2026-12-21"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/compare/v0",
@@ -146,14 +146,14 @@
   },
   {
     "path": "/compare/replit",
-    "title": "Sharable vs. Replit - Governed Apps vs. Raw Code - Sharable",
-    "og_title": "Sharable vs. Replit",
+    "title": "Sharable + Replit - The Enterprise Layer for Replit Apps - Sharable",
+    "og_title": "Keep Replit. Add the Enterprise Layer.",
     "og_type": "article",
-    "description": "Replit builds general software with raw code and usage billing. Sharable builds governed business apps with enforced roles, Slack, MCP, and flat plans.",
+    "description": "Keep your custom Replit frontend and offload auth, Postgres RLS, PII masking, Salesforce sync, Slack Work Objects, and MCP to Sharable - or skip code with blocks.",
     "image": "/og/compare-replit.png",
-    "image_alt": "Sharable vs. Replit - Governed business apps with fixed pricing vs. raw codebases.",
+    "image_alt": "Sharable + Replit - Keep Replit for custom software, add Sharable underneath for SSO, RLS, Slack, and MCP.",
     "sitemap": true,
-    "lastmod": "2026-12-21"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/docs",
