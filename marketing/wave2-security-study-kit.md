@@ -9,7 +9,7 @@ Playbook, ethical methodology, execution commands, and press/creator pitches for
 Earned media stunts backfire if they look reckless or invasive. Follow these five rules without exception:
 
 1. **Public showcase URLs only:** Only include publicly showcased demo/template/directory apps (e.g., public Lovable/Bolt/v0/Replit showcase galleries, public Product Hunt / IndieHackers launches, public template demos). Never scan private corporate portals or login-walled sites.
-2. **Strictly passive, read-only checks:** Never write, mutate, brute-force, or extract user rows. `@sharable/scanner` checks public headers, client bundle references, and read-only PostgREST/GoTrue metadata only.
+2. **Strictly passive, read-only checks:** Never write, mutate, brute-force, or extract user rows. `@sharablework/scanner` checks public headers, client bundle references, and read-only PostgREST/GoTrue metadata only.
 3. **Zero individual naming or shaming:** Publish **anonymized aggregate statistics only** (`study-aggregate.json` and `study-summary.md` automatically strip all URLs, domains, app names, Supabase refs, and snippets).
 4. **Coordinated private disclosure:** If you pass `--private-disclosure-out` locally (never commit it!), privately notify the affected builder (or platform security team if systemic) before publishing, giving reasonable time to fix any critical exposure.
 5. **Reproducible open-source methodology:** Link directly to `https://github.com/sharablework/scanner` (Apache-2.0) so every journalist, CISO, and HN commenter can inspect the exact rules.
@@ -78,4 +78,4 @@ Earned media stunts backfire if they look reckless or invasive. Follow these fiv
 ## 5. Community Launch Framing (Tue, Jan 12 - HN, r/cybersecurity, r/netsec, r/programming)
 
 - **Title:** `We passively audited [N] public vibe-coded apps: [X%] shipped with Critical/High RLS or auth exposures (methodology + Apache-2.0 scanner)`
-- **Key Rule:** Lead 90% with the exact technical breakdown (rule IDs, Postgres RLS pitfalls, why LLM codegen consistently misses `ALTER TABLE ... ENABLE ROW LEVEL SECURITY` and `USING (true)` edge cases) and exact copy-paste SQL fixes. Mention `sharable.work` only once at the bottom as context on why Sharable enforces RLS at the platform block layer instead of generating raw app code.
+- **Key Rule:** Lead 90% with the exact technical breakdown (rule IDs, Postgres RLS pitfalls, why LLM codegen consistently misses `ALTER TABLE ... ENABLE ROW LEVEL SECURITY` and `USING (true)` edge cases) and exact copy-paste SQL fixes. Mention `sharable.work` only once at the bottom as context on why teams do not have to ban Lovable or Cursor - they can put a centralized Postgres RLS, SSO, Slack, and MCP data plane underneath their AI-built frontends (or use zero-code blocks on the same plane).

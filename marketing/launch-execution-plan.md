@@ -62,21 +62,22 @@ Everything funnels into one PostHog project so we can track end-to-end conversio
 
 ---
 
-## Phase 1: Wave 1 - Scanner Launch, PR-Bot Loop & Pain-Sniper Routine (Week 1 | $0)
+## Phase 1: Wave 1 - Ally Scanner, Before/After Code-Cut Benchmark & Pain-Sniper Routine (Week 1 | $0)
 
-**Goal:** Spark initial developer/IT discovery, GitHub stars, and live scan volume using `sharablework/scanner`.
+**Goal:** Spark massive developer, vibe-coder, and IT discovery as an **ally (not a hostile competitor)** to Lovable, v0, Bolt, Cursor, and Supabase using `sharablework/scanner` + our open Before/After benchmark repo.
 
 - **Owner:** Agent (code + drafts) & Steve (posting + live replies)
-- [ ] **PR-Comment Scorecard & README Badge (`sharablework/scanner`):** Add an optional PR comment mode to `action.yml` that posts a clean A-F security summary table on Pull Requests, plus copy-paste Shields.io badge snippet (`RLS Checked by Sharable | 0 Issues`) in `README.md`.
-- [ ] **Wave 1 Community Launches:** Publish value-first launch posts (leading with `sharablework/scanner` + `scan.sharable.work`):
+- [ ] **Publish Open Benchmark Repo (`sharablework/lovable-enterprise-benchmark`):** Show the exact same real-world Lovable CRM/approvals app **Before** (standalone Lovable + Supabase: 4,500+ lines of fragile auth/RLS/Edge Function glue, Grade F scan, dumb Slack links) vs. **After** (same Lovable UI + Sharable backend: in-place Supabase lockdown, 60%+ less generated backend code, Grade A scan, SAML SSO, live Salesforce sync, interactive Slack Work Object approvals, and D24 App MCP). Film a crisp 90-second raw screen-recording of the diff.
+- [ ] **Dual-Mode Scanner Handoff & PR Scorecard (`sharablework/scanner`):** Ship durable S3 report store, published `npx @sharablework/scanner` CLI, and dual-mode Report Card CTA (**Path A:** *Keep your Lovable/v0 frontend - lock down your backend in Sharable* / **Path B:** *Rebuild on zero-code blocks*).
+- [ ] **Wave 1 Community Launches:** Publish value-first ally posts (leading with `sharablework/scanner` + the Before/After code-cut benchmark):
   - **Show HN** (Tuesday/Wednesday morning PT)
-  - **r/Supabase**, **r/lovable**, **r/vibecoding**, **r/webdev** (staggered 24-48h apart, tailored per subreddit rules)
-  - **X (`@sharablework`)** launch thread with short terminal/grade-card clip
-- [ ] **Opt-In "Vibe-Code ER" Live Audit Threads (x2):** Run one thread on X and one in r/lovable or r/Supabase offering free passive security & shareability audits for the first 25 opt-in URLs.
+  - **r/Supabase**, **r/lovable**, **r/vibecoding**, **r/cursor** (staggered 24-48h apart, tailored per subreddit rules)
+  - **X (`@sharablework`)** launch thread with the 90-second Before/After diff clip
+- [ ] **Opt-In "Vibe-Code ER" Live Audit Threads (x2):** Run one thread on X and one in r/lovable or r/Supabase offering free passive security audits + 5-minute in-place backend lockdown demos for the first 25 opt-in URLs (keeping their exact frontend).
 - [ ] **Awesome-List PR Blitz:** Submit clean PRs to `lyqht/awesome-supabase`, `paragonie/awesome-appsec`, `sbilly/awesome-security`, `analysis-tools-dev/static-analysis`, `open-source-labs/awesome-low-code`, and `awesome-claude-code`.
-- [ ] **Start Daily 15-Minute Pain-Sniper Habit:** Respond fast and helpfully to F5Bot/Syften alerts with genuine technical guidance (linking `scanner` or `sharable.work` only when directly relevant).
+- [ ] **Start Daily 15-Minute Pain-Sniper Habit:** Respond fast and helpfully to F5Bot/Syften alerts for `"Lovable"` (`SSO`/`security`/`RLS`/`Salesforce`/`Slack`), `"v0"` (`auth`/`backend`/`enterprise`), `"Retool"` (`expensive`/`per user`), and `"Supabase"` (`RLS`/`exposed`).
 
-**Phase 1 Exit Gate:** `scanner` live in GitHub Marketplace, 50+ public scans logged, active community feedback informing Phase 2 rules & messaging.
+**Phase 1 Exit Gate:** `scanner` live on npm + GitHub Marketplace, Before/After benchmark repo live, 50+ public scans logged, active community feedback informing Phase 2.
 
 ---
 
@@ -100,17 +101,17 @@ Everything funnels into one PostHog project so we can track end-to-end conversio
 **Goal:** Make AI assistants, coding agents, and community bots recommend and launch Sharable organically.
 
 - **Owner:** Agent (directory entries, bot MVP, video scripts, community drafts) & Steve (account submissions, recording 5 quick videos, server outreach)
-- [ ] **MCP & Agent Registry Blitz:** Submit Sharable Builder MCP & App MCP with intent-rich descriptions (*"turn data, spreadsheets, or agent workflows into a live shareable web app or Slack card"*) to:
+- [ ] **Agent Skills, v0 & MCP Registry Blitz:** Submit Sharable's `connect-frontend` Agent Skill (`@sharablework/client` + OAuth 2.1 PKCE), Builder MCP, and App MCP to:
   - `modelcontextprotocol/servers`, `punkpeye/awesome-mcp-servers`, `wong2/awesome-mcp-servers`
-  - **Smithery, Glama, mcp.so, PulseMCP**
-  - **Claude Connectors/Plugins**, **ChatGPT Custom GPTs/Actions**, **Cursor Directory**, **Raycast Extensions**
-- [ ] **Third-Party GEO Consensus Directories:** Create complete, factual profiles on **AlternativeTo** (tagged against Lovable, Base44, Retool, v0, Replit, Airtable Interfaces), **SaaSHub**, **StackShare**, **G2**, and **There's An AI For That**. Submit free tips to *Ben's Bites*, *TLDR AI*, and *The Rundown AI*.
+  - **Smithery, Glama, mcp.so, PulseMCP**, **Vercel Marketplace** (for v0 inline connect cards + Provider Agent Skill)
+  - **Claude Code Skills / Connectors**, **ChatGPT Custom GPTs/Actions**, **Cursor Directory**, **Raycast Extensions**
+- [ ] **Third-Party GEO Consensus Directories:** Create complete, factual profiles on **AlternativeTo** (tagged as an enterprise backend/governance layer for Lovable, v0, Bolt, Cursor, and as a Retool/Base44 alternative), **SaaSHub**, **StackShare**, **G2**, and **There's An AI For That**. Submit free tips to *Ben's Bites*, *TLDR AI*, and *The Rundown AI*.
 - [ ] **5 Keyword-Targeted YouTube Demos (3 mins each):** Record crisp screen-shares optimized for both humans and LLM transcript ingestion:
-  1. *"Sharable vs Lovable: Why vibe-coded demos break on Monday morning"*
-  2. *"Give Claude a governed team app inside Slack using MCP (3-minute demo)"*
-  3. *"Retool alternative with unlimited app users and no SSO tax"*
+  1. *"Keep Lovable, cut 60% of the code: adding SSO, PII masking & Slack approvals in 5 minutes"*
+  2. *"Give your v0 or Cursor app a governed backend + D24 App MCP in 3 minutes"*
+  3. *"Retool alternative for governing AI-built apps with unlimited users and no SSO tax"*
   4. *"How to scan Lovable & Supabase apps for missing RLS in 30 seconds (Apache-2.0)"*
-  5. *"Turn a messy spreadsheet into a Slack approval app without writing code"*
+  5. *"Skip custom UIs: build a Slack-ready approval app on Sharable blocks in 2 minutes"*
 - [ ] **Community Utility Bot MVP (Discord & Slack):** Ship a small open-source bot supporting `/scan <url>` and `/make-app <prompt>`; offer it politely to moderators of 10-15 AI-builder, Supabase, and ops communities.
 - [ ] **Wave 3 Community Posts:** Launch the MCP story on **r/ClaudeAI**, **r/ChatGPT**, and **r/LocalLLaMA**.
 
@@ -126,8 +127,9 @@ Everything funnels into one PostHog project so we can track end-to-end conversio
 - [ ] **Upgrade Free-Tier Badge (`sharablework/platform`):** Change the passive Free badge into **`Built with Sharable · Remix this app in 10s ->`** linking to a one-click clone flow with attribution preserved.
 - [ ] **Ship Interactive TCO Calculator (`sharablework/company`):** Build `/tools/tco-calculator` (pure HTML/CSS/JS, Golden Hour design) comparing 12-month cost of Lovable credit burn + Retool per-viewer seats vs. Sharable flat pricing, with a screenshot-ready summary card.
 - [ ] **Publish 5 "SaaS-Killer" + 10 Slack-First Cloneable Templates:** Seed high-utility free templates (*Quick Expense Approver, Deal-Desk Sign-Off, Client Portal Sign-Off, Inventory Low-Stock PO, Vendor Tracker, Team Lunch Poll, On-Call Handoff*) and launch the pack to **r/smallbusiness**, **r/Entrepreneur**, **r/operations**, **r/agencies**, and **IndieHackers**.
-- [ ] **"I Already Built It For You" 50 Cold-DM Sprint (Stripe Collison Playbook):** Identify 50 SMB founders/ops leads venting on X, LinkedIn, Reddit, or operator Slacks (RevOps Co-op, Wizards of Ops, IndieWorldwide). Build each a 4-minute customized Sharable prototype and DM the live link.
-- [ ] **Agency & Fractional Ops Arbitrage (30-50 DMs):** Recruit freelance Airtable, Make, n8n, Zapier, and RevOps consultants with: Free Business workspace + **40% recurring affiliate rev-share** + featured spot in a **"Sharable Certified Builders"** directory.
+- [ ] **"I Already Locked It Down For You" 50 Cold-DM Sprint (Stripe Collison Playbook):** Identify 50 founders, ops leads, or engineers posting on X, LinkedIn, Reddit, or operator Slacks asking how to add SSO, Slack, Salesforce, or security to a Lovable/v0/Cursor app (or venting about shadow IT). Lock down or wire a working Sharable backend demo in 5 minutes and DM the live link.
+- [ ] **"Vibe-Code Rescue" Agency & Fractional CTO Arbitrage (30-50 DMs):** Recruit **Lovable, Bolt, v0, and Cursor agencies**, Upwork "fix my Lovable app" consultants, and RevOps/Airtable freelancers with: Free Business workspace + **40% recurring affiliate rev-share** + featured spot in a **"Sharable Certified Builders"** directory so they can turn client prototypes into SSO + Slack + Salesforce production apps in an hour.
+- [ ] **Recruit 5-10 Paid Design Partners (50-500 Employee Companies):** Target Series A-C startups and mid-market IT/RevOps leads who already have employees building Lovable/v0/Cursor prototypes. Close 5-10 design partners at $500-$1,500/mo (or $10K-$20K/yr) with white-glove onboarding to fund SOC 2 Type II and publish 3 flagship case studies ahead of scaling the $30K+/yr Enterprise Governance tier.
 - [ ] **Zero-Cash Bounties:**
   - Launch **"Wall of Cancelled SaaS"** gallery (1 year Pro free for first 25 verified replacement stories tagging `@sharablework`).
   - Open 6-8 **"Build a Connector, Get Lifetime Pro"** bounty issues in `sharablework/connectors` (Linear, Notion, Jira, QuickBooks, Xero, Zendesk) and post to Dev.to & r/opensource.
@@ -142,14 +144,14 @@ Everything funnels into one PostHog project so we can track end-to-end conversio
 
 - **Owner:** Agent (scripts, carousel copy, creator brief, live-rebuild scripts) & Steve (filming raw clips, hiring editor, contracting creators, sending live rebuilds)
 - [ ] **45-Second Founder Launch Video ($150):**
-  - Script & film raw iPhone + screen-capture clips (*"Friday 4pm vibe-coding euphoria -> Monday 9am 40,000 lines of mystery code, surprise token bill, IT shutdown -> Golden Hour calm: paste in Slack, click Approve"*).
+  - Script & film raw iPhone + screen-capture clips (*"Keep your gorgeous Lovable or v0 frontend -> run `npx @sharablework/scanner`, lock down Supabase in-place, delete 60% of fragile auth/RLS code -> Golden Hour payoff: SAML SSO, live Salesforce sync, paste link in Slack, click Approve, and query safely from Claude via MCP"*).
   - Hire a short-form motion editor on Upwork/X (**$150**) for crisp cuts, sound design, and kinetic captions.
 - [ ] **Manifesto Carousel & Contributor Sticker Pack ($30):**
   - Convert `sharable.work/manifesto` into an 8-slide LinkedIn/X carousel.
   - Order limited-run Golden Hour sticker pack (**$30**) for the first 30 scanner contributors and early IT champions.
 - [ ] **Micro-Creator Bounty Wave ($150):**
   - Contract **5-6 micro-creators (2k-15k followers)** across YouTube, TikTok, Reels, and X (**$25-$30 base each** + performance bonus + **40% recurring affiliate**).
-  - Hand each creator one of 3 sharp hooks (*Scanning 5 viral Lovable apps*, *Giving Claude a Slack app via MCP*, *No token math building-block builder*) timed to drop during Week 6.
+  - Hand each creator one of 3 sharp hooks (*I cut 60% of a Lovable app's backend code and added SSO + Slack approvals in 5 minutes*, *Scanning 5 viral Lovable apps with an Apache-2.0 scanner*, *Give your v0/Cursor app an MCP server + Slack Work Objects*).
 - [ ] **10-15 Personalized "Live Rebuild" Replies ($0):** Rebuild apps complained about by mid-tier builders (20k-150k followers) in 5-10 minutes and reply publicly with a 45-second video + live Sharable link.
 
 **Phase 5 Exit Gate:** Launch video mastered, 5+ micro-creators scheduled for Week 6, Product Hunt listing assets & hunter/supporter list locked.

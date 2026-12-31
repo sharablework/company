@@ -7,11 +7,11 @@
 ## Part 1: Product Marketing Brief
 
 ### 1. Executive Summary
-**Sharable** (`sharable.work`) is an AI-native business app platform that lets non-technical teams build, secure, and share real operational apps - without generating a pile of unmaintainable code.
+**Sharable** (`sharable.work`) is the **governed enterprise backend and data plane for AI-built apps** (Lovable, v0, Bolt, Cursor, Claude Code) - with reusable zero-code building blocks built on the exact same engine.
 
-First-wave AI app builders made it easy to generate a prototype, but hard to trust it at work. They hand business users mountains of fragile code that IT won't approve, teammates can't maintain, and AI agents can't safely operate. Sharable takes a different approach: every app is assembled from **well-architected, reusable, automatically maintained building blocks**, documented in open standards, governed by design, and ready to work everywhere out of the box - on the web, on mobile (including the App Store), inside Slack, and through AI agents via MCP.
+First-wave AI app builders made it effortless to generate great UIs fast, but fragile to ship at work: every app generates thousands of lines of brittle auth, Postgres RLS, Edge Functions, webhooks, and connector glue that LLMs silently break on iteration 20 and IT refuses to approve. Sharable takes a symbiotic approach: **keep your Lovable, v0, Bolt, or Cursor frontend** and offload identity, SAML/OIDC SSO, SCIM 2.0, Postgres RLS, runtime PII masking, live Salesforce/Snowflake/Supabase connectors, native Slack Work Objects, and D24-hardened App MCP to one governed data plane via `@sharablework/client` and OAuth 2.1 PKCE - cutting over half the generated code. And for the 80% of everyday operational trackers and approvals where nobody wants to own a frontend repo at all, assemble screens directly from Sharable's maintained, YAML-backed building blocks on the exact same data plane.
 
-Where code-first AI builders focus on shipping code, Sharable focuses on **making your work sharable**.
+Where AI app builders excel at custom frontends, Sharable owns the **enterprise layer underneath** - making your work sharable on the web, in Slack, and with AI agents.
 
 ---
 
@@ -38,7 +38,7 @@ Business operators are caught between three frustrating options:
 | **Pricing** | Unpredictable token burn | Per-seat creep | High license + consulting fees | **No token anxiety - transparent, fixed pricing for services used** |
 
 **Positioning Statement:**
-> For non-technical business builders and growing teams who need real operational apps - not fragile prototypes - **Sharable** is the AI-native app platform built on reusable, governed building blocks. Unlike AI code generators that leave you with unmaintainable code and unpredictable token bills, Sharable gives you beautiful, secure, self-documenting apps that work out of the box in Slack, on mobile, and with your favorite AI agents - so your work is always ready to share.
+> For teams and companies shipping AI-built apps in Lovable, v0, Bolt, Cursor, or Claude Code - and business operators who need governed internal tools - **Sharable** is the neutral enterprise data and workflow plane underneath them. Keep your custom AI frontend and cut fragile backend code in half with `@sharablework/client`, OAuth 2.1 PKCE, in-place Supabase lockdown, SSO/SCIM, PII masking, Salesforce/Snowflake sync, native Slack Work Objects, and D24-hardened App MCP - or skip custom code altogether with Sharable's reusable building blocks on the exact same governed data plane.
 
 ---
 
@@ -251,14 +251,14 @@ Each superpower gets its own sunlit gradient stage (breaking layout rhythm betwe
 
 ### Level 6: Campaign Angles & Ready-to-Run Ad Copy
 
-#### Campaign Angle 1: "Lovable builds demos. Sharable builds Monday morning." (Competitive Switch / Paid Social & Search)
+#### Campaign Angle 1: "Keep Lovable. Add the enterprise layer." (Symbiotic Supercharge / Launch Video & Social)
 * **LinkedIn / X Post Ad:**
-  > **Headline:** Great prototype. Now try sharing it with your team.
-  > **Body:** AI code generators leave you with mountains of code nobody wants to secure, explain, or maintain. Sharable builds real business apps from reusable, self-documenting blocks - ready for Slack, mobile, and MCP agents out of the box. No code to babysit. No surprise token bills.
-  > **CTA:** Try `sharable.work`
+  > **Headline:** Keep your Lovable or v0 UI. Delete 60% of the fragile backend code.
+  > **Body:** Lock down Supabase in-place with zero data migration, wire `@sharablework/client` + OAuth 2.1 PKCE, and instantly inherit SAML SSO, PII masking, live Salesforce & Snowflake connectors, interactive Slack approvals, and a prompt-injection-hardened App MCP server - or build on zero-code blocks on the same data plane.
+  > **CTA:** Scan & lock down free at `scan.sharable.work`
 * **Google Search Ad:**
-  > **H1:** Better Than Vibe-Coded Demos | **H2:** Business Apps Ready for Slack & AI | **H3:** No Token Fees - Sharable.work
-  > **Description:** Build secure, maintainable apps without code. Reusable building blocks, built-in governance, MCP-ready, and App Store distribution. Start free.
+  > **H1:** Enterprise Layer for Lovable & v0 | **H2:** Cut Code + Add SSO, Slack & MCP | **H3:** Free Scanner - Sharable.work
+  > **Description:** Keep your custom AI frontend and offload auth, Postgres RLS, PII masking, Salesforce sync, and Slack approvals to one governed backend. Start free.
 
 #### Campaign Angle 2: "Apps your AI agents can actually use" (AI-Native / GEO / Tech-Savvy Operators)
 * **Social / Newsletter Ad:**

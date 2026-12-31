@@ -227,7 +227,7 @@ function buildJsonLd(rec, html, pages) {
       },
       slogan: 'Your work, sharable.',
       description:
-        'AI-native business app platform built on reusable, governed building blocks for web, Slack, and AI agents via MCP.',
+        'The governed enterprise backend and data plane for AI-built apps (Lovable, v0, Bolt, Cursor, Claude Code) - with reusable zero-code blocks, native Slack Work Objects, and MCP built in.',
       sameAs: [
         'https://github.com/sharablework',
         'https://github.com/sharablework/platform',
@@ -273,15 +273,15 @@ function buildJsonLd(rec, html, pages) {
       image: `${BASE}/og/default.png`,
       publisher: orgRef,
       description:
-        'Build governed business apps, dashboards, and client portals from reusable building blocks with two-way live data sync, Slack unfurls, and Builder & App MCP servers.',
+        'The enterprise layer for Lovable, v0, Bolt, and Cursor apps. Keep your custom frontend and cut fragile backend code with @sharablework/client, OAuth 2.1 PKCE, Postgres RLS, PII masking, Salesforce/Snowflake sync, Slack Work Objects, and MCP - or build on zero-code blocks directly.',
       featureList: [
-        'Reusable, platform-maintained building blocks backed by declarative YAML',
-        'Visual Design Mode and 4-floor live Inspect lineage',
+        'One governed Postgres RLS data plane for Lovable, v0, Bolt, Cursor, Claude Code, and built-in blocks',
+        'Apache-2.0 @sharablework/client browser SDK, OAuth 2.1 PKCE, per-app CORS, and OpenAPI 3.1.0 typegen',
+        'In-place Supabase lockdown migrator with zero data migration',
         'Two-way live sync with Salesforce, Google Sheets, Airtable, Snowflake, Stripe, and Shopify',
-        'Native Slack unfurls, interactive approvals, and Slack Lists',
-        'Builder MCP and per-app App MCP servers with OAuth 2.1 and write proposals',
-        'Built-in SAML/OIDC SSO, SCIM 2.0, Postgres RLS, and automatic PII masking',
-        'Fair Source self-hosting (FSL-1.1-ALv2) and Apache-2.0 SDKs, connectors, and CLI',
+        'Native Slack Work Object unfurls, interactive approvals, and Slack Lists',
+        'Builder MCP and per-app App MCP servers with OAuth 2.1, Human Confirmation Proposals, and D24 prompt-injection guard',
+        'Built-in SAML/OIDC SSO, SCIM 2.0, automatic PII masking, 4-floor 3D Inspect, and Fair Source $0 internal self-hosting',
       ],
       offers: [
         {
