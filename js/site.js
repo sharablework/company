@@ -154,7 +154,7 @@
     var LEAD = 'Ask Sharable to ';
     var TAKEN = '';
     var IDEAS = [
-      'make our Lovable CRM safe for the whole team to use in Slack',
+      'bring our Lovable CRM into Slack with company sign-in',
       'connect our Lovable tracker to live Salesforce deals',
       'add company sign-in and private fields to our v0 client portal',
       'build an app that replaces the expenses spreadsheet nobody wants to open',
@@ -1703,7 +1703,7 @@
     );
   }
 
-  // ---- /security: Animated Lovable App Risk Scanner
+  // ---- /security: Animated Enterprise Readiness Scanner
   var movieScan = document.getElementById('movieScan');
   if (movieScan) {
     var scanStatus = document.getElementById('scanStatus');
@@ -1715,9 +1715,9 @@
     function setScanStep(step) {
       movieScan.setAttribute('data-step', String(step));
       if (scanStatus) {
-        if (step === 0) { scanStatus.textContent = 'Scanning routes…'; scanStatus.className = 'pill pill-sky'; }
-        else if (step === 1) { scanStatus.textContent = '4 risks found'; scanStatus.className = 'pill pill-bad'; }
-        else { scanStatus.textContent = 'Migration ready'; scanStatus.className = 'pill pill-good'; }
+        if (step === 0) { scanStatus.textContent = 'Checking policies…'; scanStatus.className = 'pill pill-sky'; }
+        else if (step === 1) { scanStatus.textContent = '2 items to review'; scanStatus.className = 'pill pill-gold'; }
+        else { scanStatus.textContent = 'Ready to connect'; scanStatus.className = 'pill pill-good'; }
       }
     }
     function playScan() {

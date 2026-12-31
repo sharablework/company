@@ -493,7 +493,7 @@
             <ul>
               <li><strong>Sharable:</strong> Flat workspace pricing with unlimited app users and zero token math. Pro is $24/mo annual ($29/mo monthly) for up to 3 builders. Business is $99/mo annual ($129/mo monthly) for up to 15 builders (+$10/mo per extra builder) and includes SAML/OIDC SSO, SCIM 2.0, audit logs, PII masking, and Salesforce/Snowflake connectors.</li>
               <li><strong>Retool:</strong> Public list pricing for internal seats: Team is $10/builder + $5/internal user annual ($12 + $7 monthly). Business (required for audit logs &amp; granular permissions) is $50/builder + $15/internal user annual ($65 + $18 monthly). SAML SSO and SCIM require a custom Enterprise contract, so when SSO is checked we show the Business floor and flag Enterprise.</li>
-              <li><strong>Lovable (standalone):</strong> Public credit ladder starting at 100 monthly credits on Pro ($21/mo annual, $25/mo monthly) or Business with SSO/RBAC ($42/mo annual, $50/mo monthly). Additional monthly build/iteration credits are modeled at ~0.75 credits per prompt/edit at public tier/top-up rates (~$0.25/credit Pro, ~$0.50/credit Business), excluding separate Cloud/backend overages. <em>Tip:</em> Many teams keep Lovable Pro strictly for thin UI screens and pair it with Sharable underneath to cut backend prompt burn and avoid Lovable Business/Enterprise SSO tiers.</li>
+              <li><strong>Lovable (standalone):</strong> Public credit ladder starting at 100 monthly credits on Pro ($21/mo annual, $25/mo monthly) or Business with SSO/RBAC ($42/mo annual, $50/mo monthly). Additional monthly build/iteration credits are modeled at ~0.75 credits per prompt/edit at public tier/top-up rates (~$0.25/credit Pro, ~$0.50/credit Business), excluding separate Cloud/backend usage. <em>Tip:</em> Many teams pair Lovable Pro for fast custom UIs with Sharable underneath for company SAML SSO, SCIM, Salesforce sync, and Slack.</li>
               <li><strong>Base44:</strong> Public two-meter credit plans (Starter $16/$20 for 100 msg credits, Builder $40/$50 for 250, Pro $80/$100 for 500, Elite $160/$200 for 1,200, scaling linearly above 1,200), excluding integration-credit overages and Enterprise SSO fees.</li>
             </ul>
           </details>
@@ -571,7 +571,7 @@
   </div>
 </footer>
 <!-- /@partial:footer -->
-<script defer src="/js/site.js?v=40ce056b"></script>
+<script defer src="/js/site.js?v=e6351c39"></script>
 <script>
 (function () {
   var buildersEl = document.getElementById('tcoBuilders');
@@ -668,13 +668,13 @@
     var m = Math.round(basePrice + extraCredits * perCredit);
     return {
       key: 'lovable',
-      name: 'Lovable',
+      name: 'Lovable (standalone)',
       tier: (sso ? 'Business' : 'Pro') + ' (~' + creditsNeeded + ' credits/mo)',
       monthly: m,
       annual: m * 12,
       color: '#ff5c8a',
-      note: 'Est. ~0.75 credits per prompt/edit across team (excludes extra Cloud & AI runtime credits).',
-      flag: sso ? 'Business credits cost ~2x Pro; no SCIM' : 'Metered by build & run credits'
+      note: 'Est. ~0.75 credits per prompt/edit across team (excludes separate Cloud & AI runtime usage).',
+      flag: sso ? 'Standalone Business tier (pair with Sharable for SCIM & flat governance)' : 'Credit-based build & edit model'
     };
   }
 

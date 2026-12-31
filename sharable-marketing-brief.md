@@ -224,7 +224,7 @@ The Homepage speaks directly to a **non-technical business user / novice**. Assu
 #### 1. Hero Section
 * **Headline:** **Supercharge your AI apps.**
 * **Subheadline:** Create remarkable apps for your favorite humans and friendly agents.
-* **Interactive Prompt Box:** Single focused call to action with cycling plain-English app ideas (`Tab` to accept, `Enter` to start on `app.sharable.work`), plus a warm link below to check an existing Lovable app in 10 seconds (`scan.sharable.work`).
+* **Interactive Prompt Box:** Single focused call to action with cycling plain-English app ideas (`Tab` to accept, `Enter` to start on `app.sharable.work`). Keep the hero clean and partner-friendly - no scanner/security links in the hero.
 
 #### 2. Two Simple Ways to Start (Below the Fold)
 * **Headline:** **Keep the tools you love. Or start right here.**

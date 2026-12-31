@@ -274,11 +274,11 @@ function buildJsonLd(rec, html, pages) {
       image: `${BASE}/og/default.png`,
       publisher: orgRef,
       description:
-        'The enterprise layer for Lovable, v0, Bolt, and Cursor apps. Keep your custom frontend and cut fragile backend code with @sharablework/client, OAuth 2.1 PKCE, Postgres RLS, PII masking, Salesforce/Snowflake sync, Slack Work Objects, and MCP - or build on zero-code blocks directly.',
+        'The enterprise layer for Lovable, v0, Bolt, Replit, and Cursor apps. Keep your custom frontend and offload SSO, Postgres RLS, PII masking, Salesforce/Snowflake sync, Slack Work Objects, and MCP via @sharablework/client and OAuth 2.1 PKCE - or build on zero-code blocks directly.',
       featureList: [
-        'One governed Postgres RLS data plane for Lovable, v0, Bolt, Cursor, Claude Code, and built-in blocks',
+        'One governed Postgres RLS data plane for Lovable, v0, Bolt, Replit, Cursor, Claude Code, and built-in blocks',
         'Apache-2.0 @sharablework/client browser SDK, OAuth 2.1 PKCE, per-app CORS, and OpenAPI 3.1.0 typegen',
-        'In-place Supabase lockdown migrator with zero data migration',
+        'Connect existing Supabase tables in-place with zero data migration',
         'Two-way live sync with Salesforce, Google Sheets, Airtable, Snowflake, Stripe, and Shopify',
         'Native Slack Work Object unfurls, interactive approvals, and Slack Lists',
         'Builder MCP and per-app App MCP servers with OAuth 2.1, Human Confirmation Proposals, and prompt-injection protection',
