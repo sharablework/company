@@ -157,7 +157,7 @@
             <span class="oss-repo mono">sharablework/scanner</span>
             <span class="pill pill-good">Apache-2.0</span>
           </div>
-          <p>Free standalone CLI (<code>npx @sharablework/scanner</code>), zero-signup Web UI, API, and GitHub Marketplace Action (SARIF 2.1.0 + PR Security Scorecard) that audits Lovable, Bolt, v0, Replit, and Supabase apps for missing RLS, open tables, and leaked keys. Zero PII stored - use it forever without touching Sharable.</p>
+          <p>Free standalone CLI (<code>npx @sharablework/scanner</code>), zero-signup Web UI, API, and GitHub Marketplace Action (SARIF 2.1.0 + PR Security Scorecard) that checks web and Postgres-backed apps for RLS coverage, auth routes, and accidental key exposure before launch. Zero PII stored - use it forever without touching Sharable.</p>
           <div class="oss-foot">
             <a class="accent-link" href="https://github.com/sharablework/scanner" rel="noopener">View scanner on GitHub &rarr;</a>
             <a class="accent-link" href="https://scan.sharable.work" rel="noopener">Try web scanner &rarr;</a>
@@ -386,13 +386,13 @@
 
         <article class="bento-tile bento-warm">
           <div>
-            <h3>Radical visibility, DSAR &amp; vibe-code audits.</h3>
-            <p>Trace any save floor-by-floor in 4-floor 3D Inspect, handle DSAR Access/Anonymise/Delete requests with Legal Hold, and audit existing Lovable or Supabase apps before locking them down in-place.</p>
+            <h3>Radical visibility, DSAR &amp; pre-launch checks.</h3>
+            <p>Trace any save floor-by-floor in 4-floor 3D Inspect, handle DSAR Access/Anonymise/Delete requests with Legal Hold, and verify RLS and auth readiness before rolling existing team apps out company-wide.</p>
           </div>
           <div class="mask-demo">
             <div class="mask-row"><span>4-floor 3D Inspect &amp; Record trails</span><a class="accent-link" href="/docs/reference#inspect-machine" style="margin-top:0">Docs &rarr;</a></div>
             <div class="mask-row"><span>Data Map &amp; DSAR (Access / Legal Hold)</span><a class="accent-link" href="/docs/guides/governance-and-inspect" style="margin-top:0">Guide &rarr;</a></div>
-            <div class="mask-row"><span>Apache-2.0 Lovable &amp; Supabase Scanner</span><a class="accent-link" href="https://scan.sharable.work" rel="noopener" style="margin-top:0">Scan &rarr;</a></div>
+            <div class="mask-row"><span>Apache-2.0 App Readiness Scanner</span><a class="accent-link" href="https://scan.sharable.work" rel="noopener" style="margin-top:0">Check &rarr;</a></div>
           </div>
           <a class="accent-link" href="/security" style="margin-top:0">Read the full Security &amp; IT guide &rarr;</a>
         </article>
@@ -406,7 +406,7 @@
       <div class="beat-head">
         <h2>Fair questions from IT.</h2>
         <div class="beat-sub">
-          <p>Straight answers on licensing, governance, Git workflows, and shadow AI apps.</p>
+          <p>Straight answers on licensing, governance, Git workflows, and scaling AI-built apps.</p>
         </div>
       </div>
 
@@ -431,9 +431,9 @@
         </div>
         <div class="conf-item">
           <span class="conf-dot" style="--dot-c:var(--crimson)" aria-hidden="true"></span>
-          <strong>What about the Lovable or Supabase apps teams already built?</strong>
-          <span>Audit them first with zero strings attached via our Apache-2.0 scanner (Web UI, CLI, or GitHub Actions SARIF), then lock down Supabase in-place behind Sharable while keeping the existing frontend - or rebuild on blocks.</span>
-          <a class="conf-link" href="/security#scanner">Try the free scanner &rarr;</a>
+          <strong>What about apps teams already built in Lovable, v0, or Supabase?</strong>
+          <span>Connect existing Supabase tables in-place behind Sharable while keeping the frontend as-is - and run our free Apache-2.0 pre-launch checker (Web UI, CLI, or GitHub Actions SARIF) anytime to verify RLS and auth policies before rolling out company-wide.</span>
+          <a class="conf-link" href="/security#scanner">Try the readiness check &rarr;</a>
         </div>
       </div>
     </div>
@@ -510,6 +510,6 @@
   </div>
 </footer>
 <!-- /@partial:footer -->
-<script defer src="/js/site.js?v=40ce056b"></script>
+<script defer src="/js/site.js?v=e6351c39"></script>
 </body>
 </html>
