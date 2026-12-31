@@ -8,7 +8,7 @@ URL: https://sharable.work/
 Summary: Make Lovable, v0, and Bolt apps ready for work with company sign-in, live business data, Slack, and safe AI sharing - or build a new app right here in plain English.
 
 ### Supercharge your AI apps .
-Love building in Lovable, v0, or Bolt? Sharable handles the hard parts underneath - company sign-in, live data, Slack, and safe sharing. Or build a new app right here in plain English.
+Create remarkable apps for your favorite humans and friendly agents.
 Press Tab to use this idea, or type your own.
 Already have a Lovable app? Check if it's safe to share in 10 seconds ->
 #### Keep the tools you love. Or start right here.

@@ -223,7 +223,7 @@ The Homepage speaks directly to a **non-technical business user / novice**. Assu
 
 #### 1. Hero Section
 * **Headline:** **Supercharge your AI apps.**
-* **Subheadline:** Love building in Lovable, v0, or Bolt? Sharable handles the hard parts underneath - company sign-in, live data, Slack, and safe sharing. Or build a new app right here in plain English.
+* **Subheadline:** Create remarkable apps for your favorite humans and friendly agents.
 * **Interactive Prompt Box:** Single focused call to action with cycling plain-English app ideas (`Tab` to accept, `Enter` to start on `app.sharable.work`), plus a warm link below to check an existing Lovable app in 10 seconds (`scan.sharable.work`).
 
 #### 2. Two Simple Ways to Start (Below the Fold)
