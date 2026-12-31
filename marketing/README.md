@@ -10,6 +10,15 @@ Strategic playbooks, launch plans, and campaign assets for `sharable.work` (not 
 - [**Creative, Outreach & Pre-Launch Directory Kit**](./creative-and-directories-kit.md) - Copy-paste MCP & software directory listings (Glama, Smithery, AlternativeTo, G2), 45-second founder launch video script + $150 editor brief, 8-slide Manifesto carousel, 5 YouTube 3-min scripts, and agency/cold-DM/micro-creator templates.
 - [**Zero-Budget Growth Playbook**](./zero-budget-growth-playbook.md) - Asymmetric, low-cash ($0-$350) launch and distribution strategies tailored to Sharable's core wedges (`sharablework/scanner`, Slack unfurls, MCP-native apps, no SSO tax, and unlimited paid app users).
 
+## Research
+
+- [**Enterprise Layer Strategy Report**](./research/enterprise-layer-strategy.md) - Deep research and strategic analysis behind positioning Sharable as the neutral, governed enterprise layer beneath AI app builders (Lovable, v0, Bolt, Cursor, Claude Code).
+  - [Competitive Landscape](./research/enterprise-layer-strategy/competitive-landscape.md)
+  - [Historical Analogies](./research/enterprise-layer-strategy/historical-analogies.md)
+  - [Sharable Asset Audit](./research/enterprise-layer-strategy/sharable-asset-audit.md)
+  - [Strategic Viability Analysis](./research/enterprise-layer-strategy/strategic-viability-analysis.md)
+  - [Vibe-Coding Enterprise Gap](./research/enterprise-layer-strategy/vibe-coding-enterprise-gap.md)
+
 ## Related Existing Docs in This Repository
 
 - [**Product Marketing Brief & Messaging Hierarchy**](../sharable-marketing-brief.md) - Positioning, personas, voice/tone rules, and messaging pillars.
