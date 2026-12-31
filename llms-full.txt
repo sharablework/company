@@ -2,17 +2,31 @@
 
 > Machine-readable Markdown digest of https://sharable.work generated automatically from all canonical pages.
 > Compact index: https://sharable.work/llms.txt
-## Sharable - The Enterprise Layer for AI-Built Apps
+## Sharable - Supercharge Your AI Apps for Work
 
 URL: https://sharable.work/
-Summary: The governed enterprise backend for Lovable, v0, Bolt, and Cursor apps. Cut half the generated code, add SSO, PII masking, Slack, and MCP - or build on zero-code blocks.
+Summary: Make Lovable, v0, and Bolt apps ready for work with company sign-in, live business data, Slack, and safe AI sharing - or build a new app right here in plain English.
 
 ### Supercharge your AI apps .
-The enterprise layer for Lovable, v0, Bolt, and Cursor apps. Cut half the generated code, add SSO, PII masking, Slack, and MCP - or build on zero-code blocks directly.
+Love building in Lovable, v0, or Bolt? Sharable handles the hard parts underneath - company sign-in, live data, Slack, and safe sharing. Or build a new app right here in plain English.
 Press Tab to use this idea, or type your own.
-Already have a Lovable or Supabase app? Scan & lock it down free ->
-#### One governed plane. Any frontend .
-Keep your Lovable, v0, Bolt, or Cursor UI and connect it via @sharablework/client and OAuth 2.1 - or assemble screens from zero-code blocks. Either way, hit Inspect to trace every save through all 4 floors.
+Already have a Lovable app? Check if it's safe to share in 10 seconds ->
+#### Keep the tools you love. Or start right here.
+AI builders are great at making screens fast. Sharable makes them safe, connected, and ready for real work.
+##### Built in Lovable, v0, or Bolt?
+Keep the exact screens you designed. Plug Sharable underneath so your team can sign in safely, connect live data, and approve work right in Slack.
+Your custom screens Keep as-is
+Company sign-in & privacy Handled for you
+Slack, live data & AI safety Built right in
+See how Sharable + Lovable work ->
+##### Starting fresh? Skip the code.
+Just describe the tracker, portal, or approval flow you need. Sharable snaps it together from ready-made blocks that stay sharp with zero code to babysit.
+Start in plain English 5 minutes
+Tweak layout & colors by hand Point & click
+Share one link with your team Unlimited users
+See how it works ->
+#### Use it. Tweak it. Peek inside.
+Whether you plug in a Lovable screen or build right here with ready-made blocks, everything runs on one calm foundation. Flip to Edit to nudge layouts, or hit Inspect to see how every piece connects.
 Sales Pipeline Dashboard
 Build with AI
 "Turn our Salesforce pipeline into a live dashboard with a stage chart."
@@ -48,7 +62,7 @@ Opportunities
 Send order to Shopify
 Workflow · on Closed Won
 Data rule
-Hide PII for guests
+Hide private fields
 Active shield
 Floor 3 · Data Vaults Where records live
 Opportunities
@@ -66,8 +80,8 @@ Order fulfillment
 [ok] 42 orders
 Live blue flow: Closed Won ran Send order to Shopify and synced through all 4 floors.
 #### Your AI gets a seat at the table.
-Every Sharable backend ships with an OAuth 2.1 App MCP server and prompt-injection guard out of the box - so Claude, ChatGPT, or Cursor can query and update your Lovable or Sharable app safely.
-Works in Claude, ChatGPT, Cursor & Gemini
+Ask Claude, ChatGPT, or Gemini to help with your work. They can build a new app with you - or safely look up and update your Lovable and Sharable apps, with you confirming big changes.
+Works in Claude, ChatGPT & Gemini
 AI Chat · Sharable
 I need help tracking my customers. Can you make sure I follow up on the deal with Rukmini next week?
 ✦
@@ -99,7 +113,7 @@ Your icon · App Store & Play
 ★★★★★
 OPEN
 #### Paste it in Slack. Approve right there.
-Every record on your Sharable data plane - whether viewed in a Lovable UI or Sharable blocks - unfurls natively in Slack with live fields, one-click approvals, and Slack Lists sync.
+Built the screen in Lovable or built it here? Either way, paste a link in Slack for live details, one-click approvals, and automatic Slack Lists sync.
 Try clicking Approve
 #ops-approvals
 M
@@ -111,7 +125,7 @@ Submitted by Maya · Waiting on sign-off
 [ok] Synced to Slack List
  2
 #### Plays nice with your live data .
-Lock down Supabase tables in-place with zero migration, or wire Salesforce, Snowflake, Sheets, Airtable, and Stripe into your Lovable, v0, or Sharable apps with two-way sync.
+Connect Salesforce, Google Sheets, Airtable, Stripe, or the database behind your Lovable app. Edits stay in sync both ways - without moving your data.
 Browse integrations ->
 Two-way live sync
 Salesforce
@@ -165,30 +179,30 @@ Know you're down to 14 mugs before a customer finds out.
 Build this ->
 #### Fair questions.
 Short answers here. Longer ones a click away.
-Can I keep my Lovable, v0, or Cursor frontend?
-Yes. Lock down Supabase in-place, connect via @sharablework/client , and delete fragile auth, RLS, and connector code - or skip custom code with our built-in blocks.
-How Sharable + Lovable work ->
+Can I keep my Lovable or v0 app?
+Yes. Keep the exact screens you designed and let Sharable handle sign-in, permissions, live data, and Slack behind the scenes - or build right here without any code.
+Sharable + Lovable ->
 Is our data safe for IT?
-Every external frontend, Slack card, REST client, and AI agent goes through one Postgres RLS door with SAML SSO, SCIM 2.0, and automatic PII masking.
-Security & IT ->
+Yes. Everyone sees only their part, private details stay hidden automatically, and IT gets one clear dashboard for every app.
+Send to Security & IT ->
 What does it cost?
-Flat workspace plans with unlimited internal app users and zero token math - Business includes SAML SSO and SCIM at $99/mo.
-Pricing ->
+Flat workspace plans with unlimited teammates and zero token math. Company sign-in is included on Business at $99/mo.
+See pricing ->
 Do I need IT to start?
-Nope. Scan an existing Lovable or Supabase app in 10 seconds, or spin up a free workspace and send IT our security page when you are ready.
-Run free app scan ->
-#### Keep the UI. Own the enterprise layer.
-Lock down an existing Lovable or Supabase app in three minutes, or build a governed app from scratch.
+Nope. Start free or check an existing Lovable app in 10 seconds - and when IT asks, send them our IT page. They'll actually like it.
+Check an existing app ->
+#### Your work, sharable.
+Make your Lovable or v0 app ready for the whole company - or build a new one in five minutes.
 Start free
 Open workspace ->
-Scan an existing app
+Check an existing app
 
 ---
 
 ## The Sharable Manifesto - Why We Exist - Sharable
 
 URL: https://sharable.work/manifesto
-Summary: Why Sharable exists, our mission, and the eight beliefs behind reusable building blocks, radical transparency, guardrails without bottlenecks, and zero lock-in.
+Summary: Why Sharable exists: keep your favorite AI frontend builder and put one safe, connected, zero-lock-in foundation underneath - or build with maintained blocks directly.
 
 ### The Sharable Manifesto
 Your work, sharable. Why we exist, what we believe, and what makes Sharable, Sharable.
@@ -199,17 +213,17 @@ Read on GitHub ->
 Most of the software people actually need at work never gets built.
 Not because the problems are complicated. A sales lead wants a clean view of deals at risk. An operations manager wants to replace the expense spreadsheet nobody opens. A founder wants a booking page that reminds clients to show up. The people closest to the work know exactly what the tool should do.
 For decades, they had two bad options: wait in an IT queue for months, or duct-tape five bloated SaaS subscriptions together and live with the gaps.
-Then AI arrived and promised that anyone could build an app in an afternoon.
-It worked, up to a point. First-wave AI app builders made it easy to build a Friday demo, and nearly impossible to trust it on Monday morning. They handed non-technical teams 40,000 lines of fragile mystery code nobody owned, databases accidentally open to the internet, surprise token bills just to move a column, and isolated toys disconnected from the real systems where work happens.
-So the old divide came right back. Makers were stuck with prototypes they could not maintain, and IT was forced to shut them down to protect company data.
+Then AI arrived and made it effortless to design a great-looking app in an afternoon. Tools like Lovable, v0, Bolt, and Cursor changed what one person can create.
+It worked brilliantly for the interface - and broke down right underneath it. Every time an AI builder had to reinvent login screens, database permissions, Salesforce connectors, and Slack wiring in raw code, non-technical teams ended up with fragile plumbing nobody owned, databases accidentally open to the internet, and surprise token bills just to fix a permission bug.
+So the old divide came right back. Makers loved the screens they built, and IT was forced to block them to protect company data.
 That is why Sharable exists.
-Other AI builders are about the code. Sharable is about getting your work into the hands of the people - and AI agents - who need it.
+AI builders are great at crafting the interface. Sharable owns the safe, connected foundation underneath - getting your work into the hands of the people and AI agents who need it.
 #### Our Mission
 Make it effortless for anyone to turn everyday work into real, lasting software - safe to trust, simple to understand, and ready to share anywhere people and AI work.
 #### What makes Sharable, Sharable
 01
-##### Building blocks, not piles of mystery code
-You do not need a fresh 40,000-line codebase to run a team tracker or an approval flow. Sharable assembles apps from reusable, platform-maintained building blocks: tables, rules, views, forms, dashboards, and workflows. You and your AI speak the same block language. When a building block improves, your app improves automatically. Nobody has to babysit dependencies or reverse-engineer what a prompt wrote six months ago. And when a workflow genuinely needs custom code, it drops in cleanly without turning the whole app into a maintenance project.
+##### Keep your favorite UI - skip the fragile plumbing
+You should not have to regenerate login flows, row-level security, connectors, and Slack wiring in every single app. Put Sharable underneath your Lovable, v0, Bolt, Replit, or Cursor front end so your AI only writes clean UI code while Sharable handles data, permissions, and integrations. And for the everyday trackers and approval flows where nobody wants to own a codebase at all, snap screens together directly from Sharable's maintained, auto-upgrading building blocks on the exact same engine.
 02
 ##### Makers first, craft built in
 The people who run the work should be able to build and adjust the tools for it in plain words - without ever touching code, database schemas, or version numbers. Describe what you need, or click directly on the running app to tweak it by hand. Good design, fast performance, and accessibility belong in the runtime itself, so every app looks and feels finished from publish number one.
@@ -219,7 +233,7 @@ Business software should never be a black box. Every Sharable app documents itse
 04
 ##### Guardrails without bottlenecks
 Teams should never have to choose between locking everyone out and leaking customer data. Every screen, link, Slack button, API call, export, and AI agent in Sharable passes through one governed door. Sensitive data is recognized and protected automatically. Publishing is never stuck behind an approval ticket: guardrails shape the data and cap who can see it safely, then explain why in one sentence.
-We care enough about safe AI-built software that we give away our Apache-2.0 security scanner for any vibe-coded app - Lovable, Bolt, v0, Replit, Base44, or Supabase - with zero strings attached.
+We care enough about safe AI-built software that we give away our Apache-2.0 security scanner for any AI-built app - Lovable, Bolt, v0, Replit, or Supabase - with zero strings attached, so teams can spot open tables first and lock them down in-place behind Sharable whenever they are ready.
 05
 ##### Built to be shared where work already happens
 An app people have to bookmark and remember to visit dies in a week. Sharable is named for what happens the second you click Publish: one link that opens the exact screen you see, passwordless sign-in for teammates and guests, interactive cards and approvals right inside Slack, and layouts that work on a phone out of the box. And because sharing should never be punished, paid workspaces include unlimited app users and guests. Pasting a link in Slack should never raise your bill.
@@ -241,9 +255,9 @@ Every app exports to open-standard YAML and syncs to your own GitHub anytime. Ou
 Your data stays yours
 We never train models on customer data, and self-hosted installs make zero outbound telemetry calls by default. Privacy Policy ->
 #### What we are not
-We believe in being straight about what a tool is for. If you want a general-purpose cloud IDE, a game engine, or a custom frontend repo for a consumer product, other tools are built for that and do it well.
-Sharable exists to do one job remarkably well: operational apps that real teams build in minutes, trust on Monday morning, and share without friction.
-Read our honest comparisons ->
+We believe in being straight about what a tool is for. We are not here to replace Lovable, v0, Bolt, Replit, or Cursor when you want a bespoke custom front end or a consumer product - those tools are built for that and do it remarkably well.
+Sharable exists to do one job remarkably well: be the calm, governed foundation that makes AI-built apps - and zero-code team tools - safe to trust on Monday morning and effortless to share.
+See how Sharable pairs & compares ->
 See how Sharable works ->
 Explore the platform ->
 Software should not be fragile.
@@ -256,18 +270,18 @@ Read on GitHub
 
 ---
 
-## How Sharable Works - Reusable, Governed Apps - Sharable
+## How Sharable Works - Two Ways to Build, One Safe Engine - Sharable
 
 URL: https://sharable.work/product
-Summary: See how Sharable builds polished, secure, maintained apps from reusable building blocks - with Design Mode, 4-floor Inspect, Slack, and MCP.
+Summary: Plug Sharable underneath a Lovable, v0, or Bolt app - or snap together maintained building blocks. Same governance vault, 4-floor Inspect, Slack, and AI safety.
 
-### How every app stays fast, sharp & safe .
-No mystery code to babysit. Here's how Sharable delivers apps that look great on day one and still run smoothly in month twelve.
-Start building free
+### One safe engine. Two ways to build .
+Plug Sharable underneath a Lovable, v0, or Bolt app to handle sign-in, live data, and Slack - or snap together a new app from reusable building blocks. Either way, every app stays fast, clear, and safe.
+Start free
 Open workspace ->
-Share with a developer
-#### Reusable blocks, not mystery code.
-Every app snaps together from maintained tables, forms, approvals and payment fields. When we upgrade a block, your app gets sharper automatically.
+See Sharable + Lovable
+#### Keep your custom UI - or skip code with blocks.
+Love a screen you designed in Lovable or v0? Keep it on top of Sharable's backend. For everyday trackers and approvals, snap together maintained blocks that upgrade themselves automatically.
 Click Run upgrade to watch
 Workspace Library
 DT
@@ -282,7 +296,7 @@ Payment & Custom Blocks
 All 3 blocks upgraded · Zero downtime
 Auto-maintained
 #### Use it. Tweak it. Peek inside.
-You and your AI point to the same named blocks. Drag changes yourself in Edit , or open Inspect to trace every rule, workflow and live sync across four floors.
+Whether your screens live in Lovable or right inside Sharable, every rule and live sync shows up across four floors in Inspect - and block apps let you drag changes by hand in Edit .
 Sales Pipeline Dashboard
 Build with AI
 "Turn our Salesforce pipeline into a live dashboard with a stage chart."
@@ -336,7 +350,7 @@ Order fulfillment
 [ok] 42 orders
 Live blue flow: Closed Won ran Send order to Shopify and synced through all 4 floors.
 #### Safe to share, by default.
-Every screen, guest link and AI call runs through one governance layer. Credentials stay in a vault, and private fields mask themselves automatically.
+Every custom Lovable or v0 front end, Sharable screen, Slack card, guest link, and AI call runs through one governance layer. Credentials stay in a vault, and private fields mask themselves automatically.
 Data Governance Layer
 API keys & OAuth tokens
 Write-only Vault
@@ -395,9 +409,10 @@ Everyone works in Slack and on the web while your old system stays cleanly in sy
 Turn off the old bill [ok]
 Switch to native tables and cancel the legacy subscription on your own timeline.
 #### Ready to try it - or loop in IT?
-Start building free, or send our Platform overview straight to your developer.
-Start building free
+Supercharge an existing Lovable or v0 app, build a fresh one free, or send our Platform overview to your developer.
+Start free
 Open workspace ->
+Check an existing app
 Platform for developers
 
 ---
@@ -435,7 +450,7 @@ Our public Manifesto, nine plain-English learning guides, Prompt Vocabulary, Fea
 Read docs repo ->
 Read Manifesto ->
 #### One governed door for every surface .
-Web UI, Slack button, REST client, signed webhook, Parquet export, or AI agent - every call hits the exact same Postgres RLS, role filters, CEL validations, and workspace Data rules.
+Lovable or v0 front end, Sharable UI, Slack button, REST client, signed webhook, Parquet export, or AI agent - every call hits the exact same Postgres RLS, role filters, CEL validations, and workspace Data rules.
 Click any surface to trace it
 governed-data-plane · acme/crm
 Postgres RLS
@@ -445,7 +460,7 @@ Data Rules [ok] PII mask
 3D Trail [ok] Logged
 MCP update_record (OAuth 2.1)
 Confirm held
-Untrusted-Content Guard (D24) armed · write routed to Human Confirmation Proposal
+Untrusted-Content Guard armed · write routed to Human Confirmation Proposal
 trl_01jf8x6q · channel: mcp
 1 enforced door
 #### APIs, agent security, and sandboxed code.
@@ -460,7 +475,7 @@ Explore REST & Admin APIs ->
 Stateless Streamable HTTP MCP secured with OAuth 2.1 (RFC 7591 DCR + PKCE) - built for Claude, ChatGPT, Codex, and custom agents.
 - 100 Builder MCP tools + per-app App MCP with interactive UI widgets
 - Human Confirmation Proposals with widget-only confirm tokens hidden from the LLM
-- Built-in Untrusted-Content Guard (D24) defending against prompt injection
+- Built-in Untrusted-Content Guard defending against prompt injection
 Inspect MCP architecture ->
 ##### Sandboxed TypeScript SDKs
 Ship custom automations, field renderers, TSX blocks, and connectors with Apache-2.0 SDKs - without handing untrusted code the keys to your host.
@@ -500,7 +515,7 @@ Sandboxes, promote/diff & rollback API ->
 Shared Org Library & upgrade notices Guide ->
 See flat workspace pricing ->
 ##### Radical visibility, DSAR & vibe-code audits.
-Trace any save floor-by-floor in 4-floor 3D Inspect, handle DSAR Access/Anonymise/Delete requests with Legal Hold, and audit existing Lovable or Supabase apps before migrating.
+Trace any save floor-by-floor in 4-floor 3D Inspect, handle DSAR Access/Anonymise/Delete requests with Legal Hold, and audit existing Lovable or Supabase apps before locking them down in-place.
 4-floor 3D Inspect & Record trails Docs ->
 Data Map & DSAR (Access / Legal Hold) Guide ->
 Apache-2.0 Lovable & Supabase Scanner Scan ->
@@ -517,7 +532,7 @@ Can engineering review changes in GitHub before they ship?
 Yes. Connect any app with two-way GitHub sync in pull-request-per-publish mode, or use the Apache-2.0 Sharable CLI to pull, diff, test, and publish canonical YAML packages through normal CI.
 CLI & GitHub docs ->
 What about the Lovable or Supabase apps teams already built?
-Audit them first with zero strings attached. Our Apache-2.0 scanner runs in the browser, locally via CLI, or in GitHub Actions with SARIF 2.1.0 and automatic PR security scorecards.
+Audit them first with zero strings attached via our Apache-2.0 scanner (Web UI, CLI, or GitHub Actions SARIF), then lock down Supabase in-place behind Sharable while keeping the existing frontend - or rebuild on blocks.
 Try the free scanner ->
 #### Audit the code. Self-host it. Or start in five minutes.
 Inspect all four public repos, read the REST and MCP reference, or spin up a workspace on our cloud.
@@ -544,10 +559,10 @@ Classify sensitive fields once across your workspace. Sharable enforces audience
 Internal workspace view 84-2910482
 External guest share  &bull;&bull;-&bull;&bull;&bull;&bull;&bull;&bull;&bull; · Masked
 Restricted PII fields Capped to named users
-##### Shared blocks, zero mystery code.
-No 40,000-line shadow repos with hidden HTTP calls. Every app runs on centrally maintained primitives with declared connectors and open-standard YAML.
+##### One governed backend. Zero shadow plumbing.
+Whether a team ships a custom Lovable, v0, or Cursor front end or assembles zero-code blocks, auth, RLS, connectors, and AI access leave the generated codebase and run through centrally governed primitives.
 Approved connectors Enforced host allowlist
-Workspace Library Versioned & reusable
+External frontends & blocks One Postgres RLS door
 Token bill surprises Eliminated · Fixed TCO
 ##### Enterprise SSO & SCIM 2.0
 Enforce SAML 2.0 or OIDC sign-in, verify company domains, and automate provisioning and instant offboarding.
@@ -571,26 +586,37 @@ MED: 38,420 generated lines across 142 files (0 owners)
 MED: Direct client fetch to unapproved third-party host
 Recommended fix
 [ok] Lock down backend or rebuild on blocks
-#### A builder IT can actually say yes to.
-Start on our cloud, audit our open-source core, or scan an existing team prototype.
+#### Say yes to AI-built apps - safely.
+Scan an existing Lovable or Supabase app in 10 seconds, audit our Fair Source core, or spin up a workspace on our cloud.
+Scan an existing app
 Create a workspace
 Open workspace ->
 Platform & APIs
 
 ---
 
-## Integrations - Salesforce, Slack, Sheets & MCP - Sharable
+## Integrations - Lovable, Supabase, Salesforce, Slack & MCP - Sharable
 
 URL: https://sharable.work/integrations
-Summary: Connect Salesforce, Google Sheets, Airtable, Snowflake, Slack, Stripe, Shopify, AI assistants via MCP, and on-prem databases with two-way live sync.
+Summary: Power Lovable, v0, Bolt, and Sharable apps with in-place Supabase lockdown, Salesforce, Google Sheets, Airtable, Snowflake, Slack, Stripe, Shopify, and MCP.
 
 ### Connect the tools your team already lives in .
-Build dashboards, portals and workflows right on top of live business data. New native connectors ship every week - and any HTTPS API or on-prem database works today.
+Power your Lovable, v0, Bolt, and Sharable apps with live business data. Lock down Supabase tables in-place, connect Salesforce and Sheets, or bring any HTTPS API today.
 Start building free
 Open workspace ->
 Request an integration
 #### Built-in, ecosystem & custom connectors.
 Every connection runs through Sharable's encrypted credential vault with daily health checks and automatic schema-drift detection.
+AI
+##### Lovable, v0, Bolt & Cursor
+Best Together
+Keep your custom AI-generated frontend and plug it into Sharable for company sign-in, permissions, live connectors, Slack Work Objects, and safe AI access.
+See Sharable + Lovable ->
+SB
+##### Supabase
+In-Place Lockdown
+Connect existing Supabase tables with zero data migration, revoke risky public access, and wrap your data in company sign-in, PII masking, Slack, and MCP.
+Scan a Supabase app ->
 SF
 ##### Salesforce
 Native
@@ -657,9 +683,9 @@ Native
 Sync open-standard YAML app packages to GitHub and push signed real-time production events to external systems.
 Git sync · Signed webhooks
 FW
-##### On-Prem & Local Databases
-Local Runtime
-Reach behind-the-firewall databases, internal services, and local files over outbound WebSockets without opening inbound ports.
+##### On-Prem & Private Services
+Early Access
+Connect private APIs today via stateless HTTP remote connectors - plus our zero-inbound-port Local Runtime Agent (Early Access) for behind-the-firewall databases.
 Zero inbound ports · VPC ready
 {}
 ##### Any HTTPS REST API
@@ -682,10 +708,10 @@ Custom REST & SDK docs
 ## Sharable for Slack - Work Objects, Dashboards & MCP - Sharable
 
 URL: https://sharable.work/integrations/slack
-Summary: Install Sharable for Slack for rich Work Object unfurls, inline side-panel editing, live dashboards, governed form modals, App Home, and Slackbot MCP.
+Summary: Bring Lovable, v0, and Sharable apps natively into Slack with Work Object unfurls, inline side-panel editing, live dashboards, form modals, and Slackbot MCP.
 
-### Build business apps that live right inside Slack.
-Describe an app in plain English, connect Sheets or Salesforce, or build with AI - then bring every Sharable app natively into Slack with Work Objects, side-panel editing, live dashboards, form modals, and Slackbot MCP.
+### Bring your AI apps right inside Slack.
+Whether you built the front end in Lovable, v0, or right inside Sharable, every app backed by Sharable works natively in Slack with Work Objects, side-panel editing, live dashboards, form modals, and Slackbot MCP.
 Add to Slack ->
 Create free Sharable account
 Open workspace ->
@@ -764,10 +790,10 @@ Connect your first Lovable/v0 frontend or build a Slack-ready block app in five 
 1 builder · up to 5 users · 50K API req/mo
 Start free
 Open workspace ->
-- Up to 3 apps on web, Slack & external frontends ( @sharablework/client )
-- Built-in AI (fair use) + unlimited BYO-LLM via Builder & App MCP
+- Up to 3 apps on web, Slack & Lovable / v0 frontends
+- Built-in AI (fair use) + unlimited BYO-LLM via MCP
 - 1 live or synced connector (Supabase in-place, Sheets, Airtable, REST)
-- 4-floor Inspect, YAML export & OAuth 2.1 PKCE Data API
+- 4-floor Inspect, YAML export & OAuth 2.1 Data API
 Includes Sharable badge on block apps
 ##### Pro
 Solo & SMB
@@ -778,9 +804,9 @@ Supercharge Lovable, v0, and Cursor frontends or launch branded portals with no 
 3 builders · unlimited internal users · 500K API req/mo
 Start 14-day free trial
 Start 14-day free trial ->
-- Unlimited apps, custom domains, per-app CORS & no Sharable badge
+- Unlimited apps, custom domains, external frontends & no Sharable badge
 - Supabase in-place lockdown, Sheets, Airtable, Stripe, Shopify & REST
-- Roles, Postgres RLS filters, GitHub YAML sync & webhooks
+- Roles, row-level filters, GitHub YAML sync & webhooks
 - 1,000 built-in transactional emails/month included
 Zero token meters - tweak freely
 ##### Business
@@ -839,7 +865,7 @@ Prompt 37: Still tweaking UI
 Sharable
 $0 tokens
 Flat workspace plans [ok]
-Calculate your 12-month TCO vs. Retool & Lovable ->
+Calculate your 12-month TCO ->
 ##### Self-host the core for free.
 Inspect the engine on GitHub or run it on your own infrastructure for internal company use at $0 - or let us host it for less than an hour of DevOps time.
 Internal company self-host $0 · FSL-1.1-ALv2
@@ -850,19 +876,19 @@ Inspect sharablework/platform on GitHub ->
 Straight answers on how we keep pricing predictable as your team grows.
 Why no per-user pricing?
 Your work should be easy to share. Paid workspaces include unlimited teammates and external guests so pasting a link in Slack never adds to your bill.
-How can AI building have zero token fees?
-Apps snap together from compact building blocks, not 40,000-line codebases - plus Design Mode edits visually and Builder MCP works with your own AI.
+How can Sharable have zero token fees?
+External frontends run on generous flat API pools, built-in block apps snap together cleanly without regenerating huge codebases, and Builder MCP works with your own AI.
 Why put SSO and SCIM in Business?
 Basic company sign-in should not take a five-figure sales call. IT gets SAML, OIDC, SCIM 2.0, and workspace Data rules self-serve.
 Security & IT ->
 When is native mobile launching?
 Native mobile and flat-fee App Store publishing are coming soon. Today every Sharable app already runs responsively in mobile browsers and Slack.
 See mobile roadmap ->
-#### Build your first app free.
-Start on our cloud in sixty seconds - or self-host the Fair Source core for your company.
-Start building free
+#### Supercharge an AI app - or build your first one free.
+Start on our cloud in sixty seconds, check an existing Lovable app, or self-host our Fair Source core.
+Start free
 Open workspace ->
-Security & IT overview
+Check an existing app
 
 ---
 
@@ -876,39 +902,39 @@ Use Sharable underneath your Lovable, v0, Bolt, and Cursor frontends to cut back
 #### Tool-by-tool comparisons
 Best Together
 ##### Sharable + Lovable
-Keep your custom Lovable UI and offload auth, RLS, PII masking, Salesforce sync, Slack unfurls, and MCP to Sharable - or build zero-code ops apps on the same data plane.
+Keep your custom Lovable UI and offload sign-in, permissions, PII masking, Salesforce sync, Slack unfurls, and MCP to Sharable - or build zero-code ops apps on the same engine.
 - In-place Supabase lockdown with zero data migration
 - @sharablework/client + OAuth 2.1 PKCE for thin UIs
 - SAML SSO, SCIM & Slack approvals with zero token math
 Read Sharable + Lovable ->
-All-in-One AI Builder
-##### Sharable vs. Base44
-Base44 puts screens, database, sign-in and hosting in one place, billed by two kinds of credits. Sharable works on the data and tools your team already has.
-- Live tables on Salesforce, Sheets, Airtable and Snowflake
-- Slack, web and a per-app MCP server from day one
-- Fixed service rates and zero token math
-Read Sharable vs. Base44 ->
 Best Together
 ##### Sharable + v0
 Keep your v0 Next.js frontend on Vercel and plug it into Sharable's governed backend via @sharablework/client and OAuth 2.1 - or skip repos altogether with Sharable blocks.
 - One governed Postgres RLS backend for v0 & Cursor apps
-- Instant Slack Work Objects & D24-hardened App MCP
+- Instant Slack Work Objects & prompt-injection-safe App MCP
 - Flat workspace plans with zero token math
 Read Sharable + v0 ->
-Internal Tools & Governance
+Best Together
+##### Sharable + Replit
+Keep Replit for full custom software and cloud workspaces, and plug Sharable underneath for company sign-in, row-level data rules, live connectors, Slack, and safe AI access.
+- Delete repetitive auth, RLS & connector code from Replit apps
+- Native Slack unfurls & governed App MCP automatically
+- Or build everyday ops tools with zero code on the same engine
+Read Sharable + Replit ->
+Head-to-Head Compare
 ##### Sharable vs. Retool
 Both govern AI-built apps from Cursor, Claude Code, and Lovable - but Sharable ships unlimited internal app users, native Slack Work Objects, and Fair Source $0 self-hosting.
 - No per-viewer seat tax ($99/mo Business with SSO/SCIM)
-- Native Slack approvals & D24-hardened App MCP
+- Native Slack approvals & prompt-injection-safe App MCP
 - Zero-code blocks + external frontend support on one plane
 Read Sharable vs. Retool ->
-AI Software Builder
-##### Sharable vs. Replit
-Replit builds almost any software and hands you the code. Sharable does one job: governed business apps your team shares on the web, in Slack and with AI agents.
-- No codebase to look after
-- Roles and Data rules enforced by the platform
-- Fixed service rates and zero token math
-Read Sharable vs. Replit ->
+Head-to-Head Compare
+##### Sharable vs. Base44
+Base44 bundles screens, database, and hosting in one walled garden billed by two credit meters. Sharable works with your existing data and AI builders at flat workspace rates.
+- Live tables on Salesforce, Sheets, Airtable, Snowflake & Supabase
+- Works with Lovable/v0 frontends or zero-code blocks
+- Slack, web & MCP from day one with zero token math
+Read Sharable vs. Base44 ->
 Interactive Tool
 ##### 12-Month TCO Calculator
 Plug in your builders, team size, monthly AI edits, and SSO needs to compare a full year on Sharable vs. Retool, Lovable, and Base44.
@@ -916,11 +942,11 @@ Plug in your builders, team size, monthly AI edits, and SSO needs to compare a f
 - Instant savings & SSO tax check
 - Shareable URL for any team scenario
 Open TCO calculator ->
-#### See the difference in five minutes.
-Describe a workflow your team actually runs and share a working app today.
-Start building free
+#### Keep your favorite UI. Upgrade everything underneath.
+Check an existing Lovable app in 10 seconds, or start a free governed workspace for your team.
+Start free
 Open workspace ->
-Compare 12-month TCO ->
+Check an existing app ->
 
 ---
 
@@ -950,7 +976,7 @@ Save $6,012/yr vs. Retool Business
 How we calculate this (transparent public list prices, Dec 2026)
 - Sharable: Flat workspace pricing with unlimited app users and zero token math. Pro is $24/mo annual ($29/mo monthly) for up to 3 builders. Business is $99/mo annual ($129/mo monthly) for up to 15 builders (+$10/mo per extra builder) and includes SAML/OIDC SSO, SCIM 2.0, audit logs, PII masking, and Salesforce/Snowflake connectors.
 - Retool: Public list pricing for internal seats: Team is $10/builder + $5/internal user annual ($12 + $7 monthly). Business (required for audit logs & granular permissions) is $50/builder + $15/internal user annual ($65 + $18 monthly). SAML SSO and SCIM require a custom Enterprise contract, so when SSO is checked we show the Business floor and flag Enterprise.
-- Lovable: Public credit ladder starting at 100 monthly credits on Pro ($21/mo annual, $25/mo monthly) or Business with SSO/RBAC ($42/mo annual, $50/mo monthly). Additional monthly build/iteration credits are modeled at ~0.75 credits per prompt/edit at public tier/top-up rates (~$0.25/credit Pro, ~$0.50/credit Business), excluding separate Cloud/backend overages.
+- Lovable (standalone): Public credit ladder starting at 100 monthly credits on Pro ($21/mo annual, $25/mo monthly) or Business with SSO/RBAC ($42/mo annual, $50/mo monthly). Additional monthly build/iteration credits are modeled at ~0.75 credits per prompt/edit at public tier/top-up rates (~$0.25/credit Pro, ~$0.50/credit Business), excluding separate Cloud/backend overages. Tip: Many teams keep Lovable Pro strictly for thin UI screens and pair it with Sharable underneath to cut backend prompt burn and avoid Lovable Business/Enterprise SSO tiers.
 - Base44: Public two-meter credit plans (Starter $16/$20 for 100 msg credits, Builder $40/$50 for 250, Pro $80/$100 for 500, Elite $160/$200 for 1,200, scaling linearly above 1,200), excluding integration-credit overages and Enterprise SSO fees.
 #### Predictable on day one and month twelve.
 Start free with up to 5 users and 3 apps, or launch a 14-day Pro or Business trial with zero token math.
@@ -975,7 +1001,7 @@ You do not have to throw away a great Lovable UI just to make IT happy - and for
 ##### Path 1: Keep Lovable UI + Sharable backend
 - Keep your custom React and Tailwind layout with zero design compromises.
 - Lock down your existing Supabase tables in-place (zero data migration) and swap fragile auth, RLS, and connector glue for @sharablework/client + OAuth 2.1 PKCE.
-- Automatically unlock SAML/OIDC SSO, SCIM 2.0, PII masking, Salesforce & Snowflake sync, interactive Slack approvals, and a D24-hardened App MCP server.
+- Automatically unlock SAML/OIDC SSO, SCIM 2.0, PII masking, Salesforce & Snowflake sync, interactive Slack approvals, and a prompt-injection-hardened App MCP server.
 ##### Path 2: Build directly on Sharable blocks
 - Ideal for weekly operational apps (approvals, CRM views, trackers, partner portals) where nobody wants to own a codebase.
 - Platform-maintained blocks described in open-standard YAML, auto-upgraded over time with Visual Design Mode and 4-floor Inspect.
@@ -987,7 +1013,7 @@ Let Lovable do what it is best at - custom UI - while Sharable removes the fragi
 | Roles, RLS & sensitive data | Access policies are written app by app inside each database; iterative edits can silently weaken RLS or expose columns. | Single Postgres RLS data plane enforces roles, row filters, audience caps, and runtime PII masking across web, Slack, REST, exports, and MCP. |
 | Enterprise connectors | Cloud SaaS connectors configured per project; private network services cannot be reached directly from hosted builder runtimes. | Live two-way Salesforce, Snowflake, Airtable, Google Sheets, Supabase (in-place lockdown), Declarative REST, and HTTP remote connectors governed centrally. |
 | Slack & team distribution | A published web URL; pasting a link in Slack shows a basic preview unless you build and host a custom Slack app. | Every record on your Sharable data plane unfurls natively in Slack as an interactive Work Object with inline editing, approvals, and Slack Lists sync. |
-| AI agent safety (MCP) | Builder MCP for creating and editing projects; each live app needs custom agent endpoints and guardrails. | Every app gets an OAuth 2.1 App MCP server with role enforcement, Human Confirmation Proposals, and Untrusted-Content Guard (D24) against prompt injection. |
+| AI agent safety (MCP) | Builder MCP for creating and editing projects; each live app needs custom agent endpoints and guardrails. | Every app gets an OAuth 2.1 App MCP server with role enforcement, Human Confirmation Proposals, and built-in prompt-injection protection. |
 | SSO, SCIM & audit | SCIM provisioning and enterprise audit logs require custom Enterprise contracts. | SAML/OIDC SSO, SCIM 2.0 Users & Groups, 90-day audit log, and 4-floor 3D Inspect built into Business ($99/mo, unlimited internal users), plus Fair Source $0 self-hosting. |
 Details checked against Lovable's pricing page and documentation in December 2026.
 ##### Do we have to migrate our Supabase data?
@@ -1006,10 +1032,10 @@ Open workspace ->
 
 ---
 
-## Sharable vs. Base44 - Your Data & Fixed Pricing - Sharable
+## Sharable vs. Base44 - Open Data, AI Frontends & Fixed Pricing - Sharable
 
 URL: https://sharable.work/compare/base44
-Summary: Base44 bundles screens and hosting billed by credits. Sharable works on the live Salesforce, Sheets, and Airtable data you already have at flat rates.
+Summary: Base44 bundles screens and hosting billed by credits. Sharable works with Lovable/v0 frontends or zero-code blocks on your live Salesforce, Sheets, and Airtable data.
 
 ### Base44 is all in one. Sharable goes everywhere .
 Base44 bundles screens, database and hosting behind two credit meters. Sharable plugs right into the data you already have - live on the web, in Slack, and with AI at fixed rates.
@@ -1023,13 +1049,13 @@ Base44 is a quick way to a complete app. Which one fits depends on where your da
 - You are building your own product, alone or with a few collaborators.
 - You want the generated source code in your own GitHub repo.
 ##### Pick Sharable if...
-- The data already lives in Salesforce, a Google Sheet or Airtable, and should stay there.
-- It has to show up on the web, in Slack and for AI agents without extra projects.
-- You want one set of data rules for the whole workspace, not one per table.
+- The data already lives in Salesforce, Google Sheets, Airtable, Snowflake, or Supabase - and should stay there.
+- You want an open backend that powers both custom Lovable, v0, or Bolt frontends AND zero-code ops apps on one engine.
+- It has to show up on the web, in Slack, and for AI agents with one set of workspace data rules and flat pricing.
 #### Side by side.
 Eight differences that come from where each tool keeps your app and your data.
 | Dimension | Base44 | Sharable |
-| What you get | An all-in-one hosted app: screens, database, sign-in and hosting in one place. Source code is available through GitHub sync on higher plans. | An app assembled from reusable building blocks and described in open-standard YAML, plus sandboxed custom blocks when you need them. |
+| What you get | An all-in-one hosted app: screens, database, sign-in and hosting in one walled garden. Source code is available through GitHub sync on higher plans. | One governed data plane that powers custom Lovable, v0, Bolt, and Cursor frontends via @sharablework/client - plus reusable, YAML-backed building blocks when you want zero code. |
 | How you build & inspect | Chat prompts and a visual editor over generated app code, with an entity and log viewer behind the scenes. | Switch anytime between View, Edit and 4-floor Inspect. You and your AI speak the same block language and watch live saves flow across screens, workflows and data. |
 | Who looks after it | You do, by messaging the AI or editing the code. Each message spends message credits. | We maintain and upgrade the blocks. Every app also writes its own plain-English report of how it works. |
 | Pricing model | Two meters. Message credits pay for building, and integration credits are spent each time your live app uses a built-in service such as AI or email. | Fixed rates for the services you turn on, such as payments and text messages (plus flat-fee App Store publishing, coming soon). Zero token math. |
@@ -1069,35 +1095,33 @@ v0 is unbeatable for bespoke Next.js UIs on Vercel. Pair it with Sharable to eli
 ##### Pair v0 + Sharable when...
 - You want a custom Next.js / Tailwind UI on Vercel without hand-wiring auth, SAML SSO, RBAC, PII masking, or Salesforce connectors.
 - You want v0 and Cursor generating thin, type-safe frontend code against @sharablework/client and sharable typegen .
-- You want every record in your v0 app to unfurl interactively in Slack and expose a D24-hardened App MCP server automatically.
+- You want every record in your v0 app to unfurl interactively in Slack and expose a prompt-injection-hardened App MCP server automatically.
 ##### Use Sharable blocks directly when...
 - Nobody on the team wants to own a Next.js repo for an approval flow, ops tracker, or partner portal.
 - You want Visual Design Mode, 4-floor Inspect, and zero-maintenance upgrades out of the box.
 - You want both custom v0 apps and zero-code ops apps sharing the exact same governed data plane.
-#### Side by side.
-Eight differences between getting a codebase and getting an app.
-| Dimension | v0 | Sharable |
-| What you get | A full Next.js codebase, in your own GitHub repo if you connect one, deployed to Vercel. | An app assembled from reusable building blocks and described in open-standard YAML, plus sandboxed custom blocks when you need them. |
-| How you build & inspect | Prompting, inline visual tweaks and direct edits inside a Next.js codebase reviewed through pull requests. | Switch anytime between View, Edit and 4-floor Inspect. Adjust blocks by hand and trace records through screens, rules, workflows and connected tools. |
-| Who looks after it | You and your developers. Changes arrive as pull requests, and the code and its dependencies are yours to maintain. | We maintain and upgrade the blocks. Publish a new version when you are ready and roll back in one click. |
-| Pricing model | Per user each month, with credits that pay for model usage priced per million tokens. | Fixed rates for the services you turn on, such as payments and text messages (plus flat-fee App Store publishing, coming soon). Zero token math. |
-| Roles and sensitive data | Sign-in and database wiring are scaffolded into the code. Who can see what is logic your team writes and reviews. | Roles, row filters and workspace Data rules are enforced by the platform across every app, API, export and AI assistant. |
-| Company sign-in | SAML SSO and role-based access control come with the Enterprise plan. | SAML or OIDC sign-in and SCIM 2.0 are built in, with a workspace activity log. |
-| Business data | Databases such as Neon, Supabase and Upstash, connected through Vercel. Other systems are integrated in code. | Live or synced tables on Salesforce, Google Sheets, Airtable and Snowflake, checked daily, with edits written back where the source allows. |
-| Where people use it | A web app on Vercel, at its own URL or on your domain. | On the web (desktop and mobile browsers) and in Slack with unfurls and action buttons. Native iOS and Android apps, plus flat-fee App Store and Google Play publishing, are coming soon. |
-v0 details checked against v0's pricing page and Vercel's documentation on December 20, 2026.
-##### Can we use both?
-Yes. They suit different jobs: v0 for the product your developers ship, Sharable for the internal apps nobody has time to build.
-##### Is there anything Sharable can't build?
-Plenty. A consumer product, a design-led front end, anything that needs a fully custom stack. That is v0's territory, and it is good at it.
-##### Can our developers extend a Sharable app?
-Yes. Every published app has a REST API, and developers can add TypeScript automations, custom connectors and custom blocks, all reviewable in GitHub.
-Platform for developers ->
-#### Build the one nobody has time for.
-Describe the internal tool that keeps slipping down the backlog. Share a working version today.
-Start building free
+#### v0 standalone vs. v0 + Sharable.
+Let v0 do what it is best at - crisp Next.js interfaces on Vercel - while Sharable removes the repetitive backend plumbing.
+| Dimension | v0 Standalone | v0 + Sharable (or Sharable Blocks) |
+| Generated code surface | Full Next.js repo deployed to Vercel: UI plus scaffolded auth, database queries, API routes, webhooks, and connector glue. | Thin, type-safe Next.js UI calling @sharablework/client (or zero code on Sharable blocks). Auth, RLS, PII rules, and connectors live outside the LLM loop. |
+| Roles & sensitive data | Sign-in and database wiring are scaffolded into code. Who can see what is logic your team writes, audits, and maintains per app. | One Postgres RLS data plane enforces roles, row filters, audience caps, and runtime PII masking across web, Slack, REST, exports, and AI. |
+| Enterprise connectors | Databases such as Neon, Supabase, and Upstash via Vercel. Salesforce, Snowflake, Sheets, and Airtable are wired in custom code. | Live two-way Salesforce, Snowflake, Airtable, Google Sheets, Supabase (in-place lockdown), and Declarative REST connectors governed centrally. |
+| Slack & team distribution | A web app on Vercel at its own URL; pasting a link in Slack shows a plain preview unless you build and host a custom Slack app. | Every record on your Sharable data plane unfurls natively in Slack as an interactive Work Object with inline editing, approvals, and Slack Lists sync. |
+| AI agent safety (MCP) | Build-time generation in v0; letting Claude or ChatGPT safely operate your live app requires writing your own MCP server and guardrails. | Every app ships with an OAuth 2.1 App MCP server, role enforcement, Human Confirmation Proposals, and built-in prompt-injection protection. |
+| SSO, SCIM & audit | SAML SSO and role-based access control require the v0 Enterprise plan. | SAML/OIDC SSO, SCIM 2.0, 90-day audit log, and 4-floor 3D Inspect built into Business ($99/mo, unlimited internal users), plus Fair Source $0 self-hosting. |
+v0 details checked against v0's pricing page and Vercel's documentation in December 2026.
+##### Do we keep hosting our v0 frontend on Vercel?
+Yes. Keep your exact Next.js repo and Vercel deploys - add your domain to Sharable's per-app CORS allowlist and authenticate users with OAuth 2.1 PKCE.
+##### How does v0 stay in sync with our data schema?
+Run sharable typegen or paste our Connect-Frontend guide right into v0 or Cursor so generated components stay strongly typed against your live tables and roles.
+##### Can developers extend the backend too?
+Yes. Every app exposes a versioned REST API, OpenAPI 3.1 spec, Standard Webhooks, canonical YAML in GitHub, and sandboxed TypeScript SDKs.
+Platform & SDK docs ->
+#### Keep v0 on Vercel. Upgrade everything underneath.
+Connect your Next.js frontend to one governed backend in minutes - or build ops tools with zero code on the same engine.
+Start free workspace
 Open workspace ->
-Other comparisons
+Platform & SDK docs
 
 ---
 
@@ -1112,87 +1136,86 @@ Start free workspace
 Open workspace ->
 Compare 12-month TCO ->
 #### The honest version.
-Retool is a strong platform. Which one fits depends on who builds the app and who looks after it.
+Retool is a strong platform for engineering teams. Which one fits depends on who builds, who views, and where your apps need to live.
 ##### Pick Retool if...
-- Your engineers want to read, edit and review every line of each app.
-- Your tools sit directly on your own databases and internal APIs.
-- You are building AI agents that need their own evaluations and monitoring.
+- Your engineers want to own and review every React/SQL query inside an engineering IDE.
+- You already standardize on Retool Workflows and Retool Agents with dedicated eval tooling.
+- Per-seat internal viewer licensing fits your budget and team size.
 ##### Pick Sharable if...
-- The people who need the app are the ones building it.
-- It has to show up on the web, in Slack and for AI agents without extra projects.
-- You would rather not own a codebase for every tracker and approval flow.
+- You want to govern custom Lovable, v0, Bolt, and Cursor frontends alongside zero-code business apps on one Postgres RLS engine.
+- You want unlimited internal users and guests on flat plans ($99/mo Business with SSO & SCIM) instead of per-viewer seat multipliers.
+- Your apps need to live natively in Slack (Work Objects & approvals) and with AI agents via MCP, with Fair Source $0 internal self-hosting.
 #### Side by side.
-Eight differences that will still matter after the next release from either of us.
+Eight architectural differences that matter whether you govern external AI frontends or build internal apps directly.
 | Dimension | Retool | Sharable |
-| What the AI builds | React and TypeScript source code for each app. Classic drag-and-drop apps are still supported. | Reusable building blocks described in open-standard YAML, plus sandboxed custom blocks when you need something unusual. |
-| How you build & inspect | Prompting or writing React, TypeScript, SQL and JavaScript inside an IDE-style builder designed for engineers. | Switch anytime between View, Edit and 4-floor Inspect. Business builders drag blocks directly and see rules, workflows and live syncs laid out like a machine. |
-| Who looks after it | Your team. Apps change by prompting or editing code, and engineers review them like any React project. | We maintain and upgrade the blocks. Every app also writes its own plain-English report of how it works. |
-| Pricing model | Per builder and per internal user each month. Prompting draws on pooled AI credits, and agents are billed by the hour after a free allowance. | Fixed rates for the services you turn on, such as payments and text messages (plus flat-fee App Store publishing, coming soon). Zero token math. |
-| Sign-in, Git and hosting | SSO, SCIM, Git source control and self-hosting come with the Enterprise plan. | SAML or OIDC sign-in and SCIM 2.0 are built in. Every app can sync to GitHub as YAML, and you can self-host the core. |
-| Data and rules | Connects to databases, third-party services, and any REST or GraphQL API. Permission groups and environments apply to every app. | Live or synced tables on Salesforce, Google Sheets, Airtable and Snowflake, or any HTTPS API. Workspace Data rules mask sensitive fields across apps, APIs, exports and AI. |
-| Where people use it | In the browser. Retool Mobile builds native apps in the classic editor; apps from the new AI builder are responsive web apps. | On the web (desktop and mobile browsers) and in Slack with unfurls and action buttons. Native iOS and Android apps, plus flat-fee App Store and Google Play publishing, are coming soon. |
-| AI agents | One MCP server for the workspace: Claude, ChatGPT, Codex or Cursor can build apps, explore resources and manage users. Retool Agents can call outside MCP servers. | Build from Claude, ChatGPT, Codex or Gemini. Every published app also comes with its own MCP server, with role checks and a human Confirm step for the writes you choose. |
-Retool details checked against Retool's pricing and product pages on December 20, 2026.
+| External AI frontends & apps | Engineering-focused IDE generating React/TypeScript apps inside Retool alongside classic drag-and-drop apps. | Works underneath custom Lovable, v0, Bolt, Replit, and Cursor frontends via @sharablework/client + OAuth 2.1 PKCE - AND ships zero-code building blocks on the exact same engine. |
+| How you build & inspect | Prompting or writing React, TypeScript, SQL, and JavaScript inside an IDE-style builder designed for engineers. | Connect external repos via OpenAPI/typegen, or switch anytime between View, Edit, and 4-floor 3D Inspect so business builders and IT see every rule and live sync. |
+| Pricing model | Per builder and per internal user each month, plus pooled AI credits and hourly agent billing. | Flat workspace plans ($24/mo Pro, $99/mo Business) with unlimited internal app users and zero token math. |
+| SSO, SCIM & self-hosting | SAML SSO, SCIM, Git source control, and self-hosting require higher or Enterprise plans. | SAML/OIDC SSO and SCIM 2.0 are built into Business ($99/mo). Two-way GitHub YAML sync included, and Fair Source core is $0 to self-host internally. |
+| Data, Supabase & rules | Connects to databases, third-party services, and REST/GraphQL APIs with org permission groups. | Live or synced tables on Salesforce, Snowflake, Sheets, Airtable, and in-place Supabase lockdown. Workspace Data rules mask PII across every frontend, API, export, and AI call. |
+| Where people use it | In the browser (plus Retool Mobile for classic apps). | Custom web frontends, responsive block apps, and native Slack Work Objects with inline editing and one-click approvals. Native iOS/Android tiers coming soon. |
+| AI agents (MCP) | Workspace MCP server for building and managing resources; Retool Agents for agent workflows. | 100-tool Builder MCP plus a per-app OAuth 2.1 App MCP server with role enforcement, Human Confirmation Proposals, and built-in prompt-injection protection. |
+| Open ecosystem | Proprietary platform runtime. | Fair Source core ( FSL-1.1-ALv2 ) + pure Apache-2.0 browser SDK, CLI, official connectors, and Lovable/Supabase security scanner. |
+Retool details checked against Retool's pricing and product pages in December 2026.
 ##### Can we use both?
-Yes. They suit different jobs: Retool for the tools your engineers own, Sharable for the apps the business builds and runs itself.
-##### Can our developers extend a Sharable app?
-Yes. Every published app has a REST API, and developers can add TypeScript automations, custom connectors and custom blocks, all reviewable in GitHub.
-Platform for developers ->
-##### Do we have to move everything at once?
-No. Start with one workflow. Connect the data it already uses, build the app around it, and move the team when they're ready.
-How it works ->
-#### Bring one request from the backlog.
-Describe a tool your team has been waiting on. Share a working version today.
-Start building free
+Yes. Keep Retool for heavy engineering-owned admin consoles, and use Sharable to govern Lovable/v0/Cursor apps and everyday business tools without per-viewer seat fees.
+##### Can our developers extend Sharable?
+Yes. Connect any React or Next.js frontend via @sharablework/client , call versioned REST APIs, or ship sandboxed TypeScript automations and connectors synced to GitHub.
+Platform & SDK docs ->
+##### How much does skipping the per-viewer tax save?
+Plug your builders, internal users, and SSO needs into our transparent 12-month calculator to compare exact annual bills.
+Open 12-month TCO calculator ->
+#### Govern every AI app - without per-viewer math.
+Start a free workspace in sixty seconds, or calculate your 12-month savings right now.
+Start free workspace
 Open workspace ->
-Other comparisons
+Compare 12-month TCO
 
 ---
 
-## Sharable vs. Replit - Governed Apps vs. Raw Code - Sharable
+## Sharable + Replit - The Enterprise Layer for Replit Apps - Sharable
 
 URL: https://sharable.work/compare/replit
-Summary: Replit builds general software with raw code and usage billing. Sharable builds governed business apps with enforced roles, Slack, MCP, and flat plans.
+Summary: Keep your custom Replit frontend and offload auth, Postgres RLS, PII masking, Salesforce sync, Slack Work Objects, and MCP to Sharable - or skip code with blocks.
 
-### Replit builds software. Sharable builds apps to share .
-Replit builds almost anything and hands you the code and a usage bill. Sharable does one job cleanly: governed business apps ready on the web, in Slack and for AI - zero token math.
-Start building free
+### Keep Replit. Add the enterprise layer .
+Replit Agent builds custom software fast in a full cloud workspace. Pair it with Sharable underneath to offload auth, Postgres RLS, PII masking, Salesforce sync, Slack Work Objects, and MCP - or build everyday ops apps with zero code on the same engine.
+Start free workspace
 Open workspace ->
-See how Sharable works ->
-#### The honest version.
-Replit is a remarkable tool. Which one fits depends on what you are building and who has to live with it.
-##### Pick Replit if...
-- You are building a product for customers, or anything that is not a business app.
-- You want the code itself, with a full cloud workspace around it.
-- You want a native mobile app in the App Store under your own Apple Developer account.
-##### Pick Sharable if...
-- It is a tracker, portal, dashboard or approval flow for people you work with.
-- Roles and masking for sensitive data have to hold everywhere, without anyone writing them.
-- You want fixed rates instead of a meter.
-#### Side by side.
-Eight differences that come from what each tool is for, not from this month's feature list.
-| Dimension | Replit | Sharable |
-| What you get | A full codebase in a cloud workspace, with a database, sign-in and hosting that Agent sets up for you. | An app assembled from reusable building blocks and described in open-standard YAML, plus sandboxed custom blocks when you need them. |
-| How you build & inspect | Prompting Replit Agent inside a full cloud code editor with terminal output, files and server logs. | Switch anytime between View, Edit and 4-floor Inspect. Both you and your AI work on named blocks, with live trails showing where a save runs or stops. |
-| Who looks after it | You do, with Agent's help. Fixes and changes are new Agent work on your code. | We maintain and upgrade the blocks. Publish a new version when you are ready and roll back in one click. |
-| Pricing model | A monthly plan with credits included. Agent work is billed by effort, and publishing, database and storage are billed by usage. | Fixed rates for the services you turn on, such as payments and text messages (plus flat-fee App Store publishing, coming soon). Zero token math. |
-| Roles and sensitive data | Sign-in is built in. Who can see what inside an app is part of the code Agent writes, and a security scan runs before you publish. | Roles, row filters and workspace Data rules are enforced by the platform across every app, API, export and AI assistant. |
-| Company sign-in | SSO, SCIM and audit logs come with the Enterprise plan. | SAML or OIDC sign-in and SCIM 2.0 are built in, with a workspace activity log. |
-| Business data | Connectors for services such as Salesforce, Slack, Notion and BigQuery, which Agent wires into your code. | Live or synced tables on Salesforce, Google Sheets, Airtable and Snowflake, checked daily, with edits written back where the source allows. |
-| Where people use it | A published web app, or a native mobile app you submit to the App Store from your own Apple Developer account. | On the web (desktop and mobile browsers) and in Slack with unfurls and action buttons. Native iOS and Android apps, plus flat-fee App Store and Google Play publishing, are coming soon. |
-Replit details checked against Replit's pricing page and documentation on December 20, 2026.
-##### Can we use both?
-Yes. They suit different jobs: Replit for the product you sell, Sharable for the apps your team runs on.
-##### Is there anything Sharable can't build?
-Plenty. Games, consumer apps, anything that needs a fully custom stack. That is Replit's territory, and it is good at it.
-##### Can our developers extend a Sharable app?
-Yes. Every published app has a REST API, and developers can add TypeScript automations, custom connectors and custom blocks, all reviewable in GitHub.
-Platform for developers ->
-#### Build the one your team is waiting for.
-Describe a workflow your team runs every week. Share a working app today.
-Start building free
+Scan an existing app ->
+#### Two ways to use Sharable with Replit.
+Replit is a remarkable workspace for custom software. Pair it with Sharable so Agent stops rewriting fragile enterprise plumbing - or skip repos altogether for weekly ops tools.
+##### Pair Replit + Sharable when...
+- You want a custom web app or product built in Replit without hand-wiring SAML SSO, SCIM, row-level permissions, or PII masking in every repo.
+- You want Replit Agent generating clean UI code against @sharablework/client and OAuth 2.1 PKCE instead of burning effort credits debugging auth and connectors.
+- You want every record in your Replit app to unfurl interactively in Slack and expose a governed App MCP server out of the box.
+##### Use Sharable blocks directly when...
+- It is an internal tracker, portal, dashboard, or approval flow where nobody wants to own a codebase or pay usage meters.
+- You want Visual Design Mode, 4-floor Inspect, and auto-upgraded building blocks backed by open-standard YAML.
+- You want custom Replit apps and zero-code team tools sharing the exact same governed data plane.
+#### Replit standalone vs. Replit + Sharable.
+Let Replit Agent focus on custom experiences while Sharable handles the governed data plane underneath.
+| Dimension | Replit Standalone | Replit + Sharable (or Sharable Blocks) |
+| Generated code surface | Full-stack codebase in a cloud workspace: UI plus Agent-written auth, database rules, API routes, and connector code. | Thin custom UI calling @sharablework/client (or zero code on Sharable blocks). Auth, RLS, PII rules, and connectors move out of Agent's loop. |
+| Roles & sensitive data | Sign-in is built in, while row/field permissions live inside the generated code Agent writes and edits per app. | One Postgres RLS data plane enforces roles, row filters, audience caps, and runtime PII masking across web, Slack, REST, exports, and AI. |
+| Enterprise connectors | Connectors wired into each project's code individually by Agent, maintained per repo. | Live two-way Salesforce, Snowflake, Airtable, Google Sheets, Supabase (in-place lockdown), and Declarative REST connectors governed centrally. |
+| Slack & team distribution | A published web app URL; rich interactive Slack cards and approvals require building and hosting a separate Slack app. | Every record on your Sharable data plane unfurls natively in Slack as an interactive Work Object with inline editing, approvals, and Slack Lists sync. |
+| AI agent safety (MCP) | Replit Agent builds and edits the project; exposing live app data safely to Claude or ChatGPT requires custom endpoints. | Every app gets an OAuth 2.1 App MCP server with role enforcement, Human Confirmation Proposals, and built-in prompt-injection protection. |
+| SSO, SCIM & billing | SSO, SCIM, and audit logs require Enterprise; Agent effort, hosting, database, and storage are billed by usage. | SAML/OIDC SSO, SCIM 2.0, 90-day audit log, and 4-floor Inspect built into Business ($99/mo, unlimited internal users), plus Fair Source $0 self-hosting. |
+Replit details checked against Replit's pricing page and documentation in December 2026.
+##### Can we keep building and hosting our UI in Replit?
+Yes. Keep your Replit workspace and custom frontend, add your Replit domain to Sharable's CORS allowlist, and call your governed backend via @sharablework/client .
+##### What if we already have Replit apps in use?
+Run our free Apache-2.0 scanner first to spot open tables, missing RLS, or leaked keys - then put Sharable underneath or move simple internal tools onto blocks.
+Scan an existing app ->
+##### Can developers inspect and extend the backend?
+Yes. Every app includes a versioned REST API, OpenAPI 3.1 spec, two-way GitHub YAML sync, and sandboxed TypeScript SDKs.
+Platform & SDK docs ->
+#### Keep Replit. Supercharge everything underneath.
+Give your Replit apps enterprise sign-in, live connectors, Slack, and MCP in minutes - or build ops tools free with zero code.
+Start free workspace
 Open workspace ->
-Other comparisons
+Scan an existing app
 
 ---
 

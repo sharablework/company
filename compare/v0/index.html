@@ -44,7 +44,7 @@
 <meta name="twitter:description" content="Keep your v0 Next.js frontend on Vercel and offload SSO, Postgres RLS, PII masking, Salesforce sync, Slack, and MCP to Sharable - or skip code with built-in blocks."/>
 <meta name="twitter:image" content="https://sharable.work/og/compare-v0.png"/>
 <meta name="twitter:image:alt" content="Sharable + v0 - Governed enterprise backend for v0 Next.js apps, or zero-code blocks on the same data plane."/>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://sharable.work/compare/v0#webpage","url":"https://sharable.work/compare/v0","name":"Sharable + v0 - Governed Enterprise Backend for Next.js & v0 Apps","description":"Keep your v0 Next.js frontend on Vercel and offload SSO, Postgres RLS, PII masking, Salesforce sync, Slack, and MCP to Sharable - or skip code with built-in blocks.","inLanguage":"en-US","isPartOf":{"@id":"https://sharable.work/#website"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://sharable.work/og/compare-v0.png","width":1200,"height":630},"dateModified":"2026-12-30"},{"@type":"BreadcrumbList","@id":"https://sharable.work/compare/v0#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sharable.work/"},{"@type":"ListItem","position":2,"name":"Compare","item":"https://sharable.work/compare"},{"@type":"ListItem","position":3,"name":"Sharable vs. v0","item":"https://sharable.work/compare/v0"}]},{"@type":"TechArticle","@id":"https://sharable.work/compare/v0#article","headline":"Sharable + v0","description":"Keep your v0 Next.js frontend on Vercel and offload SSO, Postgres RLS, PII masking, Salesforce sync, Slack, and MCP to Sharable - or skip code with built-in blocks.","url":"https://sharable.work/compare/v0","image":"https://sharable.work/og/compare-v0.png","dateModified":"2026-12-30","inLanguage":"en-US","author":{"@type":"Organization","name":"Sharable","url":"https://sharable.work/"},"publisher":{"@type":"Organization","name":"Sharable","url":"https://sharable.work/","logo":{"@type":"ImageObject","url":"https://sharable.work/images/icon-512.png","width":512,"height":512}},"mainEntityOfPage":{"@id":"https://sharable.work/compare/v0#webpage"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://sharable.work/compare/v0#webpage","url":"https://sharable.work/compare/v0","name":"Sharable + v0 - Governed Enterprise Backend for Next.js & v0 Apps","description":"Keep your v0 Next.js frontend on Vercel and offload SSO, Postgres RLS, PII masking, Salesforce sync, Slack, and MCP to Sharable - or skip code with built-in blocks.","inLanguage":"en-US","isPartOf":{"@id":"https://sharable.work/#website"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://sharable.work/og/compare-v0.png","width":1200,"height":630},"dateModified":"2026-12-30"},{"@type":"BreadcrumbList","@id":"https://sharable.work/compare/v0#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sharable.work/"},{"@type":"ListItem","position":2,"name":"Works With & Compare","item":"https://sharable.work/compare"},{"@type":"ListItem","position":3,"name":"Sharable + v0","item":"https://sharable.work/compare/v0"}]},{"@type":"TechArticle","@id":"https://sharable.work/compare/v0#article","headline":"Sharable + v0","description":"Keep your v0 Next.js frontend on Vercel and offload SSO, Postgres RLS, PII masking, Salesforce sync, Slack, and MCP to Sharable - or skip code with built-in blocks.","url":"https://sharable.work/compare/v0","image":"https://sharable.work/og/compare-v0.png","dateModified":"2026-12-30","inLanguage":"en-US","author":{"@type":"Organization","name":"Sharable","url":"https://sharable.work/"},"publisher":{"@type":"Organization","name":"Sharable","url":"https://sharable.work/","logo":{"@type":"ImageObject","url":"https://sharable.work/images/icon-512.png","width":512,"height":512}},"mainEntityOfPage":{"@id":"https://sharable.work/compare/v0#webpage"}}]}</script>
 <!-- /@meta -->
 <!-- @partial:head-common -->
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
@@ -144,7 +144,7 @@
           <ul class="story-points">
             <li>You want a custom Next.js / Tailwind UI on Vercel without hand-wiring auth, SAML SSO, RBAC, PII masking, or Salesforce connectors.</li>
             <li>You want v0 and Cursor generating thin, type-safe frontend code against <code>@sharablework/client</code> and <code>sharable typegen</code>.</li>
-            <li>You want every record in your v0 app to unfurl interactively in Slack and expose a D24-hardened App MCP server automatically.</li>
+            <li>You want every record in your v0 app to unfurl interactively in Slack and expose a prompt-injection-hardened App MCP server automatically.</li>
           </ul>
         </article>
 
@@ -164,9 +164,9 @@
   <section class="beat" style="padding-top:0">
     <div class="container">
       <div class="beat-head">
-        <h2>Side by side.</h2>
+        <h2>v0 standalone vs. v0 + Sharable.</h2>
         <div class="beat-sub">
-          <p>Eight differences between getting a codebase and getting an app.</p>
+          <p>Let v0 do what it is best at - crisp Next.js interfaces on Vercel - while Sharable removes the repetitive backend plumbing.</p>
         </div>
       </div>
 
@@ -175,55 +175,45 @@
           <thead>
             <tr>
               <th>Dimension</th>
-              <th>v0</th>
-              <th class="col-sharable">Sharable</th>
+              <th>v0 Standalone</th>
+              <th class="col-sharable">v0 + Sharable (or Sharable Blocks)</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>What you get</td>
-              <td>A full Next.js codebase, in your own GitHub repo if you connect one, deployed to Vercel.</td>
-              <td class="col-sharable">An app assembled from reusable building blocks and described in open-standard YAML, plus sandboxed custom blocks when you need them.</td>
+              <td>Generated code surface</td>
+              <td>Full Next.js repo deployed to Vercel: UI plus scaffolded auth, database queries, API routes, webhooks, and connector glue.</td>
+              <td class="col-sharable">Thin, type-safe Next.js UI calling <code>@sharablework/client</code> (or zero code on Sharable blocks). Auth, RLS, PII rules, and connectors live outside the LLM loop.</td>
             </tr>
             <tr>
-              <td>How you build &amp; inspect</td>
-              <td>Prompting, inline visual tweaks and direct edits inside a Next.js codebase reviewed through pull requests.</td>
-              <td class="col-sharable">Switch anytime between View, Edit and 4-floor Inspect. Adjust blocks by hand and trace records through screens, rules, workflows and connected tools.</td>
+              <td>Roles &amp; sensitive data</td>
+              <td>Sign-in and database wiring are scaffolded into code. Who can see what is logic your team writes, audits, and maintains per app.</td>
+              <td class="col-sharable">One Postgres RLS data plane enforces roles, row filters, audience caps, and runtime PII masking across web, Slack, REST, exports, and AI.</td>
             </tr>
             <tr>
-              <td>Who looks after it</td>
-              <td>You and your developers. Changes arrive as pull requests, and the code and its dependencies are yours to maintain.</td>
-              <td class="col-sharable">We maintain and upgrade the blocks. Publish a new version when you are ready and roll back in one click.</td>
+              <td>Enterprise connectors</td>
+              <td>Databases such as Neon, Supabase, and Upstash via Vercel. Salesforce, Snowflake, Sheets, and Airtable are wired in custom code.</td>
+              <td class="col-sharable">Live two-way Salesforce, Snowflake, Airtable, Google Sheets, Supabase (in-place lockdown), and Declarative REST connectors governed centrally.</td>
             </tr>
             <tr>
-              <td>Pricing model</td>
-              <td>Per user each month, with credits that pay for model usage priced per million tokens.</td>
-              <td class="col-sharable">Fixed rates for the services you turn on, such as payments and text messages (plus flat-fee App Store publishing, coming soon). Zero token math.</td>
+              <td>Slack &amp; team distribution</td>
+              <td>A web app on Vercel at its own URL; pasting a link in Slack shows a plain preview unless you build and host a custom Slack app.</td>
+              <td class="col-sharable">Every record on your Sharable data plane unfurls natively in Slack as an interactive Work Object with inline editing, approvals, and Slack Lists sync.</td>
             </tr>
             <tr>
-              <td>Roles and sensitive data</td>
-              <td>Sign-in and database wiring are scaffolded into the code. Who can see what is logic your team writes and reviews.</td>
-              <td class="col-sharable">Roles, row filters and workspace Data rules are enforced by the platform across every app, API, export and AI assistant.</td>
+              <td>AI agent safety (MCP)</td>
+              <td>Build-time generation in v0; letting Claude or ChatGPT safely operate your live app requires writing your own MCP server and guardrails.</td>
+              <td class="col-sharable">Every app ships with an OAuth 2.1 App MCP server, role enforcement, Human Confirmation Proposals, and built-in prompt-injection protection.</td>
             </tr>
             <tr>
-              <td>Company sign-in</td>
-              <td>SAML SSO and role-based access control come with the Enterprise plan.</td>
-              <td class="col-sharable">SAML or OIDC sign-in and SCIM 2.0 are built in, with a workspace activity log.</td>
-            </tr>
-            <tr>
-              <td>Business data</td>
-              <td>Databases such as Neon, Supabase and Upstash, connected through Vercel. Other systems are integrated in code.</td>
-              <td class="col-sharable">Live or synced tables on Salesforce, Google Sheets, Airtable and Snowflake, checked daily, with edits written back where the source allows.</td>
-            </tr>
-            <tr>
-              <td>Where people use it</td>
-              <td>A web app on Vercel, at its own URL or on your domain.</td>
-              <td class="col-sharable">On the web (desktop and mobile browsers) and in Slack with unfurls and action buttons. Native iOS and Android apps, plus flat-fee App Store and Google Play publishing, are coming soon.</td>
+              <td>SSO, SCIM &amp; audit</td>
+              <td>SAML SSO and role-based access control require the v0 Enterprise plan.</td>
+              <td class="col-sharable">SAML/OIDC SSO, SCIM 2.0, 90-day audit log, and 4-floor 3D Inspect built into Business ($99/mo, unlimited internal users), plus Fair Source $0 self-hosting.</td>
             </tr>
           </tbody>
         </table>
       </div>
-      <p class="cmp-note">v0 details checked against v0&rsquo;s pricing page and Vercel&rsquo;s documentation on December 20, 2026.</p>
+      <p class="cmp-note">v0 details checked against v0&rsquo;s pricing page and Vercel&rsquo;s documentation in December 2026.</p>
     </div>
   </section>
 
@@ -231,29 +221,29 @@
   <section class="beat" style="padding-top:0">
     <div class="container tier-grid">
       <article class="tier-card" style="--bar:var(--sky)">
-        <h3>Can we use both?</h3>
-        <p>Yes. They suit different jobs: v0 for the product your developers ship, Sharable for the internal apps nobody has time to build.</p>
+        <h3>Do we keep hosting our v0 frontend on Vercel?</h3>
+        <p>Yes. Keep your exact Next.js repo and Vercel deploys - add your domain to Sharable&rsquo;s per-app CORS allowlist and authenticate users with OAuth 2.1 PKCE.</p>
       </article>
       <article class="tier-card" style="--bar:var(--marigold)">
-        <h3>Is there anything Sharable can&rsquo;t build?</h3>
-        <p>Plenty. A consumer product, a design-led front end, anything that needs a fully custom stack. That is v0&rsquo;s territory, and it is good at it.</p>
+        <h3>How does v0 stay in sync with our data schema?</h3>
+        <p>Run <code>sharable typegen</code> or paste our Connect-Frontend guide right into v0 or Cursor so generated components stay strongly typed against your live tables and roles.</p>
       </article>
       <article class="tier-card" style="--bar:var(--mint)">
-        <h3>Can our developers extend a Sharable app?</h3>
-        <p>Yes. Every published app has a REST API, and developers can add TypeScript automations, custom connectors and custom blocks, all reviewable in GitHub.</p>
-        <a class="accent-link" href="/platform">Platform for developers &rarr;</a>
+        <h3>Can developers extend the backend too?</h3>
+        <p>Yes. Every app exposes a versioned REST API, OpenAPI 3.1 spec, Standard Webhooks, canonical YAML in GitHub, and sandboxed TypeScript SDKs.</p>
+        <a class="accent-link" href="/platform">Platform &amp; SDK docs &rarr;</a>
       </article>
     </div>
   </section>
 
   <section class="cta-band">
     <div class="cta-card">
-      <h2>Build the one nobody has time for.</h2>
-      <p>Describe the internal tool that keeps slipping down the backlog. Share a working version today.</p>
+      <h2>Keep v0 on Vercel. Upgrade everything underneath.</h2>
+      <p>Connect your Next.js frontend to one governed backend in minutes - or build ops tools with zero code on the same engine.</p>
       <div class="cta-actions">
-        <a href="https://app.sharable.work/sign-up" class="btn btn-light btn-lg auth-out">Start building free</a>
+        <a href="https://app.sharable.work/sign-up" class="btn btn-light btn-lg auth-out">Start free workspace</a>
         <a href="https://app.sharable.work/" class="btn btn-light btn-lg auth-in">Open workspace &rarr;</a>
-        <a href="/compare" class="btn btn-ghost-light btn-lg">Other comparisons</a>
+        <a href="/platform" class="btn btn-ghost-light btn-lg">Platform &amp; SDK docs</a>
       </div>
     </div>
   </section>
@@ -286,13 +276,13 @@
         <a href="https://github.com/sharablework" rel="me noopener">GitHub</a>
       </div>
       <div class="footer-col">
-        <h3>Compare</h3>
-        <a href="/compare/lovable">Sharable vs. Lovable</a>
-        <a href="/compare/base44">Sharable vs. Base44</a>
-        <a href="/compare/v0" aria-current="page">Sharable vs. v0</a>
+        <h3>Works With &amp; Compare</h3>
+        <a href="/compare/lovable">Sharable + Lovable</a>
+        <a href="/compare/v0" aria-current="page">Sharable + v0</a>
+        <a href="/compare/replit">Sharable + Replit</a>
         <a href="/compare/retool">Sharable vs. Retool</a>
-        <a href="/compare/replit">Sharable vs. Replit</a>
-        <a href="/compare" aria-current="page">All comparisons</a>
+        <a href="/compare/base44">Sharable vs. Base44</a>
+        <a href="/compare" aria-current="page">All guides &amp; comparisons</a>
       </div>
       <div class="footer-col">
         <h3>Documentation</h3>
@@ -315,6 +305,6 @@
   </div>
 </footer>
 <!-- /@partial:footer -->
-<script defer src="/js/site.js?v=b4d7258e"></script>
+<script defer src="/js/site.js?v=40ce056b"></script>
 </body>
 </html>

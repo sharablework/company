@@ -154,12 +154,12 @@
     var LEAD = 'Ask Sharable to ';
     var TAKEN = '';
     var IDEAS = [
-      'put SSO, PII masking, and Slack approvals behind our Lovable CRM',
-      'connect our v0 client portal to live Salesforce and Snowflake data',
-      'lock down our Supabase tables in-place and expose a governed App MCP',
+      'make our Lovable CRM safe for the whole team to use in Slack',
+      'connect our Lovable tracker to live Salesforce deals',
+      'add company sign-in and private fields to our v0 client portal',
       'build an app that replaces the expenses spreadsheet nobody wants to open',
-      'build an app that turns our Salesforce pipeline into a live dashboard',
       'build an app that routes purchase requests to Slack for one-click approval',
+      'build an app that lets clients book a time, then reminds them so they show up',
       'build an app that warns me before we run out of the 12oz mugs'
     ];
     var idx = 0;
@@ -1595,7 +1595,7 @@
         req: 'MCP update_record (OAuth 2.1)',
         badge: 'Confirm held',
         tone: 'pill pill-gold',
-        rule: 'Untrusted-Content Guard (D24) armed · write routed to Human Confirmation Proposal',
+        rule: 'Untrusted-Content Guard armed · write routed to Human Confirmation Proposal',
         trail: 'trl_01jf8x6q · channel: mcp'
       },
       export: {

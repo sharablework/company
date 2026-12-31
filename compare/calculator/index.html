@@ -44,7 +44,7 @@
 <meta name="twitter:description" content="Compare 12-month real costs across Sharable, Retool, Lovable, and Base44 by team size, builders, monthly AI edits, and SAML SSO requirements."/>
 <meta name="twitter:image" content="https://sharable.work/og/pricing.png"/>
 <meta name="twitter:image:alt" content="Interactive 12-month cost calculator comparing Sharable flat pricing against per-seat and credit-metered builders."/>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://sharable.work/compare/calculator#webpage","url":"https://sharable.work/compare/calculator","name":"12-Month TCO Calculator - Sharable vs. Retool, Lovable & Base44","description":"Compare 12-month real costs across Sharable, Retool, Lovable, and Base44 by team size, builders, monthly AI edits, and SAML SSO requirements.","inLanguage":"en-US","isPartOf":{"@id":"https://sharable.work/#website"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://sharable.work/og/pricing.png","width":1200,"height":630},"dateModified":"2026-12-26"},{"@type":"BreadcrumbList","@id":"https://sharable.work/compare/calculator#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sharable.work/"},{"@type":"ListItem","position":2,"name":"Compare","item":"https://sharable.work/compare"},{"@type":"ListItem","position":3,"name":"calculator","item":"https://sharable.work/compare/calculator"}]},{"@type":"TechArticle","@id":"https://sharable.work/compare/calculator#article","headline":"12-Month TCO Calculator - Sharable vs. Retool, Lovable & Base44","description":"Compare 12-month real costs across Sharable, Retool, Lovable, and Base44 by team size, builders, monthly AI edits, and SAML SSO requirements.","url":"https://sharable.work/compare/calculator","image":"https://sharable.work/og/pricing.png","dateModified":"2026-12-26","inLanguage":"en-US","author":{"@type":"Organization","name":"Sharable","url":"https://sharable.work/"},"publisher":{"@type":"Organization","name":"Sharable","url":"https://sharable.work/","logo":{"@type":"ImageObject","url":"https://sharable.work/images/icon-512.png","width":512,"height":512}},"mainEntityOfPage":{"@id":"https://sharable.work/compare/calculator#webpage"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://sharable.work/compare/calculator#webpage","url":"https://sharable.work/compare/calculator","name":"12-Month TCO Calculator - Sharable vs. Retool, Lovable & Base44","description":"Compare 12-month real costs across Sharable, Retool, Lovable, and Base44 by team size, builders, monthly AI edits, and SAML SSO requirements.","inLanguage":"en-US","isPartOf":{"@id":"https://sharable.work/#website"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://sharable.work/og/pricing.png","width":1200,"height":630},"dateModified":"2026-12-26"},{"@type":"BreadcrumbList","@id":"https://sharable.work/compare/calculator#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sharable.work/"},{"@type":"ListItem","position":2,"name":"Works With & Compare","item":"https://sharable.work/compare"},{"@type":"ListItem","position":3,"name":"12-Month TCO Calculator","item":"https://sharable.work/compare/calculator"}]},{"@type":"TechArticle","@id":"https://sharable.work/compare/calculator#article","headline":"12-Month TCO Calculator - Sharable vs. Retool, Lovable & Base44","description":"Compare 12-month real costs across Sharable, Retool, Lovable, and Base44 by team size, builders, monthly AI edits, and SAML SSO requirements.","url":"https://sharable.work/compare/calculator","image":"https://sharable.work/og/pricing.png","dateModified":"2026-12-26","inLanguage":"en-US","author":{"@type":"Organization","name":"Sharable","url":"https://sharable.work/"},"publisher":{"@type":"Organization","name":"Sharable","url":"https://sharable.work/","logo":{"@type":"ImageObject","url":"https://sharable.work/images/icon-512.png","width":512,"height":512}},"mainEntityOfPage":{"@id":"https://sharable.work/compare/calculator#webpage"}}]}</script>
 <!-- /@meta -->
 <!-- @partial:head-common -->
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
@@ -493,7 +493,7 @@
             <ul>
               <li><strong>Sharable:</strong> Flat workspace pricing with unlimited app users and zero token math. Pro is $24/mo annual ($29/mo monthly) for up to 3 builders. Business is $99/mo annual ($129/mo monthly) for up to 15 builders (+$10/mo per extra builder) and includes SAML/OIDC SSO, SCIM 2.0, audit logs, PII masking, and Salesforce/Snowflake connectors.</li>
               <li><strong>Retool:</strong> Public list pricing for internal seats: Team is $10/builder + $5/internal user annual ($12 + $7 monthly). Business (required for audit logs &amp; granular permissions) is $50/builder + $15/internal user annual ($65 + $18 monthly). SAML SSO and SCIM require a custom Enterprise contract, so when SSO is checked we show the Business floor and flag Enterprise.</li>
-              <li><strong>Lovable:</strong> Public credit ladder starting at 100 monthly credits on Pro ($21/mo annual, $25/mo monthly) or Business with SSO/RBAC ($42/mo annual, $50/mo monthly). Additional monthly build/iteration credits are modeled at ~0.75 credits per prompt/edit at public tier/top-up rates (~$0.25/credit Pro, ~$0.50/credit Business), excluding separate Cloud/backend overages.</li>
+              <li><strong>Lovable (standalone):</strong> Public credit ladder starting at 100 monthly credits on Pro ($21/mo annual, $25/mo monthly) or Business with SSO/RBAC ($42/mo annual, $50/mo monthly). Additional monthly build/iteration credits are modeled at ~0.75 credits per prompt/edit at public tier/top-up rates (~$0.25/credit Pro, ~$0.50/credit Business), excluding separate Cloud/backend overages. <em>Tip:</em> Many teams keep Lovable Pro strictly for thin UI screens and pair it with Sharable underneath to cut backend prompt burn and avoid Lovable Business/Enterprise SSO tiers.</li>
               <li><strong>Base44:</strong> Public two-meter credit plans (Starter $16/$20 for 100 msg credits, Builder $40/$50 for 250, Pro $80/$100 for 500, Elite $160/$200 for 1,200, scaling linearly above 1,200), excluding integration-credit overages and Enterprise SSO fees.</li>
             </ul>
           </details>
@@ -542,13 +542,13 @@
         <a href="https://github.com/sharablework" rel="me noopener">GitHub</a>
       </div>
       <div class="footer-col">
-        <h3>Compare</h3>
-        <a href="/compare/lovable">Sharable vs. Lovable</a>
-        <a href="/compare/base44">Sharable vs. Base44</a>
-        <a href="/compare/v0">Sharable vs. v0</a>
+        <h3>Works With &amp; Compare</h3>
+        <a href="/compare/lovable">Sharable + Lovable</a>
+        <a href="/compare/v0">Sharable + v0</a>
+        <a href="/compare/replit">Sharable + Replit</a>
         <a href="/compare/retool">Sharable vs. Retool</a>
-        <a href="/compare/replit">Sharable vs. Replit</a>
-        <a href="/compare" aria-current="page">All comparisons</a>
+        <a href="/compare/base44">Sharable vs. Base44</a>
+        <a href="/compare" aria-current="page">All guides &amp; comparisons</a>
       </div>
       <div class="footer-col">
         <h3>Documentation</h3>
@@ -571,7 +571,7 @@
   </div>
 </footer>
 <!-- /@partial:footer -->
-<script defer src="/js/site.js?v=b4d7258e"></script>
+<script defer src="/js/site.js?v=40ce056b"></script>
 <script>
 (function () {
   var buildersEl = document.getElementById('tcoBuilders');
