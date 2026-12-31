@@ -36,9 +36,9 @@ Do not launch into the Dec 25 - Jan 2 holiday dead zone. Use Dec 26 - Jan 4 to b
 - **First Comment (post immediately after submitting):**
   > Hi HN - I'm Steve, founder of Sharable (`https://sharable.work`).
   >
-  > Over the last few months we kept watching the same failure mode repeat at companies trying AI app builders (Lovable, Bolt, v0, Replit, Base44): an ops lead builds a genuinely useful internal tool in an afternoon, then IT shuts it down because it shipped with an exposed Supabase PostgREST table, missing Postgres RLS, a client-only admin check, or a leaked key.
+  > Over the last few months we kept watching the same failure mode repeat at companies trying AI app builders (Lovable, Bolt, v0, Replit, Cursor): an ops lead builds a genuinely useful internal UI in an afternoon, then IT shuts it down because it shipped with an exposed Supabase PostgREST table, missing Postgres RLS, a client-only admin check, or a leaked key.
   >
-  > We open-sourced our standalone security scanner under **Apache-2.0** so anyone can audit a live URL, local directory, ZIP export, GitHub repo, or Lovable workspace (works on Lovable Free & Pro via localhost OAuth, no enterprise key required) before sharing an app with real users:
+  > We open-sourced our standalone security scanner under **Apache-2.0** so anyone can audit a live URL, local directory, ZIP export, GitHub repo, or Lovable workspace (`npx @sharablework/scanner --lovable` works on Lovable Free & Pro via localhost OAuth, no enterprise key required) before sharing an app with real users:
   >
   > - Live zero-signup web scanner (with built-in vulnerable demo app): https://scan.sharable.work?utm_source=hn&utm_medium=community&utm_campaign=wave1_showhn
   > - GitHub repo, CLI & Marketplace Action (`v0.2.0`): https://github.com/sharablework/scanner
@@ -48,7 +48,7 @@ Do not launch into the Dec 25 - Jan 2 holiday dead zone. Use Dec 26 - Jan 4 to b
   > - **3 inspection layers:** Passive live probes + static SQL/RLS/Edge Function/client-bundle/sourcemap parsing + optional read-only live DB drift checks via Lovable MCP.
   > - **CI native:** Emits SARIF 2.1.0 for GitHub Code Scanning and posts an update-in-place Pull Request Security Scorecard comment (`comment-on-pr: "true"`).
   >
-  > (Context on why we built it: our core product, https://github.com/sharablework/platform, takes the opposite approach to code-generating builders - assembling internal apps from maintained, YAML-backed building blocks with platform-enforced RLS, Slack unfurls, and MCP built in. You can use the scanner forever without touching Sharable.)
+  > (Context on why we built it: our core platform, https://github.com/sharablework/platform, acts as the governed enterprise backend underneath AI-built apps - letting teams keep their Lovable/v0/Cursor UI, lock down Supabase in-place with zero data migration, delete fragile auth/RLS code via `@sharablework/client` + OAuth 2.1 PKCE, and inherit SAML SSO, PII masking, Slack Work Objects, and an App MCP server - or build directly on zero-code blocks on the same data plane. You can use the scanner forever without touching Sharable.)
   >
   > Would love candid feedback from AppSec / Postgres folks here: what Supabase or AI-generated failure modes are we missing that we should add as rules next?
 
@@ -124,7 +124,7 @@ Do not launch into the Dec 25 - Jan 2 holiday dead zone. Use Dec 26 - Jan 4 to b
   > Try it free (no login): https://scan.sharable.work?utm_source=x&utm_medium=social&utm_campaign=wave1_launch
 
 - **Post 2 (What it catches):**
-  > Paste any Lovable, Bolt, v0, Replit, Base44, or Supabase URL, ZIP, or GitHub repo.
+  > Paste any Lovable, Bolt, v0, Replit, or Supabase URL, ZIP, or GitHub repo (or run `npx @sharablework/scanner --lovable`).
   >
   > In ~10 seconds it checks:
   > - Exposed PostgREST tables & missing RLS

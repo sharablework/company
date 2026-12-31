@@ -151,16 +151,16 @@
   var hint = document.getElementById('heroPromptHint');
   var submitBtn = document.getElementById('heroPromptSubmit');
   if (form && input) {
-    var LEAD = 'Ask Sharable to build an app that ';
-    var TAKEN = 'Build an app that ';
+    var LEAD = 'Ask Sharable to ';
+    var TAKEN = '';
     var IDEAS = [
-      'replaces the expenses spreadsheet nobody wants to open',
-      'lets clients book a time, then reminds them so they show up',
-      'turns our Salesforce pipeline into a live dashboard',
-      'collects team requests so they stop arriving by DM',
-      'tracks candidates and who still owes interview feedback',
-      'warns me before we run out of the 12oz mugs',
-      'keeps the launch plan in one place, with owners and dates'
+      'put SSO, PII masking, and Slack approvals behind our Lovable CRM',
+      'connect our v0 client portal to live Salesforce and Snowflake data',
+      'lock down our Supabase tables in-place and expose a governed App MCP',
+      'build an app that replaces the expenses spreadsheet nobody wants to open',
+      'build an app that turns our Salesforce pipeline into a live dashboard',
+      'build an app that routes purchase requests to Slack for one-click approval',
+      'build an app that warns me before we run out of the 12oz mugs'
     ];
     var idx = 0;
     var shown = 0;
